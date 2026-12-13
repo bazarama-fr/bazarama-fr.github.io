@@ -1988,6 +1988,7 @@ document.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contai
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
 
 // Navigation arrière Bazarama : garde l'application ouverte et ferme d'abord l'écran courant.
+const bazaramaHomeUrl=location.href;
 function bazaramaHandleBack(){
  const visible=id=>{const el=$(id);return !!el&&!el.classList.contains('hidden')};
  if(visible("photoLightbox")){closePhotoLightbox();return}
@@ -2008,6 +2009,8 @@ function bazaramaHandleBack(){
  goHome();
 }
 window.addEventListener('popstate',()=>{
+ const now=new URL(location.href),home=new URL(bazaramaHomeUrl);
+ if(now.origin!==home.origin||now.pathname!==home.pathname)history.replaceState({bazaramaRoot:true},'',bazaramaHomeUrl);
  const id=new URL(location.href).searchParams.get('annonce');
  if(id){openListingDetail(id,false)}
  else{bazaramaHandleBack()}
