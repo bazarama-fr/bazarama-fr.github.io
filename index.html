@@ -1124,7 +1124,7 @@ body.social-mode main>*:not(#bazaramaSocialPanel){display:none!important}
 /* BAZA VIBE · immersive mobile social experience */
 body.social-mode{overflow:hidden;padding-bottom:0!important}
 body.social-mode main,body.social-mode .miami-header,body.social-mode .ai-launch,body.social-mode .ai-panel,body.social-mode .mobile-bottom-nav{display:none!important}
-#bazaramaSocialPanel{position:fixed;inset:0;z-index:9000;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:block!important;min-height:100dvh;background:radial-gradient(ellipse at 85% -5%,#52205e 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#142e49 0,transparent 36%),#080811;color:#fff;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
+#bazaramaSocialPanel{position:fixed;inset:0;z-index:9000;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:none!important;min-height:100dvh;background:radial-gradient(ellipse at 85% -5%,#52205e 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#142e49 0,transparent 36%),#080811;color:#fff;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
 .vibe-header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;position:sticky;top:0;z-index:8;background:#090914ef;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
 .vibe-brand{display:flex;align-items:center;gap:9px;background:none;border:0;color:#fff;text-align:left;font-size:15px;font-weight:1000;letter-spacing:1px}.vibe-brand b{color:#ff4eaa}.vibe-brand small{display:block;font-size:8px;letter-spacing:1.6px;color:#a89dbd;margin-top:3px}.vibe-brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ff42a1,#8b45ff 70%,#34d9ed);font-size:23px;box-shadow:0 0 24px #e83e9a55}
 .vibe-head-actions{display:flex;gap:8px}.vibe-head-actions button{width:36px;height:36px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0b;color:#fff;font-size:19px}
@@ -1134,7 +1134,7 @@ body.social-mode main,body.social-mode .miami-header,body.social-mode .ai-launch
 .social-feed{display:grid;gap:12px;padding:6px 10px 24px}.social-post{border-radius:23px;border:1px solid #ffffff18;box-shadow:0 14px 42px #0008;scroll-snap-align:start}.social-media-wrap{aspect-ratio:9/15;max-height:calc(100dvh - 215px);min-height:350px;border-radius:22px}.social-media-wrap video,.social-media-wrap img{max-height:calc(100dvh - 215px);object-fit:cover}.social-post-meta{left:16px;right:72px;bottom:17px}.social-caption{font-size:14px}.social-actions{right:12px;bottom:22px;gap:18px}.social-action{font-size:27px}
 .social-bottom{background:#090914f2;border-top:1px solid #ffffff18;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(22px)}.social-bottom button{color:#a89eb8}.social-bottom button span{font-size:22px}.social-bottom button.active{color:#ff63b8}.social-bottom .social-add{width:45px;height:38px;border-radius:12px;box-shadow:0 0 18px #ed39a855}
 .social-loading,.social-empty{background:linear-gradient(145deg,#171527,#0f0e1b);border-radius:20px;padding:34px 20px;color:#c9bfd8;text-align:center;border:1px solid #ffffff16}
-@media(min-width:700px){#bazaramaSocialPanel{left:calc(50% - 380px);right:calc(50% - 380px)}.social-bottom{left:calc(50% - 380px);right:calc(50% - 380px)}}
+body.social-mode #bazaramaSocialPanel{display:block!important}@media(min-width:700px){#bazaramaSocialPanel{left:calc(50% - 380px);right:calc(50% + 380px)}.social-bottom{left:calc(50% - 380px);right:calc(50% + 380px)}}
 </style>
 </head>
 <body>
