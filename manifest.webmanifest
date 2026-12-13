@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Bazarama - Achète, vends, échange",
+  "short_name": "Bazarama",
+  "description": "Les petites annonces, la communauté et les bonnes affaires près de chez toi.",
+  "lang": "fr-FR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#100d29",
+  "theme_color": "#100d29",
+  "categories": ["shopping", "social"],
+  "icons": [
+    {
+      "src": "/bazarama-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
