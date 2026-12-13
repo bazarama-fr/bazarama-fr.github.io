@@ -33,6 +33,43 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script>
+/* Installation PWA Bazarama : bouton affiché uniquement si Chrome autorise l'installation */
+(function () {
+  var installPrompt = null;
+  function showInstallButton() {
+    if (document.getElementById("bazaramaInstallApp")) return;
+    var button = document.createElement("button");
+    button.id = "bazaramaInstallApp";
+    button.type = "button";
+    button.textContent = "＋ Installer Bazarama";
+    button.setAttribute("aria-label", "Installer l'application Bazarama");
+    button.style.cssText = "position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:99999;border:2px solid #a6ff00;border-radius:999px;padding:13px 18px;background:#071b05;color:#a6ff00;font-weight:900;font-size:14px;box-shadow:0 4px 22px #001b00aa;cursor:pointer";
+    button.addEventListener("click", async function () {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      try { await installPrompt.userChoice; } catch (e) {}
+      installPrompt = null;
+      button.remove();
+    });
+    document.body.appendChild(button);
+  }
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    installPrompt = event;
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showInstallButton, { once: true });
+    } else {
+      showInstallButton();
+    }
+  });
+  window.addEventListener("appinstalled", function () {
+    installPrompt = null;
+    var button = document.getElementById("bazaramaInstallApp");
+    if (button) button.remove();
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* BAZARAMA GAMES ENGINE */
