@@ -1740,6 +1740,7 @@ async function updateAccount(){
  const adminButton=$("adminDashboardMenuButton");
  if(adminButton)adminButton.classList.toggle("hidden",!(currentUser&&currentUser.id==="70849ff8-585c-4017-8a5f-c7fa0caf23cb"&&(currentUser.email||"").toLowerCase()==="sebastien.italia.90@gmail.com"));
  if(currentUser){
+  refreshBazNotificationBadge();
   claimReferral();initReferral();
   $("settingsDisplayName").value=currentUser.user_metadata?.display_name||"";
   $("settingsFullName").value=currentUser.user_metadata?.full_name||"";
@@ -2164,6 +2165,17 @@ async function adminRequest(action,extra={}){const {data,error}=await db.functio
 async function loadAdminDashboard(){const status=$("adminDashboardStatus");status.textContent="Actualisation…";try{const {data:s}=await db.auth.getSession();if(!s.session?.access_token)throw new Error("Session expirée. Reconnecte-toi.");const {metrics:m}=await adminRequest("dashboard");const cards=[["Visiteurs uniques · 7 jours",m.visitors_7d],["Visiteurs uniques · 30 jours",m.visitors_30d],["Pages vues · 7 jours",m.pageviews_7d],["Pages vues · 30 jours",m.pageviews_30d],["Membres inscrits",m.users_total],["Nouveaux membres · 30 jours",m.users_30d],["Annonces publiées",m.listings_total],["Annonces actives",m.listings_active],["Annonces réservées",m.listings_reserved],["Annonces vendues",m.listings_sold],["Annonces retirées",m.listings_removed]];$("adminStatsGrid").innerHTML=cards.map(c=>'<div class="admin-stat"><small>'+esc(c[0])+'</small><strong>'+adminNumber(c[1])+'</strong></div>').join("");const daily=m.daily||[],max=Math.max(1,...daily.map(d=>Number(d.visitors||0)));$("adminTrafficChart").innerHTML=daily.map(d=>'<div class="admin-bar" title="'+esc(d.day)+': '+adminNumber(d.visitors)+' visiteurs" style="height:'+Math.max(3,Number(d.visitors||0)/max*100)+'%"><span>'+esc(d.day.slice(8))+'</span></div>').join("");const cents=Number(m.featured_paid_cents||0)+Number(m.photo_paid_cents||0),commerce=[["Revenus options",adminMoney(cents)],["Mises en avant payées",adminNumber(m.featured_paid_count)],["Revenus mises en avant",adminMoney(m.featured_paid_cents)],["Packs photos payés",adminNumber(m.photo_paid_count)],["Revenus packs photos",adminMoney(m.photo_paid_cents)],["Paiements en attente",adminNumber(Number(m.featured_pending_count||0)+Number(m.photo_pending_count||0))]];$("adminCommerceGrid").innerHTML=commerce.map(c=>'<div class="admin-stat"><small>'+esc(c[0])+'</small><strong>'+esc(c[1])+'</strong></div>').join("");$("adminTopPages").innerHTML=adminTable(m.top_pages,"page_path","views","Pages vues");$("adminTopCategories").innerHTML=adminTable(m.top_categories,"name","listings","Annonces actives");status.textContent="Données actualisées · "+new Date().toLocaleString("fr-FR");if(activeAdminTab!=="overview")await loadAdminSection(activeAdminTab)}catch(e){status.textContent="Erreur : "+e.message;console.error(e)}}
 
 function closeBazFeaturePanels(){ $("bazNotificationsPanel")?.classList.add("hidden");$("bazEventsPanel")?.classList.add("hidden");}
+async function refreshBazNotificationBadge(){
+ const button=document.querySelector('button[onclick="openBazNotifications()"]');
+ if(!button)return;
+ if(!currentUser){button.textContent="🔔 Centre de notifications";return}
+ const [n,a]=await Promise.all([
+  db.from("user_notifications").select("id",{count:"exact",head:true}).is("read_at",null),
+  db.from("saved_search_alert_events").select("id",{count:"exact",head:true}).is("read_at",null)
+ ]);
+ const count=Number(n.count||0)+Number(a.count||0);
+ button.textContent="🔔 Centre de notifications"+(count>0?" ("+count+")":"");
+}
 async function openBazNotifications(){closeMemberMenu();if(!currentUser){showAccount();return}closeBazFeaturePanels();$("bazNotificationsPanel").classList.remove("hidden");await loadBazNotifications()}
 async function loadBazNotifications(){
  const box=$("bazNotificationsList");if(!box||!currentUser)return;box.innerHTML="<p>Chargement…</p>";
