@@ -1294,7 +1294,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
 <div class="bv-feed" id="socialFeed"><div class="social-loading">Chargement des vidéos…</div></div>
 <div class="bv-empty-create"><span>Les vidéos de la communauté arrivent ici</span></div>
-<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="showAccount()"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="openCommunity()"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
+<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="openCommunity()"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <div id="vibeCameraModal" class="vibe-camera-modal hidden">
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
@@ -2230,7 +2230,7 @@ async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("v
 function useRecordedVibeVideo(){if(!vibeRecordedFile)return;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ Vidéo enregistrée prête à publier";loadSocialListings()}
 $("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$("socialMediaFile").files=dt.files;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ "+f.name;loadSocialListings()});
 
-async function openBazaVibeProfile(){
+async async function openBazaVibeProfile(){
  if(!currentUser){showAccount();return}
  $("bazaVibeProfile").classList.remove("hidden");$("bvProfileStatus").textContent="Chargement de ton espace…";
  const [{data:profile,error},{count:postsCount},{count:followersCount},{count:followingCount},{data:posts}]=await Promise.all([
