@@ -4,7 +4,7 @@
   "short_name": "Bazarama",
   "description": "Les petites annonces, la communauté et les bonnes affaires près de chez toi.",
   "lang": "fr-FR",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -12,12 +12,13 @@
   "background_color": "#100d29",
   "theme_color": "#100d29",
   "categories": ["shopping", "social"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/bazarama-app.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
