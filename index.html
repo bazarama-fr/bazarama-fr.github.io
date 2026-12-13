@@ -1160,6 +1160,25 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .creator-head{background:linear-gradient(130deg,#0b290b,#275d0d);color:white;padding:22px;border-radius:18px;margin-bottom:16px}.creator-head h2{color:#c6ff6a;margin:12px 0 6px;font-size:30px}.creator-head p{margin:0;color:#e5f8dc}.creator-head .plain{background:#eaffdf;color:#173b10}
 .creator-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.creator-stats-grid article{background:#f1ffe9;border:1px solid #d7edcc;border-radius:15px;padding:15px}.creator-stats-grid small{display:block;color:#63765c;font-size:11px;font-weight:900}.creator-stats-grid strong{display:block;color:#183d0e;font-size:25px;margin-top:8px}.creator-card{background:white;border:1px solid #d9e8d2;border-radius:16px;padding:17px;margin:12px 0}.creator-card h3{margin:0 0 8px;color:#173b10}.creator-card p,.creator-card li{color:#52634c;line-height:1.5}.creator-history{color:#63735d;font-size:14px}.creator-history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6efe1}
 @media(max-width:650px){.feature-directory{margin:16px 10px;padding:15px}.feature-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-tile{min-height:122px;padding:12px}.creator-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Baza Vibe profile page: TikTok-inspired layout, Bazarama neon palette */
+.bv-profile{position:fixed;inset:0;z-index:80;overflow-y:auto;background:#080710;color:#f8f6ff;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
+.bv-profile-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;background:#090814f5;border-bottom:1px solid #ff3da51f;backdrop-filter:blur(18px);z-index:5}
+.bv-profile-head button{border:0;background:#171426;color:#fff;border-radius:50%;width:38px;height:38px;font-size:20px}.bv-profile-head strong{letter-spacing:1.6px;font-size:13px;color:#fff}
+.bv-profile-cover{height:142px;background:radial-gradient(circle at 75% 22%,#ed2fa577,transparent 34%),radial-gradient(circle at 15% 90%,#16dce755,transparent 38%),linear-gradient(125deg,#151125,#302044 56%,#0d1826);border-bottom:1px solid #ff3da533}
+.bv-profile-main{max-width:680px;margin:auto;padding:0 17px}.bv-profile-identity{display:flex;align-items:flex-end;gap:14px;margin-top:-43px;position:relative}
+.bv-avatar-upload{position:relative;flex:0 0 96px;width:96px;height:96px;border:4px solid #080710;border-radius:50%;background:linear-gradient(135deg,#12d8e7,#f12c9e 55%,#784dff);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.bv-avatar-upload img{width:100%;height:100%;object-fit:cover}.bv-avatar-upload span{position:absolute;right:0;bottom:0;background:linear-gradient(120deg,#13d9e8,#f02b9e);border:2px solid #080710;border-radius:50%;width:27px;height:27px;text-align:center;line-height:23px}
+.bv-profile-identity h2{margin:0 0 4px;font-size:23px;font-weight:900}.bv-profile-identity p{margin:0;color:#b9b2c8;font-size:14px}
+.bv-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;padding:13px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;text-align:center}
+.bv-profile-stats strong,.bv-profile-stats small{display:block}.bv-profile-stats strong{font-size:21px;font-weight:900}.bv-profile-stats small{font-size:12px;color:#bdb5ce;margin-top:3px}
+.bv-profile-bio{display:flex;flex-direction:column;gap:4px;margin:12px 0 18px;font-size:14px}.bv-profile-bio small{color:#aaa2ba}
+.bv-profile-form{display:grid;gap:12px;background:linear-gradient(145deg,#171426,#11101b);border:1px solid #ffffff20;border-radius:17px;padding:15px;margin-bottom:18px}
+.bv-profile-form label{display:grid;gap:6px;color:#e8e2f1;font-size:13px;font-weight:800}.bv-profile-form input,.bv-profile-form textarea{width:100%;background:#090814;color:#fff;border:1px solid #4d3b62;border-radius:11px;padding:12px;min-width:0}.bv-profile-form input:focus,.bv-profile-form textarea:focus{outline:2px solid #ed36ad;border-color:#ed36ad}
+.bv-profile-form small,#bvProfileStatus{color:#b9afc9;font-size:11px}.bv-profile-save,.bv-profile-posts-head button{border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(100deg,#12d8e7,#ee2da5 52%,#754cff);color:#fff;font-weight:900}
+.bv-profile-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #ffffff26;margin-top:20px}.bv-profile-tabs button{height:48px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9e97ac;font-size:22px}.bv-profile-tabs button.active{color:#f34aa9;border-bottom-color:#f34aa9}
+.bv-profile-posts-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}.bv-profile-posts-head h3{margin:0;font-size:16px}
+.bv-my-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.bv-my-posts .bv-post-thumb{position:relative;aspect-ratio:3/4;border:0;overflow:hidden;background:#171525;padding:0;border-radius:2px}.bv-my-posts .bv-post-thumb img,.bv-my-posts .bv-post-thumb video{width:100%;height:100%;object-fit:cover}.bv-my-posts .bv-post-thumb span{position:absolute;z-index:2;left:8px;top:8px;color:#fff;text-shadow:0 1px 5px #000}.bv-my-posts>p{grid-column:1/-1;color:#b9afc9;text-align:center;padding:35px 20px}
 </style>
 </head>
 <body>
@@ -1345,12 +1364,12 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="vibe-camera-controls"><button class="vibe-gallery" onclick="document.getElementById('vibeGalleryInput').click()">▧<small>Galerie</small></button><button id="vibeRecordButton" class="vibe-record" onclick="toggleVibeRecording()"><span></span></button><button class="vibe-camera-switch" onclick="switchVibeCamera()">↻<small>Retourner</small></button></div>
 <div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Utiliser la vidéo</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/*" hidden></div>
 </div>
-<div id="socialComposer" class="vibe-publish-sheet hidden"><div class="vibe-sheet-head"><strong>Nouvelle publication</strong><button onclick="hideSocialComposer()">✕</button></div><form id="socialPostForm"><div class="vibe-selected-media" id="vibeSelectedMedia">Média prêt à publier</div><textarea id="socialCaption" maxlength="1200" placeholder="Décris ta vidéo, présente ton produit…"></textarea><label>Associer une annonce<select id="socialListingSelect"><option value="">Aucune annonce liée</option></select></label><div class="vibe-sheet-actions"><button type="button" onclick="document.getElementById('vibeGalleryInput').click()">Choisir un autre média</button><button id="socialPublishButton" type="submit">Publier ↗</button></div><p id="socialComposerStatus" role="status"></p><input id="socialMediaFile" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></form><div id="bazaVibeProfile" class="bv-profile hidden" role="dialog" aria-modal="true" aria-label="Mon espace personnel Baza Vibe">
+<div id="socialComposer" class="vibe-publish-sheet hidden"><div class="vibe-sheet-head"><strong>Nouvelle publication</strong><button onclick="hideSocialComposer()">✕</button></div><form id="socialPostForm"><div class="vibe-selected-media" id="vibeSelectedMedia">Média prêt à publier</div><textarea id="socialCaption" maxlength="1200" placeholder="Décris ta vidéo, présente ton produit…"></textarea><label>Associer une annonce<select id="socialListingSelect"><option value="">Aucune annonce liée</option></select></label><div class="vibe-sheet-actions"><button type="button" onclick="document.getElementById('vibeGalleryInput').click()">Choisir un autre média</button><button id="socialPublishButton" type="submit">Publier ↗</button></div><p id="socialComposerStatus" role="status"></p><input id="socialMediaFile" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></form></div><div id="bazaVibeProfile" class="bv-profile hidden" role="dialog" aria-modal="true" aria-label="Mon espace personnel Baza Vibe">
 <div class="bv-profile-head"><button type="button" onclick="closeBazaVibeProfile()">←</button><strong>MON UNIVERS</strong><button type="button" onclick="closeBazaVibeProfile()">✕</button></div><div class="bv-profile-cover"></div>
 <div class="bv-profile-main"><div class="bv-profile-identity"><label class="bv-avatar-upload" for="bvAvatarFile"><img id="bvProfileAvatar" alt="Photo de profil" src=""><span>＋</span></label><input id="bvAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div><h2 id="bvProfileName">Mon profil</h2><p id="bvProfileHandle">@membre</p></div></div>
-<div class="bv-profile-stats"><div><strong id="bvPostCount">0</strong><small>Publications</small></div><div><strong id="bvFollowerCount">0</strong><small>Abonnés</small></div><div><strong id="bvFollowingCount">0</strong><small>Abonnements</small></div></div>
+<div class="bv-profile-stats"><div><strong id="bvFollowingCount">0</strong><small>Suivis</small></div><div><strong id="bvFollowerCount">0</strong><small>Followers</small></div><div><strong id="bvLikeCount">0</strong><small>J’aime</small></div></div><div class="bv-profile-bio"><strong id="bvBioDisplay"></strong><small id="bvCityDisplay"></small></div>
 <form id="bvProfileForm" class="bv-profile-form"><label>Mon pseudo<input id="bvUsername" maxlength="24" minlength="3" pattern="[A-Za-z0-9._-]+" placeholder="ex : alex.bazar" required></label><label>Nom affiché<input id="bvDisplayName" maxlength="40" placeholder="Comment on t'appelle ?"></label><label>Ma présentation<textarea id="bvBio" maxlength="160" rows="3" placeholder="Présente-toi en quelques mots…"></textarea><small>160 caractères maximum.</small></label><label>Ma ville<input id="bvCity" maxlength="60" placeholder="Ta ville (facultatif)"></label><button class="bv-profile-save" type="submit" id="bvProfileSave">Enregistrer mon profil</button><p id="bvProfileStatus" role="status"></p></form>
-<div class="bv-profile-posts-head"><h3>Mes publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div></div></div></div>
+<div class="bv-profile-tabs"><button class="active" type="button">▦</button><button type="button">✧</button><button type="button">▣</button><button type="button">↻</button><button type="button">▱</button><button type="button">♡</button></div><div class="bv-profile-posts-head"><h3>Publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div></div></div>
 </section>
 <div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
@@ -2292,22 +2311,30 @@ $("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files[0];if
 
 async function openBazaVibeProfile(){
  if(!currentUser){showAccount();return}
- $("bazaVibeProfile").classList.remove("hidden");$("bvProfileStatus").textContent="Chargement de ton espace…";
+ const page=$("bazaVibeProfile");if(!page)return;
+ page.classList.remove("hidden");$("bvProfileStatus").textContent="Chargement de ton profil…";
+ document.querySelectorAll(".bv-bottom button").forEach((b,i)=>b.classList.toggle("active",i===4));
+ page.scrollTop=0;document.body.classList.add("bv-profile-open");
+ try{
  const [{data:profile,error},{count:postsCount},{count:followersCount},{count:followingCount},{data:posts}]=await Promise.all([
  db.from("profiles").select("id,display_name,city,avatar_url,username,bio").eq("id",currentUser.id).maybeSingle(),
  db.from("social_posts").select("id",{count:"exact",head:true}).eq("author_id",currentUser.id),
  db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
  db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
- db.from("social_posts").select("id,media_url,media_type,caption").eq("author_id",currentUser.id).order("created_at",{ascending:false}).limit(30)
+ db.from("social_posts").select("id,media_url,media_type,caption").eq("author_id",currentUser.id).order("created_at",{ascending:false}).limit(60)
  ]);
- if(error){$("bvProfileStatus").textContent="Chargement impossible : "+error.message;return}
+ if(error)throw error;
  const p=profile||{};$("bvProfileAvatar").src=p.avatar_url||"";$("bvProfileName").textContent=p.display_name||"Mon profil";$("bvProfileHandle").textContent="@"+(p.username||"nouveau-membre");
  $("bvUsername").value=p.username||"";$("bvDisplayName").value=p.display_name||"";$("bvBio").value=p.bio||"";$("bvCity").value=p.city||"";
- $("bvPostCount").textContent=postsCount||0;$("bvFollowerCount").textContent=followersCount||0;$("bvFollowingCount").textContent=followingCount||0;
- $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<div>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</div>').join(""):'<p>Ton espace commence ici. Publie ta première vidéo ou présente ton premier produit.</p>';
+ $("bvPostCount").textContent=postsCount||0;$("bvFollowerCount").textContent=followersCount||0;$("bvFollowingCount").textContent=followingCount||0;$("bvBioDisplay").textContent=p.bio||"";$("bvCityDisplay").textContent=p.city||"";
+ const postIds=(posts||[]).map(x=>x.id);let likesCount=0;
+ if(postIds.length){const likes=await db.from("social_likes").select("post_id",{count:"exact",head:true}).in("post_id",postIds);likesCount=likes.count||0}
+ $("bvLikeCount").textContent=likesCount;
+ $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<button type="button" class="bv-post-thumb" aria-label="Publication"><span>'+(x.media_type==="video"?"▶":"")+'</span>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</button>').join(""):'<p>Ton univers commence ici. Publie ta première vidéo !</p>';
  $("bvProfileStatus").textContent="";
+ }catch(error){$("bvProfileStatus").textContent="Impossible de charger le profil : "+(error.message||error)}
 }
-function closeBazaVibeProfile(){$("bazaVibeProfile").classList.add("hidden")}
+function closeBazaVibeProfile(){$("bazaVibeProfile").classList.add("hidden");document.body.classList.remove("bv-profile-open")}
 $("bvProfileForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;
  const username=$("bvUsername").value.trim().toLowerCase(),display_name=$("bvDisplayName").value.trim(),bio=$("bvBio").value.trim(),city=$("bvCity").value.trim(),status=$("bvProfileStatus"),btn=$("bvProfileSave");
