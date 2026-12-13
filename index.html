@@ -2238,7 +2238,7 @@ async function handleGamePaymentReturn(){
  const query=params.toString();
  history.replaceState({},document.title,location.pathname+(query?"?"+query:"")+location.hash);
 }
-function handleFeaturedPaymentReturn(){
+async function handleFeaturedPaymentReturn(){
  const url=new URL(location.href),payment=url.searchParams.get("payment");if(!payment)return;
  const pendingType=localStorage.getItem("lba_pending_payment_type")||"";
  const pendingPhotoListing=localStorage.getItem("lba_pending_photo_listing");
