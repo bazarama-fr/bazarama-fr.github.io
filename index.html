@@ -1517,7 +1517,26 @@ async function sendPasswordReset(){
  if(error){alert("Impossible d'envoyer le lien : "+error.message);return}
  alert("Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d'être envoyé. Vérifiez aussi vos courriers indésirables.");
 }
-async function signIn(){if(!db)return;const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){alert(error.message);return}await updateAccount();alert("Connexion réussie !")}
+async function signIn(){
+ const button=document.querySelector('#authForm button[onclick="signIn()"]');
+ const status=$("accountStatus");
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){if(status)status.textContent="Saisis ton adresse e-mail et ton mot de passe.";return}
+ if(!db){if(status)status.textContent="Le service de connexion n'est pas encore prêt. Actualise la page et réessaie.";console.error("Bazarama: client Supabase indisponible");return}
+ if(button){button.disabled=true;button.textContent="Connexion…"}
+ if(status)status.textContent="Connexion en cours…";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  await updateAccount();
+  if(status)status.textContent="Connexion réussie !";
+  if(button)button.textContent="Connecté";
+ }catch(error){
+  console.error("Erreur de connexion Bazarama:",error);
+  if(status)status.textContent="Connexion impossible : "+(error.message||"Erreur inconnue");
+  if(button)button.textContent="Me connecter";
+ }finally{if(button&&button.textContent==="Connexion…"){button.disabled=false;button.textContent="Me connecter"}}
+}
 async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}await updateAccount()}
 // Stockage temporaire des photos supplémentaires dans IndexedDB pour les conserver pendant l'aller-retour Stripe.
 const PHOTO_PENDING_DB="lba_pending_photos",PHOTO_PENDING_STORE="pending";
