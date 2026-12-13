@@ -135,7 +135,7 @@ footer{text-align:center;color:#eaffd8;padding:26px 12px;font-weight:800}
 .message-tabs button.active{background:#a6ff00;border-color:#a6ff00;color:#10210d}
 @media(max-width:650px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #d6e4d0;box-shadow:0 -5px 22px #00190018;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;border-top:1px solid #d6e4d0;box-shadow:0 -5px 22px #00190018;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
  .mobile-bottom-nav button{border:0;background:transparent;color:#253324;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;font-size:11px;font-weight:800;min-width:0;min-height:44px}
  .mobile-bottom-nav button .nav-icon{font-size:23px;line-height:1.1}
  .mobile-bottom-nav button.active{color:#317d00}
@@ -528,7 +528,7 @@ footer{color:#e9ddff}
  .gridform,.geo-grid{grid-template-columns:1fr}
  .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .detail-side{background:#21183c}
- .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mobile-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
  .mobile-bottom-nav button{font-size:10px}
  .ai-launch{bottom:calc(88px + env(safe-area-inset-bottom))}
  .ai-panel{bottom:145px}
@@ -1275,7 +1275,8 @@ body.social-mode main>*:not(#bazaramaSocialPanel){display:none!important}
 <button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Annonces</span></button>
 <button id="navFavorites" type="button" onclick="mobileNavigate('favorites')"><span class="nav-icon">♡</span><span>Favoris</span></button>
 <button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">▤</span><span>Messages</span></button>
-<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Mon compte</span></button>
+<button id="navVibe" type="button" onclick="mobileNavigate('vibe')"><span class="nav-icon">✦</span><span>Vibe</span></button>
+<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Compte</span></button>
 </nav>
 
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
