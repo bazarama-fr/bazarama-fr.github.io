@@ -660,7 +660,7 @@ main{width:100%!important;max-width:1180px!important;padding:0 0 25px!important;
 .hero{height:clamp(560px,160vw,720px)!important;min-height:560px!important;margin:0!important;border:0!important;border-radius:0 0 24px 24px!important;overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(0deg,#100d29 0%,#100d2900 33%,#100d2920 100%),url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=1600&q=88') center 43%/cover no-repeat!important;box-shadow:0 12px 34px #06031399!important}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10071d20 0%,transparent 42%,#100d2950 75%,#100d29 100%)!important;z-index:0}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,#ff21b7,#9a35ff,#20e9ff);z-index:1}
-.hero-scene-brand{position:absolute;left:5%;right:5%;top:43%;transform:translateY(-50%);z-index:2;text-align:center;font-size:clamp(40px,10vw,76px);font-weight:1000;font-style:italic;letter-spacing:-2px;color:#fff;text-shadow:4px 5px 0 #080516,0 0 12px #fff,0 0 24px #ff2bbf;white-space:nowrap}
+.hero-scene-brand{position:absolute;left:4%;right:4%;top:42%;transform:translateY(-50%);z-index:3;display:block;width:92%;max-width:620px;margin:0 auto;padding:0;border:0;background:transparent;box-shadow:none;border-radius:24px;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}.hero-scene-brand img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;border:0;border-radius:24px;filter:drop-shadow(0 8px 22px #09001899)}.hero-scene-brand:focus-visible{outline:3px solid #fff;outline-offset:5px}
 .hero-copy{position:absolute!important;z-index:2!important;left:5%!important;right:5%!important;bottom:24px!important;width:auto!important;margin:0!important;padding:0!important;text-align:center!important}
 .hero h1{font-size:clamp(27px,7vw,46px)!important;line-height:1!important;letter-spacing:-1px;color:#fff!important;text-shadow:3px 4px 0 #080516,0 0 12px #ff3bcf!important;margin:0 0 8px!important}
 .hero h1:after{content:"";display:block;width:55%;height:6px;margin:9px auto 0;background:linear-gradient(90deg,transparent,#ff1bb4,#8d32ff,transparent);transform:skewX(-25deg)}
@@ -1156,7 +1156,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="actions" aria-hidden="true"></div></header>
 <main>
 
-<section class="hero" aria-label="Bazarama à Miami"><div class="hero-scene-brand">Bazarama.fr</div><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
+<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_000000008c588210b3cf164d0ff7e041.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
 
 <section class="panel hidden" id="geoPanel">
 <div class="filter-page-title"><button type="button" onclick="closeGeoPage()" aria-label="Retour">←</button><h2>📍 Où cherchez-vous ?</h2></div>
@@ -2230,7 +2230,7 @@ async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("v
 function useRecordedVibeVideo(){if(!vibeRecordedFile)return;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ Vidéo enregistrée prête à publier";loadSocialListings()}
 $("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$("socialMediaFile").files=dt.files;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ "+f.name;loadSocialListings()});
 
-async async function openBazaVibeProfile(){
+async function openBazaVibeProfile(){
  if(!currentUser){showAccount();return}
  $("bazaVibeProfile").classList.remove("hidden");$("bvProfileStatus").textContent="Chargement de ton espace…";
  const [{data:profile,error},{count:postsCount},{count:followersCount},{count:followingCount},{data:posts}]=await Promise.all([
