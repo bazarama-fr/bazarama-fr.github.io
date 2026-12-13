@@ -1992,7 +1992,8 @@ const bazaramaHomeUrl=location.href;
 function bazaramaCaptureView(){
  const visibility={};
  document.querySelectorAll("[id]").forEach(el=>{visibility[el.id]=el.classList.contains("hidden")});
- return {bazaramaView:true,visibility,bodyClass:document.body.className,activeNav:document.querySelector(".mobile-bottom-nav button.active")?.id||"",scrollY:window.scrollY,url:location.href};
+ const modalOpen={};["communityModal","contactModal","photoLightbox"].forEach(id=>{const el=$(id);if(el)modalOpen[id]=el.classList.contains("open")});
+ return {bazaramaView:true,visibility,modalOpen,bodyClass:document.body.className,bodyOverflow:document.body.style.overflow,activeNav:document.querySelector(".mobile-bottom-nav button.active")?.id||"",scrollY:window.scrollY,url:location.href};
 }
 function bazaramaRestoreView(state){
  if(!state||!state.bazaramaView)return false;
@@ -2000,6 +2001,8 @@ function bazaramaRestoreView(state){
   const el=document.getElementById(id);if(el)el.classList.toggle("hidden",!!isHidden);
  });
  document.body.className=state.bodyClass||"";
+ document.body.style.overflow=state.bodyOverflow||"";
+ Object.entries(state.modalOpen||{}).forEach(([id,isOpen])=>{const el=$(id);if(el)el.classList.toggle("open",!!isOpen)});
  document.querySelectorAll(".mobile-bottom-nav button").forEach(el=>el.classList.toggle("active",el.id===state.activeNav));
  const listingId=new URL(location.href).searchParams.get("annonce");
  if(listingId&&typeof currentDetailId!=="undefined")currentDetailId=listingId;
