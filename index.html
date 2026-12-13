@@ -2839,7 +2839,7 @@ async function startBvLiveCamera(facing){
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
 }
 async function switchBvLiveCamera(){await startBvLiveCamera(bvLiveFacing==="user"?"environment":"user")}
-function closeVibeLiveSetup(){if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null;$("vibeLiveSetupModal").classList.add("hidden")}
+function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}$("vibeLiveSetupModal").classList.add("hidden")}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
@@ -2912,14 +2912,12 @@ async function joinBazaVibeLive(liveId){
   status.textContent="🔴 "+data.live.title;
   bvLiveViewerRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});bindBvLiveRoom(bvLiveViewerRoom);
   bvLiveViewerRoom.on(window.BazaLiveKit.RoomEvent.TrackSubscribed,(track,publication,participant)=>{
-   const element=track.attach();element.autoplay=true;element.playsInline=true;if(track.kind==="video"){stage.innerHTML="";stage.appendChild(element)}else element.style.display="none";stage.appendChild(element);
+   const element=track.attach();element.autoplay=true;element.playsInline=true;if(track.kind==="video"){stage.querySelector("p")?.remove();stage.appendChild(element)}else{element.style.display="none";document.body.appendChild(element)}
   });
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
 async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
- status.textContent="Le service de diffusion est configuré, mais le raccordement du flux vidéo doit être finalisé avant le lancement.";
-}
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
