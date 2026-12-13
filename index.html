@@ -1304,6 +1304,47 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  .hero-copy{bottom:18px!important}
  .hero-copy p{margin:0!important}
 }
+
+/* BAZA VIBE LIVE · écran de préparation vertical */
+.bv-live-entry{border:1px solid #ff62c6!important;border-radius:999px!important;width:auto!important;height:36px!important;padding:0 12px!important;background:linear-gradient(110deg,#ff2698,#8244ff)!important;color:#fff!important;font-size:12px!important;font-weight:950!important;box-shadow:0 0 18px #f32dba66}
+.bv-live-modal{position:fixed;inset:0;z-index:10100;display:flex;flex-direction:column;overflow:hidden;background:#080713;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px);font-family:inherit}
+.bv-live-modal.hidden{display:none!important}
+.bv-live-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 30%,#503052,#100d20 65%,#05040a);z-index:0}
+.bv-live-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#090614a8 0%,transparent 23%,transparent 55%,#09061455 75%,#090614ed 100%)}
+.bv-live-top,.bv-live-reward,.bv-live-tip,.bv-live-tools,.bv-live-compose,.bv-live-start,.bv-live-modebar{position:relative;z-index:2}
+.bv-live-top{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:8px}
+.bv-live-top button{border:1px solid #ffffff38;background:#120d27a8;color:#fff;border-radius:999px;min-height:42px;padding:0 13px;font-weight:850}
+.bv-live-close{font-size:25px!important;width:44px;padding:0!important}
+.bv-live-top-title{font-size:12px;font-weight:1000;letter-spacing:1.6px;text-shadow:0 0 12px #ff42c8}
+.bv-live-reward{align-self:center;display:flex;gap:8px;align-items:center;margin-top:8px}
+.bv-live-reward button{border:1px solid #ffffff32;border-radius:999px;background:#1a1725b8;color:#fff;padding:11px 15px;font-size:13px;font-weight:850;backdrop-filter:blur(14px)}
+.bv-live-tip{margin:12px 16px 0;padding:12px 14px;border:1px solid #ffffff22;border-radius:15px;background:#211b2bbd;color:#fff;font-size:12px;line-height:1.45;backdrop-filter:blur(12px)}
+.bv-live-tip strong{color:#ff8ad7}
+.bv-live-focus{position:absolute;z-index:1;top:36%;left:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:1px solid #ffffff38;border-radius:50%;pointer-events:none;box-shadow:0 0 35px #ff54d222}
+.bv-live-focus:before,.bv-live-focus:after{content:"";position:absolute;background:#ffffff55}
+.bv-live-focus:before{width:1px;height:100%;left:50%}.bv-live-focus:after{height:1px;width:100%;top:50%}
+.bv-live-tools{display:flex;justify-content:space-around;align-items:flex-end;gap:3px;margin-top:auto;padding:0 8px 12px}
+.bv-live-tool{min-width:0;flex:1;display:grid;justify-items:center;gap:6px;border:0;background:transparent;color:#fff;font-size:23px;text-shadow:0 2px 8px #000}
+.bv-live-tool small{font-size:10px;font-weight:850;white-space:nowrap}
+.bv-live-tool.active{color:#ff8cde}
+.bv-live-compose{margin:0 16px 10px;padding:12px;border:1px solid #ffffff25;border-radius:20px;background:#171322c9;backdrop-filter:blur(16px);box-shadow:0 0 25px #a12c9b22}
+.bv-live-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bv-live-fields label{display:grid;gap:5px;color:#d9cfe6;font-size:10px;font-weight:850}
+.bv-live-fields input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #ffffff24;border-radius:11px;background:#090815d9;color:#fff;padding:11px 10px;font-size:12px;outline:none}
+.bv-live-fields input:focus{border-color:#ff4fc4;box-shadow:0 0 0 2px #ff4fc433}
+.bv-live-mission{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:9px 10px;border-radius:12px;background:linear-gradient(100deg,#ff2d9a24,#31d7e51a);font-size:11px}
+.bv-live-mission strong{color:#ff9bdc}
+.bv-live-start{margin:0 16px 8px}
+.bv-live-start button{width:100%;border:0;border-radius:999px;padding:17px 12px;background:linear-gradient(100deg,#ff287b,#e51aa7 55%,#8847ff);color:white;font-size:16px;font-weight:1000;box-shadow:0 7px 28px #ec299b66}
+.bv-live-status{min-height:17px;margin:6px 6px 0;text-align:center;color:#ffd2ec;font-size:10px;line-height:1.35}
+.bv-live-modebar{display:flex;justify-content:center;gap:32px;padding:9px 12px 4px;background:#05040ae8}
+.bv-live-modebar button{border:0;background:none;color:#b9b0c5;font-size:12px;font-weight:900;letter-spacing:.5px;padding:8px 4px}
+.bv-live-modebar button.active{color:#fff;border-bottom:2px solid #ff4cc2}
+.bv-live-settings{position:absolute;z-index:5;left:16px;right:16px;bottom:220px;padding:14px;border:1px solid #ffffff35;border-radius:16px;background:#171322f2;box-shadow:0 12px 40px #0009}
+.bv-live-settings label{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px}
+.bv-live-settings button{border:0;background:transparent;color:#ff9bdc;font-weight:900}
+@media(min-width:700px){.bv-live-modal{left:calc(50% - 220px);right:calc(50% - 220px);border-left:1px solid #333;border-right:1px solid #333}}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -1542,7 +1583,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <p class="admin-footnote">Réservé à l’administrateur. Les revenus affichés concernent uniquement les options payantes Bazarama via Stripe.</p></section>
 </main>
 <section id="bazaramaSocialPanel" class="hidden" aria-label="Baza Vibe">
-<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
+<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
 <section class="bv-community-boost" aria-label="Défi et classement Baza Vibe">
  <div class="bv-weekly-challenge"><div><small>✦ DÉFI CRÉATEUR DE LA SEMAINE</small><strong id="bvChallengeTitle">Le meilleur moment de ta semaine</strong><p id="bvChallengeText">Publie une vidéo courte qui donne envie de découvrir ton univers. Sois original, amuse-toi et partage-la.</p></div><button type="button" onclick="openVibeCamera()">Participer ＋</button></div>
  <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 DÉFI HEBDOMADAIRE · CLASSEMENT EN DIRECT</small><strong>Créateurs de la semaine</strong><small id="bvContestPeriod">Chargement des dates…</small></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div><p id="bvContestRules" class="bv-contest-rules">Règles publiques du défi en cours de chargement.</p></div>
@@ -1558,6 +1599,27 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div class="bv-public-stats"><div><strong id="bvPublicPosts">0</strong><small>Publications</small></div><div><strong id="bvPublicFollowers">0</strong><small>Abonnés</small></div><div><strong id="bvPublicFollowing">0</strong><small>Abonnements</small></div></div>
  <div class="bv-public-actions"><button id="bvPublicFollow" type="button">Suivre</button></div>
  <h3>Publications</h3><div id="bvPublicPostsGrid" class="bv-public-grid"><p>Chargement du profil…</p></div>
+</section>
+<section id="vibeLiveSetupModal" class="bv-live-modal hidden" role="dialog" aria-modal="true" aria-label="Préparer un direct Baza Vibe">
+ <video id="bvLivePreview" class="bv-live-preview" autoplay muted playsinline></video><div class="bv-live-shade"></div>
+ <div class="bv-live-top"><button class="bv-live-close" type="button" onclick="closeVibeLiveSetup()" aria-label="Fermer">×</button><span class="bv-live-top-title">BAZA VIBE · LIVE</span><button type="button" onclick="showBvLiveRewards()">🏆 Récompenses LIVE</button></div>
+ <div class="bv-live-reward"><button type="button" onclick="showBvLiveRewards()">✦ Missions hebdomadaires</button><button type="button" onclick="showBvLiveRewards()">🏅 4</button><button type="button" onclick="switchBvLiveCamera()">↻</button></div>
+ <div id="bvLiveTip" class="bv-live-tip"><strong>LES LIVES BAZA VIBE</strong><br>Prépare ton direct, fixe un objectif et invite la communauté à participer.</div>
+ <div class="bv-live-focus"></div>
+ <div id="bvLiveSettings" class="bv-live-settings hidden"><label>Amélioration lumière <input id="bvLiveBeauty" type="checkbox" checked onchange="applyBvLiveLook()"></label><label>Effet couleur <select id="bvLiveEffect" onchange="applyBvLiveLook()"><option value="none">Naturel</option><option value="warm">Miami chaud</option><option value="cool">Néon froid</option><option value="dream">Rose électrique</option></select></label><label>Mode Fan Club <input id="bvLiveFanClub" type="checkbox"></label><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
+ <div class="bv-live-tools">
+  <button class="bv-live-tool" type="button" onclick="switchBvLiveCamera()">↻<small>Retourner</small></button>
+  <button id="bvLiveBeautyButton" class="bv-live-tool active" type="button" onclick="toggleBvLiveBeauty()">✧<small>Améliorer</small></button>
+  <button id="bvLiveEffectButton" class="bv-live-tool" type="button" onclick="cycleBvLiveEffect()">✨<small>Effets</small></button>
+  <button class="bv-live-tool" type="button" onclick="toggleBvLiveSettings()">⚙<small>Paramètres</small></button>
+  <button id="bvLiveFanButton" class="bv-live-tool" type="button" onclick="toggleBvLiveFan()">♡<small>Fan Club</small></button>
+ </div>
+ <div class="bv-live-compose">
+  <div class="bv-live-fields"><label>TITRE DU DIRECT<input id="bvLiveTitle" maxlength="70" placeholder="On se retrouve en direct !"></label><label>OBJECTIF DU LIVE<input id="bvLiveGoal" maxlength="55" placeholder="Ex : atteindre 100 votes"></label></div>
+  <div class="bv-live-mission"><span>⚡ <strong>Mission collective Baza</strong><br>Les spectateurs votent et font progresser ton objectif.</span><span id="bvLiveMissionCount">0 / 100</span></div>
+ </div>
+ <div class="bv-live-start"><button type="button" onclick="startBazaVibeLive()">Démarrer le LIVE</button><p id="bvLiveStatus" class="bv-live-status" role="status">Caméra en attente d'autorisation.</p></div>
+ <nav class="bv-live-modebar"><button class="active" type="button">LIVE</button><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
 </section>
 <div id="vibeCameraModal" class="vibe-camera-modal hidden">
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
@@ -2720,6 +2782,50 @@ async function sendSocialComment(event,postId){event.preventDefault();if(!curren
 async function shareSocialPost(postId){const url=new URL(location.href);url.searchParams.set("social_post",postId);try{if(navigator.share)await navigator.share({title:"Bazarama Social",url:url.toString()});else{await navigator.clipboard.writeText(url.toString());alert("Lien copié.")}}catch(e){}}
 $("socialPostForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){showAccount();return}const file=$("socialMediaFile").files[0],status=$("socialComposerStatus"),btn=$("socialPublishButton");if(!file)return;if(file.size>50*1024*1024){status.textContent="Le fichier dépasse la limite de 50 Mo.";return}const isVideo=file.type==="video/mp4"||file.type==="video/webm",isImage=["image/jpeg","image/png","image/webp"].includes(file.type);if(!isVideo&&!isImage){status.textContent="Format non accepté. Utilise MP4, WebM, JPG, PNG ou WebP.";return}btn.disabled=true;status.textContent="Envoi du média…";try{const ext=(file.name.split(".").pop()|| (isVideo?"mp4":"jpg")).replace(/[^a-z0-9]/gi,"").toLowerCase(),path=currentUser.id+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;const up=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;const media=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;const ins=await db.from("social_posts").insert({author_id:currentUser.id,caption:$("socialCaption").value.trim(),media_url:media,media_type:isVideo?"video":"image",media_path:path,listing_id:$("socialListingSelect").value||null});if(ins.error){await db.storage.from("social-media").remove([path]);throw ins.error}$("socialPostForm").reset();hideSocialComposer();status.textContent="Publication en ligne.";await loadSocialFeed()}catch(err){status.textContent="Publication impossible : "+(err.message||"Erreur inconnue")}finally{btn.disabled=false}});
 
+
+// BAZA VIBE LIVE · préparation caméra et commandes créateur.
+let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0;
+const bvLiveEffects=["none","warm","cool","dream"];
+async function openVibeLiveSetup(){
+ if(!currentUser){showAccount();return}
+ $("vibeLiveSetupModal").classList.remove("hidden");
+ $("bvLiveStatus").textContent="Connexion à la caméra…";
+ await startBvLiveCamera("user");
+}
+async function startBvLiveCamera(facing){
+ const video=$("bvLivePreview"),status=$("bvLiveStatus");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible : vérifie les autorisations du navigateur.";return}
+ try{
+  if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());
+  bvLiveFacing=facing;
+  bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},width:{ideal:1080},height:{ideal:1920}}});
+  video.srcObject=bvLiveStream;await video.play();video.style.transform=facing==="user"?"scaleX(-1)":"none";
+  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · diffusion à connecter.";
+  applyBvLiveLook();
+ }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
+}
+async function switchBvLiveCamera(){await startBvLiveCamera(bvLiveFacing==="user"?"environment":"user")}
+function closeVibeLiveSetup(){if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null;$("vibeLiveSetupModal").classList.add("hidden")}
+function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
+function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
+function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
+function applyBvLiveLook(){
+ const video=$("bvLivePreview"),beauty=$("bvLiveBeauty")?.checked??bvLiveBeautyOn,effect=$("bvLiveEffect")?.value||"none";
+ const looks={none:"",warm:"sepia(.16) saturate(1.18)",cool:"saturate(1.12) hue-rotate(12deg)",dream:"saturate(1.35) hue-rotate(-12deg) brightness(1.08)"};
+ video.style.filter=(beauty?"brightness(1.08) contrast(1.04) ":"")+looks[effect];
+}
+function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.checked;$("bvLiveFanButton").classList.toggle("active",input.checked);$("bvLiveStatus").textContent=input.checked?"Fan Club activé pour ce projet de direct.":"Fan Club désactivé."}
+function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA VIBE</strong><br>Les créateurs pourront progresser avec des missions hebdomadaires. Notre mission collective permettra aux spectateurs de voter et de faire évoluer l'objectif du live."}
+function startBazaVibeLive(){
+ const status=$("bvLiveStatus"),title=$("bvLiveTitle").value.trim();
+ if(!bvLiveStream){status.textContent="La caméra doit être autorisée avant de démarrer.";return}
+ if(!title){$("bvLiveTitle").focus();status.textContent="Ajoute un titre à ton direct avant de continuer.";return}
+ if(!window.BAZA_LIVE_CONFIG||!window.BAZA_LIVE_CONFIG.tokenEndpoint){
+  status.textContent="La caméra est prête, mais le moteur de diffusion Baza Vibe n'est pas encore connecté. Aucun spectateur ne reçoit encore ce direct.";
+  return;
+ }
+ status.textContent="Le service de diffusion est configuré, mais le raccordement du flux vidéo doit être finalisé avant le lancement.";
+}
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
