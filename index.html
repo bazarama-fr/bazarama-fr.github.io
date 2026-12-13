@@ -1254,6 +1254,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <style>
 .social-shared-highlight{outline:3px solid #a6ff00!important;outline-offset:4px;box-shadow:0 0 28px #a6ff0060!important;transition:outline-color .25s ease,box-shadow .25s ease}
 </style>
+<style>#bvContestPeriod{display:block;margin-top:5px;color:#c9d9c0;font-size:10px;font-weight:700;letter-spacing:0}.bv-contest-rules{margin:10px 0 0;padding:10px 11px;border:1px solid #ffffff20;border-radius:10px;background:#102317;color:#d4e5cf;font-size:10px;line-height:1.55}</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -1436,7 +1437,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
 <section class="bv-community-boost" aria-label="Défi et classement Baza Vibe">
  <div class="bv-weekly-challenge"><div><small>✦ DÉFI CRÉATEUR DE LA SEMAINE</small><strong id="bvChallengeTitle">Le meilleur moment de ta semaine</strong><p id="bvChallengeText">Publie une vidéo courte qui donne envie de découvrir ton univers. Sois original, amuse-toi et partage-la.</p></div><button type="button" onclick="openVibeCamera()">Participer ＋</button></div>
- <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 CLASSEMENT</small><strong>Créateurs de la semaine</strong></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div></div>
+ <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 DÉFI HEBDOMADAIRE · CLASSEMENT EN DIRECT</small><strong>Créateurs de la semaine</strong><small id="bvContestPeriod">Chargement des dates…</small></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div><p id="bvContestRules" class="bv-contest-rules">Règles publiques du défi en cours de chargement.</p></div>
  <div class="bv-invite-strip"><span>Fais découvrir Baza Vibe à tes amis.</span><button type="button" onclick="shareBazarama()">Partager Bazarama ↗</button></div>
 </section>
 <div class="bv-feed" id="socialFeed"><div class="social-loading">Chargement des vidéos…</div></div>
@@ -2363,14 +2364,21 @@ async function shareCommunityGroupInvite(groupId){
 
 /* BAZARAMA SOCIAL: short-video product feed */
 let socialFeedMode="for_you",socialPostsCache=[];
+function formatContestDate(value){
+ const d=new Date(String(value)+'T00:00:00Z');
+ return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+}
 async function loadCreatorLeaderboard(){
- const box=$("bvLeaderboardList");if(!box||!db)return;
- box.innerHTML="<p>Chargement du classement…</p>";
- const {data,error}=await db.rpc("get_creator_leaderboard",{p_limit:10});
- if(error){box.innerHTML="<p>Le classement sera disponible dès les premières vidéos.</p>";console.warn("Classement créateurs:",error);return}
- const rows=Array.isArray(data)?data:[];
- if(!rows.length){box.innerHTML="<p>Le classement apparaîtra dès que les premiers créateurs publieront.</p>";return}
- box.innerHTML=rows.map((x,i)=>'<article class="bv-rank-row"><span class="bv-rank-number">'+(i+1)+'</span>'+(x.avatar_url?'<img src="'+esc(x.avatar_url)+'" alt="" loading="lazy">':'<span class="bv-rank-avatar">'+esc((x.display_name||"B").slice(0,1).toUpperCase())+'</span>')+'<div class="bv-rank-person"><strong>'+esc(x.display_name||"Créateur")+'</strong><small>@'+esc(x.username||"bazarama")+' · '+Number(x.followers||0).toLocaleString("fr-FR")+' abonnés</small></div><div class="bv-rank-score"><strong>'+Number(x.weekly_views||0).toLocaleString("fr-FR")+'</strong><small>vues / 7 j</small></div>'+(currentUser&&currentUser.id!==x.creator_id?'<button type="button" onclick="toggleSocialFollow(\''+x.creator_id+'\',this)">Suivre</button>':'')+'</article>').join("");
+ const box=$("bvLeaderboardList"),period=$("bvContestPeriod"),rules=$("bvContestRules");
+ if(!box||!db)return;
+ box.innerHTML='<p>Chargement du défi hebdomadaire…</p>';
+ const {data,error}=await db.rpc('get_weekly_creator_contest',{p_limit:10});
+ if(error){box.innerHTML='<p>Le classement hebdomadaire est temporairement indisponible.</p>';if(period)period.textContent='Dates indisponibles';console.warn('Défi créateurs Bazarama:',error);return;}
+ const rows=Array.isArray(data?.ranking)?data.ranking:[];
+ if(period)period.textContent='Du '+formatContestDate(data.week_start)+' au '+formatContestDate(data.week_end)+' · UTC';
+ if(rules)rules.textContent='1 point de classement par vue qualifiée (au moins 10 secondes). En cas d’égalité : publications de la semaine, puis abonnés, puis nom du créateur. '+(data.rules?.reward||'Aucune récompense annoncée.');
+ if(!rows.length){box.innerHTML='<p>Le classement est ouvert. Les premiers participants apparaîtront après leurs premières vues qualifiées.</p>';return;}
+ box.innerHTML=rows.map(x=>'<article class="bv-rank-row"><span class="bv-rank-number">'+Number(x.rank||0)+'</span>'+(x.avatar_url?'<img src="'+esc(x.avatar_url)+'" alt="" loading="lazy">':'<span class="bv-rank-avatar">'+esc((x.display_name||'B').slice(0,1).toUpperCase())+'</span>')+'<div class="bv-rank-person"><strong>'+esc(x.display_name||'Créateur')+'</strong><small>@'+esc(x.username||'bazarama')+' · '+Number(x.posts_count||0).toLocaleString('fr-FR')+' posts cette semaine · '+Number(x.followers||0).toLocaleString('fr-FR')+' abonnés</small></div><div class="bv-rank-score"><strong>'+Number(x.eligible_views||0).toLocaleString('fr-FR')+'</strong><small>vues qualifiées</small></div>'+(currentUser&&currentUser.id!==x.creator_id?'<button type="button" onclick="toggleSocialFollow(\''+x.creator_id+'\',this)">Suivre</button>':'')+'</article>').join('');
 }
 async function openBazaramaSocial(){closeMemberMenu();document.body.classList.add("social-mode");$("bazaramaSocialPanel").classList.remove("hidden");setMobileNav("vibe");await Promise.all([loadCreatorLeaderboard(),loadSocialFeed(),loadSocialListings()]);const sharedId=new URL(location.href).searchParams.get("social_post");if(sharedId){const target=$("socialPost_"+sharedId);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("social-shared-highlight");setTimeout(()=>target.classList.remove("social-shared-highlight"),2600)}}}
 function closeBazaramaSocial(){document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
