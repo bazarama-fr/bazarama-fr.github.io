@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100d29">
+<meta name="description" content="Bazarama : achetez, vendez et échangez près de chez vous ou partout en France. Découvrez les annonces, Baza Vibe, la communauté et les services Bazarama.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bazarama">
+<meta property="og:title" content="Bazarama | Achetez, vendez et échangez">
+<meta property="og:description" content="Trouvez de bonnes affaires, publiez vos annonces et rejoignez la communauté Bazarama.">
+<meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://bazarama-fr.github.io/">
 <link rel="preconnect" href="https://rwxduaestfqqbybbhxbf.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1179,12 +1186,19 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-profile-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #ffffff26;margin-top:20px}.bv-profile-tabs button{height:48px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9e97ac;font-size:22px}.bv-profile-tabs button.active{color:#f34aa9;border-bottom-color:#f34aa9}
 .bv-profile-posts-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}.bv-profile-posts-head h3{margin:0;font-size:16px}
 .bv-my-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.bv-my-posts .bv-post-thumb{position:relative;aspect-ratio:3/4;border:0;overflow:hidden;background:#171525;padding:0;border-radius:2px}.bv-my-posts .bv-post-thumb img,.bv-my-posts .bv-post-thumb video{width:100%;height:100%;object-fit:cover}.bv-my-posts .bv-post-thumb span{position:absolute;z-index:2;left:8px;top:8px;color:#fff;text-shadow:0 1px 5px #000}.bv-my-posts>p{grid-column:1/-1;color:#b9afc9;text-align:center;padding:35px 20px}
+
+/* Accessibilité globale : navigation clavier et réduction des animations */
+.skip-link{position:fixed;top:8px;left:8px;z-index:20000;padding:12px 16px;border-radius:12px;background:#a6ff00;color:#071b05;font-weight:900;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+:where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #16cfe0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo">Bazarama</div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openBazaramaGames()">🎮 Bazarama Games</button><button onclick="openBazaramaSocial()">✦ Baza Vibe</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
 <div class="actions" aria-hidden="true"></div></header>
-<main>
+<main id="mainContent">
 
 <section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_000000008c588210b3cf164d0ff7e041.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
 
@@ -1201,7 +1215,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div id="geoStatus" class="muted" style="margin-top:9px">Aucune zone imposée : les annonces de toute la France sont affichées.</div>
 </section>
 
-<div class="search"><input id="searchInput" placeholder="Que cherches-tu ? (ex : moto, PS5, iPhone...)"><button class="neon" onclick="loadListings(true)">RECHERCHER</button><button class="plain" onclick="saveCurrentSearch()">☆ Enregistrer</button></div>
+<div class="search"><input id="searchInput" type="search" aria-label="Rechercher une annonce" autocomplete="off" placeholder="Que cherches-tu ? (ex : moto, PS5, iPhone...)"><button class="neon" onclick="loadListings(true)">RECHERCHER</button><button class="plain" onclick="saveCurrentSearch()">☆ Enregistrer</button></div>
 <div class="quick-search-tools"><button class="primary" type="button" onclick="openFiltersPage()">☷ Filtres</button><button type="button" onclick="openGeoPage()">📍 Autour de moi</button><button type="button" onclick="saveCurrentSearch()">☆ Sauvegarder la recherche</button></div>
 
 <section class="games-shell hidden" id="bazaramaGamesPanel">
@@ -2273,7 +2287,7 @@ async function loadSocialFeed(){
   if(currentUser){feed.innerHTML='<div class="bv-empty-member"><strong>Bienvenue sur Baza Vibe !</strong><span>Les vidéos arrivent bientôt. Tu peux être parmi les premiers à publier.</span><button type="button" onclick="openVibeCamera()">＋ Publier ma première vidéo</button></div>';return}
   let dismissed=false;try{dismissed=sessionStorage.getItem("bazaVibeSignupDismissed")==="1"}catch(e){}
   if(dismissed){feed.innerHTML='<div class="bv-empty-guest"><strong>Bienvenue sur Baza Vibe</strong><span>Aucune vidéo publiée pour le moment. Reviens bientôt découvrir les premières vidéos !</span><button type="button" onclick="showBazaVibeSignup()">Créer mon profil</button></div>';return}
-  feed.innerHTML='<div class="bv-signup-gate"><button type="button" class="bv-empty-signup" onclick="openBazaVibeSignup()" aria-label="Créer mon profil Bazarama"><img src="file_00000000f3748210a821f048adc37f2e.png" alt="Rejoins Bazarama ! Crée ton compte et publie tes premières vidéos. Créer mon profil"></button><button type="button" class="bv-continue-guest" onclick="dismissBazaVibeSignup()">Continuer sans compte <span>↓</span></button></div>';return
+  feed.innerHTML='<div class="bv-signup-gate"><button type="button" class="bv-empty-signup" onclick="openBazaVibeSignup()" aria-label="Créer mon profil Bazarama"><img src="file_00000000f3748210a821f048adc37f2e.png" alt="Rejoins Bazarama ! Crée ton compte et publie tes premières vidéos. Créer mon profil" loading="lazy" decoding="async"></button><button type="button" class="bv-continue-guest" onclick="dismissBazaVibeSignup()">Continuer sans compte <span>↓</span></button></div>';return
  }
  const ids=[...new Set(posts.map(p=>p.author_id))],postIds=posts.map(p=>p.id);
  const [profiles,likes,comments,myLikes,myFollows,listings]=await Promise.all([
