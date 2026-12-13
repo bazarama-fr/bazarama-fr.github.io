@@ -1987,51 +1987,60 @@ document.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contai
 (()=>{let startX=0;const box=$('photoLightbox');if(!box)return;box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)stepPhotoLightbox(dx<0?1:-1)},{passive:true})})();
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
 
-// Historique de navigation interne : chaque changement d'écran devient une étape Retour.
-const bazaramaHomeUrl=location.href;
+// Historique de navigation Bazarama : chaque changement réel d'écran crée une étape Retour.
+let bazaramaRestoringHistory=false;
 function bazaramaCaptureView(){
- const visibility={};
- document.querySelectorAll("[id]").forEach(el=>{visibility[el.id]=el.classList.contains("hidden")});
- const modalOpen={};["communityModal","contactModal","photoLightbox"].forEach(id=>{const el=$(id);if(el)modalOpen[id]=el.classList.contains("open")});
- return {bazaramaView:true,visibility,modalOpen,bodyClass:document.body.className,bodyOverflow:document.body.style.overflow,activeNav:document.querySelector(".mobile-bottom-nav button.active")?.id||"",scrollY:window.scrollY,url:location.href};
+ const visibility={},openStates={};
+ document.querySelectorAll("[id]").forEach(el=>{
+  visibility[el.id]=el.classList.contains("hidden");
+  if(["communityModal","contactModal","photoLightbox","vibeCameraModal","aiPanel","bazNotificationsPanel","bazEventsPanel"].includes(el.id))openStates[el.id]=el.classList.contains("open");
+ });
+ return {bazaramaView:true,visibility,openStates,bodyClass:document.body.className,bodyOverflow:document.body.style.overflow,activeNav:document.querySelector(".mobile-bottom-nav button.active")?.id||"",scrollY:window.scrollY,url:location.href};
 }
 function bazaramaRestoreView(state){
  if(!state||!state.bazaramaView)return false;
- Object.entries(state.visibility||{}).forEach(([id,isHidden])=>{
-  const el=document.getElementById(id);if(el)el.classList.toggle("hidden",!!isHidden);
- });
+ const wasCommunityOpen=$("communityModal")?.classList.contains("open");
+ Object.entries(state.visibility||{}).forEach(([id,isHidden])=>{const el=$(id);if(el)el.classList.toggle("hidden",!!isHidden)});
+ Object.entries(state.openStates||{}).forEach(([id,isOpen])=>{const el=$(id);if(el)el.classList.toggle("open",!!isOpen)});
  document.body.className=state.bodyClass||"";
  document.body.style.overflow=state.bodyOverflow||"";
- Object.entries(state.modalOpen||{}).forEach(([id,isOpen])=>{const el=$(id);if(el)el.classList.toggle("open",!!isOpen)});
  document.querySelectorAll(".mobile-bottom-nav button").forEach(el=>el.classList.toggle("active",el.id===state.activeNav));
- const listingId=new URL(location.href).searchParams.get("annonce");
- if(listingId&&typeof currentDetailId!=="undefined")currentDetailId=listingId;
- else if(typeof currentDetailId!=="undefined")currentDetailId=null;
+ const isCommunityOpen=$("communityModal")?.classList.contains("open");
+ if(wasCommunityOpen&&!isCommunityOpen&&typeof closeCommunity==="function")closeCommunity();
+ else if(!wasCommunityOpen&&isCommunityOpen&&typeof initCommunityChat==="function")initCommunityChat();
+ if(typeof currentDetailId!=="undefined")currentDetailId=new URL(location.href).searchParams.get("annonce")||null;
+ bazaramaRestoringHistory=true;
  requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,state.scrollY||0),behavior:"instant"}));
+ setTimeout(()=>{bazaramaRestoringHistory=false},300);
  return true;
 }
-let bazaramaClickBefore=null;
-document.addEventListener("click",event=>{
- if(event.defaultPrevented||event.button!==0)return;
- const target=event.target.closest("button,a,[role=button],[onclick]");
- if(!target)return;
- bazaramaClickBefore={view:bazaramaCaptureView(),url:location.href};
- setTimeout(()=>{
-  const before=bazaramaClickBefore;if(!before)return;
-  bazaramaClickBefore=null;
-  // Les annonces gèrent déjà leur propre entrée d'historique avec leur URL.
-  if(location.href!==before.url)return;
-  const after=bazaramaCaptureView();
-  if(JSON.stringify(before.view.visibility)===JSON.stringify(after.visibility)&&before.view.bodyClass===after.bodyClass&&before.view.activeNav===after.activeNav)return;
-  history.pushState(after,"",location.href);
- },450);
-},true);
+let bazaramaHistoryTimer=null;
+const bazaramaHistoryObserver=new MutationObserver(records=>{
+ if(bazaramaRestoringHistory)return;
+ const relevant=records.some(record=>{
+  if(record.type!=="attributes"||record.attributeName!=="class")return false;
+  const el=record.target;
+  if(el===document.body)return true;
+  const before=(record.oldValue||"").split(/\\s+/),after=[...el.classList];
+  return before.includes("hidden")!==after.includes("hidden")||before.includes("open")!==after.includes("open");
+ });
+ if(!relevant)return;
+ clearTimeout(bazaramaHistoryTimer);
+ bazaramaHistoryTimer=setTimeout(()=>{
+  if(bazaramaRestoringHistory)return;
+  const next=bazaramaCaptureView(),previous=history.state;
+  const signature=x=>JSON.stringify({visibility:x?.visibility,openStates:x?.openStates,bodyClass:x?.bodyClass,activeNav:x?.activeNav,url:x?.url});
+  if(signature(next)===signature(previous))return;
+  history.pushState(next,"",location.href);
+ },180);
+});
+bazaramaHistoryObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
 history.replaceState(bazaramaCaptureView(),"",location.href);
 window.addEventListener("popstate",event=>{
  if(bazaramaRestoreView(event.state))return;
- // Si le navigateur atteint une entrée externe sans état Bazarama, on reste à l'accueil.
- history.pushState(bazaramaCaptureView(),"",bazaramaHomeUrl);
+ // Protection de secours si l'historique précédent ne contient pas encore d'état Bazarama.
  goHome();
+ history.replaceState(bazaramaCaptureView(),"",location.href);
 });
 
 async function contactSeller(listingId,title,sellerId){
