@@ -2181,10 +2181,17 @@ async function shareCommunityGroupInvite(groupId){
  catch(e){if(hint)hint.textContent="Lien d’invitation prêt à copier.";prompt("Copie ce lien d’invitation :",invite)}
 }
 
-/* BAZARAMA SOCIAL: short-video product feed */
+.bv-empty-signup{display:block;width:min(94%,760px);margin:clamp(34px,9vh,100px) auto;padding:0;border:0;background:transparent;border-radius:22px;cursor:pointer;line-height:0;overflow:hidden;-webkit-tap-highlight-color:transparent}.bv-empty-signup img{display:block;width:100%;height:auto;object-fit:contain;border-radius:22px}.bv-empty-signup:focus-visible{outline:3px solid #fff;outline-offset:5px}\n/* BAZARAMA SOCIAL: short-video product feed */
 let socialFeedMode="for_you",socialPostsCache=[];
 function openBazaramaSocial(){closeMemberMenu();document.body.classList.add("social-mode");$("bazaramaSocialPanel").classList.remove("hidden");setMobileNav("vibe");loadSocialFeed();loadSocialListings()}
 function closeBazaramaSocial(){document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
+function openBazaVibeSignup(){
+ if(currentUser){openBazaVibeProfile();return}
+ closeBazaramaSocial();
+ showAccount();
+ $("authForm").scrollIntoView({behavior:"smooth",block:"center"});
+ $("email").focus({preventScroll:true});
+}
 function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList.toggle("active",mode==="for_you");$("socialTabFollowing")?.classList.toggle("active",mode==="following");document.querySelectorAll(".bv-top-tabs button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(mode==="following"?"Suivis":"Pour toi")));loadSocialFeed()}
 function showSocialComposer(){if(!currentUser){showAccount();return}openVibeCamera()}
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
@@ -2195,7 +2202,7 @@ async function loadSocialFeed(){
  if(socialFeedMode==="following"){if(!currentUser){feed.innerHTML='<div class="social-empty">Connecte-toi pour retrouver les vendeurs que tu suis.</div>';return}const f=await db.from("social_follows").select("followed_id").eq("follower_id",currentUser.id);followed=(f.data||[]).map(x=>x.followed_id);if(!followed.length){feed.innerHTML='<div class="social-empty">Tu ne suis personne pour le moment.</div>';return}}
  let q=db.from("social_posts").select("*").order("created_at",{ascending:false}).limit(40);if(socialFeedMode==="following")q=q.in("author_id",followed);
  const {data,error}=await q;if(error){feed.innerHTML='<div class="social-empty">Le fil Social est indisponible : '+esc(error.message)+'</div>';return}
- const posts=data||[];if(!posts.length){feed.innerHTML='<div class="social-empty">Pas encore de publication. Les premières vidéos produits peuvent commencer ici. ✨</div>';return}
+ const posts=data||[];if(!posts.length){feed.innerHTML='<button type="button" class="bv-empty-signup" onclick="openBazaVibeSignup()" aria-label="Créer mon profil Bazarama"><img src="file_00000000f3748210a821f048adc37f2e.png" alt="Rejoins Bazarama ! Crée ton compte et publie tes premières vidéos. Créer mon profil"></button>';return}
  const ids=[...new Set(posts.map(p=>p.author_id))],postIds=posts.map(p=>p.id);
  const [profiles,likes,comments,myLikes,myFollows,listings]=await Promise.all([
  db.from("profiles").select("id,display_name,avatar_url,city").in("id",ids),
