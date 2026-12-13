@@ -1217,6 +1217,28 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-rank-row button{padding:7px 9px;font-size:10px}
 .bv-invite-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border-radius:13px;background:#1a3020;color:#e4f3dc;font-size:11px;font-weight:800}
 @media(max-width:420px){.bv-weekly-challenge{align-items:flex-start;flex-direction:column}.bv-weekly-challenge button{align-self:flex-end}.bv-rank-row{gap:6px}.bv-rank-row button{padding:6px}}
+
+/* Nettoyage anti-doublons de l'accueil mobile */
+.hero{background-color:#100d29!important;background-image:linear-gradient(180deg,#100d2918 0%,#100d2920 48%,#100d29 100%)!important}
+.hero:before{background:linear-gradient(180deg,#100d2910 0%,transparent 42%,#100d29 100%)!important}
+.hero-copy h1{display:none!important}
+.hero-copy{z-index:4!important}
+.hero-scene-brand{background:transparent!important}
+.miami-header{position:relative;z-index:10020}
+.miami-header .top{position:relative;z-index:2}
+.member-menu{z-index:10030!important;background:#160d27!important;box-shadow:0 18px 45px #000d!important}
+@media(max-width:650px){
+ .miami-header{padding:9px 10px!important}
+ .miami-header .top{display:grid!important;grid-template-columns:34px minmax(0,1fr) 126px!important;align-items:center!important;gap:6px!important}
+ .miami-header .logo{grid-column:2!important;grid-row:1!important;justify-self:center!important;font-size:clamp(21px,6vw,27px)!important;white-space:nowrap!important}
+ .header-tools{grid-column:3!important;grid-row:1!important;width:126px!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important}
+ .community-trigger{min-width:86px!important;width:86px!important;height:33px!important;padding:0 6px!important;gap:4px!important}
+ .community-trigger-label{font-size:10px!important}
+ .miami-header .account-orb{width:32px!important;height:32px!important;min-width:32px!important}
+ .hero{background-image:linear-gradient(180deg,#100d2910 0%,#100d2920 48%,#100d29 100%)!important}
+ .hero-copy{bottom:18px!important}
+ .hero-copy p{margin:0!important}
+}
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -1283,7 +1305,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
 <main id="mainContent">
 
-<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_000000008c588210b3cf164d0ff7e041.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><h1>Bazarama.fr</h1><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
+<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_000000008c588210b3cf164d0ff7e041.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
 
 <section class="panel hidden" id="geoPanel">
 <div class="filter-page-title"><button type="button" onclick="closeGeoPage()" aria-label="Retour">←</button><h2>📍 Où cherchez-vous ?</h2></div>
