@@ -2186,7 +2186,9 @@ async function shareCommunityGroupInvite(groupId){
 let socialFeedMode="for_you",socialPostsCache=[];
 function openBazaramaSocial(){closeMemberMenu();document.body.classList.add("social-mode");$("bazaramaSocialPanel").classList.remove("hidden");setMobileNav("vibe");loadSocialFeed();loadSocialListings()}
 function closeBazaramaSocial(){document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
-function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}\nfunction showBazaVibeSignup(){try{sessionStorage.removeItem("bazaVibeSignupDismissed")}catch(e){}loadSocialFeed()}\nfunction openBazaVibeSignup(){
+function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}
+function showBazaVibeSignup(){try{sessionStorage.removeItem("bazaVibeSignupDismissed")}catch(e){}loadSocialFeed()}
+function openBazaVibeSignup(){
  if(currentUser){openBazaVibeProfile();return}
  closeBazaramaSocial();
  showAccount();
