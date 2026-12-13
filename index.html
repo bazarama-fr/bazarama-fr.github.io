@@ -1401,6 +1401,7 @@ function mobileNavigate(where){
  ids.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
  const homeParts=[document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
  homeParts.forEach(el=>{if(el)el.classList.add("hidden")});
+ if(where==="vibe"){openBazaramaSocial();return;}
  if(where==="search"){
    goHome();
    return;
