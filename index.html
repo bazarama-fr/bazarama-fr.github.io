@@ -1198,6 +1198,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .active-search-chips:empty{display:none}.active-search-chips-label{width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9afc9}
 .active-search-chip,.active-search-clear{border:1px solid #6b477f;background:#21172f;color:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:750;max-width:100%}
 .active-search-chip span{color:#23d9e7;font-size:16px;margin-left:4px}.active-search-clear{border-color:#e63caa;color:#ff8bcf;background:#30152e}
+
+.creator-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-stats-grid article{min-height:94px}#creatorPayoutButton:disabled{opacity:.55;filter:grayscale(.4);cursor:not-allowed}#creatorPayoutStatus{color:#5d6e56;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1354,12 +1356,15 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div id="creatorDashboardStatus" class="notice">Chargement de ton espace…</div>
  <div class="creator-stats-grid">
   <article><small>TES VIDÉOS</small><strong id="creatorPostCount">0</strong></article>
-  <article><small>VUES ÉLIGIBLES</small><strong id="creatorEligibleViews">En préparation</strong></article>
+  <article><small>VUES UNIQUES MESURÉES</small><strong id="creatorUniqueViews">0</strong></article>
+  <article><small>VUES ÉLIGIBLES (10 S)</small><strong id="creatorEligibleViews">0</strong></article>
+  <article><small>TEMPS DE VISIONNAGE</small><strong id="creatorWatchTime">0 min</strong></article>
   <article><small>GAINS VALIDÉS</small><strong id="creatorValidatedEarnings">0,00 €</strong></article>
   <article><small>EN ATTENTE</small><strong id="creatorPendingEarnings">0,00 €</strong></article>
  </div>
  <div class="creator-card"><h3>Programme de rémunération</h3><p id="creatorProgramStatus">Le programme est en préparation. Aucun paiement par vue n’est activé pour le moment.</p><ul><li>Les vues devront être vérifiées contre les robots et les répétitions abusives.</li><li>Les gains ne seront calculés qu’à partir des recettes publicitaires réellement encaissées.</li><li>Le retrait sera soumis à validation et à un seuil minimum.</li></ul></div>
  <div class="creator-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Aucun revenu validé pour le moment.</div></div>
+ <div class="creator-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains issus de recettes publicitaires réellement encaissées peuvent être retirés. Seuil minimum : 20 €.</p><button class="neon" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div>
  <div class="creator-card"><h3>Historique des demandes de paiement</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande de paiement.</div></div>
  <button class="neon" type="button" onclick="openBazaramaSocial()">Ouvrir Baza Vibe</button>
 </section>
@@ -1390,7 +1395,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="bv-profile-main"><div class="bv-profile-identity"><label class="bv-avatar-upload" for="bvAvatarFile"><img id="bvProfileAvatar" alt="Photo de profil" src=""><span>＋</span></label><input id="bvAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div><h2 id="bvProfileName">Mon profil</h2><p id="bvProfileHandle">@membre</p></div></div>
 <div class="bv-profile-stats"><div><strong id="bvFollowingCount">0</strong><small>Suivis</small></div><div><strong id="bvFollowerCount">0</strong><small>Followers</small></div><div><strong id="bvLikeCount">0</strong><small>J’aime</small></div></div><div class="bv-profile-bio"><strong id="bvBioDisplay"></strong><small id="bvCityDisplay"></small></div>
 <form id="bvProfileForm" class="bv-profile-form"><label>Mon pseudo<input id="bvUsername" maxlength="24" minlength="3" pattern="[A-Za-z0-9._-]+" placeholder="ex : alex.bazar" required></label><label>Nom affiché<input id="bvDisplayName" maxlength="40" placeholder="Comment on t'appelle ?"></label><label>Ma présentation<textarea id="bvBio" maxlength="160" rows="3" placeholder="Présente-toi en quelques mots…"></textarea><small>160 caractères maximum.</small></label><label>Ma ville<input id="bvCity" maxlength="60" placeholder="Ta ville (facultatif)"></label><button class="bv-profile-save" type="submit" id="bvProfileSave">Enregistrer mon profil</button><p id="bvProfileStatus" role="status"></p></form>
-<div class="bv-profile-tabs"><button class="active" type="button">▦</button><button type="button">✧</button><button type="button">▣</button><button type="button">↻</button><button type="button">▱</button><button type="button">♡</button></div><div class="bv-profile-posts-head"><h3>Publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div></div></div>
+<div class="bv-profile-tabs"><button class="active" type="button">▦</button><button type="button">✧</button><button type="button">▣</button><button type="button">↻</button><button type="button">▱</button><button type="button">♡</button></div><div class="bv-profile-posts-head"><h3>Publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div><button type="button" class="bv-profile-save" style="width:100%;margin:18px 0" onclick="closeBazaVibeProfile();showCreatorDashboard()">✦ Ouvrir mon espace créateur</button></div></div>
 </section>
 <div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
@@ -2301,6 +2306,23 @@ function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList
 function showSocialComposer(){if(!currentUser){showAccount();return}openVibeCamera()}
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
 async function loadSocialListings(){if(!db||!currentUser)return;const {data,error}=await db.from("listings").select("id,title,price").eq("seller_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(100);if(error)return;const sel=$("socialListingSelect");sel.innerHTML='<option value="">Aucune annonce liée</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+Number(x.price).toLocaleString("fr-FR")+' €</option>').join("")}
+const creatorViewTimers=new WeakMap();
+async function creatorViewerHash(postId){
+ let key;try{key=localStorage.getItem("baza_creator_viewer_key");if(!key){key=crypto.randomUUID();localStorage.setItem("baza_creator_viewer_key",key)}}catch(e){key=crypto.randomUUID()}
+ const bytes=new TextEncoder().encode(key+"|"+postId),digest=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function startCreatorViewTimer(card){
+ if(creatorViewTimers.has(card))return;
+ const video=card.querySelector("video");let seconds=0,sent=false;
+ const timer=setInterval(async()=>{
+  if(video&&(video.paused||video.ended))return;
+  seconds++;if(seconds<10||sent)return;sent=true;clearInterval(timer);creatorViewTimers.delete(card);
+  try{const id=card.id.replace("socialPost_","");const hash=await creatorViewerHash(id);await db.rpc("record_creator_view",{p_post_id:id,p_viewer_key_hash:hash,p_watched_seconds:10})}catch(e){console.warn("Mesure de vue indisponible",e)}
+ },1000);
+ creatorViewTimers.set(card,timer);
+}
+function stopCreatorViewTimer(card){const timer=creatorViewTimers.get(card);if(timer){clearInterval(timer);creatorViewTimers.delete(card)}}
 async function loadSocialFeed(){
  const feed=$("socialFeed");if(!feed||!db)return;feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des vidéos…</div>';
  let followed=[];
@@ -2328,7 +2350,7 @@ async function loadSocialFeed(){
  const liked=new Set((myLikes.data||[]).map(x=>x.post_id)),following=new Set((myFollows.data||[]).map(x=>x.followed_id));
  socialPostsCache=posts;
  feed.innerHTML=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline muted loop preload="metadata"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="document.getElementById(\'socialComment_'+p.id+'\').focus()">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
- if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target.querySelector("video");if(!v)return;if(entry.isIntersecting&&entry.intersectionRatio>.65){v.play().catch(()=>{})}else v.pause()}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
+ if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
 }
 async function toggleSocialLike(postId,button){if(!currentUser){showAccount();return}const liked=button.classList.contains("liked");button.disabled=true;const r=liked?await db.from("social_likes").delete().eq("post_id",postId).eq("user_id",currentUser.id):await db.from("social_likes").insert({post_id:postId,user_id:currentUser.id});button.disabled=false;if(r.error){alert("Impossible d’enregistrer le like : "+r.error.message);return}loadSocialFeed()}
 async function toggleSocialFollow(userId,button){if(!currentUser){showAccount();return}const following=button.textContent.trim()==="Suivi";button.disabled=true;const r=following?await db.from("social_follows").delete().eq("follower_id",currentUser.id).eq("followed_id",userId):await db.from("social_follows").insert({follower_id:currentUser.id,followed_id:userId});button.disabled=false;if(r.error){alert("Abonnement impossible : "+r.error.message);return}button.textContent=following?"Suivre":"Suivi"}
@@ -2421,21 +2443,38 @@ async function loadCreatorDashboard(){
  const status=$("creatorDashboardStatus");
  if(!currentUser){status.textContent="Connecte-toi à ton compte Bazarama pour consulter ton espace créateur.";return}
  status.textContent="Chargement de tes statistiques…";
- const [posts,earnings,payouts]=await Promise.all([
+ const [posts,earnings,payouts,statsResult]=await Promise.all([
   db.from("social_posts").select("id",{count:"exact",head:true}).eq("author_id",currentUser.id),
   db.from("creator_earnings").select("id,period_start,period_end,eligible_views,net_ad_revenue,creator_share,status").eq("creator_id",currentUser.id).order("period_start",{ascending:false}).limit(12),
-  db.from("creator_payout_requests").select("id,amount,status,requested_at,processed_at").eq("creator_id",currentUser.id).order("requested_at",{ascending:false}).limit(12)
+  db.from("creator_payout_requests").select("id,amount,status,requested_at,processed_at").eq("creator_id",currentUser.id).order("requested_at",{ascending:false}).limit(12),
+  db.rpc("get_creator_stats")
  ]);
- if(posts.error){status.textContent="Impossible de charger tes vidéos : "+posts.error.message;return}
- if(earnings.error||payouts.error){status.textContent="Ton espace est prêt, mais l’historique financier est momentanément indisponible.";return}
- const rows=earnings.data||[],paid=rows.filter(x=>x.status==="validated"||x.status==="paid").reduce((n,x)=>n+Number(x.creator_share||0),0),pending=rows.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.creator_share||0),0);
+ if(posts.error||earnings.error||payouts.error||statsResult.error){status.textContent="Statistiques indisponibles : "+(posts.error?.message||earnings.error?.message||payouts.error?.message||statsResult.error?.message);return}
+ const rows=earnings.data||[],paid=rows.filter(x=>x.status==="validated"||x.status==="paid").reduce((n,x)=>n+Number(x.creator_share||0),0),pending=rows.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.creator_share||0),0),st=statsResult.data||{};
  $("creatorPostCount").textContent=posts.count||0;
- $("creatorEligibleViews").textContent=rows.length?rows.reduce((n,x)=>n+Number(x.eligible_views||0),0).toLocaleString("fr-FR"):"En préparation";
+ $("creatorUniqueViews").textContent=Number(st.unique_views||0).toLocaleString("fr-FR");
+ $("creatorEligibleViews").textContent=Number(st.eligible_views||0).toLocaleString("fr-FR");
+ $("creatorWatchTime").textContent=Math.floor(Number(st.watch_seconds||0)/60).toLocaleString("fr-FR")+" min";
  $("creatorValidatedEarnings").textContent=creatorEuro(paid);
  $("creatorPendingEarnings").textContent=creatorEuro(pending);
  $("creatorEarningsHistory").innerHTML=rows.length?rows.map(x=>'<div class="creator-history-row"><span>'+esc(x.period_start)+' → '+esc(x.period_end)+'<br><small>'+Number(x.eligible_views||0).toLocaleString("fr-FR")+' vues éligibles · '+esc(x.status)+'</small></span><strong>'+creatorEuro(x.creator_share)+'</strong></div>').join(""):"Aucun revenu validé pour le moment.";
  $("creatorPayoutHistory").innerHTML=(payouts.data||[]).length?payouts.data.map(x=>'<div class="creator-history-row"><span>'+new Date(x.requested_at).toLocaleDateString("fr-FR")+'<br><small>'+esc(x.status)+'</small></span><strong>'+creatorEuro(x.amount)+'</strong></div>').join(""):"Aucune demande de paiement.";
- status.textContent="Espace créateur chargé. Les compteurs de vues et les paiements restent désactivés tant que la mesure anti-fraude et les recettes publicitaires ne sont pas opérationnelles.";
+ const reserved=(payouts.data||[]).filter(x=>["requested","under_review","approved","paid"].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0),available=Math.max(0,paid-reserved);
+ $("creatorPayoutInfo").textContent="Solde retirable estimé : "+creatorEuro(available)+". Seuil minimum : 20 €. Les demandes sont vérifiées manuellement avant tout paiement.";
+ $("creatorPayoutButton").disabled=available<20;
+ $("creatorPayoutButton").textContent=available>=20?"Demander un retrait de "+creatorEuro(available):"Retrait disponible à partir de 20 €";
+ $("creatorProgramStatus").textContent="Les vues sont mesurées après 10 secondes de visionnage et dédupliquées par publication et navigateur. Elles ne déclenchent pas de rémunération automatique. Les gains ne seront crédités qu'à partir de recettes publicitaires encaissées et validées.";
+ status.textContent="Statistiques chargées. Les vues uniques et le temps de visionnage sont mesurés. Les gains restent à zéro tant qu'aucune recette publicitaire n'est encaissée et validée.";
+}
+async function requestCreatorPayout(){
+ const button=$("creatorPayoutButton"),status=$("creatorPayoutStatus");
+ if(!currentUser){showAccount();return}
+ if(!button||button.disabled)return;
+ button.disabled=true;status.textContent="Enregistrement de ta demande…";
+ const {data,error}=await db.rpc("request_creator_payout");
+ if(error){status.textContent="Demande impossible : "+error.message;button.disabled=false;return}
+ status.textContent=data?.message||"Demande enregistrée.";
+ await loadCreatorDashboard();
 }
 
 async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const initialId=new URL(location.href).searchParams.get("annonce");if(initialId)await openListingDetail(initialId,false)}start();
