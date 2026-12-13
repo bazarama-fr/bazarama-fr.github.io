@@ -1986,7 +1986,38 @@ function closePhotoLightbox(){$('photoLightbox').classList.remove('open');docume
 document.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closePhotoLightbox();if(e.key==='ArrowRight')stepPhotoLightbox(1);if(e.key==='ArrowLeft')stepPhotoLightbox(-1)});
 (()=>{let startX=0;const box=$('photoLightbox');if(!box)return;box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)stepPhotoLightbox(dx<0?1:-1)},{passive:true})})();
 function closeListingDetail(updateUrl=true){currentDetailId=null;$('detailPanel').classList.add('hidden');showHomeSections(true);if(updateUrl){const u=new URL(location.href);u.searchParams.delete('annonce');history.pushState({},'',u)}$('listings').closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
-window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('annonce');if(id)openListingDetail(id,false);else if(currentDetailId)closeListingDetail(false)});
+
+// Navigation arrière Bazarama : garde l'application ouverte et ferme d'abord l'écran courant.
+function bazaramaHandleBack(){
+ const visible=id=>{const el=$(id);return !!el&&!el.classList.contains('hidden')};
+ if(visible("photoLightbox")){closePhotoLightbox();return}
+ if(visible("contactModal")){closeContactModal();return}
+ if(visible("memberMenu")){closeMemberMenu();return}
+ if(visible("sellerProfilePanel")){closeSellerProfile();return}
+ if(visible("detailPanel")||currentDetailId){closeListingDetail(false);return}
+ if(visible("bazaramaGamesPanel")){closeBazaramaGames();return}
+ if(visible("bazaramaSocialPanel")){closeBazaramaSocial();return}
+ if(visible("creatorDashboardPanel")){closeCreatorDashboard();return}
+ if(visible("adminDashboardPanel")){closeAdminDashboard();return}
+ if(visible("memberArea")){closeMemberSection();return}
+ if(visible("filterPanel")){closeFiltersPage();return}
+ if(visible("geoPanel")){closeGeoPage();return}
+ if(visible("publishPanel")){$("publishPanel").classList.add("hidden");goHome();return}
+ if(visible("accountPanel")){$("accountPanel").classList.add("hidden");goHome();return}
+ if(visible("sellerProfilePanel")){closeSellerProfile();return}
+ goHome();
+}
+window.addEventListener('popstate',()=>{
+ const id=new URL(location.href).searchParams.get('annonce');
+ if(id){openListingDetail(id,false)}
+ else{bazaramaHandleBack()}
+ // Réinstalle un point d'ancrage : le bouton Retour ne doit pas faire quitter
+ // brutalement Bazarama quand un écran interne vient d'être fermé.
+ history.pushState({bazaramaRoot:true},'',location.href);
+});
+// Point d'ancrage initial pour les navigateurs Android et les PWA installées.
+history.pushState({bazaramaRoot:true},'',location.href);
+
 async function contactSeller(listingId,title,sellerId){
   if(!db){alert("Le site n'est pas connecté à Supabase.");return}
   if(!currentUser){alert("Connectez-vous pour contacter le vendeur.");showAccount();return}
