@@ -2417,7 +2417,7 @@ function closeCreatorDashboard(){
  goHome();
 }
 function creatorEuro(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
-async async function loadCreatorDashboard(){
+async function loadCreatorDashboard(){
  const status=$("creatorDashboardStatus");
  if(!currentUser){status.textContent="Connecte-toi à ton compte Bazarama pour consulter ton espace créateur.";return}
  status.textContent="Chargement de tes statistiques…";
