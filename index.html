@@ -2887,7 +2887,14 @@ async function compressSocialVideoToLimit(inputFile){
   canvas.width=Math.max(2,Math.round((video.videoWidth||720)*scale/2)*2);canvas.height=Math.max(2,Math.round((video.videoHeight||1280)*scale/2)*2);
   const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)throw new Error("Impossible de préparer la compression vidéo.");
   const videoStream=canvas.captureStream(24);let audioTracks=[];
-  try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){audioContext=new AudioCtx();const source=audioContext.createMediaElementSource(video),destination=audioContext.createMediaStreamDestination();source.connect(destination);audioTracks=destination.stream.getAudioTracks();await audioContext.resume()}else if(video.captureStream)audioTracks=video.captureStream().getAudioTracks()}catch(audioError){console.warn("Baza Vibe audio passthrough:",audioError)}
+  try{
+   const capture=video.captureStream||video.mozCaptureStream;
+   if(capture){const sourceStream=capture.call(video);audioTracks=sourceStream.getAudioTracks()}
+   if(!audioTracks.length){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx){audioContext=new AudioCtx();const source=audioContext.createMediaElementSource(video),destination=audioContext.createMediaStreamDestination();source.connect(destination);audioTracks=destination.stream.getAudioTracks();await audioContext.resume()}
+   }
+  }catch(audioError){console.warn("Baza Vibe audio passthrough:",audioError)}
   const outputStream=new MediaStream([...videoStream.getVideoTracks(),...audioTracks]),mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
   if(!mime)throw new Error("Ce navigateur ne sait pas encoder une vidéo compatible.");
   const bitrates=[1800000,1100000,700000];let result=null;
