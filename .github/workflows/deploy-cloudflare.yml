@@ -1,0 +1,54 @@
+name: Deploy Bazarama to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-workers-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find Cloudflare account
+        id: account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts")"
+          count="$(printf '%s' "$response" | jq '.result | length')"
+          if [ "$count" -ne 1 ]; then
+            echo "Expected exactly one Cloudflare account available to this token; found $count."
+            exit 1
+          fi
+          account_id="$(printf '%s' "$response" | jq -r '.result[0].id')"
+          if ! [[ "$account_id" =~ ^[a-f0-9]{32}$ ]]; then
+            echo "Cloudflare account ID could not be validated."
+            exit 1
+          fi
+          echo "account_id=$account_id" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy static website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.account.outputs.account_id }}
+        run: npx --yes wrangler@4 deploy --config wrangler.jsonc
