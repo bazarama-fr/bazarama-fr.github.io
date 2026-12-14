@@ -2875,7 +2875,16 @@ async function compressSocialVideoToLimit(inputFile){
 }
 async function uploadSocialVideoResumable(file,path,onProgress){
  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;if(!session?.access_token)throw new Error("Ta session a expiré. Reconnecte-toi puis réessaie.");
- const {Upload}=await import("https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/+esm"),projectRef=new URL(SUPABASE_URL).hostname.split(".")[0];
+ if(!window.tus?.Upload){
+  await new Promise((resolve,reject)=>{
+   const existing=document.querySelector('script[data-baza-tus="1"]');
+   if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",()=>reject(new Error("Impossible de charger le module d'envoi vidéo.")),{once:true});if(window.tus?.Upload)resolve();return}
+   const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js";script.async=true;script.dataset.bazaTus="1";script.onload=resolve;script.onerror=()=>reject(new Error("Impossible de charger le module d'envoi vidéo. Vérifie ta connexion puis réessaie."));document.head.appendChild(script);
+  });
+ }
+ const Upload=window.tus?.Upload;
+ if(!Upload)throw new Error("Le module d'envoi vidéo n'est pas disponible dans ce navigateur.");
+ const projectRef=new URL(SUPABASE_URL).hostname.split(".")[0];
  return await new Promise(async(resolve,reject)=>{
   const upload=new Upload(file,{endpoint:"https://"+projectRef+".storage.supabase.co/storage/v1/upload/resumable",retryDelays:[0,3000,5000,10000,20000],headers:{authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"x-upsert":"false"},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,chunkSize:6*1024*1024,metadata:{bucketName:"social-media",objectName:path,contentType:file.type,cacheControl:"3600"},onError:error=>reject(error),onProgress:(uploaded,total)=>onProgress(total?uploaded/total*100:0),onSuccess:()=>resolve()});
   try{const previous=await upload.findPreviousUploads();if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start()}catch(error){reject(error)}
