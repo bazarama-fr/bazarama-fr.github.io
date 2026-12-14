@@ -1686,7 +1686,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="vibe-camera-controls"><button class="vibe-gallery" onclick="document.getElementById('vibeGalleryInput').click()">▧<small>Galerie</small></button><button id="vibeRecordButton" class="vibe-record" onclick="toggleVibeRecording()"><span></span></button><button class="vibe-camera-switch" onclick="switchVibeCamera()">↻<small>Retourner</small></button></div>
 <div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Utiliser la vidéo</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/*" hidden></div>
 </div>
-<div id="socialComposer" class="vibe-publish-sheet hidden"><div class="vibe-sheet-head"><strong>Nouvelle publication</strong><button onclick="hideSocialComposer()">✕</button></div><form id="socialPostForm"><div class="vibe-selected-media" id="vibeSelectedMedia">Média prêt à publier</div><textarea id="socialCaption" maxlength="1200" placeholder="Décris ta vidéo, présente ton produit…"></textarea><label>Associer une annonce<select id="socialListingSelect"><option value="">Aucune annonce liée</option></select></label><div class="vibe-sheet-actions"><button type="button" onclick="document.getElementById('vibeGalleryInput').click()">Choisir un autre média</button><button id="socialPublishButton" type="submit">Publier ↗</button></div><p id="socialComposerStatus" role="status"></p><input id="socialMediaFile" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></form></div><div id="bazaVibeProfile" class="bv-profile hidden" role="dialog" aria-modal="true" aria-label="Mon espace personnel Baza Vibe">
+<div id="socialComposer" class="vibe-publish-sheet hidden"><div class="vibe-sheet-head"><strong>Nouvelle publication</strong><button onclick="hideSocialComposer()">✕</button></div><form id="socialPostForm"><div class="vibe-selected-media" id="vibeSelectedMedia">Média prêt à publier</div><textarea id="socialCaption" maxlength="1200" placeholder="Décris ta vidéo, présente ton produit…"></textarea><label>Associer une annonce<select id="socialListingSelect"><option value="">Aucune annonce liée</option></select></label><div class="vibe-sheet-actions"><button type="button" onclick="document.getElementById('vibeGalleryInput').click()">Choisir un autre média</button><button id="socialPublishButton" type="submit">Publier ↗</button></div><p id="socialComposerStatus" role="status"></p><div id="socialUploadProgress" class="hidden" style="height:7px;border-radius:99px;background:#ffffff20;overflow:hidden"><div id="socialUploadProgressFill" style="height:100%;width:0;background:linear-gradient(90deg,#ff3d8d,#8545ff);transition:width .2s"></div></div><small id="socialUploadProgressLabel" aria-live="polite"></small><input id="socialMediaFile" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></form></div><div id="bazaVibeProfile" class="bv-profile hidden" role="dialog" aria-modal="true" aria-label="Mon espace personnel Baza Vibe">
 <div class="bv-profile-head"><button type="button" onclick="closeBazaVibeProfile()">←</button><strong>MON UNIVERS</strong><button type="button" onclick="shareMyCreatorProfile()" aria-label="Partager mon profil">↗</button><button type="button" onclick="closeBazaVibeProfile()">✕</button></div><div class="bv-profile-cover"></div>
 <div class="bv-profile-main"><div class="bv-profile-identity"><label class="bv-avatar-upload" for="bvAvatarFile"><img id="bvProfileAvatar" alt="Photo de profil" src=""><span>＋</span></label><input id="bvAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div><h2 id="bvProfileName">Mon profil</h2><p id="bvProfileHandle">@membre</p></div></div>
 <div class="bv-profile-stats"><div><strong id="bvFollowingCount">0</strong><small>Suivis</small></div><div><strong id="bvFollowerCount">0</strong><small>Followers</small></div><div><strong id="bvLikeCount">0</strong><small>J’aime</small></div></div>
@@ -2839,7 +2839,69 @@ async function toggleSocialLike(postId,button){if(!currentUser){showAccount();re
 async function toggleSocialFollow(userId,button){if(!currentUser){showAccount();return}const following=button.textContent.trim()==="Suivi";button.disabled=true;const r=following?await db.from("social_follows").delete().eq("follower_id",currentUser.id).eq("followed_id",userId):await db.from("social_follows").insert({follower_id:currentUser.id,followed_id:userId});button.disabled=false;if(r.error){alert("Abonnement impossible : "+r.error.message);return}button.textContent=following?"Suivre":"Suivi"}
 async function sendSocialComment(event,postId){event.preventDefault();if(!currentUser){showAccount();return}const input=$("socialComment_"+postId),body=input.value.trim();if(!body)return;const {error}=await db.from("social_comments").insert({post_id:postId,user_id:currentUser.id,body});if(error){alert("Commentaire non envoyé : "+error.message);return}input.value="";const box=$("socialComments_"+postId);box.insertAdjacentHTML("beforeend",'<div class="social-comment"><strong>Toi</strong>'+esc(body)+'</div>')}
 async function shareSocialPost(postId){const url=new URL(location.href);url.searchParams.set("social_post",postId);try{if(navigator.share)await navigator.share({title:"Bazarama Social",url:url.toString()});else{await navigator.clipboard.writeText(url.toString());alert("Lien copié.")}}catch(e){}}
-$("socialPostForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){showAccount();return}const file=$("socialMediaFile").files[0],status=$("socialComposerStatus"),btn=$("socialPublishButton");if(!file)return;if(file.size>50*1024*1024){status.textContent="Le fichier dépasse la limite de 50 Mo.";return}const isVideo=file.type==="video/mp4"||file.type==="video/webm",isImage=["image/jpeg","image/png","image/webp"].includes(file.type);if(!isVideo&&!isImage){status.textContent="Format non accepté. Utilise MP4, WebM, JPG, PNG ou WebP.";return}btn.disabled=true;status.textContent="Envoi du média…";try{const ext=(file.name.split(".").pop()|| (isVideo?"mp4":"jpg")).replace(/[^a-z0-9]/gi,"").toLowerCase(),path=currentUser.id+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;const up=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;const media=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;const ins=await db.from("social_posts").insert({author_id:currentUser.id,caption:$("socialCaption").value.trim(),media_url:media,media_type:isVideo?"video":"image",media_path:path,listing_id:$("socialListingSelect").value||null});if(ins.error){await db.storage.from("social-media").remove([path]);throw ins.error}$("socialPostForm").reset();hideSocialComposer();status.textContent="Publication en ligne.";await loadSocialFeed()}catch(err){status.textContent="Publication impossible : "+(err.message||"Erreur inconnue")}finally{btn.disabled=false}});
+const SOCIAL_MEDIA_LIMIT=50*1024*1024;
+function setSocialUploadProgress(percent,label){
+ const bar=$("socialUploadProgress"),fill=$("socialUploadProgressFill"),text=$("socialUploadProgressLabel");
+ if(bar)bar.classList.toggle("hidden",percent===null);
+ if(fill&&percent!==null)fill.style.width=Math.max(0,Math.min(100,percent))+"%";
+ if(text&&label)text.textContent=label;
+}
+async function compressSocialVideoToLimit(inputFile){
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error("La compression automatique n'est pas prise en charge par ce navigateur. Essaie une vidéo plus courte ou plus légère.");
+ const objectUrl=URL.createObjectURL(inputFile),video=document.createElement("video");video.preload="auto";video.playsInline=true;video.src=objectUrl;video.style.cssText="position:fixed;left:-10000px;top:0;width:2px;height:2px;opacity:0";document.body.appendChild(video);
+ let audioContext=null;
+ try{
+  await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error("Cette vidéo ne peut pas être décodée sur ce téléphone."));});
+  if(!Number.isFinite(video.duration)||video.duration<=0)throw new Error("Durée vidéo impossible à lire.");
+  const scale=Math.min(1,1280/(video.videoHeight||720),720/(video.videoWidth||1280)),canvas=document.createElement("canvas");
+  canvas.width=Math.max(2,Math.round((video.videoWidth||720)*scale/2)*2);canvas.height=Math.max(2,Math.round((video.videoHeight||1280)*scale/2)*2);
+  const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)throw new Error("Impossible de préparer la compression vidéo.");
+  const videoStream=canvas.captureStream(24);let audioTracks=[];
+  try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){audioContext=new AudioCtx();const source=audioContext.createMediaElementSource(video),destination=audioContext.createMediaStreamDestination();source.connect(destination);audioTracks=destination.stream.getAudioTracks();await audioContext.resume()}else if(video.captureStream)audioTracks=video.captureStream().getAudioTracks()}catch(audioError){console.warn("Baza Vibe audio passthrough:",audioError)}
+  const outputStream=new MediaStream([...videoStream.getVideoTracks(),...audioTracks]),mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error("Ce navigateur ne sait pas encoder une vidéo compatible.");
+  const bitrates=[1800000,1100000,700000];let result=null;
+  for(let attempt=0;attempt<bitrates.length;attempt++){
+   const chunks=[],recorder=new MediaRecorder(outputStream,{mimeType:mime,videoBitsPerSecond:bitrates[attempt],audioBitsPerSecond:64000});
+   const stopped=new Promise((resolve,reject)=>{recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data)};recorder.onerror=()=>reject(new Error("Erreur pendant la compression vidéo."));recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||"video/webm"}))});
+   video.currentTime=0;await new Promise(resolve=>{if(video.readyState>=2)resolve();else video.oncanplay=resolve});await video.play();recorder.start(500);
+   let drawing=true;const drawFrame=()=>{if(!drawing)return;try{ctx.drawImage(video,0,0,canvas.width,canvas.height)}catch(e){}requestAnimationFrame(drawFrame)};drawFrame();
+   await new Promise(resolve=>{video.onended=resolve});drawing=false;if(recorder.state!=="inactive")recorder.stop();
+   const blob=await stopped;if(blob.size<=48*1024*1024){result=blob;break}if(attempt===bitrates.length-1)result=blob;
+  }
+  if(!result||result.size>SOCIAL_MEDIA_LIMIT)throw new Error("Après compression, cette vidéo dépasse encore 50 Mo. Essaie une vidéo plus courte.");
+  return new File([result],"baza-vibe-"+Date.now()+".webm",{type:"video/webm",lastModified:Date.now()});
+ }finally{video.pause();video.removeAttribute("src");video.load();video.remove();if(audioContext)try{await audioContext.close()}catch(e){}URL.revokeObjectURL(objectUrl)}
+}
+async function uploadSocialVideoResumable(file,path,onProgress){
+ const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;if(!session?.access_token)throw new Error("Ta session a expiré. Reconnecte-toi puis réessaie.");
+ const {Upload}=await import("https://esm.sh/tus-js-client@4.3.1"),projectRef=new URL(db.supabaseUrl).hostname.split(".")[0];
+ return await new Promise(async(resolve,reject)=>{
+  const upload=new Upload(file,{endpoint:"https://"+projectRef+".storage.supabase.co/storage/v1/upload/resumable",retryDelays:[0,3000,5000,10000,20000],headers:{authorization:"Bearer "+session.access_token,apikey:db.supabaseKey,"x-upsert":"false"},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,chunkSize:6*1024*1024,metadata:{bucketName:"social-media",objectName:path,contentType:file.type,cacheControl:"3600"},onError:error=>reject(error),onProgress:(uploaded,total)=>onProgress(total?uploaded/total*100:0),onSuccess:()=>resolve()});
+  try{const previous=await upload.findPreviousUploads();if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start()}catch(error){reject(error)}
+ });
+}
+$("socialPostForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser){showAccount();return}
+ let file=$("socialMediaFile").files[0];const status=$("socialComposerStatus"),btn=$("socialPublishButton");if(!file)return;
+ const isVideo=file.type==="video/mp4"||file.type==="video/webm",isImage=["image/jpeg","image/png","image/webp"].includes(file.type);
+ if(!isVideo&&!isImage){status.textContent="Format non accepté. Utilise MP4, WebM, JPG, PNG ou WebP.";return}
+ btn.disabled=true;let uploadedPath=null;
+ try{
+  if(isVideo&&file.size>SOCIAL_MEDIA_LIMIT){
+   status.textContent="Vidéo trop lourde : compression automatique en cours…";setSocialUploadProgress(0,"Compression vidéo… garde cette page ouverte.");
+   file=await compressSocialVideoToLimit(file);const dt=new DataTransfer();dt.items.add(file);$("socialMediaFile").files=dt.files;$("vibeSelectedMedia").textContent="✓ Vidéo optimisée · "+(file.size/1024/1024).toFixed(1)+" Mo";
+  }
+  if(file.size>SOCIAL_MEDIA_LIMIT)throw new Error("Le média dépasse encore la limite de stockage de 50 Mo.");
+  const ext=isVideo?"webm":((file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()),path=currentUser.id+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;uploadedPath=path;
+  if(isVideo){status.textContent="Envoi sécurisé et reprenable…";setSocialUploadProgress(0,"Envoi vidéo : 0 %");await uploadSocialVideoResumable(file,path,percent=>setSocialUploadProgress(percent,"Envoi vidéo : "+Math.round(percent)+" %"))}
+  else{status.textContent="Envoi de la photo…";const up=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error}
+  const media=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
+  const ins=await db.from("social_posts").insert({author_id:currentUser.id,caption:$("socialCaption").value.trim(),media_url:media,media_type:isVideo?"video":"image",media_path:path,listing_id:$("socialListingSelect").value||null});if(ins.error)throw ins.error;
+  uploadedPath=null;$("socialPostForm").reset();setSocialUploadProgress(null,"");hideSocialComposer();await loadSocialFeed();
+ }catch(err){if(uploadedPath)try{await db.storage.from("social-media").remove([uploadedPath])}catch(cleanupError){}status.textContent="Publication impossible : "+(err.message||"Erreur inconnue")}
+ finally{btn.disabled=false;setSocialUploadProgress(null,"")}
+});
 
 
 // BAZA VIBE LIVE · préparation caméra et commandes créateur.
