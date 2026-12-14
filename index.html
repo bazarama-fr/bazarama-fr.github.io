@@ -2875,9 +2875,9 @@ async function compressSocialVideoToLimit(inputFile){
 }
 async function uploadSocialVideoResumable(file,path,onProgress){
  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;if(!session?.access_token)throw new Error("Ta session a expiré. Reconnecte-toi puis réessaie.");
- const {Upload}=await import("https://esm.sh/tus-js-client@4.3.1"),projectRef=new URL(db.supabaseUrl).hostname.split(".")[0];
+ const {Upload}=await import("https://esm.sh/tus-js-client@4.3.1"),projectRef=new URL(SUPABASE_URL).hostname.split(".")[0];
  return await new Promise(async(resolve,reject)=>{
-  const upload=new Upload(file,{endpoint:"https://"+projectRef+".storage.supabase.co/storage/v1/upload/resumable",retryDelays:[0,3000,5000,10000,20000],headers:{authorization:"Bearer "+session.access_token,apikey:db.supabaseKey,"x-upsert":"false"},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,chunkSize:6*1024*1024,metadata:{bucketName:"social-media",objectName:path,contentType:file.type,cacheControl:"3600"},onError:error=>reject(error),onProgress:(uploaded,total)=>onProgress(total?uploaded/total*100:0),onSuccess:()=>resolve()});
+  const upload=new Upload(file,{endpoint:"https://"+projectRef+".storage.supabase.co/storage/v1/upload/resumable",retryDelays:[0,3000,5000,10000,20000],headers:{authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"x-upsert":"false"},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,chunkSize:6*1024*1024,metadata:{bucketName:"social-media",objectName:path,contentType:file.type,cacheControl:"3600"},onError:error=>reject(error),onProgress:(uploaded,total)=>onProgress(total?uploaded/total*100:0),onSuccess:()=>resolve()});
   try{const previous=await upload.findPreviousUploads();if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start()}catch(error){reject(error)}
  });
 }
