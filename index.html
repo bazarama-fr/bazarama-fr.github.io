@@ -2866,13 +2866,7 @@ async function startBvLiveCamera(facing){
  try{
   if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());
   bvLiveFacing=facing;
-  const portraitVideo={facingMode:{ideal:facing},aspectRatio:{exact:9/16},width:{ideal:720},height:{ideal:1280}};
-  try{
-   bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:portraitVideo});
-  }catch(cameraError){
-   if(!["OverconstrainedError","ConstraintNotSatisfiedError"].includes(cameraError.name))throw cameraError;
-   bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:720},height:{ideal:1280}}});
-  }
+  bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:720},height:{ideal:1280}}});
   video.srcObject=bvLiveStream;await video.play();bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
   status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · diffusion à connecter.";
   applyBvLiveLook();
