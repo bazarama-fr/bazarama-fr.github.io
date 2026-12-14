@@ -2793,6 +2793,22 @@ function startCreatorViewTimer(card){
  creatorViewTimers.set(card,timer);
 }
 function stopCreatorViewTimer(card){const timer=creatorViewTimers.get(card);if(timer){clearInterval(timer);creatorViewTimers.delete(card)}}
+let socialFeedAudioUnlocked=false;
+function unlockSocialFeedAudio(event){
+ const feed=document.getElementById("bvFeed")||document.querySelector(".bv-feed");
+ if(!feed)return;
+ socialFeedAudioUnlocked=true;
+ const videos=[...feed.querySelectorAll("video[data-social-video]")];
+ let active=videos.find(v=>{const r=v.getBoundingClientRect();return r.top<innerHeight*.7&&r.bottom>innerHeight*.3})||videos[0];
+ videos.forEach(v=>{v.muted=false;v.volume=1;if(v!==active)v.pause()});
+ if(active){active.muted=false;active.volume=1;active.play().catch(()=>{})}
+}
+function playSocialFeedVideo(video){
+ if(!video)return;
+ video.muted=false;video.volume=1;
+ if(socialFeedAudioUnlocked)video.play().catch(()=>{});
+ else video.play().catch(()=>{});
+}
 async function loadSocialFeed(){
  const feed=$("socialFeed");if(!feed||!db)return;feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des vidéos…</div>';
  let followed=[];
@@ -2819,8 +2835,10 @@ async function loadSocialFeed(){
  const count=(arr,id)=>((arr||[]).filter(x=>x.post_id===id).length);
  const liked=new Set((myLikes.data||[]).map(x=>x.post_id)),following=new Set((myFollows.data||[]).map(x=>x.followed_id));
  socialPostsCache=posts;
- feed.innerHTML=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline autoplay loop preload="metadata" data-social-video="'+p.id+'" oncanplay="this.muted=false;this.volume=1;this.play().catch(()=>{})"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
- if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
+ feed.addEventListener("pointerdown",unlockSocialFeedAudio,{capture:true});
+ feed.addEventListener("touchstart",unlockSocialFeedAudio,{capture:true,passive:true});
+ feed.innerHTML=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+p.id+'" preload="auto"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
+ if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
 }
 async function reportSocialPost(postId){
  if(!currentUser){showAccount();return}
