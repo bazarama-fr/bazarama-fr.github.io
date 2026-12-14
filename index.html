@@ -2866,7 +2866,8 @@ async function startBvLiveCamera(facing){
  try{
   if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());
   bvLiveFacing=facing;
-  bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:720},height:{ideal:1280}}});
+  bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30,max:30}}});
+  const bvVideoTrack=bvLiveStream.getVideoTracks()[0];if(bvVideoTrack){bvVideoTrack.contentHint="detail";const bvActual=bvVideoTrack.getSettings();console.info("Baza Vibe caméra capturée :",bvActual.width+"x"+bvActual.height,"à",bvActual.frameRate||"FPS inconnus");}
   video.srcObject=bvLiveStream;await video.play();bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
   status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · diffusion à connecter.";
   applyBvLiveLook();
