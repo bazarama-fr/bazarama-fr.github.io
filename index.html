@@ -2270,6 +2270,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 @media(max-width:380px){.publish-card{padding:14px 12px}.publish-fields-two{grid-template-columns:minmax(0,1fr)}.publish-photo-preview{grid-template-columns:repeat(3,minmax(0,1fr))}.publish-hero{min-height:220px}.publish-submit{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.publish-progress-track span{transition:none}}
 </style>
+<link rel="stylesheet" href="/assets/baza-vibe-discovery.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2554,7 +2555,23 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <p class="admin-footnote">Réservé à l’administrateur. Les revenus affichés concernent uniquement les options payantes Bazarama via Stripe.</p></section>
 </main>
 <section id="bazaramaSocialPanel" class="hidden" aria-label="Baza Vibe">
-<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
+<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" type="button" aria-label="Rechercher des créateurs et publications" onclick="openBazaVibeSearch()">⌕</button></header>
+<div id="bvSearchOverlay" class="bv-search-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bvSearchTitle">
+ <section class="bv-search-panel">
+  <header class="bv-search-head">
+   <button type="button" class="bv-search-back" onclick="closeBazaVibeSearch()" aria-label="Fermer la recherche">←</button>
+   <div><strong id="bvSearchTitle">Découvrir Baza Vibe</strong><small>Créateurs et publications publiques</small></div>
+  </header>
+  <form class="bv-search-form" onsubmit="searchBazaVibe(event)">
+   <span aria-hidden="true">⌕</span>
+   <input id="bvSearchInput" type="search" maxlength="60" placeholder="Rechercher un créateur ou un sujet…" autocomplete="off" required>
+   <button type="submit">Rechercher</button>
+  </form>
+  <p id="bvSearchStatus" class="bv-search-status" role="status">Recherche parmi les profils et publications publics.</p>
+  <section class="bv-search-section"><h3>Créateurs</h3><div id="bvSearchCreators" class="bv-search-results"><p class="bv-search-empty">Recherche un pseudo ou un nom.</p></div></section>
+  <section class="bv-search-section"><h3>Publications</h3><div id="bvSearchPosts" class="bv-search-results"><p class="bv-search-empty">Les publications correspondantes apparaîtront ici.</p></div></section>
+ </section>
+</div>
 <section class="bv-community-boost" aria-label="Défi et classement Baza Vibe">
  <div class="bv-weekly-challenge"><div><small>✦ DÉFI CRÉATEUR DE LA SEMAINE</small><strong id="bvChallengeTitle">Le meilleur moment de ta semaine</strong><p id="bvChallengeText">Publie une vidéo courte qui donne envie de découvrir ton univers. Sois original, amuse-toi et partage-la.</p></div><button type="button" onclick="openVibeCamera()">Participer ＋</button></div>
  <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 DÉFI HEBDOMADAIRE · CLASSEMENT EN DIRECT</small><strong>Créateurs de la semaine</strong><small id="bvContestPeriod">Chargement des dates…</small></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div><p id="bvContestRules" class="bv-contest-rules">Règles publiques du défi en cours de chargement.</p></div>
@@ -2562,7 +2579,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </section>
 <section class="bv-live-rooms"><div class="bv-live-rooms-head"><strong>🔴 DIRECTS EN COURS</strong><button type="button" onclick="loadBvLiveRooms()">Actualiser</button></div><div id="bvLiveRoomList" class="bv-live-room-list"><small>Recherche des directs…</small></div></section><div class="bv-feed" id="socialFeed"><div class="social-loading">Chargement des vidéos…</div></div>
 <div class="bv-empty-create"><span>Les vidéos de la communauté arrivent ici</span></div>
-<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="openCommunity()"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
+<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button type="button" onclick="openBazaVibePrivateMessages()" aria-label="Ouvrir la messagerie privée"><i>✉</i><small>DM privés</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><small id="bvLiveViewerCount">LIVE</small></header>
  <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
@@ -5165,4 +5182,5 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 
 </style>
+<script src="/assets/baza-vibe-discovery.js?v=1"></script>
 </body></html>
