@@ -1687,6 +1687,13 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  .community-identity{grid-template-columns:1fr!important}
 }
 
+
+.community-head-actions{display:flex;align-items:center;gap:8px;flex:none}
+.community-bell{width:44px;height:44px;border:1px solid #ff69d7;border-radius:50%;background:linear-gradient(145deg,#24143d,#11152d);color:#fff;font-size:23px;box-shadow:0 0 15px #f32fc055}
+.community-online-icon{font-size:20px;line-height:1;color:#62f1ff;text-shadow:0 0 10px #35eaff}
+.community-close{font-size:25px!important;line-height:1!important}
+@media(max-width:650px){.community-head-actions{gap:6px}.community-bell,.community-close{width:39px!important;height:39px!important}}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -2620,8 +2627,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
    </div>
   </section>
   <div class="community-head">
-   <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><b id="communityOnline">0 en ligne</b></div></div>
-   <button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer">×</button>
+   <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><span class="community-online-icon" aria-hidden="true">♟♟</span><b id="communityOnline">0 en ligne</b></div></div>
+   <div class="community-head-actions"><button type="button" class="community-bell" onclick="openBazNotifications()" aria-label="Notifications">♧</button><button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer la communauté">⋮</button></div>
   </div>
   <div class="community-tabs" role="tablist" aria-label="Espaces de la communauté">
    <button type="button" class="community-tab active" id="communityTabGlobal" role="tab" aria-selected="true" onclick="showCommunityView('global')"><span>💬</span> Salon général</button>
