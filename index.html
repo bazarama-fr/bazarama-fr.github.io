@@ -51,7 +51,7 @@ if ("serviceWorker" in navigator) {
     button.type = "button";
     button.textContent = "＋ Installer Bazarama";
     button.setAttribute("aria-label", "Installer l'application Bazarama");
-    button.style.cssText = "position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:99999;border:2px solid #a6ff00;border-radius:999px;padding:13px 18px;background:#071b05;color:#a6ff00;font-weight:900;font-size:14px;box-shadow:0 4px 22px #001b00aa;cursor:pointer";
+    button.style.cssText = "position:fixed;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:4999;border:1.5px solid #ff8be4;border-radius:999px;padding:9px 13px;background:linear-gradient(100deg,#ff20ad,#9132ff);color:#fff;font-weight:900;font-size:11px;box-shadow:0 0 16px #ff28b888;cursor:pointer";
     button.addEventListener("click", async function () {
       if (!installPrompt) return;
       installPrompt.prompt();
@@ -2473,10 +2473,19 @@ async function loadCategories(){
  try{const result=await db.from("categories").select("id,name,slug").order("name");data=result.data;error=result.error}catch(e){error=e}
  categories=error?fallback:(data||[]);
  if(error)console.warn("Catégories affichées depuis la sauvegarde locale:",error.message);
- const priority=["automobile","maison-jardin","loisirs-sports","informatique","mode-vetements","animaux"];
- const ordered=[...priority.map(slug=>categories.find(c=>c.slug===slug)).filter(Boolean),...categories.filter(c=>!priority.includes(c.slug))];
- const labels={"automobile":"Véhicules","maison-jardin":"Maison","loisirs-sports":"Loisirs","informatique":"High-Tech","mode-vetements":"Mode","animaux":"Animaux"};
- $("categories").innerHTML=ordered.map((c,i)=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#235c16,#071d0a)";const extra=i>=6?" category-extra hidden":"";return '<button class="category'+extra+'" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(labels[c.slug]||c.name)+'</span></button>'}).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
+ // Les six raccourcis de la maquette sont fixes visuellement; les catégories métier restent toutes disponibles dans « Voir tout ».
+ const priority=["automobile","maison-jardin","informatique","mode-vetements","animaux"];
+ const featured=priority.map(slug=>categories.find(c=>c.slug===slug)).filter(Boolean);
+ const extras=categories.filter(c=>!priority.includes(c.slug));
+ const labels={"automobile":"Véhicules","maison-jardin":"Maison","informatique":"High-Tech","mode-vetements":"Mode","animaux":"Animaux"};
+ const renderCategory=function(c,extra){
+  const v=visuals[c.slug]||["📦",""];
+  const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#18294a,#090e20)";
+  return '<button class="category'+(extra?' category-extra hidden':'')+'" type="button" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(labels[c.slug]||c.name)+'</span></button>';
+ };
+ const gameTile='<button class="category category-game" type="button" onclick="openBazaramaGames()" aria-label="Ouvrir les jeux Bazarama" style="--img:linear-gradient(145deg,#27205b,#10172b)"><span class="cat-label"><span class="cat-icon">🎮</span>Jeux Console</span></button>';
+ const visible=[renderCategory(featured[0],false),renderCategory(featured[1],false),gameTile,renderCategory(featured[2],false),renderCategory(featured[3],false),renderCategory(featured[4],false)].filter(Boolean);
+ $("categories").innerHTML=visible.join("")+extras.map(c=>renderCategory(c,true)).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
  $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>'<option value="'+Number(c.id)+'">'+esc(c.name)+'</option>').join("");
 }
 function toggleAllCategories(){
@@ -3980,5 +3989,73 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 </style>
 
 
+
+
+<style id="bazarama-reference-final-polish">
+/* Ajustements finaux alignés sur la maquette mobile, sans toucher aux fonctions métier. */
+@media(max-width:650px){
+  header.miami-header{isolation:isolate!important;overflow:hidden!important;background:linear-gradient(180deg,#09091d88 0%,#09091de8 100%),url("assets/bazarama-miami-hero.jpg") center 23%/cover no-repeat!important}
+  header.miami-header:before{content:none!important}
+  .miami-header .top{display:grid!important;grid-template-columns:46px minmax(0,1fr) 40px 40px!important;grid-template-rows:74px!important;min-height:74px!important;gap:5px!important;align-items:center!important}
+  .miami-header .account-orb{grid-column:1!important;grid-row:1!important;width:44px!important;height:44px!important;min-width:44px!important;border:2px solid #25eaff!important;border-radius:50%!important;background:#10152b url("assets/bazarama-avatar-default.svg") center/cover no-repeat!important;box-shadow:0 0 12px #25eaffaa!important;font-size:0!important;color:transparent!important}
+  .miami-header .logo{grid-column:2!important;grid-row:1!important;width:100%!important;max-width:310px!important;height:72px!important;padding:0!important;justify-self:center!important}
+  .miami-header .logo svg{width:100%!important;height:100%!important;max-height:72px!important}
+  .miami-header .notification-orb{grid-column:3!important;grid-row:1!important;width:38px!important;height:38px!important;min-width:38px!important;border:1px solid #fff9!important;border-radius:50%!important;background:#10152be8!important}
+  .miami-header .menu-trigger{grid-column:4!important;grid-row:1!important;width:38px!important;height:38px!important;min-width:38px!important;border:1px solid #fff9!important;border-radius:50%!important;background:#10152be8!important}
+  .miami-action-strip{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:7px 0 9px!important;border-top:1px solid #ff35c966!important}
+  .miami-action-strip button{min-width:0!important;padding:8px 1px!important;border:0!important;border-right:1px solid #ff45d477!important;background:transparent!important;color:#fff!important;font-size:clamp(8px,2.25vw,11px)!important;font-weight:1000!important;white-space:nowrap!important}
+  .miami-action-strip button:last-child{border-right:0!important}
+  main#mainContent{width:100%!important;max-width:none!important;padding:0 0 100px!important}
+  .search{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 86px!important;gap:0!important;width:calc(100% - 34px)!important;min-height:58px!important;margin:11px 17px 13px!important;padding:4px!important;border:2px solid #25eaff!important;border-radius:19px!important;background:#090f23f5!important;box-shadow:0 0 13px #25eaff99,0 0 20px #ff28bd44!important}
+  .search input{min-width:0!important;padding:12px 9px!important;background:transparent!important;color:#fff!important;font-size:13px!important}
+  .search .neon{width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border:1px solid #ff9be6!important;border-radius:50%!important;background:linear-gradient(135deg,#ff19ad,#9631ff)!important;color:#fff!important}
+  .search .miami-radius{display:flex!important;min-width:0!important;height:44px!important;justify-content:center!important;align-items:center!important;padding:0 3px!important;border:0!important;border-left:1px solid #25eaff!important;border-radius:0 13px 13px 0!important;background:#11182d!important;color:#fff!important;font-size:10px!important;font-weight:900!important}
+  .search .plain,.quick-search-tools{display:none!important}
+  #activeSearchChips:empty{display:none!important}
+  #categories{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;width:calc(100% - 20px)!important;margin:10px 10px 14px!important;padding:0!important}
+  #categories .category{display:flex!important;min-width:0!important;width:100%!important;height:79px!important;min-height:79px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:6px 2px!important;overflow:hidden!important;border:1.5px solid #27eaff!important;border-radius:15px!important;background:linear-gradient(150deg,#1b2845 0%,#10172b 58%,#090e20 100%)!important;box-shadow:inset 0 1px 0 #ffffff28,0 0 10px #20dfff66!important}
+  #categories .category:before,#categories .category:after{display:none!important;content:none!important}
+  #categories .category .cat-label{position:static!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-height:0!important;padding:0!important;background:transparent!important;color:#fff!important;font-size:clamp(7px,2vw,10px)!important;line-height:1.05!important;font-weight:900!important;text-align:center!important;overflow-wrap:anywhere!important;text-shadow:0 1px 5px #000!important}
+  #categories .category .cat-icon{display:block!important;font-size:clamp(21px,6vw,29px)!important;line-height:1!important;filter:drop-shadow(0 0 7px #23eaff)!important}
+  #categories .category-game .cat-icon{filter:drop-shadow(0 0 8px #b15cff)!important}
+  #categories .category.category-extra.hidden{display:none!important}
+  #categories .category-view-all{display:flex!important;visibility:visible!important}
+  .hero{width:calc(100% - 24px)!important;height:auto!important;min-height:0!important;aspect-ratio:2.28/1!important;max-height:210px!important;margin:8px 12px 12px!important;border:2px solid #ff2cbd!important;border-radius:20px!important;background-position:center 47%!important;background-size:cover!important;box-shadow:0 0 14px #ff25bd99,0 0 20px #23ddff55!important}
+  .hero-copy{left:5%!important;right:37%!important;top:auto!important;bottom:12%!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important}
+  .hero h1{font-size:clamp(19px,5.6vw,27px)!important;line-height:1!important}
+  .hero h1 span{font-size:clamp(27px,7.8vw,39px)!important}
+  .hero p{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.2!important}
+  .home-promo-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:10px 9px 12px!important}
+  .home-promo-tabs button{min-width:0!important;padding:10px 2px!important;font-size:clamp(8px,2.2vw,11px)!important;white-space:nowrap!important}
+  #listingsPanel{margin:0 8px 14px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  #listingsPanel .category-page-head{display:block!important;margin:8px 0 10px!important;text-align:center!important}
+  #listingsPanel .category-page-head h2{color:#fff!important;font-size:clamp(16px,4.7vw,21px)!important;font-style:italic!important;text-shadow:0 0 12px #ff2bc4!important}
+  #listings{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:0!important}
+  #listings .listing-feed-card{min-width:0!important;padding:4px!important;overflow:hidden!important;border:1px solid #25eaff!important;border-radius:12px!important;background:linear-gradient(145deg,#171c35,#0b1022)!important;box-shadow:0 0 9px #22dff555!important}
+  #listings .listing-feed-card .listing-photo-link{width:100%!important;height:auto!important;aspect-ratio:1/1!important;overflow:hidden!important}
+  #listings .listing-feed-card .listing-photo-link img{width:100%!important;height:100%!important;object-fit:cover!important}
+  #listings .listing-feed-card .content{padding:5px 2px 3px!important}
+  #listings .listing-feed-card .content h3{font-size:clamp(8px,2.4vw,11px)!important;line-height:1.1!important;color:#fff!important}
+  #listings .listing-feed-card .price{display:block!important;margin:3px 0!important;background:transparent!important;color:#ff8de2!important;font-size:clamp(9px,2.6vw,13px)!important}
+  #listings .listing-feed-card .feed-location{font-size:8px!important;color:#e5e0f3!important}
+  #listings .listing-feed-card .favorite-float{width:24px!important;height:24px!important;right:4px!important;top:4px!important;font-size:14px!important}
+  .home-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:12px 9px!important}
+  .home-shortcut{min-width:0!important;min-height:88px!important;padding:7px 3px!important;border:1.5px solid #ff32c8!important;border-radius:15px!important;background:linear-gradient(145deg,#17152f,#0a1427)!important;color:#fff!important;box-shadow:0 0 10px #ff28bd55!important}
+  .home-shortcut:nth-child(even){border-color:#20eaff!important;box-shadow:0 0 10px #20eaff55!important}
+  .home-shortcut .hs-icon{font-size:clamp(20px,5.8vw,28px)!important}
+  .home-shortcut strong{font-size:clamp(9px,2.7vw,12px)!important}
+  .home-shortcut small{font-size:clamp(7px,2vw,9px)!important;line-height:1.1!important}
+  .home-game-banner{position:relative!important;isolation:isolate!important;display:flex!important;min-height:clamp(125px,37vw,160px)!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;margin:12px 10px 18px!important;padding:12px 22%!important;overflow:hidden!important;border:2px solid #ff27bf!important;border-radius:20px!important;background:#100d29 url("assets/bazarama-game-gifts.svg") center/100% 100% no-repeat!important;box-shadow:0 0 16px #f32bcc88,0 0 18px #22dff555!important;text-align:center!important}
+  .home-game-banner:before,.home-game-banner:after{display:none!important;content:none!important}
+  .home-game-banner strong{position:relative!important;z-index:1!important;max-width:100%!important;margin:0!important;color:#ff8de2!important;font-size:clamp(16px,4.8vw,23px)!important;line-height:1.02!important;text-shadow:0 2px 5px #08051c,0 0 12px #ff2bbf!important}
+  .home-game-banner span{position:relative!important;z-index:1!important;max-width:100%!important;margin:0!important;color:#fff!important;font-size:clamp(8px,2.2vw,10px)!important;text-shadow:0 1px 4px #000!important}
+  .home-game-banner button{position:relative!important;z-index:1!important;margin:4px 0 0!important;padding:8px 14px!important;border:1px solid #ff9be6!important;border-radius:25px!important;background:linear-gradient(90deg,#ff20b7,#a52bff)!important;color:#fff!important;font-size:clamp(9px,2.5vw,12px)!important;font-weight:1000!important;box-shadow:0 0 14px #ff28c477!important}
+  .mobile-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:5000!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:6px 3px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid #ff3acb!important;background:#080d1ef2!important;backdrop-filter:blur(16px)!important;box-shadow:0 -6px 24px #02030d99!important}
+  .mobile-bottom-nav button{min-width:0!important;color:#f8f4ff!important;font-size:10px!important}
+  .mobile-bottom-nav button.active{color:#ff70d8!important;text-shadow:0 0 12px #ff2acb!important}
+  .ai-launch{right:10px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;transform:scale(.88)!important;transform-origin:bottom right!important}
+  #analyticsConsentBanner{bottom:calc(88px + env(safe-area-inset-bottom))!important;z-index:999999!important;max-height:calc(100dvh - 120px - env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+}
+</style>
 
 </body></html>
