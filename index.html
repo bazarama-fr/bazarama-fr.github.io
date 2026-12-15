@@ -2554,6 +2554,7 @@ function communityVisitor(){
 function openCommunity(){
  $("communityModal").classList.add("open");document.body.style.overflow="hidden";
  if(!communityVisitorId)communityVisitor();
+ if(currentUser){communityVisitorId=currentUser.id;try{localStorage.setItem("bazarama_community_visitor",communityVisitorId)}catch(e){}}
  $("communityNickname").value=communityNickname;
  const communityForm=$("communityForm");
  let authGate=$("communityAuthGate");
