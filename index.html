@@ -2554,7 +2554,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <p class="admin-footnote">Réservé à l’administrateur. Les revenus affichés concernent uniquement les options payantes Bazarama via Stripe.</p></section>
 </main>
 <section id="bazaramaSocialPanel" class="hidden" aria-label="Baza Vibe">
-<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
+<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" type="button" aria-label="Rechercher des créateurs" onclick="openVibeSearch()">⌕</button></header>
 <section class="bv-community-boost" aria-label="Défi et classement Baza Vibe">
  <div class="bv-weekly-challenge"><div><small>✦ DÉFI CRÉATEUR DE LA SEMAINE</small><strong id="bvChallengeTitle">Le meilleur moment de ta semaine</strong><p id="bvChallengeText">Publie une vidéo courte qui donne envie de découvrir ton univers. Sois original, amuse-toi et partage-la.</p></div><button type="button" onclick="openVibeCamera()">Participer ＋</button></div>
  <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 DÉFI HEBDOMADAIRE · CLASSEMENT EN DIRECT</small><strong>Créateurs de la semaine</strong><small id="bvContestPeriod">Chargement des dates…</small></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div><p id="bvContestRules" class="bv-contest-rules">Règles publiques du défi en cours de chargement.</p></div>
@@ -2562,7 +2562,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </section>
 <section class="bv-live-rooms"><div class="bv-live-rooms-head"><strong>🔴 DIRECTS EN COURS</strong><button type="button" onclick="loadBvLiveRooms()">Actualiser</button></div><div id="bvLiveRoomList" class="bv-live-room-list"><small>Recherche des directs…</small></div></section><div class="bv-feed" id="socialFeed"><div class="social-loading">Chargement des vidéos…</div></div>
 <div class="bv-empty-create"><span>Les vidéos de la communauté arrivent ici</span></div>
-<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="openCommunity()"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
+<nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button type="button" onclick="openCommunity()" aria-label="Ouvrir la communauté publique"><i>♧</i><small>Communauté</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><small id="bvLiveViewerCount">LIVE</small></header>
  <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
@@ -2572,6 +2572,33 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div id="bvGiftTray" class="bv-gift-tray hidden"><div class="bv-gift-tray-head"><strong>🎁 Cadeaux Baza</strong><span id="bvGiftBalance">Solde : …</span><button type="button" onclick="toggleBvGiftTray(false)" aria-label="Fermer">×</button></div><div id="bvGiftGrid" class="bv-gift-grid"><p>Chargement des cadeaux…</p></div><p id="bvGiftStatus" role="status"></p></div>
  <button type="button" class="bv-live-chat-form" style="justify-content:center;border:0;color:#fff" onclick="sendBvLiveVote()">⚡ VOTER POUR LE DÉFI</button>
 </section>
+<section id="bvCreatorSearch" class="bv-creator-search hidden" role="dialog" aria-modal="true" aria-label="Rechercher des créateurs Baza Vibe">
+ <header><button type="button" onclick="closeVibeSearch()" aria-label="Fermer la recherche">←</button><strong>EXPLORER LES CRÉATEURS</strong><span>✦</span></header>
+ <form onsubmit="searchVibeCreators(event)"><input id="bvCreatorSearchInput" type="search" maxlength="40" placeholder="Pseudo ou nom de créateur…" autocomplete="off" required><button type="submit">Rechercher</button></form>
+ <p id="bvCreatorSearchStatus" role="status">Recherche parmi les profils publics Baza Vibe.</p>
+ <div id="bvCreatorSearchResults" class="bv-creator-search-results"></div>
+</section>
+<style id="baza-vibe-creator-search-style">
+.bv-creator-search{position:fixed;inset:0;z-index:10120;background:radial-gradient(ellipse at 90% 0%,#55205f 0,transparent 42%),#090812;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+.bv-creator-search>header{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;margin-bottom:18px}
+.bv-creator-search>header strong{font-size:12px;letter-spacing:1.5px;color:#ff83c5}
+.bv-creator-search>header button{width:38px;height:38px;border:1px solid #ffffff28;border-radius:50%;background:#ffffff0b;color:#fff;font-size:21px}
+.bv-creator-search>form{display:flex;gap:8px;align-items:center}
+.bv-creator-search>form input{min-width:0;flex:1;height:46px;border:1px solid #bd54ff88;border-radius:14px;background:#151225;color:#fff;padding:0 13px;font-size:14px;outline:none}
+.bv-creator-search>form input:focus{border-color:#ff4eae;box-shadow:0 0 0 3px #ff4eae22}
+.bv-creator-search>form button,.bv-search-result button{border:0;border-radius:13px;background:linear-gradient(110deg,#ff319d,#8748ff);color:#fff;font-weight:850;padding:12px 14px}
+#bvCreatorSearchStatus{font-size:12px;color:#bdb2ce;margin:16px 2px}
+.bv-creator-search-results{display:grid;gap:9px}
+.bv-search-result{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #ffffff18;border-radius:16px;background:#ffffff09;min-width:0}
+.bv-search-result img,.bv-search-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;border:2px solid #ff53b5}
+.bv-search-avatar{display:grid;place-items:center;background:linear-gradient(135deg,#ff319d,#7745ff);font-weight:900}
+.bv-search-result>div{display:grid;gap:4px;min-width:0;flex:1}
+.bv-search-result strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-search-result small{font-size:11px;color:#aaa0bd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-search-result button{font-size:11px;padding:9px 11px;white-space:nowrap}
+@media(min-width:700px){.bv-creator-search{left:calc(50% - 380px);right:calc(50% - 380px)}}
+</style>
+
 <section id="bvPublicCreator" class="bv-public-creator hidden" role="dialog" aria-modal="true" aria-label="Profil public du créateur">
  <header class="bv-public-head"><button type="button" onclick="closePublicCreator()">← Retour</button><strong>BAZA VIBE · CRÉATEUR</strong><button type="button" onclick="sharePublicCreator()">↗ Partager</button></header>
  <div class="bv-public-identity"><img id="bvPublicAvatar" alt="Photo du créateur"><div><h2 id="bvPublicName">Créateur Bazarama</h2><p id="bvPublicHandle">@bazarama</p><small id="bvPublicCity"></small></div></div>
@@ -3993,6 +4020,39 @@ async function loadCreatorLeaderboard(){
  if(!rows.length){box.innerHTML='<p>Le classement est ouvert. Les premiers participants apparaîtront après leurs premières vues qualifiées.</p>';return;}
  box.innerHTML=rows.map(x=>'<article class="bv-rank-row"><span class="bv-rank-number">'+Number(x.rank||0)+'</span>'+(x.avatar_url?'<img src="'+esc(x.avatar_url)+'" alt="" loading="lazy">':'<span class="bv-rank-avatar">'+esc((x.display_name||'B').slice(0,1).toUpperCase())+'</span>')+'<div class="bv-rank-person"><strong>'+esc(x.display_name||'Créateur')+'</strong><small>@'+esc(x.username||'bazarama')+' · '+Number(x.posts_count||0).toLocaleString('fr-FR')+' posts cette semaine · '+Number(x.followers||0).toLocaleString('fr-FR')+' abonnés</small></div><div class="bv-rank-score"><strong>'+Number(x.eligible_views||0).toLocaleString('fr-FR')+'</strong><small>vues qualifiées</small></div>'+(currentUser&&currentUser.id!==x.creator_id?'<button type="button" onclick="toggleSocialFollow(\''+x.creator_id+'\',this)">Suivre</button>':'')+'</article>').join('');
 }
+function openVibeSearch(){
+ const panel=$("bvCreatorSearch");if(!panel)return;
+ panel.classList.remove("hidden");$("bvCreatorSearchInput").value="";
+ $("bvCreatorSearchStatus").textContent="Recherche parmi les profils publics Baza Vibe.";
+ $("bvCreatorSearchResults").innerHTML="";
+ setTimeout(()=>$("bvCreatorSearchInput")?.focus(),80);
+}
+function closeVibeSearch(){$("bvCreatorSearch")?.classList.add("hidden")}
+async function searchVibeCreators(event){
+ if(event)event.preventDefault();
+ const input=$("bvCreatorSearchInput"),status=$("bvCreatorSearchStatus"),results=$("bvCreatorSearchResults");
+ const term=(input?.value||"").trim().replace(/[%_,]/g," ").slice(0,40);
+ if(term.length<2){status.textContent="Saisis au moins deux caractères.";results.innerHTML="";return}
+ status.textContent="Recherche en cours…";results.innerHTML="";
+ try{
+  const columns="id,display_name,username,avatar_url,city,bio";
+  const [byName,byHandle]=await Promise.all([
+   db.from("profiles").select(columns).ilike("display_name","%"+term+"%").limit(15),
+   db.from("profiles").select(columns).ilike("username","%"+term+"%").limit(15)
+  ]);
+  if(byName.error)throw byName.error;
+  if(byHandle.error)throw byHandle.error;
+  const found=new Map();
+  [...(byName.data||[]),...(byHandle.data||[])].forEach(p=>{if(p.id)found.set(p.id,p)});
+  const people=[...found.values()].filter(p=>p.id!==currentUser?.id).slice(0,20);
+  if(!people.length){status.textContent="Aucun créateur trouvé pour « "+term+" ».";return}
+  status.textContent=people.length+" profil(s) trouvé(s).";
+  results.innerHTML=people.map(p=>'<article class="bv-search-result">'+
+   (p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" loading="lazy">':'<span class="bv-search-avatar">'+esc((p.display_name||p.username||"B").slice(0,1).toUpperCase())+'</span>')+
+   '<div><strong>'+esc(p.display_name||p.username||"Créateur Bazarama")+'</strong><small>@'+esc(p.username||"membre")+(p.city?" · "+esc(p.city):"")+'</small></div>'+
+   '<button type="button" onclick="openPublicCreator(\''+esc(p.username||p.id)+'\')">Voir le profil</button></article>').join("");
+ }catch(error){console.warn("Recherche Baza Vibe:",error);status.textContent="La recherche est momentanément indisponible. Réessaie dans un instant."}
+}
 async function openBazaramaSocial(){closeMemberMenu();document.body.classList.add("social-mode");$("bazaramaSocialPanel").classList.remove("hidden");setMobileNav("vibe");await Promise.all([loadCreatorLeaderboard(),loadSocialFeed(),loadSocialListings(),loadBvLiveRooms()]);if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);bvLiveRoomsTimer=setInterval(loadBvLiveRooms,15000);const sharedId=new URL(location.href).searchParams.get("social_post");if(sharedId){const target=$("socialPost_"+sharedId);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("social-shared-highlight");setTimeout(()=>target.classList.remove("social-shared-highlight"),2600)}}}
 function closeBazaramaSocial(){if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
 function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}
@@ -4274,9 +4334,20 @@ function handleBvLiveData(payload,participant){
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
 async function sendBvLiveChat(event,where){
-  event.preventDefault();const input=$(where==="viewer"?"bvLiveViewerMessage":"bvLiveHostMessage"),textValue=input.value.trim(),room=where==="viewer"?bvLiveViewerRoom:bvLiveRoom;if(!textValue||!room)return;
-  const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Membre";
-  try{await sendBvLivePacket({type:"chat",name,text:textValue.slice(0,240)},room);input.value="";appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",textValue.slice(0,240))}catch(e){console.warn(e)}
+  event.preventDefault();
+  const input=$("bvLiveViewerMessage"===where?"bvLiveViewerMessage":"bvLiveHostMessage");
+  const textValue=input.value.trim(),room=where==="viewer"?bvLiveViewerRoom:bvLiveRoom;
+  const liveSession=where==="viewer"?bvLiveViewerSession:bvLiveSession;
+  if(!textValue||!room||!liveSession?.id||!currentUser)return;
+  const body=textValue.slice(0,240);
+  const name=currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Membre";
+  try{
+   const saved=await db.rpc("baza_send_live_chat_message",{p_live_session_id:liveSession.id,p_body:body});
+   if(saved.error)throw saved.error;
+   await sendBvLivePacket({type:"chat",name,text:body},room);
+   input.value="";
+   appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",body);
+  }catch(e){console.warn("Baza Vibe chat:",e);showBvHostToast(e.message||"Message non envoyé. Réessaie.");}
 }
 async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ J'ai voté pour la mission !")}catch(e){console.warn(e)}}
 function showBvHostToast(message){
@@ -4292,7 +4363,7 @@ function openBvLiveHostStage(){
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
   $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
 }
-function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
+function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(bvLiveRoom?.remoteParticipants?.size||0)}
 function shareBvHostLive(){
   const url=location.href.split("#")[0]+"#baza-vibe-live";
   if(navigator.share){navigator.share({title:"Mon LIVE sur Bazarama",text:"Rejoins mon direct Baza Vibe !",url}).catch(()=>{})}
@@ -4419,8 +4490,13 @@ async function sharePublicCreator(){
 function closePublicCreator(){ $("bvPublicCreator")?.classList.add("hidden");publicCreatorProfile=null}
 async function openPublicCreator(username){
  const box=$("bvPublicCreator");if(!box||!db)return;
+ $("bvCreatorSearch")?.classList.add("hidden");
  box.classList.remove("hidden");$("bvPublicPostsGrid").innerHTML="<p>Chargement des publications…</p>";
- const {data:p,error}=await db.from("profiles").select("id,display_name,city,avatar_url,username,bio").eq("username",String(username||"").toLowerCase()).maybeSingle();
+ const key=String(username||"").toLowerCase();
+ const profileQuery=db.from("profiles").select("id,display_name,city,avatar_url,username,bio");
+ const {data:p,error}= /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key)
+  ? await profileQuery.eq("id",key).maybeSingle()
+  : await profileQuery.eq("username",key).maybeSingle();
  if(error||!p){$("bvPublicPostsGrid").innerHTML="<p>Ce profil n’existe pas ou n’est pas accessible.</p>";return}
  publicCreatorProfile=p;
  const [posts,followers,following]=await Promise.all([
