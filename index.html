@@ -1377,6 +1377,61 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-live-vote{padding:9px 12px;text-align:center;background:#17102b;color:#ffb1e6;font-size:11px}
 .bv-live-host-chat{max-height:86px;overflow:auto;margin-top:8px;padding:5px 8px;border-radius:10px;background:#090714aa;font-size:10px}
 
+
+/* BAZARAMA REFERENCE MATCH v2 - structure et proportions mobile */
+@media(max-width:650px){
+ body{background:#050a18!important;color:#fff!important}
+ .miami-header{background:linear-gradient(180deg,#07152a,#10091d 72%,transparent)!important;padding:10px 12px 12px!important}
+ .miami-header .top{grid-template-columns:42px minmax(0,1fr) 82px!important;align-items:center!important}
+ .miami-header .logo{font-family:Georgia,serif!important;font-style:italic!important;font-weight:1000!important;letter-spacing:-2px!important;text-transform:uppercase!important;color:#fff!important;-webkit-text-stroke:1px #050816;text-shadow:2px 3px 0 #111,0 0 8px #21eaff,0 0 18px #ff22bf!important}
+ .miami-header .header-tools{display:flex!important;gap:6px!important}
+ .miami-header .community-trigger{display:none!important}
+ .miami-header .menu-trigger,.miami-header .account-orb{width:40px!important;height:40px!important;border-radius:50%!important}
+ main#mainContent{padding-top:0!important}
+ .search{display:grid!important;grid-template-columns:minmax(0,1fr) 58px!important;gap:0!important;margin:8px 12px 15px!important;padding:5px!important;border:2px solid #21eaff!important;border-radius:18px!important;box-shadow:0 0 14px #21eaff70!important;background:#080e20!important}
+ .search input{min-width:0!important;background:transparent!important;color:#fff!important;border:0!important;padding:12px!important;font-size:14px!important}
+ .search button.neon{width:48px!important;height:48px!important;border-radius:50%!important;font-size:0!important;padding:0!important;background:linear-gradient(135deg,#ff20bd,#8b35ff)!important}
+ .search button.neon:after{content:"⌕";font-size:30px!important}
+ .search .plain,.quick-search-tools{display:none!important}
+ #activeSearchChips{margin:0 12px 8px!important}
+ .miami-benefits{display:none!important}
+ .heading{display:none!important}
+ #featureDirectory{display:none!important}
+ .categories{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:12px 12px 16px!important;padding:0!important;overflow:visible!important}
+ .categories .category{min-width:0!important;min-height:82px!important;border:1.5px solid #21eaff!important;border-radius:16px!important;background:linear-gradient(145deg,#17233d,#080d1b)!important;box-shadow:0 0 10px #20dfff55!important;color:#fff!important}
+ .categories .category .cat-label{font-size:12px!important;font-weight:900!important}
+ .hero{display:block!important;position:relative!important;min-height:122px!important;height:clamp(122px,37vw,170px)!important;margin:0 12px 15px!important;overflow:hidden!important;border:2px solid #ff31cb!important;border-radius:20px!important;background:linear-gradient(110deg,#08142a 0%,#3b0d5c 48%,#07152b 100%)!important;box-shadow:0 0 16px #fa27c877,0 0 10px #21eaff66!important}
+ .hero-scene-brand{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:hidden!important}
+ .hero-scene-brand img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:.95!important}
+ .hero-copy{position:absolute!important;left:12px!important;bottom:10px!important;z-index:2!important;background:linear-gradient(90deg,#090b1bdc,transparent)!important;padding:7px 10px!important;border-radius:10px!important}
+ .hero-copy p{margin:0!important;color:#fff!important;font-size:12px!important;font-weight:1000!important;text-shadow:0 0 8px #ff2acb!important}
+ .home-promo-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 12px 14px!important;padding:0!important;overflow:visible!important}
+ .home-promo-tabs button{min-width:0!important;white-space:nowrap!important;padding:11px 6px!important;border:1px solid #59647e!important;border-radius:22px!important;background:linear-gradient(145deg,#19243d,#0b1021)!important;color:#fff!important;font-size:12px!important;font-weight:900!important}
+ .home-promo-tabs button:first-child{background:linear-gradient(100deg,#ff20ad,#9a28ff)!important;border-color:#ff5bda!important;box-shadow:0 0 12px #ff25bd77!important}
+ .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0 12px 14px!important;padding:0!important}
+ .home-shortcut{min-height:74px!important;padding:10px!important;border:1.5px solid #ff32c8!important;border-radius:16px!important;background:linear-gradient(145deg,#17152f,#0a1427)!important;box-shadow:0 0 10px #ff28bd55!important;color:#fff!important}
+ .home-shortcut:nth-child(even){border-color:#20eaff!important;box-shadow:0 0 10px #20eaff55!important}
+ .home-shortcut .hs-icon{font-size:26px!important}
+ .home-shortcut strong{font-size:14px!important}
+ .home-shortcut small{font-size:10px!important}
+ .home-game-banner{margin:0 12px 18px!important;padding:17px 12px!important;border:2px solid #f42bd0!important;border-radius:20px!important;background:radial-gradient(ellipse at 50% 0,#5d1768,#11122b 70%)!important;box-shadow:0 0 16px #f32bcc66!important;text-align:center!important}
+ .home-game-banner strong{font-size:23px!important;color:#ff8de2!important}
+ .home-game-banner span{font-size:13px!important}
+ .home-game-banner button{margin-top:10px!important;border-radius:30px!important;background:linear-gradient(90deg,#ff20b7,#a52bff)!important;box-shadow:0 0 14px #ff28c477!important}
+ #listingsPanel{margin:0 10px 20px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #listingsPanel .category-page-head{display:block!important;text-align:center!important;margin:12px 0!important}
+ #listingsPanel .category-page-head h2{font-size:24px!important;font-style:italic!important;text-shadow:0 0 12px #ff2bc4!important}
+ #listingsPanel .miami-see-all{margin:8px auto!important}
+ #listings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 2px!important}
+ #listings .listing-feed-card{min-width:0!important;border:1.5px solid #22dff5!important;border-radius:16px!important;overflow:hidden!important;background:#10172b!important;box-shadow:0 0 10px #22dff544!important}
+ #listings .listing-feed-card .listing-photo-link{height:132px!important}
+ #listings .listing-feed-card .content{padding:8px!important}
+ #listings .listing-feed-card .content h3{font-size:13px!important;line-height:1.2!important}
+ #listings .listing-feed-card .price{font-size:16px!important;color:#ff91e3!important}
+ .mobile-bottom-nav{background:#080d1eF2!important;border-top:1px solid #ff3acb!important;backdrop-filter:blur(16px)!important}
+ .mobile-bottom-nav button.active{color:#ff70d8!important;text-shadow:0 0 12px #ff2acb!important}
+}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -1516,7 +1571,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
 <main id="mainContent">
 
-<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_00000000b3f081f4a328ef300638553f.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
+
 
 <section class="panel hidden" id="geoPanel">
 <div class="filter-page-title"><button type="button" onclick="closeGeoPage()" aria-label="Retour">←</button><h2>📍 Où cherchez-vous ?</h2></div>
@@ -1557,7 +1612,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  </div>
  <p class="games-note">Version arcade solo : les scores et la progression sont enregistrés sur cet appareil. Les classements en ligne, le multijoueur et les achats intégrés ne sont pas activés dans cette version. Aucun paiement n’est demandé pour jouer.</p>
 </section>
-<section id="growthHub" class="growth-hub"><h2>BAZARAMA PLUS · Trouve les bonnes affaires</h2><div class="growth-grid"><article><b>🔔 Alertes de recherche</b><p>Enregistre une recherche et retrouve les nouvelles annonces correspondantes.</p><button onclick="saveSearchAlert()">Créer une alerte</button></article><article><b>🎁 Parrainage</b><p>Invite tes proches avec ton lien personnel.</p><div id="referralBox"><button onclick="openReferral()">Créer mon lien</button></div></article><article><b>🔥 Bonnes affaires</b><p>Les annonces les plus ajoutées aux favoris.</p><button onclick="loadTrendingListings()">Voir les tendances</button></article><article><b>📍 Autour de moi</b><p>Recherche par ville, département ou GPS.</p><button onclick="openGeoPage()">Voir près de moi</button></article><article><b>📲 Partage</b><p>Partage le site ou une annonce.</p><button onclick="shareBazarama()">Partager Bazarama</button></article><article><b>⭐ Avis vendeurs</b><p>Consulte les avis d’acheteurs ayant échangé avec le vendeur.</p></article></div><div id="growthResults"></div></section><div class="miami-benefits"><div><strong>ϟ</strong><span>100%<br>Gratuit</span></div><div><strong>♢</strong><span>Annonces<br>sécurisées</span></div><div><strong>🚀</strong><span>Rapide<br>& simple</span></div><div><strong>♧</strong><span>Communauté<br>active</span></div></div>
+
 <div class="heading"><h2>✦ Explorer les catégories</h2><div class="line"></div></div>
 
 <section class="feature-directory" id="featureDirectory" aria-label="Toutes les fonctionnalités Bazarama">
@@ -1578,6 +1633,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  </div>
 </section>
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
+
+<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_00000000b3f081f4a328ef300638553f.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
 
 <div class="home-promo-tabs" aria-label="Explorer les annonces">
 <button type="button" onclick="showAllListings()">🔥 À la une</button>
@@ -1669,6 +1726,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce. Les coordonnées GPS ne sont enregistrées que si vous autorisez leur partage.</p></section>
 
 <section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<section id="growthHub" class="growth-hub"><h2>BAZARAMA PLUS · Trouve les bonnes affaires</h2><div class="growth-grid"><article><b>🔔 Alertes de recherche</b><p>Enregistre une recherche et retrouve les nouvelles annonces correspondantes.</p><button onclick="saveSearchAlert()">Créer une alerte</button></article><article><b>🎁 Parrainage</b><p>Invite tes proches avec ton lien personnel.</p><div id="referralBox"><button onclick="openReferral()">Créer mon lien</button></div></article><article><b>🔥 Bonnes affaires</b><p>Les annonces les plus ajoutées aux favoris.</p><button onclick="loadTrendingListings()">Voir les tendances</button></article><article><b>📍 Autour de moi</b><p>Recherche par ville, département ou GPS.</p><button onclick="openGeoPage()">Voir près de moi</button></article><article><b>📲 Partage</b><p>Partage le site ou une annonce.</p><button onclick="shareBazarama()">Partager Bazarama</button></article><article><b>⭐ Avis vendeurs</b><p>Consulte les avis d’acheteurs ayant échangé avec le vendeur.</p></article></div><div id="growthResults"></div></section><div class="miami-benefits"><div><strong>ϟ</strong><span>100%<br>Gratuit</span></div><div><strong>♢</strong><span>Annonces<br>sécurisées</span></div><div><strong>🚀</strong><span>Rapide<br>& simple</span></div><div><strong>♧</strong><span>Communauté<br>active</span></div></div>
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section>
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 
