@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">Manette et cadeaux Bazarama</title>
+<desc id="desc">Illustration néon avec une manette de jeu à gauche et un cadeau rose à ruban doré à droite.</desc>
+<defs>
+ <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b55"/><stop offset=".55" stop-color="#090e24"/><stop offset="1" stop-color="#29104b"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8be7"/><stop offset=".45" stop-color="#ff168f"/><stop offset="1" stop-color="#a500b8"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a1"/><stop offset=".45" stop-color="#ffb629"/><stop offset="1" stop-color="#e86b00"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4ffff"/><stop offset=".5" stop-color="#16eaff"/><stop offset="1" stop-color="#2775ff"/></linearGradient>
+ <filter id="glowPink" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowCyan" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="225" cy="292" rx="190" ry="17" fill="#13dfff" opacity=".28" filter="url(#shadow)"/>
+<g transform="translate(30 34)" filter="url(#glowCyan)">
+ <path d="M75 95 Q92 52 145 55 L292 55 Q345 54 364 98 L397 222 Q408 266 369 275 Q340 281 311 245 L280 216 L153 216 L119 250 Q87 280 55 265 Q22 250 35 211Z" fill="url(#pad)" stroke="url(#cyan)" stroke-width="8"/>
+ <path d="M95 104 Q112 76 150 77 L289 77 Q327 77 342 108" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+ <path d="M93 146 H163 M128 111 V181" stroke="#5cf7ff" stroke-width="18" stroke-linecap="round"/>
+ <path d="M270 118 l20 20 -20 20 -20 -20Z" fill="#ff43d2" stroke="#ffc2f1" stroke-width="4"/>
+ <circle cx="330" cy="119" r="13" fill="#2deaff" stroke="#c5ffff" stroke-width="4"/>
+ <circle cx="354" cy="148" r="13" fill="#ff37c5" stroke="#ffd0f4" stroke-width="4"/>
+ <circle cx="305" cy="151" r="13" fill="#ffd34d" stroke="#fff0b0" stroke-width="4"/>
+ <circle cx="330" cy="178" r="13" fill="#8b55ff" stroke="#d7c7ff" stroke-width="4"/>
+ <ellipse cx="196" cy="172" rx="29" ry="29" fill="#05091a" stroke="#36eaff" stroke-width="7"/>
+ <ellipse cx="196" cy="172" rx="13" ry="13" fill="#233d6b" stroke="#8efaff" stroke-width="3"/>
+ <ellipse cx="250" cy="172" rx="29" ry="29" fill="#05091a" stroke="#ff3acb" stroke-width="7"/>
+ <ellipse cx="250" cy="172" rx="13" ry="13" fill="#4a174f" stroke="#ffb0ec" stroke-width="3"/>
+ <path d="M171 67 Q220 48 271 67" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>
+</g>
+<ellipse cx="1000" cy="294" rx="150" ry="17" fill="#ff24c3" opacity=".3" filter="url(#shadow)"/>
+<g transform="translate(820 48)" filter="url(#glowPink)">
+ <path d="M35 105 L300 105 L282 267 Q280 281 263 281 H62 Q46 281 44 266Z" fill="url(#pink)" stroke="#ff8ce5" stroke-width="7"/>
+ <path d="M18 88 Q18 74 34 74 H300 Q318 74 318 91 V132 H18Z" fill="#ff42c4" stroke="#ffd1f4" stroke-width="6"/>
+ <path d="M145 76 H192 V281 H145Z" fill="url(#gold)" stroke="#fff0a1" stroke-width="4"/>
+ <path d="M168 79 C72 56 85 -5 144 20 C168 30 170 57 168 79 C173 48 198 7 232 18 C283 35 245 88 168 79Z" fill="url(#gold)" stroke="#fff0a1" stroke-width="6"/>
+ <path d="M168 79 C120 62 111 36 126 27 C143 18 163 47 168 79 C182 43 213 27 226 39 C241 54 209 76 168 79Z" fill="none" stroke="#fff7c5" stroke-width="5"/>
+ <path d="M65 154 H128 M212 154 H272" stroke="#ffd1f4" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+ <path d="M65 242 H128 M212 242 H262" stroke="#8dfaff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="none" stroke-linecap="round" opacity=".85">
+ <path d="M520 278 Q600 254 680 278" stroke="#ff2bc5" stroke-width="4" filter="url(#glowPink)"/>
+ <path d="M540 294 Q600 276 660 294" stroke="#26eaff" stroke-width="3" filter="url(#glowCyan)"/>
+ <path d="M480 65 l-10 18 M720 48 l10 22 M760 270 l-7 15" stroke="#fff" stroke-width="4"/>
+</g>
+</svg>
