@@ -2273,7 +2273,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
-<header class="miami-header"><div class="top"><button class="menu-trigger" type="button" aria-label="Ouvrir le menu BAZARAMA" aria-controls="memberMenu" aria-expanded="false" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
+<header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
 <svg viewBox="0 0 700 190" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="bzLogoFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#18eaff"/><stop offset=".48" stop-color="#f8f6ff"/><stop offset=".72" stop-color="#ff42c9"/><stop offset="1" stop-color="#ff168e"/></linearGradient>
@@ -2286,7 +2286,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
   <text x="350" y="150" text-anchor="middle" textLength="650" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker',Impact,sans-serif" font-size="128" font-style="italic" font-weight="900" fill="url(#bzLogoFill)" stroke="#080819" stroke-width="17" stroke-linejoin="round" paint-order="stroke fill">BAZARAMA</text>
   <text x="350" y="150" text-anchor="middle" textLength="650" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker',Impact,sans-serif" font-size="128" font-style="italic" font-weight="900" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2">BAZARAMA</text>
  </g>
-</svg></div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="notification-orb" type="button" aria-label="Notifications" onclick="openBazNotifications()"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notification-count hidden" aria-live="polite"></span></button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><div class="miami-action-strip" aria-label="Acheter vendre échanger jouer et partager"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🤝 VENDS</button><button type="button" onclick="showAllListings()">🔁 ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="shareBazarama()">↗ PARTAGE</button></div><nav class="member-menu" id="memberMenu" aria-label="Menu BAZARAMA">
+</svg></div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="notification-orb" type="button" aria-label="Notifications" onclick="openBazNotifications()"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notification-count hidden" aria-live="polite"></span></button><button class="menu-trigger" type="button" aria-label="Ouvrir le menu BAZARAMA" aria-controls="memberMenu" aria-expanded="false" onclick="toggleMemberMenu()">☰</button></div></div><div class="miami-action-strip" aria-label="Acheter vendre échanger jouer et partager"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🤝 VENDS</button><button type="button" onclick="showAllListings()">🔁 ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="shareBazarama()">↗ PARTAGE</button></div><nav class="member-menu" id="memberMenu" aria-label="Menu BAZARAMA">
  <div class="member-menu-head">
   <div class="member-menu-brand"><span class="member-menu-brand-icon" aria-hidden="true">☰</span><span><strong>Menu BAZARAMA</strong><small>Navigation et services de la plateforme</small></span></div>
   <button class="member-menu-close" type="button" aria-label="Fermer le menu" onclick="closeMemberMenu()">×</button>
@@ -2902,11 +2902,28 @@ if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Él
 function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
 function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function setHeaderAvatar(url){
+ const button=$("accountButton");if(!button)return;
+ button.replaceChildren();
+ if(url){
+  const img=document.createElement("img");
+  img.alt="Photo de profil";img.src=url;img.decoding="async";img.referrerPolicy="no-referrer";
+  img.style.cssText="display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;";
+  img.onerror=function(){setHeaderAvatar("");};
+  button.appendChild(img);
+  button.style.setProperty("background-image","none","important");
+  button.setAttribute("aria-label","Photo de profil, ouvrir mon compte");
+ }else{
+  button.textContent="♙";
+  button.style.removeProperty("background-image");
+  button.setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
+ }
+}
 async function updateAccount(){
  if(!db)return;
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;
- $("accountButton").textContent="♙";
+ setHeaderAvatar("");
  $("accountButton").setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
  $("authGuest").classList.toggle("hidden",!!currentUser);
@@ -2929,13 +2946,14 @@ async function updateAccount(){
   const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
   const emailNote=$("accountEmailNote");
   if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
+  const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+  const profileAvatar=profile?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||"";
+  setHeaderAvatar(profileAvatar);
   const avatar=$("settingsAvatarPreview");
-  if(avatar){
-   const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
-   avatar.src=profile?.avatar_url||currentUser.user_metadata?.avatar_url||"assets/bazarama-avatar-default.svg";
-  }
+  if(avatar)avatar.src=profileAvatar||"assets/bazarama-avatar-default.svg";
  }else{
   const emailValue=$("accountEmailValue");if(emailValue)emailValue.textContent="Aucune adresse connectée";
+  setHeaderAvatar("");
   const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
@@ -2995,6 +3013,7 @@ $("settingsAvatarFile")?.addEventListener("change",async function(event){
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
  if(preview){preview.src=url;preview.style.opacity="1"}
+ setHeaderAvatar(url);
  status.textContent="Photo de profil mise à jour.";
 });
 async function changeAccountPassword(){
@@ -4466,7 +4485,7 @@ $("bvAvatarFile").addEventListener("change",async e=>{
  const {data:p}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:p?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:p?.city||null,username:p?.username||null,bio:p?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;return}
- $("bvProfileAvatar").src=url;status.textContent="Photo de profil mise à jour.";
+ $("bvProfileAvatar").src=url;setHeaderAvatar(url);status.textContent="Photo de profil mise à jour.";
 });
 
 
