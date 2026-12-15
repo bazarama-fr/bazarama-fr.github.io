@@ -4207,6 +4207,133 @@ window.BazaLiveKit={Room,RoomEvent,Track};
   .ai-launch{right:10px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;transform:scale(.88)!important;transform-origin:bottom right!important}
   #analyticsConsentBanner{bottom:calc(88px + env(safe-area-inset-bottom))!important;z-index:999999!important;max-height:calc(100dvh - 120px - env(safe-area-inset-bottom))!important;overflow-y:auto!important}
 }
+
+/* BAZARAMA MESSAGES · refonte Miami premium */
+.member-area:has(.message-tabs){
+  --msg-pink:#ff35c8;--msg-cyan:#26eaff;--msg-violet:#9b38ff;
+  min-height:calc(100dvh - 130px)!important;
+  padding:18px 12px 110px!important;
+  color:#f8f5ff!important;
+  background:radial-gradient(ellipse at 50% 0%,#321348 0,#17132e 42%,#080d20 100%)!important;
+  border-top:1px solid #ff45cb!important;
+}
+.member-area:has(.message-tabs)>button:first-child{
+  min-height:46px;padding:10px 19px!important;border:1px solid #36eaff!important;
+  border-radius:999px!important;color:#fff!important;
+  background:linear-gradient(105deg,#291b4a,#171a3d)!important;
+  box-shadow:0 0 14px #24dfff35!important;font-weight:900;
+}
+.member-area:has(.message-tabs)>h2{
+  margin:20px -12px 17px!important;padding:18px 16px!important;
+  color:#fff!important;font-size:clamp(25px,7vw,34px)!important;font-weight:1000!important;
+  letter-spacing:-.6px;text-shadow:0 0 10px #ff35c8,0 0 24px #a32aff;
+  background:linear-gradient(90deg,#ff35c81c,transparent 90%)!important;
+  border-bottom:1px solid #ff4dca55;
+}
+.member-area:has(.message-tabs)>h2:before{content:"✉ ";color:#75f5ff;text-shadow:0 0 12px #25eaff}
+.member-area:has(.message-tabs) .message-tabs{
+  display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:0 0 14px;margin:0 0 4px;scrollbar-width:none;
+}
+.member-area:has(.message-tabs) .message-tabs::-webkit-scrollbar{display:none}
+.member-area:has(.message-tabs) .message-tabs button{
+  flex:0 0 auto;min-height:44px;padding:10px 17px!important;
+  border:1px solid #76509b!important;border-radius:999px!important;
+  color:#f9f4ff!important;background:linear-gradient(130deg,#302047,#211a3c)!important;
+  font-size:13px;font-weight:900;box-shadow:inset 0 1px #ffffff12;
+}
+.member-area:has(.message-tabs) .message-tabs button.active{
+  color:#fff!important;border-color:#ff8ce2!important;
+  background:linear-gradient(105deg,#ff20a8,#a02dff)!important;
+  box-shadow:0 0 14px #ff2acb88,0 0 22px #8438ff44!important;
+}
+.member-area:has(.message-tabs) .messaging{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;
+}
+.member-area:has(.message-tabs) .conversation-list{
+  display:grid;gap:9px;max-height:300px;overflow:auto;padding:12px!important;
+  border:1px solid #8050a4!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#21183c,#17132d)!important;
+  box-shadow:0 0 18px #a42eff22,inset 0 1px #ffffff12!important;
+}
+.member-area:has(.message-tabs) .conversation-item{
+  width:100%;margin:0!important;padding:15px!important;min-height:86px;
+  border:1px solid #76509b!important;border-radius:16px!important;
+  color:#fff!important;text-align:left;background:linear-gradient(120deg,#302044,#211936)!important;
+  box-shadow:inset 0 1px #ffffff12!important;transition:border-color .2s,box-shadow .2s;
+}
+.member-area:has(.message-tabs) .conversation-item.active{
+  border:1px solid #ff5bd2!important;background:linear-gradient(120deg,#44204f,#292044)!important;
+  box-shadow:0 0 15px #ff35c844!important;
+}
+.member-area:has(.message-tabs) .conversation-item strong{font-size:15px;font-weight:1000;color:#fff}
+.member-area:has(.message-tabs) .conversation-item small{
+  margin-top:6px;color:#c5b8dc!important;font-size:12px;line-height:1.4;overflow-wrap:anywhere;
+}
+.member-area:has(.message-tabs) .unread-pill{
+  background:linear-gradient(110deg,#ff25b5,#9635ff)!important;color:#fff!important;
+  box-shadow:0 0 9px #ff35c877;
+}
+.member-area:has(.message-tabs) .conversation-thread{
+  min-height:430px;border:1px solid #8050a4!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#21183c,#141229)!important;
+  box-shadow:0 0 18px #a42eff22!important;overflow:hidden;
+}
+.member-area:has(.message-tabs) .thread-head{
+  padding:16px!important;border-bottom:1px solid #8050a4!important;
+  background:linear-gradient(100deg,#38204f,#1b1b3c)!important;
+}
+.member-area:has(.message-tabs) .thread-head strong{font-size:16px;color:#fff!important}
+.member-area:has(.message-tabs) .thread-head small{color:#c8b9df!important}
+.member-area:has(.message-tabs) .thread-messages{
+  flex:1;min-height:250px;max-height:52dvh;padding:14px!important;
+  background:radial-gradient(ellipse at 50% 0%,#281b3d,#151229)!important;
+}
+.member-area:has(.message-tabs) .message-bubble{
+  padding:11px 13px;border:1px solid #80509b44;border-radius:16px;
+  font-size:13px;box-shadow:0 3px 12px #05031344;
+}
+.member-area:has(.message-tabs) .message-bubble.mine{
+  background:linear-gradient(110deg,#df209e,#8235d5)!important;color:#fff!important;
+  border-color:#ff75d9;border-bottom-right-radius:5px;
+}
+.member-area:has(.message-tabs) .message-bubble.theirs{
+  background:linear-gradient(110deg,#35244d,#26203e)!important;color:#fff!important;
+  border-color:#76509b;border-bottom-left-radius:5px;
+}
+.member-area:has(.message-tabs) .thread-compose{
+  gap:8px;padding:12px!important;border-top:1px solid #76509b!important;
+  background:#21183c!important;
+}
+.member-area:has(.message-tabs) .thread-compose textarea{
+  min-width:0;min-height:48px;padding:12px!important;border:1px solid #76509b!important;
+  border-radius:13px!important;background:#0e1228!important;color:#fff!important;font-size:16px;
+}
+.member-area:has(.message-tabs) .thread-compose textarea::placeholder{color:#a99bbf}
+.member-area:has(.message-tabs) .thread-compose button{
+  min-width:82px;border:1px solid #52efff!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#ec20a7,#8b32e8)!important;color:#fff!important;
+  box-shadow:0 0 13px #ff2bc766!important;font-weight:900;
+}
+.member-area:has(.message-tabs) .messaging-empty{
+  min-height:230px;padding:28px;color:#c9bddc!important;
+  background:transparent!important;text-align:center;
+}
+.member-area:has(.message-tabs) .messaging-empty strong{color:#fff}
+.member-area:has(.message-tabs) .muted{color:#bcb0d2!important}
+@media(min-width:850px){
+ .member-area:has(.message-tabs){max-width:1180px!important;margin:18px auto!important;border:1px solid #76509b!important;border-radius:24px!important;padding:24px!important}
+ .member-area:has(.message-tabs) .messaging{grid-template-columns:minmax(280px,.8fr) minmax(0,1.5fr)}
+ .member-area:has(.message-tabs) .conversation-list{max-height:650px}
+ .member-area:has(.message-tabs) .conversation-thread{min-height:580px}
+}
+@media(max-width:380px){
+ .member-area:has(.message-tabs){padding-left:9px!important;padding-right:9px!important}
+ .member-area:has(.message-tabs) .message-tabs button{padding:9px 13px!important}
+ .member-area:has(.message-tabs) .thread-compose{flex-wrap:wrap}
+ .member-area:has(.message-tabs) .thread-compose button{min-height:44px}
+}
+
 </style>
 
 </body></html>
