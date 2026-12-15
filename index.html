@@ -3073,7 +3073,7 @@ function renderConversationList(){
   return filter&&(!q||hay.includes(q));
  });
  const tabs=[["all","Toutes"],["unread","Non lues"],["buys","Achats"],["sales","Ventes"],["archived","Archivées"]];
- const banner='<div class="messages-social-banner"><img src="assets/bazarama-social-miami.webp" alt="BAZARAMA SOCIAL, coucher de soleil de Miami, palmiers et skyline illuminée"></div><div class="messages-section-heading"><div class="messages-heading-icon">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div></div>';
+ const banner='<div class="messages-social-banner"><img src="/assets/bazarama-social-miami.webp" loading="eager" decoding="async" fetchpriority="high" alt="BAZARAMA SOCIAL, coucher de soleil de Miami, palmiers et skyline illuminée"></div><div class="messages-section-heading"><div class="messages-heading-icon">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div></div>';
  box.innerHTML=banner+'<label class="messages-search"><b>⌕</b><input type="search" value="'+esc(conversationSearch)+'" placeholder="Rechercher une conversation..." oninput="setConversationSearch(this.value)"></label><div class="message-tabs">'+tabs.map(([id,label])=>'<button class="'+(conversationFilter===id?'active':'')+'" onclick="setConversationFilter(\''+id+'\')">'+label+'</button>').join("")+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{
   const title=c.listings?.title||"Conversation BAZARAMA",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";
   const isArchived=archivedConversationIds.includes(c.id);
