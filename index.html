@@ -3961,15 +3961,33 @@ async function creatorViewerHash(postId){
 }
 function startCreatorViewTimer(card){
  if(creatorViewTimers.has(card))return;
- const video=card.querySelector("video");let seconds=0,sent=false;
- const timer=setInterval(async()=>{
-  if(video&&(video.paused||video.ended))return;
-  seconds++;if(seconds<10||sent)return;sent=true;clearInterval(timer);creatorViewTimers.delete(card);
-  try{const id=card.id.replace("socialPost_","");const hash=await creatorViewerHash(id);await db.rpc("record_creator_view",{p_post_id:id,p_viewer_key_hash:hash,p_watched_seconds:10})}catch(e){console.warn("Mesure de vue indisponible",e)}
- },1000);
- creatorViewTimers.set(card,timer);
+ const state={timer:null,cancelled:false};creatorViewTimers.set(card,state);
+ (async()=>{
+  try{
+   const id=card.id.replace("socialPost_","");
+   const hash=await creatorViewerHash(id);
+   if(state.cancelled)return;
+   const {data:startData,error:startError}=await db.rpc("start_creator_view",{p_post_id:id,p_viewer_key_hash:hash});
+   if(startError||!startData?.started){if(startError)console.warn("Démarrage du suivi de vue refusé",startError);creatorViewTimers.delete(card);return}
+   if(state.cancelled)return;
+   const video=card.querySelector("video");let seconds=0,sent=false;
+   state.timer=setInterval(async()=>{
+    if(state.cancelled)return;
+    if(video&&(video.paused||video.ended))return;
+    seconds++;if(seconds<10||sent)return;sent=true;clearInterval(state.timer);creatorViewTimers.delete(card);
+    try{
+     const {data,error}=await db.rpc("record_creator_view",{p_post_id:id,p_viewer_key_hash:hash,p_watched_seconds:10});
+     if(error)console.warn("Validation serveur de la vue refusée",error);
+     else if(!data?.recorded)console.info("Vue non comptabilisée",data?.reason||"déjà comptabilisée");
+    }catch(e){console.warn("Mesure de vue indisponible",e)}
+   },1000);
+  }catch(e){creatorViewTimers.delete(card);console.warn("Démarrage du suivi de vue indisponible",e)}
+ })();
 }
-function stopCreatorViewTimer(card){const timer=creatorViewTimers.get(card);if(timer){clearInterval(timer);creatorViewTimers.delete(card)}}
+function stopCreatorViewTimer(card){
+ const state=creatorViewTimers.get(card);
+ if(state){state.cancelled=true;if(state.timer)clearInterval(state.timer);creatorViewTimers.delete(card)}
+}
 let socialFeedAudioUnlocked=false;
 function unlockSocialFeedAudio(event){
  const feed=document.getElementById("bvFeed")||document.querySelector(".bv-feed");
