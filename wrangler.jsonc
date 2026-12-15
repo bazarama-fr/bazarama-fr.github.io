@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bazarama-preview",
+  "name": "bazarama-fr-github-io",
   "compatibility_date": "2026-12-14",
   "assets": {
     "directory": ".",
