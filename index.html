@@ -3828,4 +3828,28 @@ async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase()
 import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/+esm";
 window.BazaLiveKit={Room,RoomEvent,Track};
 </script>
+
+<style id="bazarama-analytics-consent-mobile-fix">
+/* La fenêtre de consentement doit rester entièrement accessible au-dessus de la navigation mobile. */
+@media (max-width: 650px) {
+  #analyticsConsentBanner {
+    bottom: calc(88px + env(safe-area-inset-bottom) + 10px) !important;
+    z-index: 999999 !important;
+    max-height: calc(100dvh - 125px - env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #analyticsConsentBanner > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #analyticsConsentBanner button {
+    min-height: 44px;
+    flex: 1 1 120px;
+    touch-action: manipulation;
+  }
+}
+</style>
 </body></html>
