@@ -1598,12 +1598,14 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 }
 @media(max-width:650px){
  .hero{
-  height:clamp(190px,58vw,270px) !important;
-  min-height:190px !important;
+  aspect-ratio:2 / 1 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:240px !important;
   margin:8px 12px 12px !important;
   border:1.5px solid #ff35c9 !important;
   border-radius:20px !important;
-  background-position:center 43% !important;
+  background-position:center 46% !important;
   background-size:cover !important;
  }
 }
