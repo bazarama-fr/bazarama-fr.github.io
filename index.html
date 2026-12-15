@@ -2114,9 +2114,18 @@ async function loadCategories(){
  try{const result=await db.from("categories").select("id,name,slug").order("name");data=result.data;error=result.error}catch(e){error=e}
  categories=error?fallback:(data||[]);
  if(error)console.warn("Catégories affichées depuis la sauvegarde locale:",error.message);
- const all='<button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button>';
- $("categories").innerHTML=all+categories.map(c=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#235c16,#071d0a)";return '<button class="category" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(c.name)+'</span></button>'}).join("");
+ const priority=["automobile","maison-jardin","loisirs-sports","informatique","mode-vetements","animaux"];
+ const ordered=[...priority.map(slug=>categories.find(c=>c.slug===slug)).filter(Boolean),...categories.filter(c=>!priority.includes(c.slug))];
+ const labels={"automobile":"Véhicules","maison-jardin":"Maison","loisirs-sports":"Loisirs","informatique":"High-Tech","mode-vetements":"Mode","animaux":"Animaux"};
+ $("categories").innerHTML=ordered.map((c,i)=>{const v=visuals[c.slug]||["📦",""];const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#235c16,#071d0a)";const extra=i>=6?" category-extra hidden":"";return '<button class="category'+extra+'" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(labels[c.slug]||c.name)+'</span></button>'}).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
  $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>'<option value="'+Number(c.id)+'">'+esc(c.name)+'</option>').join("");
+}
+function toggleAllCategories(){
+ const extras=[...document.querySelectorAll("#categories .category-extra")];
+ const opening=extras.some(el=>el.classList.contains("hidden"));
+ extras.forEach(el=>el.classList.toggle("hidden",!opening));
+ const label=$("categoryViewAllLabel");if(label)label.textContent=opening?"Réduire":"Voir tout";
+ const button=document.querySelector("#categories .category-view-all");if(button)button.classList.toggle("expanded",opening);
 }
 function chooseCategory(id){
   if(id===null){showAllListings();return}
