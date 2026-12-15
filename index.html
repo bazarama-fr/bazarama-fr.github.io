@@ -3529,7 +3529,7 @@ function communityTime(value){return new Date(value).toLocaleTimeString("fr-FR",
 function renderCommunityMessages(){
  const feed=$("communityFeed");if(!feed)return;
  if(!communityMessages.length){feed.innerHTML='<div class="community-empty">Bienvenue dans la communauté !<br>Sois le premier à lancer la discussion. ✨</div>';return}
- feed.innerHTML=communityMessages.map(m=>'<article class="community-message '+(m.visitor_id===communityVisitorId?'mine':'')+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");
+ feed.innerHTML=communityMessages.map(m=>'<article class="community-message '+(m.visitor_id===communityVisitorId?'mine':'')+'" data-initial="'+esc((m.nickname||"B").trim().charAt(0).toUpperCase())+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");
  feed.scrollTop=feed.scrollHeight;
 }
 function addCommunityMessage(message){
@@ -3710,7 +3710,7 @@ async function openCommunityGroup(groupId){
 function renderCommunityGroupMessages(){
  const feed=$("communityGroupFeed");if(!feed)return;
  if(!communityGroupMessages.length){feed.innerHTML='<div class="community-empty">Ce groupe vient d’ouvrir ses portes.<br>Lance la première discussion ! ✨</div>';return}
- feed.innerHTML=communityGroupMessages.map(m=>'<article class="community-message '+(m.user_id===currentUser?.id?'mine':'')+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");feed.scrollTop=feed.scrollHeight;
+ feed.innerHTML=communityGroupMessages.map(m=>'<article class="community-message '+(m.user_id===currentUser?.id?'mine':'')+'" data-initial="'+esc((m.nickname||"B").trim().charAt(0).toUpperCase())+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");feed.scrollTop=feed.scrollHeight;
 }
 function addCommunityGroupMessage(m){
  if(!m||communityGroupMessages.some(x=>x.id===m.id))return;
@@ -4699,6 +4699,14 @@ window.BazaLiveKit={Room,RoomEvent,Track};
  .community-extra-view{padding:20px 14px calc(24px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){.community-hero-copy{width:74%}.community-tab{font-size:11px!important}.community-status{gap:5px}}
+
+
+/* Avatars initials des membres, sans fabriquer de profils ni de fausses photos */
+.community-message{position:relative!important;margin-left:40px!important}
+.community-message::before{content:attr(data-initial);position:absolute;left:-42px;top:3px;width:32px;height:32px;display:grid;place-items:center;border:1px solid #35eaff;border-radius:50%;background:linear-gradient(135deg,#ed16ac,#6930df);color:#fff;font-size:13px;font-weight:1000;box-shadow:0 0 12px #35dfff77}
+.community-message.mine{margin-left:0!important;margin-right:40px!important}
+.community-message.mine::before{left:auto;right:-42px;border-color:#ff65d5;background:linear-gradient(135deg,#ff28b8,#7430d8);box-shadow:0 0 12px #ff42d077}
+@media(max-width:650px){.community-message{max-width:calc(100% - 40px)!important}.community-message.mine{max-width:calc(100% - 40px)!important}}
 
 </style>
 
