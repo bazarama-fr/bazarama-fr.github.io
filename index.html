@@ -3009,10 +3009,32 @@ async function loadConversations(){
 }
 function setConversationFilter(filter){conversationFilter=filter;renderConversationList()}
 let conversationSearch="";
+function getArchivedConversationIds(){try{return JSON.parse(localStorage.getItem("bazarama_archived_conversations")||"[]")}catch(e){return []}}
+let archivedConversationIds=getArchivedConversationIds();
+function toggleArchivedConversation(event,id){
+ if(event){event.preventDefault();event.stopPropagation()}
+ archivedConversationIds=getArchivedConversationIds();
+ if(archivedConversationIds.includes(id))archivedConversationIds=archivedConversationIds.filter(x=>x!==id);
+ else archivedConversationIds.push(id);
+ try{localStorage.setItem("bazarama_archived_conversations",JSON.stringify(archivedConversationIds))}catch(e){console.warn("Archivage local indisponible",e)}
+ renderConversationList();
+}
 function renderConversationList(){
- const box=$("memberAreaContent");const q=conversationSearch.trim().toLocaleLowerCase("fr");const rows=conversationRows.filter(c=>{const filter=conversationFilter==="unread"?c.unread>0:conversationFilter==="buys"?c.buyer_id===currentUser.id:conversationFilter==="sales"?c.seller_id===currentUser.id:true;const l=c.listings||{};const hay=[l.title,l.city,c.last?.body].join(" ").toLocaleLowerCase("fr");return filter&&(!q||hay.includes(q))});
- const tabs=[['all','Tout'],['unread','Non lus'],['buys','Achats'],['sales','Ventes']];
- box.innerHTML='<div class="messages-hero"><div class="messages-brand">✦ BAZARAMA</div><div class="messages-hero-title"><span>✉</span><div><h2>MESSAGES</h2><p>Ton univers, tes conversations</p></div></div></div><label class="messages-search"><b>⌕</b><input type="search" value="'+esc(conversationSearch)+'" placeholder="Rechercher une conversation..." oninput="setConversationSearch(this.value)"></label><div class="message-tabs">'+tabs.map(([id,label])=>`<button class="${conversationFilter===id?'active':''}" onclick="setConversationFilter('${id}')">${label}</button>`).join('')+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{const title=c.listings?.title||"Annonce indisponible",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";return `<button class="conversation-item ${activeConversationId===c.id?'active':''}" onclick="openConversation('${c.id}')"><strong>${esc(title)} ${c.unread?`<span class="unread-pill">${c.unread}</span>`:""}</strong><small>${esc(preview.slice(0,95))}</small><small>${new Date(c.updated_at).toLocaleString("fr-FR")}</small></button>`}).join(''):'<div class="messages-empty-state"><div class="empty-art">☀<b>✉</b>✦</div><strong>Ta prochaine bonne affaire commence ici !</strong><p>Discute avec les acheteurs et les vendeurs de la communauté BAZARAMA.</p><button type="button" onclick="closeMemberSection()">Découvrir les annonces →</button></div>')+'</div></div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionnez une conversation pour lire vos messages.</div></div></div>';
+ const box=$("memberAreaContent");const q=conversationSearch.trim().toLocaleLowerCase("fr");archivedConversationIds=getArchivedConversationIds();
+ const rows=conversationRows.filter(c=>{
+  const archived=archivedConversationIds.includes(c.id);
+  const filter=conversationFilter==="unread"?c.unread>0:conversationFilter==="buys"?c.buyer_id===currentUser.id:conversationFilter==="sales"?c.seller_id===currentUser.id:conversationFilter==="archived"?archived:!archived;
+  const l=c.listings||{};const hay=[l.title,l.city,c.last?.body].join(" ").toLocaleLowerCase("fr");
+  return filter&&(!q||hay.includes(q));
+ });
+ const tabs=[["all","Toutes"],["unread","Non lues"],["buys","Achats"],["sales","Ventes"],["archived","Archivées"]];
+ const banner='<div class="messages-social-banner"><img src="assets/bazarama-social-miami.svg" alt="BAZARAMA SOCIAL, coucher de soleil de Miami, palmiers et skyline illuminée"></div><div class="messages-section-heading"><div class="messages-heading-icon">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div></div>';
+ box.innerHTML=banner+'<label class="messages-search"><b>⌕</b><input type="search" value="'+esc(conversationSearch)+'" placeholder="Rechercher une conversation..." oninput="setConversationSearch(this.value)"></label><div class="message-tabs">'+tabs.map(([id,label])=>'<button class="'+(conversationFilter===id?'active':'')+'" onclick="setConversationFilter(\''+id+'\')">'+label+'</button>').join("")+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{
+  const title=c.listings?.title||"Conversation BAZARAMA",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";
+  const isArchived=archivedConversationIds.includes(c.id);
+  const role=c.buyer_id===currentUser.id?"Achat":"Vente";
+  return '<div class="conversation-card '+(c.unread?'has-unread ':'')+(activeConversationId===c.id?'active':'')+'"><button class="conversation-open" type="button" onclick="openConversation(\''+c.id+'\')"><span class="conversation-avatar">✉</span><span class="conversation-copy"><strong>'+esc(title)+'</strong><small class="conversation-meta">'+role+' · '+esc(c.listings?.city||"")+'</small><small class="conversation-preview">'+esc(preview.slice(0,110))+'</small></span><span class="conversation-date">'+new Date(c.updated_at).toLocaleDateString("fr-FR")+'</span>'+(c.unread?'<span class="unread-pill">'+c.unread+'</span>':'')+'</button><button type="button" class="conversation-archive" onclick="toggleArchivedConversation(event,\''+c.id+'\')" aria-label="'+(isArchived?'Désarchiver':'Archiver')+' la conversation">'+(isArchived?'↩':'⌑')+'</button></div>';
+ }).join(""):'<div class="messages-empty-state"><div class="empty-art">✉</div><strong>TON UNIVERS COMMENCE ICI</strong><p>Tu n’as pas encore de conversation. Découvre les annonces et contacte les membres de la communauté BAZARAMA !</p><button type="button" onclick="closeMemberSection()">Découvrir les annonces →</button></div>')+'</div></div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionne une conversation pour lire tes messages.</div></div></div>';
 }
 function setConversationSearch(value){conversationSearch=value;renderConversationList();const input=$("memberAreaContent").querySelector(".messages-search input");if(input){input.focus();input.setSelectionRange(value.length,value.length)}}
 async function openConversation(id){
@@ -4377,6 +4399,54 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 #memberArea:has(.message-tabs) .messages-empty-state strong{color:#fff;font-size:18px}
 #memberArea:has(.message-tabs) .messages-empty-state p{max-width:320px;margin:0;color:#c9bddc;font-size:13px;line-height:1.5}
 #memberArea:has(.message-tabs) .messages-empty-state button{min-height:46px;margin-top:7px;padding:11px 18px;border:1px solid #54efff;border-radius:999px;color:#fff;background:linear-gradient(105deg,#ec20a7,#8b32e8);font-weight:1000;box-shadow:0 0 16px #ff2bc766}
+
+
+/* BAZARAMA SOCIAL: bannière illustrée et messagerie mobile premium */
+#memberArea:has(.messages-social-banner){background:radial-gradient(ellipse at 50% 0%,#3b174d 0%,#17132f 48%,#080f22 100%)!important;color:#f8f5ff!important;border:1px solid #a34acb!important;border-radius:22px!important;overflow:hidden!important;padding:14px!important}
+#memberArea:has(.messages-social-banner) #memberAreaTitle{display:none!important}
+#memberArea .messages-social-banner{position:relative;width:100%;margin:0 0 20px;overflow:hidden;border:1px solid #3ceaff;border-radius:20px;box-shadow:0 0 20px #ec28c866,0 0 35px #24dfff33;background:#11132d}
+#memberArea .messages-social-banner img{display:block;width:100%;height:auto;aspect-ratio:1200/560;object-fit:cover}
+#memberArea .messages-section-heading{display:flex;align-items:center;gap:12px;margin:4px 2px 15px}
+#memberArea .messages-heading-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border:1px solid #ff55d5;border-radius:15px;color:#fff;font-size:27px;background:linear-gradient(145deg,#32194e,#172a4a);box-shadow:0 0 16px #f62acb66}
+#memberArea .messages-section-heading h2{margin:0;color:#fff;font-size:clamp(19px,5vw,25px);font-weight:1000;text-shadow:0 0 13px #fa35c8}
+#memberArea .messages-section-heading p{margin:4px 0 0;color:#c9bddc;font-size:13px}
+#memberArea .messages-search{display:flex;align-items:center;gap:10px;min-height:54px;margin:0 0 13px;padding:0 15px;border:1px solid #38dfff;border-radius:17px;background:#11152eea;box-shadow:0 0 13px #28dfff26}
+#memberArea .messages-search b{font-size:27px;color:#66f3ff}
+#memberArea .messages-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;font-size:16px!important;box-shadow:none!important}
+#memberArea .messages-search input::placeholder{color:#aaa2c3}
+#memberArea .message-tabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 0 14px;scrollbar-width:none}
+#memberArea .message-tabs::-webkit-scrollbar{display:none}
+#memberArea .message-tabs button{flex:0 0 auto;min-height:43px;padding:9px 15px;border:1px solid #76549b!important;border-radius:999px;background:linear-gradient(130deg,#24183c,#13182f)!important;color:#e8ddf5!important;font-size:13px;font-weight:900;white-space:nowrap}
+#memberArea .message-tabs button.active{border-color:#ff8ce2!important;background:linear-gradient(110deg,#ff20a8,#9735ed)!important;color:white!important;box-shadow:0 0 15px #ff2acb8c!important}
+#memberArea .conversation-list{display:flex;flex-direction:column;gap:11px;max-height:none;overflow:visible;padding:0;border:0;background:transparent}
+#memberArea .conversation-card{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:9px 10px;border:1px solid #76509a;border-radius:19px;background:linear-gradient(125deg,#251b40,#17172f);box-shadow:0 8px 20px #05081666}
+#memberArea .conversation-card.has-unread{border-color:#ef4bc9;box-shadow:0 0 16px #ff35c52e,0 8px 20px #05081666}
+#memberArea .conversation-open{display:flex;align-items:center;gap:11px;flex:1;min-width:0;min-height:68px;padding:2px;border:0;background:transparent;color:#fff;text-align:left}
+#memberArea .conversation-avatar{display:grid;place-items:center;flex:0 0 45px;height:45px;border:1px solid #35eaff;border-radius:15px;color:#a8faff;background:linear-gradient(145deg,#163d59,#3b1a54);font-size:23px;box-shadow:0 0 12px #22dfff38}
+#memberArea .conversation-copy{display:block;flex:1;min-width:0}
+#memberArea .conversation-copy strong{display:block;overflow:hidden;color:#fff;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+#memberArea .conversation-meta{display:block;margin-top:3px;color:#8eeeff!important;font-size:10px!important}
+#memberArea .conversation-preview{display:block;overflow:hidden;margin-top:4px;color:#c8bddb!important;font-size:12px!important;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+#memberArea .conversation-date{align-self:flex-start;max-width:60px;color:#c7badb;font-size:10px;text-align:right}
+#memberArea .conversation-archive{flex:0 0 34px;width:34px;height:34px;border:1px solid #72528d;border-radius:11px;background:#1b1933;color:#c9b9e3;font-size:19px}
+#memberArea .unread-pill{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:999px;background:linear-gradient(110deg,#ff20ad,#9a35ef)!important;color:#fff!important;font-size:11px;font-weight:1000;box-shadow:0 0 10px #ff32c777}
+#memberArea .conversation-thread{min-width:0;border:1px solid #79549b;border-radius:19px;background:linear-gradient(145deg,#21183c,#11152b);box-shadow:0 0 17px #9b42ff22}
+#memberArea .thread-head{background:linear-gradient(100deg,#38204f,#171c39)!important;border-color:#78529a!important;color:#fff}
+#memberArea .thread-head strong{color:#fff!important}
+#memberArea .thread-head small{color:#d1c1e6!important}
+#memberArea .thread-messages{background:radial-gradient(ellipse at 50% 0%,#281b3d,#11152a)!important}
+#memberArea .message-bubble.mine{background:linear-gradient(110deg,#e91eaa,#8433dc)!important;color:#fff!important;border:1px solid #ff78dd}
+#memberArea .message-bubble.theirs{background:linear-gradient(110deg,#35244d,#26203e)!important;color:#fff!important;border:1px solid #76509b}
+#memberArea .thread-compose{background:#21183c!important;border-color:#76509b!important}
+#memberArea .thread-compose textarea{background:#0e1228!important;color:#fff!important;border-color:#76509b!important;font-size:16px}
+#memberArea .thread-compose button{background:linear-gradient(110deg,#ec20a7,#8b32e8)!important;color:#fff!important;border:1px solid #52efff!important;box-shadow:0 0 13px #ff2bc766!important}
+#memberArea .messages-empty-state{display:grid;justify-items:center;gap:11px;padding:24px 17px;border:1px solid #76509b;border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#38204c,#19152f 72%);box-shadow:0 0 18px #a42eff22}
+#memberArea .messages-empty-state .empty-art{display:grid;place-items:center;width:92px;height:82px;border:1px solid #52eaff;border-radius:24px;color:#fff;font-size:38px;background:linear-gradient(145deg,#18334b,#3a1b50);box-shadow:0 0 20px #26eaff48,0 0 18px #ff35c855}
+#memberArea .messages-empty-state strong{color:#fff;font-size:18px;text-shadow:0 0 12px #ff35c8}
+#memberArea .messages-empty-state p{max-width:320px;margin:0;color:#c9bddc;font-size:13px;line-height:1.5}
+#memberArea .messages-empty-state button{min-height:47px;margin-top:5px;padding:11px 20px;border:1px solid #54efff;border-radius:999px;color:#fff;background:linear-gradient(105deg,#ec20a7,#8b32e8);font-weight:1000;box-shadow:0 0 16px #ff2bc766}
+@media(max-width:650px){#memberArea:has(.messages-social-banner){padding:10px 10px 100px!important}#memberArea .messages-social-banner{border-radius:15px}#memberArea .messaging{display:flex!important;flex-direction:column!important;gap:12px!important}#memberArea .conversation-thread{min-height:260px}#memberArea .conversation-date{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){#memberArea .conversation-card{transition:transform .18s ease,box-shadow .18s ease}#memberArea .conversation-card:active{transform:scale(.99)}}
 
 </style>
 
