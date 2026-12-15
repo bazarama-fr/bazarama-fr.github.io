@@ -2646,6 +2646,37 @@ let db=null,currentUser=null,categories=[],selectedCategory=null,categoryPageAct
 let activeConversationId=null,messagePollTimer=null;
 let filtersPageActive=false,geoPageActive=false,conversationRows=[],conversationFilter="all",favoritesTab="annonces";
 const $=id=>document.getElementById(id);
+function setHeaderAvatar(url){
+ const button=$("accountButton");
+ if(!button)return;
+ const imageUrl=typeof url==="string"?url.trim():"";
+ button.replaceChildren();
+ if(!imageUrl){
+  button.style.removeProperty("background-image");
+  button.dataset.avatarState="default";
+  button.setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
+  return;
+ }
+ const img=document.createElement("img");
+ img.alt="Photo de profil";
+ img.loading="eager";
+ img.decoding="async";
+ img.referrerPolicy="no-referrer";
+ img.style.cssText="display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;position:relative!important;z-index:2!important";
+ img.onload=()=>{button.dataset.avatarState="loaded"};
+ img.onerror=()=>{
+  if(button.firstElementChild!==img)return;
+  button.replaceChildren();
+  button.style.removeProperty("background-image");
+  button.dataset.avatarState="error";
+  button.setAttribute("aria-label",currentUser?"Mon compte, photo indisponible":"Mon compte");
+ };
+ img.src=imageUrl;
+ button.style.setProperty("background-image","none","important");
+ button.dataset.avatarState="loading";
+ button.setAttribute("aria-label","Mon compte, photo de profil");
+ button.replaceChildren(img);
+}
 const visuals={
 "automobile":["🚘","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"],"motos-scooters":["🏍️","https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"],"immobilier":["⌂","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80"],"maison-jardin":["🌿","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],"informatique":["💻","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"],"telephones":["📱","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"],"mode-vetements":["👕","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],"loisirs-sports":["🚴","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"],"emploi":["🏭","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80"],"services":["🛠️","https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80"],"animaux":["🐾","https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"],"autres":["📦","https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80"]};
 const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Centre-Val de Loire","Corse","Grand Est","Hauts-de-France","Normandie","Nouvelle-Aquitaine","Occitanie","Pays de la Loire","Provence-Alpes-Côte d'Azur","Île-de-France","Guadeloupe","Martinique","Guyane","La Réunion","Mayotte"];
@@ -2817,8 +2848,6 @@ async function updateAccount(){
  if(!db)return;
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;
- $("accountButton").textContent="♙";
- $("accountButton").setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
  $("authGuest").classList.toggle("hidden",!!currentUser);
  $("accountSettings").classList.toggle("hidden",!currentUser);
@@ -2840,14 +2869,18 @@ async function updateAccount(){
   const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
   const emailNote=$("accountEmailNote");
   if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
+  const {data:profile,error:profileError}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+  const avatarUrl=profile?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||"";
+  setHeaderAvatar(avatarUrl);
   const avatar=$("settingsAvatarPreview");
-  if(avatar){
-   const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
-   avatar.src=profile?.avatar_url||currentUser.user_metadata?.avatar_url||"assets/bazarama-avatar-default.svg";
-  }
+  if(avatar)avatar.src=avatarUrl||"assets/bazarama-avatar-default.svg";
+  if(profileError)console.warn("Bazarama : lecture de la photo de profil impossible.",profileError.message);
  }else{
-  const emailValue=$("accountEmailValue");if(emailValue)emailValue.textContent="Aucune adresse connectée";
-  const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
+  const emailValue=$("accountEmailValue");
+  if(emailValue)emailValue.textContent="Aucune adresse connectée";
+  setHeaderAvatar("");
+  const avatar=$("settingsAvatarPreview");
+  if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
@@ -2906,6 +2939,7 @@ $("settingsAvatarFile")?.addEventListener("change",async function(event){
  const {data:savedProfile,error:saveError}=await db.from("profiles").update({avatar_url:url}).eq("id",currentUser.id).select("id").maybeSingle();
  if(saveError||!savedProfile){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+(saveError?.message||"Aucune fiche de profil autorisée pour ce compte.");alert(status.textContent);return}
  if(preview){preview.src=url;preview.style.opacity="1"}
+ setHeaderAvatar(url);
  status.textContent="Photo de profil mise à jour.";
 });
 async function changeAccountPassword(){
@@ -4731,5 +4765,25 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 .miami-header .menu-trigger{grid-column:auto!important;grid-row:auto!important;flex:0 0 44px!important;width:44px!important;height:44px!important;border:1.5px solid #27eaff!important;border-radius:50%!important;background:#150d2b88!important;box-shadow:0 0 13px #27eaff66,0 0 20px #ff2bbf33!important;color:#fff!important;font-size:27px!important;padding:0!important}
 @media(max-width:700px){.miami-header .community-trigger{display:none!important}}
 
+</style>
+
+<style id="bazarama-header-avatar-menu-repair">
+/* Réparation fonctionnelle mobile : le menu ne doit pas être rogné par l'en-tête. */
+@media(max-width:650px){
+  header.miami-header{overflow:visible!important;z-index:10050!important}
+  .miami-header .member-menu{
+    position:fixed!important;
+    top:calc(90px + env(safe-area-inset-top))!important;
+    right:10px!important;
+    left:10px!important;
+    width:auto!important;
+    max-width:none!important;
+    max-height:calc(100dvh - 112px - env(safe-area-inset-bottom))!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    z-index:10060!important;
+  }
+}
 </style>
 </body></html>
