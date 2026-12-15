@@ -2273,7 +2273,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
-<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
+<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
 <svg viewBox="0 0 700 190" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="bzLogoFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#18eaff"/><stop offset=".48" stop-color="#f8f6ff"/><stop offset=".72" stop-color="#ff42c9"/><stop offset="1" stop-color="#ff168e"/></linearGradient>
@@ -5143,6 +5143,7 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 #memberMenu .menu-item-arrow{flex:0 0 20px;color:#ff73dd;font-size:34px;font-weight:300;line-height:1;text-align:center;text-shadow:0 0 10px #ff38d6}
 #memberMenu .menu-item-count{flex:0 0 auto;min-width:25px;height:25px;padding:0 7px;display:grid;place-items:center;border-radius:99px;background:#ed0ba7;color:#fff;font-size:12px;font-weight:950;box-shadow:0 0 12px #ff22bf}
 #memberMenu .menu-item-count.hidden{display:none!important}
+#memberMenu .menu-item.hidden{display:none!important}
 @media(min-width:700px){#memberMenu.member-menu{top:120px!important;bottom:28px!important;max-height:none!important;width:min(560px,calc(100vw - 48px))!important;max-width:560px!important;margin:0!important;left:auto!important;right:24px!important}}
 @media(max-width:650px){#memberMenu.member-menu{top:calc(env(safe-area-inset-top,0px) + 98px)!important;left:10px!important;right:10px!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 194px - env(safe-area-inset-bottom,0px))!important;padding:11px!important;border-radius:24px!important}#memberMenu .menu-head{min-height:76px!important;gap:9px!important;padding:7px 46px 12px 4px!important;margin-bottom:9px!important}#memberMenu .menu-head-mark{flex-basis:40px}#memberMenu .menu-head-mark i{width:36px;height:3px}#memberMenu .menu-close{width:36px!important;height:36px!important;font-size:27px!important}#memberMenu .menu-items{gap:7px}#memberMenu .menu-item{min-height:53px!important;padding:6px 8px!important;border-radius:17px!important;gap:7px!important}#memberMenu .menu-item-icon{flex-basis:43px;width:43px;height:38px;font-size:26px}#memberMenu .menu-item-arrow{font-size:29px;flex-basis:16px}}
 @media(max-width:380px){#memberMenu.member-menu{left:7px!important;right:7px!important;padding:9px!important}#memberMenu .menu-item{min-height:50px!important;padding:5px 7px!important;gap:6px!important}#memberMenu .menu-item-icon{flex-basis:37px;width:37px;font-size:23px}#memberMenu .menu-item-copy strong{font-size:12px}#memberMenu .menu-item-copy small{font-size:10px}}
