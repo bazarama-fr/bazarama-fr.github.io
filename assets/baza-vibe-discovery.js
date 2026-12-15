@@ -18,7 +18,7 @@
   event?.preventDefault();
   const input=byId("bvSearchInput"),term=String(input?.value||"").trim().slice(0,60);
   const creators=byId("bvSearchCreators"),postsBox=byId("bvSearchPosts");
-  if(!term||!window.db&&!db){setStatus("Saisis un terme de recherche.",true);return}
+  if(!term||typeof db==="undefined"||!db){setStatus("Saisis un terme de recherche ou vérifie la connexion.",true);return}
   creators.innerHTML='<p class="bv-search-empty">Recherche des créateurs…</p>';
   postsBox.innerHTML='<p class="bv-search-empty">Recherche des publications…</p>';
   setStatus("Recherche en cours…",false);
