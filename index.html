@@ -4337,7 +4337,12 @@ async function startBazaVibeLive(){
    bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
    bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
    loadBvLiveRooms();
-  }catch(e){console.error("Baza Vibe live start:",e);status.textContent=e.message||"Impossible de démarrer le direct.";if(bvLiveRoom){await bvLiveRoom.disconnect();bvLiveRoom=null}bvLiveSession=null;button.disabled=false}
+  }catch(e){
+   console.error("Baza Vibe live start:",e);status.textContent=e.message||"Impossible de démarrer le direct.";
+   if(bvLiveRoom){try{await bvLiveRoom.disconnect()}catch(cleanupError){console.warn("Déconnexion LiveKit après échec:",cleanupError)}bvLiveRoom=null}
+   if(bvLiveSession?.id){try{await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(cleanupError){console.warn("Nettoyage du direct après échec:",cleanupError)}}
+   bvLiveSession=null;button.disabled=false;loadBvLiveRooms();
+  }
 }
 async function endBazaVibeLive(){
  const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
@@ -4349,7 +4354,7 @@ async function endBazaVibeLive(){
 }
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
- const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(20);
+ const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").not("title","ilike","%TEST TECHNIQUE%").order("started_at",{ascending:false}).limit(20);
  if(error){box.textContent="Les directs sont momentanément indisponibles.";console.warn(error);return}
  if(!data?.length){box.innerHTML="<small>Aucun direct en cours. Lance le premier LIVE Baza Vibe !</small>";return}
  const ids=[...new Set(data.map(x=>x.host_id))],profiles=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids),map=new Map((profiles.data||[]).map(x=>[x.id,x]));
