@@ -2219,7 +2219,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
-<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
+<header class="miami-header"><div class="top"><button class="menu-trigger" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="memberMenu" aria-expanded="false" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
 <svg viewBox="0 0 700 190" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="bzLogoFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#18eaff"/><stop offset=".48" stop-color="#f8f6ff"/><stop offset=".72" stop-color="#ff42c9"/><stop offset="1" stop-color="#ff168e"/></linearGradient>
@@ -2823,8 +2823,8 @@ async function updateAccount(){
  $("authGuest").classList.toggle("hidden",!!currentUser);
  $("accountSettings").classList.toggle("hidden",!currentUser);
  const mt=$("menuMemberTitle"),ms=$("menuMemberSub");
- if(mt)mt.textContent=currentUser?"Mon espace personnel":"Bienvenue sur BAZARAMA";
- if(ms)ms.textContent=currentUser?currentUser.email:"Connectez-vous pour accéder à votre espace personnel.";
+ if(mt)mt.textContent="MENU BAZARAMA";
+ if(ms)ms.textContent=currentUser?("Connecté · "+currentUser.email):"Navigation et services BAZARAMA";
  const adminButton=$("adminDashboardMenuButton");
  if(adminButton)adminButton.classList.toggle("hidden",!(currentUser&&currentUser.id==="70849ff8-585c-4017-8a5f-c7fa0caf23cb"&&(currentUser.email||"").toLowerCase()==="sebastien.italia.90@gmail.com"));
  if(currentUser){
@@ -3156,8 +3156,20 @@ async function contactSeller(listingId,title,sellerId){
 function closeContactModal(){$("contactModal").classList.remove("open")}
 $("contactModal").addEventListener("click",e=>{if(e.target.id==="contactModal")closeContactModal()});
 
-function toggleMemberMenu(){$("memberMenu").classList.toggle("open")}
-function closeMemberMenu(){$("memberMenu").classList.remove("open")}
+function toggleMemberMenu(){
+ const menu=$("memberMenu"),trigger=document.querySelector(".menu-trigger");
+ if(!menu)return;
+ const opening=!menu.classList.contains("open");
+ menu.classList.toggle("open",opening);
+ if(trigger){trigger.setAttribute("aria-expanded",String(opening));trigger.setAttribute("aria-label",opening?"Fermer le menu de navigation":"Ouvrir le menu de navigation");}
+}
+function closeMemberMenu(){
+ const menu=$("memberMenu"),trigger=document.querySelector(".menu-trigger");
+ if(menu)menu.classList.remove("open");
+ if(trigger){trigger.setAttribute("aria-expanded","false");trigger.setAttribute("aria-label","Ouvrir le menu de navigation");}
+}
+document.addEventListener("click",e=>{if(!e.target.closest("#memberMenu")&&!e.target.closest(".menu-trigger"))closeMemberMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMemberMenu();});
 /* BAZARAMA_GROWTH_V1 */
 async function saveSearchAlert(){
  if(!requireMember())return;
@@ -4698,5 +4710,18 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 #accountPanel .account-auth-card input{background:#0d1026;color:#fff;border:1px solid #795d9b}
 @media(min-width:700px){#accountPanel.account-premium{max-width:980px!important;margin:20px auto!important;padding:22px 26px 130px!important}#accountPanel .account-hero{min-height:300px}#accountPanel .account-profile-layout{grid-template-columns:150px minmax(0,1fr);gap:22px}#accountPanel .account-avatar-upload{width:132px;height:132px}#accountPanel .account-fields{grid-template-columns:1fr 1fr;gap:14px}#accountPanel .account-field input{height:46px}}
 @media(max-width:390px){#accountPanel.account-premium{padding:10px 10px calc(108px + env(safe-area-inset-bottom))!important}#accountPanel .account-profile-layout{grid-template-columns:82px minmax(0,1fr);gap:9px}#accountPanel .account-avatar-upload{width:78px;height:78px}#accountPanel .account-avatar-camera{width:29px;height:29px}#accountPanel .account-field{gap:5px}#accountPanel .account-field>span{width:18px;font-size:19px}#accountPanel .account-field input{padding:0 8px;font-size:12px}#accountPanel .account-email-edit{grid-template-columns:minmax(0,1fr)}}
+
+/* MENU BAZARAMA : dropdown mobile robuste et distinct de l'espace compte */
+.miami-header{position:relative;z-index:10020}
+.miami-header .top{position:relative}
+.member-menu{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 76px)!important;right:14px!important;left:auto!important;width:min(350px,calc(100vw - 28px))!important;max-height:calc(100dvh - 104px)!important;overflow-y:auto!important;overscroll-behavior:contain;display:none!important;z-index:10050!important;padding:12px!important;border:1px solid #ff42d1!important;border-radius:20px!important;background:linear-gradient(155deg,rgba(32,13,58,.98),rgba(10,14,39,.98))!important;box-shadow:0 18px 55px rgba(0,0,0,.62),0 0 24px rgba(255,35,194,.24),inset 0 1px rgba(255,255,255,.12)!important;color:#fff!important}
+.member-menu.open{display:block!important}
+.member-menu .menu-head{padding:13px 12px 15px!important;border-bottom:1px solid rgba(255,65,205,.38)!important;margin:0 0 8px!important}
+.member-menu .menu-head strong{display:block;color:#fff!important;font-size:17px!important;letter-spacing:.06em}
+.member-menu .menu-head small{color:#b9c9ee!important;overflow-wrap:anywhere}
+.member-menu button{display:flex!important;width:100%;min-height:46px;align-items:center;gap:12px;padding:12px 13px!important;margin:3px 0;border:1px solid transparent!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;color:#f8f4ff!important;text-align:left!important;font-weight:750!important}
+.member-menu button:active,.member-menu button:focus-visible{outline:2px solid #27eaff!important;background:rgba(39,234,255,.12)!important}
+@media(max-width:480px){.member-menu{right:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 92px)!important}}
+
 </style>
 </body></html>
