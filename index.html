@@ -1445,6 +1445,16 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 }
 @media(min-width:651px){.miami-action-strip{display:flex;justify-content:center;gap:16px;padding:8px}.miami-radius{display:inline-flex}}
 
+
+/* Correction intégration : le visuel Communauté reste dans son écran Baza Vibe, jamais dans la bannière Miami. */
+@media(max-width:650px){
+ .hero{position:relative!important;min-height:190px!important;height:clamp(190px,58vw,270px)!important;margin:8px 12px 12px!important;border:1.5px solid #ff35c9!important;border-radius:20px!important;overflow:hidden!important;background-color:#100d29!important;background-position:center 45%!important;background-size:cover!important;box-shadow:0 0 12px #ff25bd99,0 0 22px #23ddff66!important}
+ .hero:before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,#090b22b8 0%,#090b2240 65%,#090b2210)!important;z-index:0!important}
+ .hero-copy{position:absolute!important;z-index:1!important;left:5%!important;right:5%!important;bottom:16px!important;text-align:left!important}
+ .hero-copy h1{margin:0 0 5px!important;color:#fff!important;font-size:clamp(22px,6vw,34px)!important;font-weight:1000!important;text-shadow:0 0 10px #ff2bbf,2px 3px 0 #090516!important}
+ .hero-copy h1 span{display:block;color:#ff45c9!important;font-style:italic!important;font-size:clamp(31px,8vw,46px)!important;text-shadow:0 0 12px #ff2bbf,0 0 22px #25eaff!important}
+ .hero-copy p{margin:0!important;color:#fff!important;font-size:clamp(12px,3.2vw,16px)!important;font-weight:800!important;text-shadow:0 1px 5px #000!important}
+}
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -1647,7 +1657,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </section>
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
-<section class="hero" aria-label="Bazarama à Miami"><button type="button" class="hero-scene-brand" onclick="openBazaramaSocial()" aria-label="Ouvrir Baza Vibe, le réseau social Bazarama"><img src="file_00000000b3f081f4a328ef300638553f.png" alt="Bazarama Réseau Social. Rejoins la communauté"></button><div class="hero-copy"><p>ACHÈTE <b>•</b> VENDS <b>•</b> ÉCHANGE</p></div></section>
+<section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
 
 <div class="home-promo-tabs" aria-label="Explorer les annonces">
 <button type="button" onclick="showAllListings()">🔥 À la une</button>
