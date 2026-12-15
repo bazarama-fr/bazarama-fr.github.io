@@ -2328,38 +2328,60 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="geo-actions"><button class="neon" onclick="closeFiltersPage()">Afficher les résultats</button><button class="plain" onclick="resetFilters()">Réinitialiser les filtres</button></div>
 </section>
 
-<section class="panel hidden" id="accountPanel">
-<h2>⚙️ Paramètres du compte</h2>
-<div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
-<div id="authGuest">
-<form id="authForm">
-<input id="email" type="email" placeholder="Adresse e-mail" required>
-<input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
-<input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
-<button class="dark" type="submit">Créer mon compte</button>
-<button class="neon" type="button" onclick="signIn()">Me connecter</button><button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
-</form>
-</div>
-<div id="accountSettings" class="hidden">
-<div class="settings-block"><h3>👤 Mes informations personnelles</h3>
-<label class="field-label">Pseudo affiché<input id="settingsDisplayName" maxlength="60" placeholder="Votre pseudo"></label>
-<label class="field-label">Nom et prénom<input id="settingsFullName" maxlength="100" autocomplete="name" placeholder="Nom et prénom"></label>
-<label class="field-label">Téléphone<input id="settingsPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="06 00 00 00 00"></label>
-<label class="field-label">Ville<input id="settingsCity" maxlength="100" autocomplete="address-level2" placeholder="Votre ville"></label>
-<button class="neon" type="button" onclick="saveProfileSettings()">Enregistrer mes informations</button>
-<p class="muted">Ces informations sont enregistrées dans le profil de votre compte.</p></div>
-<div class="settings-block"><h3>✉️ Adresse e-mail</h3>
-<label class="field-label">Nouvelle adresse e-mail<input id="settingsEmail" type="email" placeholder="nouvelle-adresse@exemple.fr"></label>
-<button class="neon" type="button" onclick="changeAccountEmail()">Modifier mon e-mail</button>
-<p class="muted">Une confirmation par e-mail peut être nécessaire.</p></div>
-<div class="settings-block"><h3>🔒 Sécurité</h3>
-<label class="field-label">Nouveau mot de passe<input id="settingsPassword" type="password" minlength="6" placeholder="6 caractères minimum"></label>
-<label class="field-label">Confirmer le nouveau mot de passe<input id="settingsPasswordConfirm" type="password" minlength="6" placeholder="Retapez le mot de passe"></label>
-<button class="neon" type="button" onclick="changeAccountPassword()">Modifier mon mot de passe</button></div>
-<div class="settings-block"><h3>Session</h3><button type="button" class="plain" onclick="signOut()">Me déconnecter</button></div>
-<div class="settings-block"><h3>🗑️ Suppression du compte</h3>
-<p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></div>
-</div></section>
+<section class="panel hidden account-premium" id="accountPanel">
+  <div class="account-back-row"><button type="button" class="account-back" onclick="goHome()">← Retour au site</button></div>
+  <div class="account-hero">
+    <div class="account-hero-copy"><span class="account-kicker">L'ESPRIT MIAMI · BAZARAMA</span><h1>MON <em>COMPTE</em></h1><p>Ton espace personnel, tes informations, ta sécurité.</p></div>
+  </div>
+  <div class="account-title-row"><span class="account-title-icon">⚙</span><div><h2>PARAMÈTRES DU COMPTE</h2><p>Gère tes informations, ta sécurité et ton profil BAZARAMA.</p></div></div>
+  <div id="accountStatus" class="account-connected notice">Connectez-vous ou créez votre compte.</div>
+  <div id="authGuest" class="account-auth-card">
+    <h3>Bienvenue sur BAZARAMA</h3><p>Connecte-toi pour retrouver ton espace personnel.</p>
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Adresse e-mail" required>
+      <input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
+      <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
+      <button class="dark" type="submit">Créer mon compte</button>
+      <button class="neon" type="button" onclick="signIn()">Me connecter</button>
+      <button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
+    </form>
+  </div>
+  <div id="accountSettings" class="hidden account-settings-premium">
+    <section class="account-card account-personal-card">
+      <div class="account-section-heading"><span class="account-section-icon">♙</span><div><h3>MES INFORMATIONS PERSONNELLES</h3><p>Modifie tes informations de profil.</p></div></div>
+      <div class="account-profile-layout">
+        <div class="account-avatar-column">
+          <label class="account-avatar-upload" for="settingsAvatarFile" aria-label="Modifier ma photo de profil">
+            <img id="settingsAvatarPreview" src="assets/bazarama-avatar-default.svg" alt="Photo de profil">
+            <span class="account-avatar-camera">📷</span>
+          </label>
+          <input id="settingsAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <small>Modifier la photo</small>
+        </div>
+        <div class="account-fields">
+          <label class="account-field"><span>@</span><div><b>Pseudo affiché <i>*</i></b><input id="settingsDisplayName" maxlength="60" placeholder="Votre pseudo"></div></label>
+          <label class="account-field"><span>♙</span><div><b>Nom et prénom</b><input id="settingsFullName" maxlength="100" autocomplete="name" placeholder="Nom et prénom"></div></label>
+          <label class="account-field"><span>⌕</span><div><b>Téléphone</b><input id="settingsPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="06 00 00 00 00"></div></label>
+          <label class="account-field account-city-field"><span>⌖</span><div><b>Ville</b><input id="settingsCity" maxlength="100" autocomplete="address-level2" placeholder="Votre ville"></div><button type="button" class="account-gps" onclick="setAccountCityFromGPS()" aria-label="Détecter ma ville">◎</button></label>
+        </div>
+      </div>
+      <button class="account-save" type="button" onclick="saveProfileSettings()">▣ &nbsp; Enregistrer mes informations</button>
+      <p class="account-privacy">♢ &nbsp; Ces informations sont enregistrées dans le profil de votre compte.</p>
+    </section>
+    <section class="account-card account-email-card">
+      <div class="account-section-heading"><span class="account-section-icon">✉</span><div><h3>ADRESSE E-MAIL</h3><p>Modifie ton adresse e-mail de connexion.</p></div></div>
+      <div class="account-email-layout"><div class="account-current-email"><span>✉</span><strong id="accountEmailValue">Adresse e-mail du compte</strong></div><div class="account-email-edit"><input id="settingsEmail" type="email" autocomplete="email" placeholder="nouvelle-adresse@exemple.fr"><button type="button" onclick="changeAccountEmail()">✎ &nbsp; Modifier</button></div></div>
+      <p class="account-email-note" id="accountEmailNote">La vérification de la nouvelle adresse reste assurée par Supabase.</p>
+    </section>
+    <section class="account-card"><div class="account-section-heading"><span class="account-section-icon">♧</span><div><h3>SÉCURITÉ</h3><p>Protège l'accès à ton compte.</p></div></div>
+      <label class="field-label">Nouveau mot de passe<input id="settingsPassword" type="password" minlength="6" placeholder="6 caractères minimum"></label>
+      <label class="field-label">Confirmer le nouveau mot de passe<input id="settingsPasswordConfirm" type="password" minlength="6" placeholder="Retapez le mot de passe"></label>
+      <button class="account-outline-button" type="button" onclick="changeAccountPassword()">Modifier mon mot de passe</button>
+    </section>
+    <section class="account-card account-session-card"><div><h3>SESSION</h3><p>Tu peux te déconnecter de cet appareil.</p></div><button type="button" class="account-outline-button" onclick="signOut()">↪ &nbsp; Se déconnecter</button></section>
+    <section class="account-card account-danger-card"><h3>🗑️ Suppression du compte</h3><p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></section>
+  </div>
+</section>
 
 <section class="panel hidden publish-premium" id="publishPanel" aria-labelledby="publishPageTitle">
   <div class="publish-hero">
@@ -2813,6 +2835,19 @@ async function updateAccount(){
   $("settingsPhone").value=currentUser.user_metadata?.phone||"";
   $("settingsCity").value=currentUser.user_metadata?.city||"";
   $("settingsEmail").value=currentUser.email||"";
+  const emailValue=$("accountEmailValue");
+  if(emailValue)emailValue.textContent=currentUser.email||"Adresse non disponible";
+  const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
+  const emailNote=$("accountEmailNote");
+  if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
+  const avatar=$("settingsAvatarPreview");
+  if(avatar){
+   const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+   avatar.src=profile?.avatar_url||currentUser.user_metadata?.avatar_url||"assets/bazarama-avatar-default.svg";
+  }
+ }else{
+  const emailValue=$("accountEmailValue");if(emailValue)emailValue.textContent="Aucune adresse connectée";
+  const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
@@ -2837,6 +2872,42 @@ async function changeAccountEmail(){
  alert("Demande de changement envoyée. Consultez votre boîte e-mail pour confirmer la nouvelle adresse.");
  await updateAccount();
 }
+async function setAccountCityFromGPS(){
+ const input=$("settingsCity");
+ if(!input)return;
+ if(!navigator.geolocation){alert("La géolocalisation n'est pas disponible sur cet appareil.");return}
+ input.placeholder="Localisation en cours…";
+ navigator.geolocation.getCurrentPosition(async function(position){
+  try{
+   const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(position.coords.latitude)+"&lon="+encodeURIComponent(position.coords.longitude);
+   const response=await fetch(url,{headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("Service de localisation indisponible");
+   const result=await response.json(),address=result.address||{};
+   const city=address.city||address.town||address.village||address.municipality||address.suburb||address.county;
+   if(!city)throw new Error("Ville introuvable à cette position");
+   input.value=city;
+   input.placeholder="Votre ville";
+  }catch(error){input.placeholder="Votre ville";alert("Impossible de déterminer la ville : "+error.message)}
+ },function(error){input.placeholder="Votre ville";alert(error.code===1?"Autorise la géolocalisation dans les réglages du téléphone.":"Position indisponible. Réessaie dans un instant.")},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+}
+$("settingsAvatarFile")?.addEventListener("change",async function(event){
+ const file=event.target.files?.[0],status=$("accountStatus");
+ if(!file||!currentUser||!db)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){alert("Choisis une image JPG, PNG ou WebP de 5 Mo maximum.");event.target.value="";return}
+ const preview=$("settingsAvatarPreview"),oldSrc=preview?.src;
+ if(preview)preview.style.opacity=".55";
+ status.textContent="Envoi de ta photo de profil…";
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=currentUser.id+"/avatars/account-"+Date.now()+"."+ext;
+ const upload=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:true});
+ if(upload.error){if(preview)preview.style.opacity="1";status.textContent="Photo non envoyée : "+upload.error.message;alert(status.textContent);return}
+ const url=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
+ const {data:existing}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
+ const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
+ if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
+ if(preview){preview.src=url;preview.style.opacity="1"}
+ status.textContent="Photo de profil mise à jour.";
+});
 async function changeAccountPassword(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
  const password=$("settingsPassword").value,confirm=$("settingsPasswordConfirm").value;
@@ -4568,4 +4639,64 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 
 </style>
 
+
+<style id="bazarama-account-premium-redesign">
+#accountPanel.account-premium{--acc-pink:#ff25c5;--acc-cyan:#28eaff;--acc-purple:#9b38ff;position:relative!important;isolation:isolate;width:100%!important;max-width:none!important;min-height:100dvh!important;margin:0!important;padding:14px 14px calc(112px + env(safe-area-inset-bottom))!important;overflow:hidden!important;border:1px solid #a93edc!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 12%,#37104d 0%,#1b1034 42%,#0b1022 100%)!important;color:#f8f3ff!important;box-shadow:inset 0 0 45px #a323c522,0 0 24px #d31bce22!important}
+#accountPanel.account-premium:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 38%,#ff20b51b,transparent 35%),radial-gradient(ellipse at 95% 68%,#1deaff13,transparent 36%)}
+#accountPanel .account-back-row{margin:2px 0 14px}
+#accountPanel .account-back{min-height:44px;padding:0 20px;border:1.5px solid var(--acc-cyan);border-radius:999px;background:#11132be8;color:#fff;font-weight:900;box-shadow:0 0 12px #20eaff66}
+#accountPanel .account-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(170px,47vw,280px);margin:0 0 18px;overflow:hidden;border:1.5px solid #28eaff;border-radius:20px;background:linear-gradient(90deg,#090817d9 0%,#09081772 44%,#09081705 100%),url("assets/bazarama-miami-hero.jpg") center 48%/cover no-repeat;box-shadow:0 0 15px #ff25c566,0 0 18px #25eaff33}
+#accountPanel .account-hero:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,#100b27e8,transparent);pointer-events:none}
+#accountPanel .account-hero-copy{position:relative;z-index:1;max-width:76%;padding:20px 18px}
+#accountPanel .account-kicker{display:inline-block;margin-bottom:8px;color:#67f4ff;font-size:10px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 9px #22eaff}
+#accountPanel .account-hero h1{margin:0;color:#fff;font-size:clamp(30px,8vw,52px);font-weight:1000;line-height:.98;letter-spacing:-1px;text-shadow:0 2px 12px #050313}
+#accountPanel .account-hero h1 em{display:block;color:#ff45c9;font-style:italic;text-shadow:0 0 15px #ff25c5}
+#accountPanel .account-hero p{margin:9px 0 0;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 6px #000}
+#accountPanel .account-title-row{display:flex;align-items:center;gap:12px;margin:12px 2px 18px}
+#accountPanel .account-title-icon,#accountPanel .account-section-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border:1.5px solid #ff37c8;border-radius:17px;color:#54f5ff;font-size:30px;box-shadow:0 0 12px #ff25c566,inset 0 0 12px #1ceaff22}
+#accountPanel .account-title-row h2{margin:0;color:#fff;font-size:clamp(18px,5vw,25px);font-weight:1000;line-height:1.1;text-shadow:0 0 12px #ff25c566}
+#accountPanel .account-title-row p,#accountPanel .account-section-heading p{margin:5px 0 0;color:#c8bfdc;font-size:13px;line-height:1.35}
+#accountPanel .account-connected{margin:0 0 16px;padding:13px 15px;border:1px solid #287dca;border-radius:16px;background:linear-gradient(100deg,#111a35,#26123e);color:#fff;font-size:13px;overflow-wrap:anywhere;box-shadow:0 0 12px #22dfff22}
+#accountPanel .account-settings-premium{display:grid;gap:15px}
+#accountPanel .account-card,#accountPanel .account-auth-card{min-width:0;margin:0;padding:16px;border:1.5px solid transparent;border-radius:21px;background:linear-gradient(145deg,#17132e,#100e25) padding-box,linear-gradient(120deg,#ff2cc4,#24eaff 55%,#a638ff) border-box;box-shadow:0 0 15px #ff20bd1d,inset 0 0 22px #29143c55;color:#f8f3ff}
+#accountPanel .account-section-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+#accountPanel .account-section-icon{width:48px;height:48px;border-color:#24eaff;border-radius:14px;font-size:25px}
+#accountPanel .account-section-heading h3,#accountPanel .account-card h3{margin:0;color:#fff;font-size:clamp(16px,4.4vw,22px);font-weight:1000;line-height:1.15}
+#accountPanel .account-profile-layout{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center}
+#accountPanel .account-avatar-column{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+#accountPanel .account-avatar-upload{position:relative;display:block;width:94px;height:94px;border:3px solid #ff39ce;border-radius:50%;padding:3px;background:#100e25;box-shadow:0 0 10px #ff27c9,0 0 18px #22eaff55;cursor:pointer}
+#accountPanel .account-avatar-upload img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#20133d}
+#accountPanel .account-avatar-camera{position:absolute;right:-3px;bottom:0;display:grid;place-items:center;width:34px;height:34px;border:2px solid #ff4bd4;border-radius:50%;background:#28103d;font-size:16px;box-shadow:0 0 10px #ff25c5}
+#accountPanel .account-avatar-column small{color:#c9bfda;font-size:10px;text-align:center}
+#accountPanel .account-fields{display:grid;gap:11px;min-width:0}
+#accountPanel .account-field{display:flex;align-items:center;gap:9px;min-width:0;margin:0}
+#accountPanel .account-field>span{width:22px;flex:none;color:#ff9be8;font-size:24px;text-align:center;text-shadow:0 0 8px #ff28c6}
+#accountPanel .account-field>div{flex:1;min-width:0}
+#accountPanel .account-field b{display:block;margin:0 0 4px;color:#fff;font-size:12px}
+#accountPanel .account-field b i{color:#ff65d6;font-style:normal}
+#accountPanel .account-field input,#accountPanel .account-email-edit input{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid #9c79c7;border-radius:13px;background:#0d1026;color:#fff;font-size:13px;box-shadow:inset 0 0 9px #0005}
+#accountPanel .account-field input:focus,#accountPanel .account-email-edit input:focus{outline:2px solid #24eaff;border-color:#24eaff}
+#accountPanel .account-field input::placeholder,#accountPanel .account-email-edit input::placeholder{color:#aaa0c2}
+#accountPanel .account-gps{width:40px;height:40px;flex:none;border:1.5px solid #26eaff;border-radius:12px;background:#10152c;color:#5cf4ff;font-size:25px;box-shadow:0 0 11px #22eaff66}
+#accountPanel .account-save{display:block;width:min(100%,520px);min-height:52px;margin:18px auto 10px;padding:10px 16px;border:1px solid #ff9de7;border-radius:999px;background:linear-gradient(100deg,#ff16aa,#a51aff);color:#fff;font-size:clamp(15px,4vw,19px);font-weight:1000;box-shadow:0 0 14px #ff24bd99,0 0 24px #982cff55}
+#accountPanel .account-privacy{margin:8px 0 0;color:#c9c1db;font-size:11px;text-align:center}
+#accountPanel .account-email-layout{display:grid;gap:10px}
+#accountPanel .account-current-email{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #8665b3;border-radius:16px;background:#0c1025}
+#accountPanel .account-current-email span{color:#63f4ff;font-size:22px}
+#accountPanel .account-current-email strong{min-width:0;color:#fff;font-size:13px;overflow-wrap:anywhere}
+#accountPanel .account-email-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#accountPanel .account-email-edit button,#accountPanel .account-outline-button{min-height:42px;padding:0 15px;border:1.5px solid #ff31c6;border-radius:999px;background:#170f2d;color:#fff;font-weight:900;box-shadow:0 0 10px #ff25c566}
+#accountPanel .account-email-note{margin:10px 0 0;color:#bfb5d2;font-size:11px}
+#accountPanel .account-card .field-label{display:block;margin:12px 0;color:#eee7fa;font-size:12px;font-weight:800}
+#accountPanel .account-card .field-label input{margin-top:6px}
+#accountPanel .account-danger-card{border-color:#9c4c72;background:#1a1025}
+#accountPanel .account-danger-card p,#accountPanel .account-session-card p{color:#c7bdd7;font-size:12px;line-height:1.5}
+#accountPanel .account-session-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#accountPanel .account-auth-card h3{margin:0 0 7px;color:#fff}
+#accountPanel .account-auth-card p{color:#c8bfdc;font-size:13px}
+#accountPanel .account-auth-card form{gap:10px}
+#accountPanel .account-auth-card input{background:#0d1026;color:#fff;border:1px solid #795d9b}
+@media(min-width:700px){#accountPanel.account-premium{max-width:980px!important;margin:20px auto!important;padding:22px 26px 130px!important}#accountPanel .account-hero{min-height:300px}#accountPanel .account-profile-layout{grid-template-columns:150px minmax(0,1fr);gap:22px}#accountPanel .account-avatar-upload{width:132px;height:132px}#accountPanel .account-fields{grid-template-columns:1fr 1fr;gap:14px}#accountPanel .account-field input{height:46px}}
+@media(max-width:390px){#accountPanel.account-premium{padding:10px 10px calc(108px + env(safe-area-inset-bottom))!important}#accountPanel .account-profile-layout{grid-template-columns:82px minmax(0,1fr);gap:9px}#accountPanel .account-avatar-upload{width:78px;height:78px}#accountPanel .account-avatar-camera{width:29px;height:29px}#accountPanel .account-field{gap:5px}#accountPanel .account-field>span{width:18px;font-size:19px}#accountPanel .account-field input{padding:0 8px;font-size:12px}#accountPanel .account-email-edit{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body></html>
