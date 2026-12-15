@@ -2270,29 +2270,10 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 @media(max-width:380px){.publish-card{padding:14px 12px}.publish-fields-two{grid-template-columns:minmax(0,1fr)}.publish-photo-preview{grid-template-columns:repeat(3,minmax(0,1fr))}.publish-hero{min-height:220px}.publish-submit{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.publish-progress-track span{transition:none}}
 </style>
-<style id="bazarama-header-avatar-left-fix">
-.miami-header .top{grid-template-columns:96px minmax(0,1fr) 136px!important}
-.miami-header .header-left-tools{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0}
-.miami-header .header-left-tools .menu-trigger,
-.miami-header .header-left-tools .account-orb{position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px!important;height:42px!important;min-width:42px;padding:0;overflow:hidden;border-radius:50%;box-sizing:border-box}
-.miami-header .header-left-tools .menu-trigger{font-size:23px!important}
-.miami-header .header-left-tools .account-orb{grid-column:auto!important;grid-row:auto!important}
-.miami-header .header-tools{grid-column:3;grid-row:1}
-@media(max-width:390px){
- .miami-header{padding-left:12px!important;padding-right:12px!important}
- .miami-header .top{grid-template-columns:92px minmax(0,1fr) 112px!important;gap:6px!important}
- .miami-header .header-left-tools{gap:4px}
- .miami-header .header-left-tools .menu-trigger,
- .miami-header .header-left-tools .account-orb{flex-basis:40px;width:40px!important;height:40px!important;min-width:40px}
- .miami-header .header-tools{gap:6px}
- .miami-header .community-trigger-label{display:none!important}
- .miami-header .community-trigger,.miami-header .notification-orb{width:38px;min-width:38px;padding:0;justify-content:center}
-}
-</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
-<header class="miami-header"><div class="top"><div class="header-left-tools"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button></div><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
+<header class="miami-header"><div class="top"><button class="menu-trigger" aria-label="Ouvrir le menu" onclick="toggleMemberMenu()">☰</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
 <svg viewBox="0 0 700 190" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="bzLogoFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#18eaff"/><stop offset=".48" stop-color="#f8f6ff"/><stop offset=".72" stop-color="#ff42c9"/><stop offset="1" stop-color="#ff168e"/></linearGradient>
@@ -2305,7 +2286,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
   <text x="350" y="150" text-anchor="middle" textLength="650" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker',Impact,sans-serif" font-size="128" font-style="italic" font-weight="900" fill="url(#bzLogoFill)" stroke="#080819" stroke-width="17" stroke-linejoin="round" paint-order="stroke fill">BAZARAMA</text>
   <text x="350" y="150" text-anchor="middle" textLength="650" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker',Impact,sans-serif" font-size="128" font-style="italic" font-weight="900" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2">BAZARAMA</text>
  </g>
-</svg></div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="notification-orb" type="button" aria-label="Notifications" onclick="openBazNotifications()"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notification-count hidden" aria-live="polite"></span></button></div></div><div class="miami-action-strip" aria-label="Acheter vendre échanger jouer et partager"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🤝 VENDS</button><button type="button" onclick="showAllListings()">🔁 ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="shareBazarama()">↗ PARTAGE</button></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openBazaramaGames()">🎮 Bazarama Games</button><button onclick="openBazaramaSocial()">✦ Baza Vibe</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button onclick="openBazNotifications()">🔔 Centre de notifications</button><button onclick="openBazEvents()">📅 Événements Bazarama</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
+</svg></div><div class="header-tools"><button class="community-trigger" id="communityButton" type="button" aria-label="Ouvrir la communauté Bazarama" title="Communauté Bazarama" onclick="openCommunity()"><span class="community-trigger-icon" aria-hidden="true">💬</span><span class="community-trigger-label">Communauté</span></button><button class="notification-orb" type="button" aria-label="Notifications" onclick="openBazNotifications()"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notification-count hidden" aria-live="polite"></span></button><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button></div></div><div class="miami-action-strip" aria-label="Acheter vendre échanger jouer et partager"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🤝 VENDS</button><button type="button" onclick="showAllListings()">🔁 ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="shareBazarama()">↗ PARTAGE</button></div><nav class="member-menu" id="memberMenu"><div class="menu-head"><strong id="menuMemberTitle">Bienvenue sur BAZARAMA</strong><small id="menuMemberSub">Connectez-vous pour accéder à votre espace personnel.</small></div><button onclick="goHome()">⌂ Accueil</button><button onclick="openBazaramaGames()">🎮 Bazarama Games</button><button onclick="openBazaramaSocial()">✦ Baza Vibe</button><button onclick="openMemberSection('messages')">✉️ Mes messages</button><button onclick="openMemberSection('saved')">🔎 Mes recherches enregistrées</button><button onclick="openMemberSection('favorites')">♡ Mes favoris</button><button onclick="openMemberSection('listings')">▣ Mes annonces</button><button onclick="openMemberSection('alerts')">🔔 Mes alertes</button><button onclick="openBazNotifications()">🔔 Centre de notifications</button><button onclick="openBazEvents()">📅 Événements Bazarama</button><button id="adminDashboardMenuButton" class="hidden" onclick="openAdminDashboard()">📊 Administration BAZARAMA</button><button onclick="showAccount();closeMemberMenu()">⚙️ Paramètres du compte</button><button onclick="signOut();closeMemberMenu()">↪ Déconnexion</button></nav>
 <section id="bazNotificationsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Centre de notifications"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>🔔 NOTIFICATIONS</strong><button onclick="loadBazNotifications()">↻</button></header><div class="baz-notification-test"><p>Vérifie que ton compte membre reçoit et affiche correctement les notifications.</p><button type="button" onclick="runBazMemberNotificationTest()">Tester mon compte</button><span id="bazMemberTestStatus" role="status"></span></div><div id="bazNotificationsList"><p>Chargement…</p></div></section>
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
 <main id="mainContent">
@@ -2901,52 +2882,11 @@ if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Él
 function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
 function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-let accountRefreshToken=0;
-function rememberHeaderAvatar(userId,url){
- if(!userId||!url)return;
- try{localStorage.setItem("bazarama_avatar_"+userId,String(url))}catch(e){}
-}
-function getRememberedHeaderAvatar(userId){
- if(!userId)return "";
- try{return localStorage.getItem("bazarama_avatar_"+userId)||""}catch(e){return ""}
-}
-function setHeaderAvatar(url){
- const button=$("accountButton");if(!button)return;
- button.replaceChildren();
- const imageUrl=typeof url==="string"?url.trim():"";
- if(imageUrl){
-  const img=document.createElement("img");
-  img.alt="Photo de profil";img.decoding="async";img.loading="eager";img.referrerPolicy="no-referrer";
-  img.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;";
-  img.onload=function(){button.dataset.avatarState="loaded"};
-  img.onerror=function(){
-   if(button.firstElementChild!==img)return;
-   button.replaceChildren(document.createTextNode("♙"));
-   button.dataset.avatarState="error";
-   button.style.removeProperty("background-image");
-   button.setAttribute("aria-label",currentUser?"Mon compte, photo indisponible":"Mon compte");
-   console.warn("Bazarama : la photo de profil enregistrée ne peut pas être chargée.");
-  };
-  img.src=imageUrl;
-  button.appendChild(img);
-  button.style.setProperty("background-image","none","important");
-  button.dataset.avatarState="loading";
-  button.setAttribute("aria-label","Mon compte, photo de profil");
- }else{
-  button.textContent="♙";
-  button.dataset.avatarState="default";
-  button.style.removeProperty("background-image");
-  button.setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
- }
-}
 async function updateAccount(){
  if(!db)return;
- const refreshToken=++accountRefreshToken;
  const {data}=await db.auth.getSession();
- if(refreshToken!==accountRefreshToken)return;
  currentUser=data.session?.user||null;
- const accountUserId=currentUser?.id||null;
- setHeaderAvatar(getRememberedHeaderAvatar(accountUserId));
+ $("accountButton").textContent="♙";
  $("accountButton").setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
  $("authGuest").classList.toggle("hidden",!!currentUser);
@@ -2969,17 +2909,13 @@ async function updateAccount(){
   const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
   const emailNote=$("accountEmailNote");
   if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
-  const {data:profile,error:profileError}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
-  if(refreshToken!==accountRefreshToken||currentUser?.id!==accountUserId)return;
-  const profileAvatar=profile?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||getRememberedHeaderAvatar(accountUserId)||"";
-  if(profileAvatar)rememberHeaderAvatar(accountUserId,profileAvatar);
-  if(profileError)console.warn("Bazarama : lecture de la photo de profil Supabase impossible, utilisation du dernier avatar mémorisé.",profileError.message);
-  setHeaderAvatar(profileAvatar);
   const avatar=$("settingsAvatarPreview");
-  if(avatar)avatar.src=profileAvatar||"assets/bazarama-avatar-default.svg";
+  if(avatar){
+   const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+   avatar.src=profile?.avatar_url||currentUser.user_metadata?.avatar_url||"assets/bazarama-avatar-default.svg";
+  }
  }else{
   const emailValue=$("accountEmailValue");if(emailValue)emailValue.textContent="Aucune adresse connectée";
-  setHeaderAvatar("");
   const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
@@ -3039,8 +2975,6 @@ $("settingsAvatarFile")?.addEventListener("change",async function(event){
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
  if(preview){preview.src=url;preview.style.opacity="1"}
- rememberHeaderAvatar(currentUser.id,url);
- setHeaderAvatar(url);
  status.textContent="Photo de profil mise à jour.";
 });
 async function changeAccountPassword(){
@@ -4496,7 +4430,7 @@ $("bvAvatarFile").addEventListener("change",async e=>{
  const {data:p}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:p?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:p?.city||null,username:p?.username||null,bio:p?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;return}
- $("bvProfileAvatar").src=url;rememberHeaderAvatar(currentUser.id,url);setHeaderAvatar(url);status.textContent="Photo de profil mise à jour.";
+ $("bvProfileAvatar").src=url;status.textContent="Photo de profil mise à jour.";
 });
 
 
