@@ -34,7 +34,7 @@
    [...(byName.data||[]),...(byHandle.data||[])].forEach(profile=>unique.set(profile.id,profile));
    const creatorRows=[...unique.values()].slice(0,12);
    creators.innerHTML=creatorRows.length?creatorRows.map(profile=>
-    '<button type="button" class="bv-search-creator" onclick="openBazaVibeSearchCreator(\''+String(profile.username).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')">'+
+    '<button type="button" class="bv-search-creator" data-username="'+esc(profile.username)+'" onclick="openBazaVibeSearchCreator(this.dataset.username)">'+
      (profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="" loading="lazy">':'<span class="bv-search-avatar">'+esc((profile.display_name||"B").slice(0,1).toUpperCase())+'</span>')+
      '<span><strong>'+esc(profile.display_name||profile.username)+'</strong><small>@'+esc(profile.username)+(profile.city?' · '+esc(profile.city):'')+'</small></span><b>Voir</b></button>'
    ).join(""):'<p class="bv-search-empty">Aucun créateur trouvé avec ce nom.</p>';
