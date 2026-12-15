@@ -1815,7 +1815,7 @@ function showAccount(){
  $("accountPanel").classList.remove("hidden");updateAccount();
  $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function showPublish(){setMobileNav("publish");$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
+function showPublish(){if(!currentUser){showAccount();return}setMobileNav("publish");$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
@@ -2555,7 +2555,19 @@ function openCommunity(){
  $("communityModal").classList.add("open");document.body.style.overflow="hidden";
  if(!communityVisitorId)communityVisitor();
  $("communityNickname").value=communityNickname;
- $("communityInput").focus({preventScroll:true});
+ const communityForm=$("communityForm");
+ let authGate=$("communityAuthGate");
+ if(!currentUser){
+  if(communityForm)communityForm.classList.add("hidden");
+  if(!authGate){authGate=document.createElement("div");authGate.id="communityAuthGate";authGate.className="community-notice";authGate.innerHTML='Connecte-toi gratuitement pour écrire dans la communauté. <button type="button" class="neon" onclick="showAccount()">Créer mon compte / Se connecter</button>';
+   if(communityForm)communityForm.insertAdjacentElement("afterend",authGate);
+  }
+  authGate.classList.remove("hidden");
+ }else{
+  if(communityForm)communityForm.classList.remove("hidden");
+  if(authGate)authGate.remove();
+  $("communityInput").focus({preventScroll:true});
+ }
  initCommunityChat();
 }
 function closeCommunity(){if(communityGroupChannel){db.removeChannel(communityGroupChannel);communityGroupChannel=null}communityCurrentGroup=null;$("communityModal").classList.remove("open");document.body.style.overflow=""}
@@ -2595,6 +2607,7 @@ async function initCommunityChat(){
 }
 async function sendCommunityMessage(event){
  event.preventDefault();
+ if(!currentUser){$("communityHint").textContent="Connecte-toi gratuitement pour participer à la communauté.";showAccount();return}
  if(!db)return;
  const nickname=$("communityNickname").value.trim().replace(/[\u0000-\u001f\u007f]/g,"").slice(0,24);
  const body=$("communityInput").value.trim();
