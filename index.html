@@ -2904,8 +2904,7 @@ async function updateAccount(){
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;
  setHeaderAvatar("");
- button=$("accountButton");
- button.setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
+ $("accountButton").setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
  $("authGuest").classList.toggle("hidden",!!currentUser);
  $("accountSettings").classList.toggle("hidden",!currentUser);
