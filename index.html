@@ -2028,6 +2028,83 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
   #listings{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 </style>
+<style id="bazarama-publish-premium">
+.publish-premium{--pub-pink:#ff35c8;--pub-cyan:#26eaff;--pub-violet:#9b38ff;background:radial-gradient(ellipse at 50% 0%,#291044 0,#11142c 43%,#080d20 100%)!important;color:#f8f6ff!important;padding:0 0 100px!important;overflow:hidden}
+.publish-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(230px,65vw,330px);margin:0 0 20px;padding:24px 20px 23px;background:linear-gradient(90deg,#090b20e8 0%,#0b0c2499 55%,#090b2015 100%),linear-gradient(0deg,#090b20a8,transparent 65%),url('assets/bazarama-miami-hero.jpg') center 43%/cover no-repeat;border-bottom:2px solid var(--pub-pink);box-shadow:0 8px 26px #ff24c544}
+.publish-hero:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--pub-cyan),var(--pub-pink),var(--pub-violet))}
+.publish-hero-copy{position:relative;z-index:1;max-width:620px;text-shadow:0 2px 9px #070718}
+.publish-eyebrow,.publish-kicker{display:block;color:#65f4ff;font-size:10px;font-weight:1000;letter-spacing:2px}
+.publish-hero h1{margin:9px 0 6px;font-size:clamp(29px,8vw,48px);line-height:.98;font-weight:1000;font-style:italic;letter-spacing:-1.5px}
+.publish-hero h1 strong{display:block;color:#ff69d8;text-shadow:0 0 12px #ff24c8,0 0 26px #9b38ff}
+.publish-hero p{margin:10px 0 14px;font-size:clamp(13px,3.7vw,17px);font-weight:800}
+.publish-hero-pill{display:inline-flex;padding:7px 11px;border:1px solid #35eaff;border-radius:99px;background:#071528b8;color:#a8faff;font-size:9px;font-weight:900;letter-spacing:1px}
+.publish-intro{display:grid;grid-template-columns:1fr;gap:14px;padding:0 15px 17px}
+.publish-intro h2{margin:4px 0 5px;font-size:27px;font-weight:1000;font-style:italic;text-shadow:0 0 14px #ff2ac0}
+.publish-intro p{margin:0;color:#c5c6db;font-size:13px;line-height:1.5}
+.publish-progress-card{padding:13px 14px;border:1px solid #5b3e8b;border-radius:15px;background:linear-gradient(130deg,#17172f,#10182c);box-shadow:0 0 13px #8e31ff30}
+.publish-progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900}
+.publish-progress-meta strong{color:#67f5ff;font-size:15px}
+.publish-progress-track{height:7px;margin:9px 0 6px;border-radius:99px;background:#30324a;overflow:hidden}
+.publish-progress-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#25eaff,#b52cff,#ff35c8);box-shadow:0 0 10px #ff35c8;transition:width .25s ease}
+.publish-progress-card small{color:#9fa8c2;font-size:10px}
+.publish-form{display:grid;gap:15px;padding:0 13px}
+.publish-card{min-width:0;padding:17px 15px;border:1px solid #354d78;border-radius:20px;background:linear-gradient(145deg,#171a35f5,#0d1428f7);box-shadow:0 0 14px #1ddff522,inset 0 1px #ffffff0c}
+.publish-card:nth-child(even){border-color:#74417d;box-shadow:0 0 14px #ff2bc522,inset 0 1px #ffffff0c}
+.publish-card-head{display:flex;align-items:center;gap:11px;margin:0 0 17px;padding-bottom:13px;border-bottom:1px solid #ffffff17}
+.publish-card-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid #35eaff;border-radius:14px;background:linear-gradient(145deg,#173b56,#20133e);color:#6af5ff;font-size:23px;font-weight:1000;box-shadow:0 0 12px #25eaff44}
+.publish-card:nth-child(even) .publish-card-icon{border-color:#ff4dce;color:#ff8ce2;box-shadow:0 0 12px #ff28c444}
+.publish-card-head>div>span{font-size:9px;font-weight:1000;letter-spacing:1.5px;color:#7cefff}
+.publish-card-head h3{margin:2px 0;font-size:20px;font-weight:1000}
+.publish-card-head p{margin:0;color:#aeb5cc;font-size:11px;line-height:1.35}
+.publish-label{display:block;margin:13px 0 7px;color:#f4f3ff;font-size:12px;font-weight:900}
+.publish-label em{color:#ff7bdc;font-style:normal}
+.publish-label small{float:right;color:#9da7c2;font-size:10px;font-weight:600}
+.publish-control{display:block;width:100%;min-width:0;min-height:49px;padding:12px 13px;border:1px solid #485b83;border-radius:12px;outline:none;background:#090f21;color:#fff;font:inherit;font-size:14px;box-shadow:inset 0 1px 5px #0006;accent-color:#e42bbd}
+.publish-control:focus{border-color:#39eaff;box-shadow:0 0 0 3px #25eaff20,0 0 13px #25eaff35}
+.publish-control::placeholder{color:#828ca8}
+.publish-control option{background:#10172b;color:#fff}
+.publish-textarea{min-height:116px;resize:vertical;line-height:1.5}
+.publish-photo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 9px}
+.publish-photo-head strong,.publish-photo-head small{display:block}
+.publish-photo-head strong{font-size:13px}
+.publish-photo-head small{margin-top:3px;color:#9da8c2;font-size:10px}
+.publish-photo-counter{flex:none;padding:7px 10px;border:1px solid #26eaff;border-radius:99px;background:#0b2433;color:#7af6ff;font-size:11px;font-weight:1000}
+.publish-upload{position:relative;display:flex;min-height:135px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px;border:1.5px dashed #35eaff;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#15345480,#10142b 75%);text-align:center;cursor:pointer;box-shadow:inset 0 0 20px #25eaff0b}
+.publish-upload-icon{display:grid;place-items:center;width:37px;height:37px;border:1px solid #ff65d6;border-radius:50%;background:linear-gradient(145deg,#ff25b8,#8e32ff);font-size:25px;line-height:1;box-shadow:0 0 15px #ff2bc777}
+.publish-upload strong{font-size:13px}
+.publish-upload small,.publish-upload-limit{color:#aab4cf;font-size:10px}
+.publish-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.publish-photo-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.publish-photo-preview:empty{display:none}
+.publish-photo-thumb{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid #35eaff;border-radius:10px;background:#080e1d}
+.publish-photo-thumb img{width:100%;height:100%;object-fit:cover}
+.publish-photo-thumb span{position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:6px;background:#080b1dcc;color:#fff;font-size:9px;font-weight:900}
+.publish-pack-note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px;border:1px solid #a34ce2;border-radius:13px;background:linear-gradient(110deg,#30134488,#131b34)}
+.publish-pack-note>span{color:#ff82e0;font-size:21px}
+.publish-pack-note p{margin:0;color:#d9d5ea;font-size:11px;line-height:1.5}
+.publish-pack-note strong{color:#fff}.publish-pack-note b{color:#ff8ce2}
+.publish-fields-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.publish-field.is-hidden{display:none!important}
+.publish-check{display:flex;align-items:center;gap:10px;margin-top:15px;padding:12px;border:1px solid #43517a;border-radius:13px;background:#0c1428;cursor:pointer}
+.publish-check input{position:absolute;opacity:0;width:1px;height:1px}
+.publish-check-mark{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid #6d7897;border-radius:7px;color:transparent}
+.publish-check input:checked+.publish-check-mark{border-color:#ff55cf;background:linear-gradient(135deg,#ff20b7,#9132ff);color:#fff;box-shadow:0 0 10px #ff28c477}
+.publish-check strong,.publish-check small{display:block}.publish-check strong{font-size:12px}.publish-check small{margin-top:2px;color:#aab4cf;font-size:10px}
+.publish-price-wrap{position:relative}.publish-price-wrap .publish-control{padding-right:39px}.publish-price-wrap>span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#ff8ce2;font-weight:1000}
+.publish-hint,.publish-location-status{margin:9px 0 0;color:#aeb5cc;font-size:11px;line-height:1.45}
+.publish-gps{display:flex;width:100%;align-items:center;gap:11px;padding:12px;border:1px solid #25eaff;border-radius:14px;background:linear-gradient(110deg,#102b40,#171633);color:#fff;text-align:left;box-shadow:0 0 12px #25eaff22}
+.publish-gps>span:first-child{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#0a3b50;color:#6df5ff;font-size:22px}
+.publish-gps>span:nth-child(2){flex:1}.publish-gps strong,.publish-gps small{display:block}.publish-gps strong{font-size:12px}.publish-gps small{margin-top:3px;color:#aab4cf;font-size:10px}.publish-gps>b{color:#65f4ff;font-size:20px}
+.publish-submit-wrap{padding:4px 2px 0}
+.publish-submit-note{display:flex;align-items:center;gap:7px;margin:0 3px 11px;color:#b9c3d9;font-size:10px;line-height:1.4}
+.publish-submit{display:flex;width:100%;min-height:58px;align-items:center;justify-content:center;gap:8px;padding:14px 12px;border:2px solid #45edff;border-radius:17px;background:linear-gradient(100deg,#ff20ad 0%,#b22cff 58%,#762cff 100%);color:#fff;font-size:clamp(13px,3.7vw,16px);font-weight:1000;letter-spacing:.3px;box-shadow:0 0 14px #ff27bf99,0 0 25px #25eaff44;text-shadow:0 1px 4px #4d0d54;cursor:pointer}
+.publish-submit>span{font-size:22px}.publish-submit>b{font-size:20px}
+.publish-submit:disabled{opacity:.55;filter:grayscale(.35);cursor:wait}
+.publish-footnote{margin:9px 5px 0;color:#939eb9;font-size:10px;line-height:1.45;text-align:center}
+@media(min-width:700px){.publish-premium{max-width:880px!important;margin:18px auto!important;border:1px solid #324a73!important;border-radius:24px!important;padding-bottom:40px!important}.publish-hero{border-radius:22px 22px 0 0}.publish-intro{grid-template-columns:1.1fr .9fr;align-items:center;padding:0 28px 20px}.publish-form{padding:0 28px;gap:18px}.publish-card{padding:22px}.publish-fields-two{gap:0 16px}}
+@media(max-width:380px){.publish-card{padding:14px 12px}.publish-fields-two{grid-template-columns:minmax(0,1fr)}.publish-photo-preview{grid-template-columns:repeat(3,minmax(0,1fr))}.publish-hero{min-height:220px}.publish-submit{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.publish-progress-track span{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2173,28 +2250,60 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></div>
 </div></section>
 
-<section class="panel hidden" id="publishPanel"><h2>＋ Déposer une annonce</h2><form id="listingForm">
-<div class="gridform">
-<input class="full" id="listingTitle" maxlength="120" placeholder="Titre de l'annonce" required>
-<textarea class="full" id="listingDescription" placeholder="Décrivez votre article..." rows="4"></textarea>
-<label class="field-label full">Photos de votre annonce (3 gratuites, jusqu’à 13 avec le pack à 1,49 €)<input class="full" id="listingPhotos" type="file" accept="image/*" multiple><span class="muted">Si vous sélectionnez plus de 3 photos, le paiement du pack de 10 photos à 1,49 € sera proposé automatiquement avant de terminer la publication.</span></label>
-<input id="listingPrice" type="number" min="0" step="0.01" placeholder="Prix en euros (0 = gratuit)" required>
-<input id="listingCity" placeholder="Ville" required>
-<select id="listingCategory" required><option value="">Choisir une catégorie</option></select>
-<select id="listingCondition"><option value="">État (facultatif)</option><option>Neuf</option><option>Très bon état</option><option>Bon état</option><option>État correct</option><option>À réparer</option></select>
-<select id="listingSellerType"><option value="particulier">Particulier</option><option value="professionnel">Professionnel</option></select>
-<label class="full"><input type="checkbox" id="listingNegotiable" style="width:auto"> Prix négociable</label>
-<label class="full">Marque<select id="listingBrand"><option value="">Choisir une marque (facultatif)</option></select></label>
-<label class="full">Modèle<select id="listingModel"><option value="">Choisir un modèle (facultatif)</option></select></label>
-<input id="listingYear" type="number" min="1900" max="2100" placeholder="Année (facultatif)">
-<input id="listingMileage" type="number" min="0" placeholder="Kilométrage (facultatif)">
-<select id="listingFuel"><option value="">Carburant (facultatif)</option><option>Essence</option><option>Diesel</option><option>Électrique</option><option>Hybride</option><option>GPL</option></select>
-<select id="listingStorage"><option value="">Stockage (facultatif)</option><option>32 Go</option><option>64 Go</option><option>128 Go</option><option>256 Go</option><option>512 Go</option><option>1 To</option></select>
-<div class="full"><button type="button" class="dark" onclick="getListingLocation()">📍 Utiliser ma position GPS</button><p id="locationStatus" class="muted">Vous pouvez aussi saisir votre ville manuellement.</p></div>
-<input type="hidden" id="listingLatitude"><input type="hidden" id="listingLongitude">
-<input id="listingPostalCode" placeholder="Code postal (facultatif)"><select id="listingRegion"><option value="">Région (facultatif)</option></select>
-<select class="full" id="listingDepartment"><option value="">Département (facultatif)</option></select>
-</div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce. Les coordonnées GPS ne sont enregistrées que si vous autorisez leur partage.</p></section>
+<section class="panel hidden publish-premium" id="publishPanel" aria-labelledby="publishPageTitle">
+  <div class="publish-hero">
+    <div class="publish-hero-copy"><span class="publish-eyebrow">BAZARAMA MARKETPLACE</span><h1 id="publishPageTitle">VENDS SUR <strong>BAZARAMA</strong></h1><p>Dépose ton annonce et trouve ton acheteur !</p><span class="publish-hero-pill">✦ SIMPLE · RAPIDE · LOCAL</span></div>
+  </div>
+  <div class="publish-intro"><div><span class="publish-kicker">TON ESPACE VENDEUR</span><h2>Crée ton annonce</h2><p>Quelques informations, de belles photos, et ton article est prêt à rencontrer son futur propriétaire.</p></div><div class="publish-progress-card"><div class="publish-progress-meta"><span>Progression</span><strong id="publishProgressText">0%</strong></div><div class="publish-progress-track"><span id="publishProgressFill"></span></div><small>Les champs avec * sont obligatoires.</small></div></div>
+  <form id="listingForm" class="publish-form">
+    <section class="publish-card">
+      <div class="publish-card-head"><span class="publish-card-icon">✦</span><div><span>ÉTAPE 01</span><h3>Ton article</h3><p>Présente ce que tu souhaites vendre.</p></div></div>
+      <label class="publish-label" for="listingTitle">Titre de l'annonce <em>*</em></label>
+      <input class="publish-control" id="listingTitle" maxlength="120" placeholder="Ex. iPhone 15 Pro en excellent état" required>
+      <label class="publish-label" for="listingDescription">Description détaillée <small>Facultatif</small></label>
+      <textarea class="publish-control publish-textarea" id="listingDescription" placeholder="Décris ton article, ses points forts et les détails utiles à l'acheteur…" rows="5"></textarea>
+      <div class="publish-photo-head"><div><strong>Photos de ton annonce</strong><small>3 photos gratuites · jusqu'à 13 avec le pack</small></div><span class="publish-photo-counter" id="publishPhotoCount">0 / 3</span></div>
+      <label class="publish-upload" for="listingPhotos"><span class="publish-upload-icon">＋</span><strong>Ajouter des photos</strong><small>Choisis des images depuis ta galerie</small><span class="publish-upload-limit">JPG, PNG ou WEBP · 50 Mo maximum par photo</span><input id="listingPhotos" type="file" accept="image/*" multiple></label>
+      <div class="publish-photo-preview" id="publishPhotoPreview" aria-live="polite"></div>
+      <div class="publish-pack-note"><span>✦</span><p><strong>Besoin de plus de photos ?</strong><br>Le pack de 10 photos supplémentaires est disponible à <b>1,49 €</b>. Le paiement sera proposé automatiquement si tu sélectionnes plus de 3 photos.</p></div>
+    </section>
+    <section class="publish-card">
+      <div class="publish-card-head"><span class="publish-card-icon">€</span><div><span>ÉTAPE 02</span><h3>Prix et catégorie</h3><p>Les bonnes informations aident les acheteurs à te trouver.</p></div></div>
+      <div class="publish-fields-two">
+        <div><label class="publish-label" for="listingPrice">Prix en euros <em>*</em></label><div class="publish-price-wrap"><input class="publish-control" id="listingPrice" type="number" min="0" step="0.01" placeholder="0,00" required><span>€</span></div></div>
+        <div><label class="publish-label" for="listingCondition">État <small>Facultatif</small></label><select class="publish-control" id="listingCondition"><option value="">Choisir l'état</option><option>Neuf</option><option>Très bon état</option><option>Bon état</option><option>État correct</option><option>À réparer</option></select></div>
+      </div>
+      <label class="publish-label" for="listingCategory">Catégorie <em>*</em></label><select class="publish-control" id="listingCategory" required><option value="">Choisir une catégorie</option></select>
+      <label class="publish-label" for="listingSellerType">Type de vendeur</label><select class="publish-control" id="listingSellerType"><option value="particulier">Particulier</option><option value="professionnel">Professionnel</option></select>
+      <label class="publish-check"><input type="checkbox" id="listingNegotiable"><span class="publish-check-mark">✓</span><span><strong>Prix négociable</strong><small>Les acheteurs peuvent te proposer un autre prix.</small></span></label>
+    </section>
+    <section class="publish-card">
+      <div class="publish-card-head"><span class="publish-card-icon">⌘</span><div><span>ÉTAPE 03</span><h3>Informations complémentaires</h3><p>Ces détails sont facultatifs et s'adaptent à la catégorie.</p></div></div>
+      <div class="publish-fields-two">
+        <div class="publish-field" id="listingBrandWrap"><label class="publish-label" for="listingBrand">Marque <small>Facultatif</small></label><select class="publish-control" id="listingBrand"><option value="">Choisir une marque</option></select></div>
+        <div class="publish-field" id="listingModelWrap"><label class="publish-label" for="listingModel">Modèle <small>Facultatif</small></label><select class="publish-control" id="listingModel"><option value="">Choisir un modèle</option></select></div>
+        <div class="publish-field" id="listingYearWrap"><label class="publish-label" for="listingYear">Année <small>Facultatif</small></label><input class="publish-control" id="listingYear" type="number" min="1900" max="2100" placeholder="Ex. 2022"></div>
+        <div class="publish-field" id="listingMileageWrap"><label class="publish-label" for="listingMileage">Kilométrage <small>Facultatif</small></label><input class="publish-control" id="listingMileage" type="number" min="0" placeholder="Ex. 45000"></div>
+        <div class="publish-field" id="listingFuelWrap"><label class="publish-label" for="listingFuel">Carburant <small>Facultatif</small></label><select class="publish-control" id="listingFuel"><option value="">Choisir un carburant</option><option>Essence</option><option>Diesel</option><option>Électrique</option><option>Hybride</option><option>GPL</option></select></div>
+        <div class="publish-field" id="listingStorageWrap"><label class="publish-label" for="listingStorage">Stockage <small>Facultatif</small></label><select class="publish-control" id="listingStorage"><option value="">Choisir un stockage</option><option>32 Go</option><option>64 Go</option><option>128 Go</option><option>256 Go</option><option>512 Go</option><option>1 To</option></select></div>
+      </div>
+      <p class="publish-hint">Les champs non pertinents pour ta catégorie seront masqués automatiquement. Tu peux revenir les compléter en changeant de catégorie.</p>
+    </section>
+    <section class="publish-card">
+      <div class="publish-card-head"><span class="publish-card-icon">⌖</span><div><span>ÉTAPE 04</span><h3>Localisation</h3><p>Indique où se trouve ton article pour toucher les acheteurs proches.</p></div></div>
+      <button type="button" class="publish-gps" onclick="getListingLocation()"><span>⌖</span><span><strong>Utiliser ma position GPS</strong><small>Récupérer automatiquement ma position</small></span><b>→</b></button>
+      <p id="locationStatus" class="publish-location-status">Tu peux aussi renseigner ta localisation manuellement.</p>
+      <input type="hidden" id="listingLatitude"><input type="hidden" id="listingLongitude">
+      <label class="publish-label" for="listingCity">Ville <em>*</em></label><input class="publish-control" id="listingCity" placeholder="Ex. Delle" required>
+      <div class="publish-fields-two">
+        <div><label class="publish-label" for="listingPostalCode">Code postal <small>Facultatif</small></label><input class="publish-control" id="listingPostalCode" inputmode="numeric" placeholder="Ex. 90100"></div>
+        <div><label class="publish-label" for="listingRegion">Région <small>Facultatif</small></label><select class="publish-control" id="listingRegion"><option value="">Choisir une région</option></select></div>
+      </div>
+      <label class="publish-label" for="listingDepartment">Département <small>Facultatif</small></label><select class="publish-control" id="listingDepartment"><option value="">Choisir un département</option></select>
+    </section>
+    <div class="publish-submit-wrap"><div class="publish-submit-note"><span>🔒</span><span>Publication sécurisée · Ton annonce sera enregistrée sur BAZARAMA.</span></div><button class="publish-submit" type="submit"><span>＋</span> PUBLIER MON ANNONCE <b>→</b></button><p class="publish-footnote">Tu dois être connecté pour publier. Les coordonnées GPS ne sont enregistrées que si tu autorises leur partage.</p></div>
+  </form>
+</section>
 
 <section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <div class="home-shortcuts" aria-label="Les univers Bazarama">
@@ -2488,6 +2597,7 @@ async function loadCategories(){
  const visible=[renderCategory(featured[0],false),renderCategory(featured[1],false),gameTile,renderCategory(featured[2],false),renderCategory(featured[3],false),renderCategory(featured[4],false)].filter(Boolean);
  $("categories").innerHTML=visible.join("")+extras.map(c=>renderCategory(c,true)).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
  $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>'<option value="'+Number(c.id)+'">'+esc(c.name)+'</option>').join("");
+  updatePublishCategoryFields();
 }
 function toggleAllCategories(){
  const extras=[...document.querySelectorAll("#categories .category-extra")];
@@ -2665,6 +2775,46 @@ const MAX_LISTING_PHOTO_BYTES=50*1024*1024;
 function validateListingPhotoSizes(files){const oversized=Array.from(files||[]).filter(file=>file.size>MAX_LISTING_PHOTO_BYTES);if(oversized.length){alert("Chaque photo doit faire 50 Mo maximum. Fichier(s) trop volumineux : "+oversized.map(file=>file.name).join(", "));return false}return true}
 async function uploadInitialListingPhotos(listingId,files){if(!validateListingPhotoSizes(files))throw new Error("Une ou plusieurs photos dépassent la limite de 50 Mo.");for(let i=0;i<files.length;i++){const file=files[i];if(!file.type.startsWith("image/"))continue;const extension=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=`${currentUser.id}/${listingId}/${Date.now()}-${i}.${extension}`;const {error:uploadError}=await db.storage.from("listing-photos").upload(path,file);if(uploadError)throw new Error("Échec de l'envoi d'une photo : "+uploadError.message);const {data:urlData}=db.storage.from("listing-photos").getPublicUrl(path);const {error:imageError}=await db.from("listing_images").insert({listing_id:listingId,image_url:urlData.publicUrl,position:i});if(imageError)throw new Error("La photo a été envoyée mais son enregistrement a échoué : "+imageError.message)}}
 async function beginPhotoPackCheckoutForNewListing(listingId){const {data,error}=await db.functions.invoke("hyper-worker",{body:{listing_id:listingId,purchase_type:"photo_pack"}});if(error)throw error;if(!data||!data.url)throw new Error(data?.error||"Stripe n'a pas renvoyé de lien de paiement.");localStorage.setItem("lba_pending_photo_listing",listingId);localStorage.setItem("lba_pending_payment_type","photo_pack");window.location.href=data.url}
+
+// Interface de publication Bazarama : aperçu local, progression et champs adaptés à la catégorie.
+function updatePublishCategoryFields(){
+ const selected=categories.find(c=>String(c.id)===$("listingCategory")?.value);
+ const slug=selected?.slug||"";
+ const vehicle=["automobile","motos-scooters"].includes(slug);
+ const tech=["informatique","telephones"].includes(slug);
+ const show=(id,visible)=>{const el=$(id);if(el)el.classList.toggle("is-hidden",!visible)};
+ show("listingYearWrap",vehicle||tech);
+ show("listingMileageWrap",vehicle);
+ show("listingFuelWrap",vehicle);
+ show("listingStorageWrap",tech);
+}
+function updatePublishProgress(){
+ const required=["listingTitle","listingPrice","listingCategory","listingCity"];
+ const complete=required.filter(id=>{const el=$(id);return el&&String(el.value||"").trim()!==""}).length;
+ const percent=Math.round(complete/required.length*100);
+ if($("publishProgressText"))$("publishProgressText").textContent=percent+"%";
+ if($("publishProgressFill"))$("publishProgressFill").style.width=percent+"%";
+}
+function renderPublishPhotoPreview(){
+ const input=$("listingPhotos"),preview=$("publishPhotoPreview"),counter=$("publishPhotoCount");
+ if(!input||!preview||!counter)return;
+ const files=Array.from(input.files||[]).filter(file=>file.type.startsWith("image/"));
+ counter.textContent=files.length+" / "+(files.length>3?13:3);
+ counter.classList.toggle("is-over-limit",files.length>13);
+ preview.innerHTML="";
+ files.slice(0,13).forEach((file,index)=>{
+  const tile=document.createElement("div");tile.className="publish-photo-thumb";
+  const img=document.createElement("img");img.alt="Aperçu de la photo "+(index+1);img.loading="lazy";img.src=URL.createObjectURL(file);
+  const label=document.createElement("span");label.textContent=index<3?"GRATUITE":"PACK";
+  tile.append(img,label);preview.appendChild(tile);
+ });
+ if(files.length>13){const note=document.createElement("p");note.className="publish-hint";note.textContent="Maximum : 13 photos (3 gratuites + 10 avec le pack).";preview.appendChild(note)}
+}
+["listingTitle","listingPrice","listingCategory","listingCity"].forEach(id=>$(id)?.addEventListener("input",updatePublishProgress));
+$("listingCategory")?.addEventListener("change",()=>{updatePublishCategoryFields();updatePublishProgress()});
+$("listingPhotos")?.addEventListener("change",renderPublishPhotoPreview);
+updatePublishProgress();
+
 $("listingForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!db)return;if(!currentUser){alert("Connectez-vous avant de publier une annonce.");showAccount();return}
  const title=$("listingTitle").value.trim(),description=$("listingDescription").value.trim(),price=Number($("listingPrice").value),city=$("listingCity").value.trim(),categoryId=Number($("listingCategory").value),files=Array.from($("listingPhotos").files||[]).filter(f=>f.type.startsWith("image/"));
