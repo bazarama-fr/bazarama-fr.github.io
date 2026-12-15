@@ -2613,7 +2613,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  </div>
  <div class="bv-live-compose">
   <div class="bv-live-fields"><label>TITRE DU DIRECT<input id="bvLiveTitle" maxlength="70" placeholder="On se retrouve en direct !"></label><label>OBJECTIF DU LIVE<input id="bvLiveGoal" maxlength="55" placeholder="Ex : atteindre 100 votes"></label></div>
-  <div class="bv-live-mission"><span>⚡ <strong>Mission collective Baza</strong><br>Les spectateurs votent et font progresser ton objectif.</span><span id="bvLiveMissionCount">0 / 100</span></div>
+  <div class="bv-live-mission"><span>⚡ <strong>Mission collective Baza</strong><br>Les votes seront activés après installation du comptage sécurisé côté serveur.</span><span id="bvLiveMissionCount">À venir</span></div>
  </div>
  <div class="bv-live-start"><button type="button" onclick="startBazaVibeLive()">Démarrer le LIVE</button><p id="bvLiveStatus" class="bv-live-status" role="status">Caméra en attente d'autorisation.</p></div>
  <nav class="bv-live-modebar"><button class="active" type="button">LIVE</button><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
@@ -4312,7 +4312,7 @@ async function sendBvLiveChat(event,where){
    if(error)throw error;
    await sendBvLivePacket({type:"chat",name,text:textValue},room);
    input.value="";appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",textValue);
-  }catch(e){console.warn("Message LIVE non envoyé:",e);showBvHostToast(e.message||"Message LIVE non envoyé.")}
+  }catch(e){console.warn("Message LIVE non envoyé:",e);appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","BAZA VIBE",e.message||"Message LIVE non envoyé.")}
 }
 function showBvHostToast(message){
   let toast=$("bvHostToast");if(!toast){toast=document.createElement("div");toast.id="bvHostToast";toast.style.cssText="position:fixed;z-index:10260;left:12%;right:12%;bottom:105px;padding:12px 14px;border-radius:14px;background:#171322ed;color:#fff;text-align:center;font-size:12px";$("bvLiveHostStage").appendChild(toast)}
