@@ -1640,6 +1640,53 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  #memberArea .messages-live-indicator{display:none}
 }
 
+
+/* BAZARAMA SOCIAL · correction réelle du rendu mobile et photos de profil */
+.community-hero{min-height:clamp(205px,42vw,300px)!important;background:#170d30 url("/assets/bazarama-social-miami.webp") center 48%/cover no-repeat!important}
+.community-hero>img{z-index:0!important;object-fit:cover!important;object-position:center 48%!important}
+.community-hero-shade{z-index:1!important;background:linear-gradient(90deg,rgba(10,5,27,.56) 0%,rgba(15,7,34,.22) 46%,rgba(12,6,30,.02) 100%),linear-gradient(0deg,rgba(9,7,28,.26),transparent 65%)!important}
+.community-hero-copy{z-index:2!important;width:min(64%,560px)!important}
+.community-head{display:flex!important;min-height:68px!important;padding:10px 16px!important;background:linear-gradient(105deg,#111d3b,#21143a)!important;border:1px solid #35dfff66!important;border-radius:18px!important;margin:10px 14px 0!important;box-shadow:0 0 16px #36dcff20!important}
+.community-head>div{min-width:0}
+.community-head .community-kicker,.community-head h2{display:none!important}
+.community-head .community-status{font-size:14px!important;gap:9px!important}
+.community-close{width:44px!important;height:44px!important;font-size:26px!important}
+.community-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:12px 14px 9px!important}
+.community-tab{min-height:58px!important;padding:7px 3px!important;font-size:clamp(9px,2.6vw,13px)!important;line-height:1.15!important}
+.community-tab span{display:block!important;margin:0 0 3px!important;font-size:19px!important}
+.community-message{display:flex!important;align-items:flex-start!important;gap:10px!important;max-width:calc(100% - 12px)!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.community-message.mine{align-self:flex-end!important;margin:0!important}
+.community-message-avatar{flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;overflow:hidden;border:2px solid #ff38c9;border-radius:50%;background:linear-gradient(135deg,#ed16ac,#6930df);box-shadow:0 0 14px #ff31c477}
+.community-message-avatar-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.community-message-avatar-fallback{display:grid;place-items:center;width:100%;height:100%;color:#fff;font-size:20px;font-weight:1000}
+.community-message-content{flex:1;min-width:0;padding:13px 15px;border:1px solid #a34acb;border-radius:22px 22px 22px 6px;background:linear-gradient(135deg,#24113f,#14264a);box-shadow:0 0 14px #d22bc744,inset 0 1px #ffffff12}
+.community-message.mine .community-message-content{border-color:#28e4ff;border-radius:22px 22px 6px 22px;background:linear-gradient(135deg,#4b176c,#1b315b);box-shadow:0 0 15px #20dfff55}
+.community-message::before,.community-message.mine::before{display:none!important;content:none!important}
+.community-message p{overflow-wrap:anywhere!important}
+@media(max-width:650px){
+ .community-hero{min-height:clamp(205px,49vw,260px)!important;margin:8px 10px 0!important;border-radius:17px!important}
+ .community-hero-copy{width:64%!important;padding:13px 12px!important}
+ .community-hero-brand{font-size:clamp(25px,8vw,38px)!important}
+ .community-hero-social{font-size:clamp(30px,9vw,44px)!important}
+ .community-head{margin:8px 10px 0!important;min-height:62px!important;padding:8px 12px!important}
+ .community-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:10px 10px 8px!important}
+ .community-tab{min-height:58px!important;font-size:clamp(8px,2.5vw,11px)!important;border-radius:13px!important}
+ .community-tab span{font-size:17px!important}
+ .community-notice{margin:5px 10px 0!important;padding:10px 12px!important}
+ .community-feed{padding:12px 10px!important;gap:14px!important}
+ .community-message,.community-message.mine{max-width:100%!important}
+ .community-message-avatar{flex-basis:46px;width:46px;height:46px}
+ .community-message-content{padding:12px!important}
+ .community-compose{padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important}
+ .community-identity{grid-template-columns:minmax(90px,130px) minmax(0,1fr)!important;gap:8px!important}
+ .community-identity label{font-size:11px!important}
+ .community-sendrow button{width:54px!important}
+}
+@media(max-width:380px){
+ .community-message-avatar{flex-basis:40px;width:40px;height:40px}
+ .community-identity{grid-template-columns:1fr!important}
+}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -2562,7 +2609,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
  <div class="community-window">
   <section class="community-hero" aria-label="BAZARAMA SOCIAL, communauté Miami">
-   <img src="assets/bazarama-social-miami.webp" alt="Univers Miami Bazarama Social : voiture de sport, skyline et ambiance néon" fetchpriority="high">
+   <img src="/assets/bazarama-social-miami.webp" alt="Bannière Miami Bazarama Social avec skyline, palmiers et voiture de sport" fetchpriority="high" decoding="async">
    <div class="community-hero-shade"></div>
    <div class="community-hero-copy">
     <div class="community-hero-crown">♛</div>
@@ -3566,6 +3613,20 @@ async function adminUpdateListing(id){const select=$("adminStatus_"+id);if(!sele
 
 /* Salon communautaire public, persistant et synchronisé en temps réel */
 let communityChannel=null,communityMessages=[],communityVisitorId=null,communityNickname="";
+let communityAvatarMap=Object.create(null),communityMyAvatar="";
+async function loadCommunityAvatars(messages){
+ if(!db)return;
+ const ids=[...new Set((messages||[]).map(m=>m&&m.visitor_id).filter(id=>typeof id==="string"&&id.length>10))];
+ if(currentUser&&currentUser.id&&!ids.includes(currentUser.id))ids.push(currentUser.id);
+ if(!ids.length)return;
+ try{
+  const {data,error}=await db.from("profiles").select("id,avatar_url").in("id",ids);
+  if(error)throw error;
+  (data||[]).forEach(p=>{if(p&&p.id&&p.avatar_url)communityAvatarMap[p.id]=p.avatar_url});
+  if(currentUser&&communityAvatarMap[currentUser.id])communityMyAvatar=communityAvatarMap[currentUser.id];
+  else if(currentUser&&currentUser.user_metadata&&currentUser.user_metadata.avatar_url)communityMyAvatar=currentUser.user_metadata.avatar_url;
+ }catch(error){console.warn("Photos de profil de la communauté indisponibles :",error.message||error)}
+}
 function communityVisitor(){
  try{communityVisitorId=localStorage.getItem("bazarama_community_visitor");if(!communityVisitorId){communityVisitorId=(crypto.randomUUID?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));localStorage.setItem("bazarama_community_visitor",communityVisitorId)}}catch(e){communityVisitorId="v"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}
  try{communityNickname=localStorage.getItem("bazarama_community_nickname")||""}catch(e){communityNickname=""}
@@ -3600,21 +3661,27 @@ function communityTime(value){return new Date(value).toLocaleTimeString("fr-FR",
 function renderCommunityMessages(){
  const feed=$("communityFeed");if(!feed)return;
  if(!communityMessages.length){feed.innerHTML='<div class="community-empty">Bienvenue dans la communauté !<br>Sois le premier à lancer la discussion. ✨</div>';return}
- feed.innerHTML=communityMessages.map(m=>'<article class="community-message '+(m.visitor_id===communityVisitorId?'mine':'')+'" data-initial="'+esc((m.nickname||"B").trim().charAt(0).toUpperCase())+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");
+ feed.innerHTML=communityMessages.map(m=>{
+  const own=m.visitor_id===communityVisitorId;
+  const avatar=m.avatar_url||communityAvatarMap[m.visitor_id]||(own?communityMyAvatar:"");
+  const initial=esc((m.nickname||"B").trim().charAt(0).toUpperCase());
+  const avatarHtml=avatar?'<img class="community-message-avatar-img" src="'+esc(avatar)+'" alt="Photo de profil de '+esc(m.nickname||"Membre")+'" loading="lazy" decoding="async">':'<span class="community-message-avatar-fallback">'+initial+'</span>';
+  return '<article class="community-message '+(own?'mine':'')+'" data-initial="'+initial+'"><div class="community-message-avatar" aria-hidden="true">'+avatarHtml+'</div><div class="community-message-content"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></div></article>';
+ }).join("");
  feed.scrollTop=feed.scrollHeight;
 }
 function addCommunityMessage(message){
  if(!message||communityMessages.some(m=>m.id===message.id))return;
  communityMessages.push(message);communityMessages.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
  if(communityMessages.length>100)communityMessages=communityMessages.slice(-100);
- renderCommunityMessages();
+ renderCommunityMessages();loadCommunityAvatars([message]).then(renderCommunityMessages);
 }
 async function initCommunityChat(){
  if(!db||communityChannel)return;
  $("communityFeed").innerHTML='<div class="community-empty">Connexion au salon…</div>';
  const {data,error}=await db.from("community_messages").select("id,nickname,visitor_id,body,created_at").order("created_at",{ascending:false}).limit(80);
  if(error){$("communityFeed").innerHTML='<div class="community-empty">Le salon est momentanément indisponible. Réessaie dans un instant.</div>';console.error("Communauté:",error.message);return}
- communityMessages=(data||[]).reverse();renderCommunityMessages();
+ communityMessages=(data||[]).reverse();await loadCommunityAvatars(communityMessages);renderCommunityMessages();
  communityChannel=db.channel("bazarama-community-global",{config:{presence:{key:communityVisitorId}}})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"community_messages"},payload=>addCommunityMessage(payload.new))
  .on("presence",{event:"sync"},()=>{const state=communityChannel.presenceState();const people=Object.keys(state).length;setCommunityStatus(people,true);renderCommunityMembers()})
