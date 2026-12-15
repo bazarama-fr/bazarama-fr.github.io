@@ -1584,6 +1584,62 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 #memberArea .messages-banner-copy small{max-width:62%;margin-top:8px;color:#fff;font-size:clamp(8px,2.2vw,13px);font-weight:950;letter-spacing:.035em;text-shadow:0 2px 5px #090316}
 @media(max-width:480px){#memberArea .messages-banner-copy{padding:11px}#memberArea .messages-banner-copy small{max-width:58%;margin-top:5px}}
 
+
+/* MESSAGERIE PREMIUM · reproduction de la maquette mobile Miami */
+#memberArea .messages-section-heading{position:relative;align-items:center}
+#memberArea .messages-live-indicator{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 9px;border:1px solid #3ceaff66;border-radius:999px;color:#8ff7ff;font-size:9px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+#memberArea .messages-live-indicator i{width:7px;height:7px;border-radius:50%;background:#48f2b0;box-shadow:0 0 9px #48f2b0}
+#memberArea .conversation-card{gap:7px;padding:10px 11px;border-color:#9853c3;background:linear-gradient(125deg,#28183f,#17162f);box-shadow:0 0 15px #e52dbf1c,0 8px 20px #05081666}
+#memberArea .conversation-card.active{border-color:#53eaff;box-shadow:0 0 17px #29dfff3d,0 8px 22px #05081677}
+#memberArea .conversation-open{gap:11px;min-height:78px}
+#memberArea .conversation-avatar{overflow:hidden;flex-basis:50px;width:50px;height:50px;border-radius:50%;border:2px solid #f044d1;background:linear-gradient(145deg,#173b56,#48205c);color:#fff;font-size:15px;font-weight:1000}
+#memberArea .conversation-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+#memberArea .conversation-copy strong{font-size:15px}
+#memberArea .conversation-meta{font-size:11px!important}
+#memberArea .conversation-preview{font-size:12px!important}
+#memberArea .conversation-card-side{display:flex;flex:0 0 auto;align-items:center;gap:7px;min-width:0}
+#memberArea .conversation-date{max-width:none;align-self:center;font-size:10px;white-space:nowrap}
+#memberArea .conversation-listing-thumb{width:49px;height:43px;object-fit:cover;border:1px solid #4deaff;border-radius:10px;box-shadow:0 0 10px #24dfff33}
+#memberArea .conversation-chevron{color:#fff;font-size:25px;line-height:1}
+#memberArea .conversation-list-empty{padding:18px 12px;border:1px dashed #76549b;border-radius:16px;color:#c9bddc;text-align:center;background:#17132f88}
+#memberArea .conversation-thread:has(.messages-empty-showcase){min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#memberArea .messages-empty-showcase{display:grid;justify-items:center;gap:10px;min-width:0;padding:14px 12px 24px;border:0;border-radius:0;background:transparent;text-align:center}
+#memberArea .messages-empty-art{width:min(100%,520px);margin:0 auto;overflow:hidden;border:1px solid #9a45c8;border-radius:23px;background:radial-gradient(ellipse at 50% 80%,#a81b8b55,transparent 58%),linear-gradient(145deg,#17132e,#24133d);box-shadow:0 0 22px #d42cc64a,0 0 35px #25dfff1b}
+#memberArea .messages-empty-art svg{display:block;width:100%;height:auto}
+#memberArea .messages-empty-showcase h3{margin:4px 0 0;color:#fff;font-size:clamp(20px,5vw,27px);font-weight:1000;letter-spacing:.025em;text-shadow:0 0 12px #ff35c8,0 0 24px #a52bff}
+#memberArea .messages-empty-showcase p{max-width:560px;margin:0;color:#d9cce9;font-size:13px;line-height:1.55}
+#memberArea .messages-discover-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;margin-top:8px;padding:11px 22px;border:1px solid #65f3ff;border-radius:999px;color:#fff;background:linear-gradient(105deg,#ec20a7,#9632ec);font-size:13px;font-weight:1000;box-shadow:0 0 16px #ff2bc766,0 0 24px #35eaff2a}
+#memberArea .messages-discover-button span{font-size:20px;line-height:1}
+#memberArea .messages-discover-button:active{transform:scale(.98)}
+#memberArea .conversation-thread:has(.thread-head){min-height:420px}
+@media(max-width:650px){
+ #memberArea:has(.messages-social-banner){padding:10px 10px 185px!important}
+ #memberArea .messages-social-banner{margin-bottom:18px}
+ #memberArea .messages-section-heading{gap:10px}
+ #memberArea .messages-section-heading p{font-size:12px}
+ #memberArea .messages-live-indicator{font-size:8px;padding:5px 7px}
+ #memberArea .messaging{display:flex!important;flex-direction:column!important;gap:8px!important}
+ #memberArea .conversation-thread:has(.messages-empty-showcase){min-height:0!important}
+ #memberArea .messages-empty-showcase{padding:8px 2px 22px}
+ #memberArea .messages-empty-art{border-radius:18px}
+ #memberArea .messages-empty-showcase h3{font-size:21px}
+ #memberArea .messages-empty-showcase p{font-size:12px}
+ #memberArea .messages-discover-button{width:min(100%,360px);font-size:12px}
+ #memberArea .conversation-card-side{gap:5px}
+ #memberArea .conversation-listing-thumb{width:42px;height:38px}
+ #memberArea .conversation-date{font-size:9px}
+ #memberArea .conversation-archive{flex-basis:32px;width:32px;height:32px}
+ #bazaramaInstallApp{bottom:calc(155px + env(safe-area-inset-bottom))!important}
+ .ai-launch{bottom:calc(98px + env(safe-area-inset-bottom))!important;right:10px!important}
+}
+@media(max-width:390px){
+ #memberArea .conversation-open{gap:8px}
+ #memberArea .conversation-avatar{flex-basis:42px;width:42px;height:42px}
+ #memberArea .conversation-listing-thumb{width:36px;height:34px}
+ #memberArea .conversation-date{max-width:58px;white-space:normal;text-align:right}
+ #memberArea .messages-live-indicator{display:none}
+}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -2272,38 +2328,60 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="geo-actions"><button class="neon" onclick="closeFiltersPage()">Afficher les résultats</button><button class="plain" onclick="resetFilters()">Réinitialiser les filtres</button></div>
 </section>
 
-<section class="panel hidden" id="accountPanel">
-<h2>⚙️ Paramètres du compte</h2>
-<div id="accountStatus" class="notice">Connectez-vous ou créez votre compte.</div>
-<div id="authGuest">
-<form id="authForm">
-<input id="email" type="email" placeholder="Adresse e-mail" required>
-<input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
-<input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
-<button class="dark" type="submit">Créer mon compte</button>
-<button class="neon" type="button" onclick="signIn()">Me connecter</button><button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
-</form>
-</div>
-<div id="accountSettings" class="hidden">
-<div class="settings-block"><h3>👤 Mes informations personnelles</h3>
-<label class="field-label">Pseudo affiché<input id="settingsDisplayName" maxlength="60" placeholder="Votre pseudo"></label>
-<label class="field-label">Nom et prénom<input id="settingsFullName" maxlength="100" autocomplete="name" placeholder="Nom et prénom"></label>
-<label class="field-label">Téléphone<input id="settingsPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="06 00 00 00 00"></label>
-<label class="field-label">Ville<input id="settingsCity" maxlength="100" autocomplete="address-level2" placeholder="Votre ville"></label>
-<button class="neon" type="button" onclick="saveProfileSettings()">Enregistrer mes informations</button>
-<p class="muted">Ces informations sont enregistrées dans le profil de votre compte.</p></div>
-<div class="settings-block"><h3>✉️ Adresse e-mail</h3>
-<label class="field-label">Nouvelle adresse e-mail<input id="settingsEmail" type="email" placeholder="nouvelle-adresse@exemple.fr"></label>
-<button class="neon" type="button" onclick="changeAccountEmail()">Modifier mon e-mail</button>
-<p class="muted">Une confirmation par e-mail peut être nécessaire.</p></div>
-<div class="settings-block"><h3>🔒 Sécurité</h3>
-<label class="field-label">Nouveau mot de passe<input id="settingsPassword" type="password" minlength="6" placeholder="6 caractères minimum"></label>
-<label class="field-label">Confirmer le nouveau mot de passe<input id="settingsPasswordConfirm" type="password" minlength="6" placeholder="Retapez le mot de passe"></label>
-<button class="neon" type="button" onclick="changeAccountPassword()">Modifier mon mot de passe</button></div>
-<div class="settings-block"><h3>Session</h3><button type="button" class="plain" onclick="signOut()">Me déconnecter</button></div>
-<div class="settings-block"><h3>🗑️ Suppression du compte</h3>
-<p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></div>
-</div></section>
+<section class="panel hidden account-premium" id="accountPanel">
+  <div class="account-back-row"><button type="button" class="account-back" onclick="goHome()">← Retour au site</button></div>
+  <div class="account-hero">
+    <div class="account-hero-copy"><span class="account-kicker">L'ESPRIT MIAMI · BAZARAMA</span><h1>MON <em>COMPTE</em></h1><p>Ton espace personnel, tes informations, ta sécurité.</p></div>
+  </div>
+  <div class="account-title-row"><span class="account-title-icon">⚙</span><div><h2>PARAMÈTRES DU COMPTE</h2><p>Gère tes informations, ta sécurité et ton profil BAZARAMA.</p></div></div>
+  <div id="accountStatus" class="account-connected notice">Connectez-vous ou créez votre compte.</div>
+  <div id="authGuest" class="account-auth-card">
+    <h3>Bienvenue sur BAZARAMA</h3><p>Connecte-toi pour retrouver ton espace personnel.</p>
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Adresse e-mail" required>
+      <input id="password" type="password" placeholder="Mot de passe (6 caractères minimum)" minlength="6" required>
+      <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
+      <button class="dark" type="submit">Créer mon compte</button>
+      <button class="neon" type="button" onclick="signIn()">Me connecter</button>
+      <button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
+    </form>
+  </div>
+  <div id="accountSettings" class="hidden account-settings-premium">
+    <section class="account-card account-personal-card">
+      <div class="account-section-heading"><span class="account-section-icon">♙</span><div><h3>MES INFORMATIONS PERSONNELLES</h3><p>Modifie tes informations de profil.</p></div></div>
+      <div class="account-profile-layout">
+        <div class="account-avatar-column">
+          <label class="account-avatar-upload" for="settingsAvatarFile" aria-label="Modifier ma photo de profil">
+            <img id="settingsAvatarPreview" src="assets/bazarama-avatar-default.svg" alt="Photo de profil">
+            <span class="account-avatar-camera">📷</span>
+          </label>
+          <input id="settingsAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <small>Modifier la photo</small>
+        </div>
+        <div class="account-fields">
+          <label class="account-field"><span>@</span><div><b>Pseudo affiché <i>*</i></b><input id="settingsDisplayName" maxlength="60" placeholder="Votre pseudo"></div></label>
+          <label class="account-field"><span>♙</span><div><b>Nom et prénom</b><input id="settingsFullName" maxlength="100" autocomplete="name" placeholder="Nom et prénom"></div></label>
+          <label class="account-field"><span>⌕</span><div><b>Téléphone</b><input id="settingsPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="06 00 00 00 00"></div></label>
+          <label class="account-field account-city-field"><span>⌖</span><div><b>Ville</b><input id="settingsCity" maxlength="100" autocomplete="address-level2" placeholder="Votre ville"></div><button type="button" class="account-gps" onclick="setAccountCityFromGPS()" aria-label="Détecter ma ville">◎</button></label>
+        </div>
+      </div>
+      <button class="account-save" type="button" onclick="saveProfileSettings()">▣ &nbsp; Enregistrer mes informations</button>
+      <p class="account-privacy">♢ &nbsp; Ces informations sont enregistrées dans le profil de votre compte.</p>
+    </section>
+    <section class="account-card account-email-card">
+      <div class="account-section-heading"><span class="account-section-icon">✉</span><div><h3>ADRESSE E-MAIL</h3><p>Modifie ton adresse e-mail de connexion.</p></div></div>
+      <div class="account-email-layout"><div class="account-current-email"><span>✉</span><strong id="accountEmailValue">Adresse e-mail du compte</strong></div><div class="account-email-edit"><input id="settingsEmail" type="email" autocomplete="email" placeholder="nouvelle-adresse@exemple.fr"><button type="button" onclick="changeAccountEmail()">✎ &nbsp; Modifier</button></div></div>
+      <p class="account-email-note" id="accountEmailNote">La vérification de la nouvelle adresse reste assurée par Supabase.</p>
+    </section>
+    <section class="account-card"><div class="account-section-heading"><span class="account-section-icon">♧</span><div><h3>SÉCURITÉ</h3><p>Protège l'accès à ton compte.</p></div></div>
+      <label class="field-label">Nouveau mot de passe<input id="settingsPassword" type="password" minlength="6" placeholder="6 caractères minimum"></label>
+      <label class="field-label">Confirmer le nouveau mot de passe<input id="settingsPasswordConfirm" type="password" minlength="6" placeholder="Retapez le mot de passe"></label>
+      <button class="account-outline-button" type="button" onclick="changeAccountPassword()">Modifier mon mot de passe</button>
+    </section>
+    <section class="account-card account-session-card"><div><h3>SESSION</h3><p>Tu peux te déconnecter de cet appareil.</p></div><button type="button" class="account-outline-button" onclick="signOut()">↪ &nbsp; Se déconnecter</button></section>
+    <section class="account-card account-danger-card"><h3>🗑️ Suppression du compte</h3><p class="muted">La suppression définitive doit passer par une opération sécurisée côté serveur pour protéger votre compte et vos annonces. Elle sera activée avec le service sécurisé dédié. Aucun bouton ici ne supprimera votre compte par erreur.</p></section>
+  </div>
+</section>
 
 <section class="panel hidden publish-premium" id="publishPanel" aria-labelledby="publishPageTitle">
   <div class="publish-hero">
@@ -2757,6 +2835,19 @@ async function updateAccount(){
   $("settingsPhone").value=currentUser.user_metadata?.phone||"";
   $("settingsCity").value=currentUser.user_metadata?.city||"";
   $("settingsEmail").value=currentUser.email||"";
+  const emailValue=$("accountEmailValue");
+  if(emailValue)emailValue.textContent=currentUser.email||"Adresse non disponible";
+  const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
+  const emailNote=$("accountEmailNote");
+  if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
+  const avatar=$("settingsAvatarPreview");
+  if(avatar){
+   const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+   avatar.src=profile?.avatar_url||currentUser.user_metadata?.avatar_url||"assets/bazarama-avatar-default.svg";
+  }
+ }else{
+  const emailValue=$("accountEmailValue");if(emailValue)emailValue.textContent="Aucune adresse connectée";
+  const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/"}});if(error){alert(error.message);return}alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");await updateAccount()});
@@ -2781,6 +2872,42 @@ async function changeAccountEmail(){
  alert("Demande de changement envoyée. Consultez votre boîte e-mail pour confirmer la nouvelle adresse.");
  await updateAccount();
 }
+async function setAccountCityFromGPS(){
+ const input=$("settingsCity");
+ if(!input)return;
+ if(!navigator.geolocation){alert("La géolocalisation n'est pas disponible sur cet appareil.");return}
+ input.placeholder="Localisation en cours…";
+ navigator.geolocation.getCurrentPosition(async function(position){
+  try{
+   const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(position.coords.latitude)+"&lon="+encodeURIComponent(position.coords.longitude);
+   const response=await fetch(url,{headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("Service de localisation indisponible");
+   const result=await response.json(),address=result.address||{};
+   const city=address.city||address.town||address.village||address.municipality||address.suburb||address.county;
+   if(!city)throw new Error("Ville introuvable à cette position");
+   input.value=city;
+   input.placeholder="Votre ville";
+  }catch(error){input.placeholder="Votre ville";alert("Impossible de déterminer la ville : "+error.message)}
+ },function(error){input.placeholder="Votre ville";alert(error.code===1?"Autorise la géolocalisation dans les réglages du téléphone.":"Position indisponible. Réessaie dans un instant.")},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+}
+$("settingsAvatarFile")?.addEventListener("change",async function(event){
+ const file=event.target.files?.[0],status=$("accountStatus");
+ if(!file||!currentUser||!db)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){alert("Choisis une image JPG, PNG ou WebP de 5 Mo maximum.");event.target.value="";return}
+ const preview=$("settingsAvatarPreview"),oldSrc=preview?.src;
+ if(preview)preview.style.opacity=".55";
+ status.textContent="Envoi de ta photo de profil…";
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=currentUser.id+"/avatars/account-"+Date.now()+"."+ext;
+ const upload=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:true});
+ if(upload.error){if(preview)preview.style.opacity="1";status.textContent="Photo non envoyée : "+upload.error.message;alert(status.textContent);return}
+ const url=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
+ const {data:existing}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
+ const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
+ if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
+ if(preview){preview.src=url;preview.style.opacity="1"}
+ status.textContent="Photo de profil mise à jour.";
+});
 async function changeAccountPassword(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
  const password=$("settingsPassword").value,confirm=$("settingsPasswordConfirm").value;
@@ -3056,10 +3183,14 @@ function requireMember(){if(!currentUser){alert("Connectez-vous pour accéder à
 async function openMemberSection(section){$("adminDashboardPanel")?.classList.add("hidden");setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")await loadMyAlerts();else if(section==="saved")renderSavedSearches();else if(section==="favorites")renderFavoritesHub("annonces");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
 async function loadConversations(){
  const box=$("memberAreaContent");box.innerHTML='<div class="notice">Chargement de vos conversations...</div>';
- const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city)").order("updated_at",{ascending:false});
+ const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city,listing_images(image_url,position))").order("updated_at",{ascending:false});
  if(error){box.innerHTML='<div class="notice">Impossible de charger la messagerie : '+esc(error.message)+'. Vérifiez le script SQL de la messagerie dans Supabase.</div>';return}
  if(!conversations?.length){conversationRows=[];conversationFilter="all";renderConversationList();return}
- const rows=await Promise.all(conversations.map(async c=>{const [{data:msgs},{count}]=await Promise.all([db.from("listing_messages").select("body,sender_id,created_at").eq("conversation_id",c.id).order("created_at",{ascending:false}).limit(1),db.from("listing_messages").select("id",{count:"exact",head:true}).eq("conversation_id",c.id).neq("sender_id",currentUser.id).is("read_at",null)]);return {...c,last:msgs?.[0]||null,unread:count||0}}));
+ const memberIds=[...new Set(conversations.map(c=>c.buyer_id===currentUser.id?c.seller_id:c.buyer_id).filter(Boolean))];
+ let profiles=[];
+ if(memberIds.length){const profileResult=await db.from("profiles").select("id,display_name,avatar_url").in("id",memberIds);profiles=profileResult.data||[];}
+ const profileById=new Map(profiles.map(profile=>[profile.id,profile]));
+ const rows=await Promise.all(conversations.map(async c=>{const [{data:msgs},{count}]=await Promise.all([db.from("listing_messages").select("body,sender_id,created_at").eq("conversation_id",c.id).order("created_at",{ascending:false}).limit(1),db.from("listing_messages").select("id",{count:"exact",head:true}).eq("conversation_id",c.id).neq("sender_id",currentUser.id).is("read_at",null)]);const otherId=c.buyer_id===currentUser.id?c.seller_id:c.buyer_id;return {...c,last:msgs?.[0]||null,unread:count||0,otherProfile:profileById.get(otherId)||null}}));
  conversationRows=rows;conversationFilter="all";renderConversationList();
 }
 function setConversationFilter(filter){conversationFilter=filter;renderConversationList()}
@@ -3083,13 +3214,16 @@ function renderConversationList(){
   return filter&&(!q||hay.includes(q));
  });
  const tabs=[["all","Toutes"],["unread","Non lues"],["buys","Achats"],["sales","Ventes"],["archived","Archivées"]];
- const banner='<div class="messages-social-banner"><img src="/assets/bazarama-miami-hero.jpg" loading="eager" decoding="async" fetchpriority="high" width="640" height="360" alt="Femme élégante et voiture de sport à Miami au coucher du soleil, palmiers et skyline illuminée"><div class="messages-banner-copy" aria-hidden="true"><strong>BAZARAMA</strong><em>SOCIAL</em><small>TES CONVERSATIONS, TON UNIVERS.</small></div></div><div class="messages-section-heading"><div class="messages-heading-icon">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div></div>';
+ const banner='<div class="messages-social-banner"><img src="/assets/bazarama-miami-hero.jpg" loading="eager" decoding="async" fetchpriority="high" width="640" height="360" alt="Femme élégante et voiture de sport à Miami au coucher du soleil, palmiers et skyline illuminée"><div class="messages-banner-copy" aria-hidden="true"><strong>BAZARAMA</strong><em>SOCIAL</em><small>TES CONVERSATIONS, TON UNIVERS.</small></div></div><div class="messages-section-heading"><div class="messages-heading-icon">☏</div><div><h2>MES CONVERSATIONS</h2><p>Tous tes échanges réunis au même endroit.</p></div><span class="messages-live-indicator" aria-label="Messagerie active"><i></i> EN LIGNE</span></div>';
+ const emptyScene=`<section class="messages-empty-showcase" aria-label="Découvrir la communauté Bazarama"><div class="messages-empty-art"><svg viewBox="0 0 640 300" role="img" aria-labelledby="messagesSceneTitle"><title id="messagesSceneTitle">Miami de nuit, skyline rose et cyan, palmiers et smartphone avec bulles de discussion</title><defs><linearGradient id="miamiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39145c"/><stop offset=".58" stop-color="#a51a91"/><stop offset="1" stop-color="#11152f"/></linearGradient><linearGradient id="miamiWater" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#10264a"/><stop offset=".5" stop-color="#6b1a72"/><stop offset="1" stop-color="#10264a"/></linearGradient><linearGradient id="phoneGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19274e"/><stop offset="1" stop-color="#32104d"/></linearGradient><filter id="pinkGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="cyanGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="640" height="300" rx="26" fill="url(#miamiSky)"/><circle cx="485" cy="85" r="52" fill="#ff42c9" opacity=".22" filter="url(#pinkGlow)"/><path d="M0 196 Q110 170 205 194 T410 185 T640 192 V300 H0Z" fill="url(#miamiWater)"/><g fill="#11152f" stroke="#7432a2" stroke-width="1"><path d="M25 190V111h32v79zm42 0V82h38v108zm47 0v-59h27v59zm37 0V96h45v94zm54 0v-83h34v83zm43 0V72h42v118zm51 0v-56h31v56zm42 0V91h46v99zm57 0v-75h32v75zm43 0V60h44v130zm54 0v-98h35v98zm46 0v-68h37v68z"/></g><g fill="#ff70dd" opacity=".75"><path d="M77 98h5v5h-5zm13 0h5v5h-5zm-13 13h5v5h-5zm81-2h6v6h-6zm14 0h6v6h-6zm75-20h6v6h-6zm14 0h6v6h-6zm55 48h6v6h-6zm13 0h6v6h-6zm96-34h6v6h-6zm15 0h6v6h-6zm57-21h6v6h-6zm14 0h6v6h-6z"/></g><path d="M0 222H640" stroke="#48eaff" stroke-width="2" opacity=".6" filter="url(#cyanGlow)"/><g fill="none" stroke="#17112f" stroke-width="9" stroke-linecap="round"><path d="M65 220Q52 147 31 91M65 220Q92 151 133 119M62 192Q21 160 12 135M65 180Q95 124 105 85M572 220Q590 140 612 91M572 200Q540 150 508 126M576 184Q615 152 632 125"/></g><g fill="none" stroke="#1b1031" stroke-width="6" stroke-linecap="round"><path d="M31 91Q16 49 2 38M31 91Q40 44 66 23M31 91Q73 67 91 69M31 91Q-2 68-15 76M612 91Q588 40 565 27M612 91Q627 47 648 39M612 91Q570 70 550 78M612 91Q645 69 659 77"/></g><g transform="translate(255 65) rotate(-8 68 108)"><rect width="138" height="218" rx="25" fill="#0b1027" stroke="#d9cfff" stroke-width="4"/><rect x="8" y="13" width="122" height="190" rx="18" fill="url(#phoneGlass)" stroke="#46eaff" stroke-width="1.5"/><rect x="51" y="6" width="36" height="4" rx="2" fill="#d9cfff"/><path d="M23 56h78a14 14 0 0 1 14 14v20a14 14 0 0 1-14 14H61l-19 17v-17H23A14 14 0 0 1 9 90V70a14 14 0 0 1 14-14Z" fill="#27124d" stroke="#ff35c7" stroke-width="4" filter="url(#pinkGlow)"/><g fill="#fff"><circle cx="39" cy="82" r="5"/><circle cx="62" cy="82" r="5"/><circle cx="85" cy="82" r="5"/></g><path d="M35 135h70a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12H73l-16 13v-13H35a12 12 0 0 1-12-12v-15a12 12 0 0 1 12-12Z" fill="#13294d" stroke="#45eaff" stroke-width="3" filter="url(#cyanGlow)"/><g fill="#fff"><circle cx="48" cy="154" r="4"/><circle cx="68" cy="154" r="4"/><circle cx="88" cy="154" r="4"/></g><circle cx="69" cy="210" r="3" fill="#d9cfff"/></g><g fill="none" stroke="#ff35c7" stroke-width="3" filter="url(#pinkGlow)"><path d="M190 245h260"/><path d="M220 254h200" opacity=".5"/></g><g fill="#49eaff" opacity=".85"><circle cx="40" cy="238" r="3"/><circle cx="600" cy="245" r="3"/><circle cx="520" cy="218" r="2"/></g></svg></div><h3>TON UNIVERS COMMENCE ICI !</h3><p>Tu n’as pas encore de conversation sélectionnée.<br>Discute avec les acheteurs et les vendeurs de la communauté BAZARAMA !</p><button type="button" class="messages-discover-button" onclick="closeMemberSection()">⌕ &nbsp; DÉCOUVRIR LES ANNONCES <span>→</span></button></section>`;
  box.innerHTML=banner+'<label class="messages-search"><b>⌕</b><input type="search" value="'+esc(conversationSearch)+'" placeholder="Rechercher une conversation..." oninput="setConversationSearch(this.value)"></label><div class="message-tabs">'+tabs.map(([id,label])=>'<button class="'+(conversationFilter===id?'active':'')+'" onclick="setConversationFilter(\''+id+'\')">'+label+'</button>').join("")+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{
   const title=c.listings?.title||"Conversation BAZARAMA",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";
-  const isArchived=archivedConversationIds.includes(c.id);
-  const role=c.buyer_id===currentUser.id?"Achat":"Vente";
-  return '<div class="conversation-card '+(c.unread?'has-unread ':'')+(activeConversationId===c.id?'active':'')+'"><button class="conversation-open" type="button" onclick="openConversation(\''+c.id+'\')"><span class="conversation-avatar">✉</span><span class="conversation-copy"><strong>'+esc(title)+'</strong><small class="conversation-meta">'+role+' · '+esc(c.listings?.city||"")+'</small><small class="conversation-preview">'+esc(preview.slice(0,110))+'</small></span><span class="conversation-date">'+new Date(c.updated_at).toLocaleDateString("fr-FR")+'</span>'+(c.unread?'<span class="unread-pill">'+c.unread+'</span>':'')+'</button><button type="button" class="conversation-archive" onclick="toggleArchivedConversation(event,\''+c.id+'\')" aria-label="'+(isArchived?'Désarchiver':'Archiver')+' la conversation">'+(isArchived?'↩':'⌑')+'</button></div>';
- }).join(""):'<div class="messages-empty-state"><div class="empty-art">✉</div><strong>TON UNIVERS COMMENCE ICI</strong><p>Tu n’as pas encore de conversation. Découvre les annonces et contacte les membres de la communauté BAZARAMA !</p><button type="button" onclick="closeMemberSection()">Découvrir les annonces →</button></div>')+'</div></div><div class="conversation-thread" id="conversationThread"><div class="messaging-empty">Sélectionne une conversation pour lire tes messages.</div></div></div>';
+  const isArchived=archivedConversationIds.includes(c.id),role=c.buyer_id===currentUser.id?"Achat":"Vente";
+  const avatar=c.otherProfile?.avatar_url?'<img src="'+esc(c.otherProfile.avatar_url)+'" alt="" loading="lazy">':esc((c.otherProfile?.display_name||"Membre BAZARAMA").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"BZ");
+  const listingImages=Array.isArray(c.listings?.listing_images)?c.listings.listing_images.slice().sort((a,b)=>(a.position||0)-(b.position||0)):[],listingPhoto=listingImages[0]?.image_url||"";
+  const dateLabel=new Date(c.updated_at).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  return '<div class="conversation-card '+(c.unread?'has-unread ':'')+(activeConversationId===c.id?'active':'')+'"><button class="conversation-open" type="button" onclick="openConversation(\''+c.id+'\')"><span class="conversation-avatar">'+avatar+'</span><span class="conversation-copy"><strong>'+esc(c.otherProfile?.display_name||title)+'</strong><small class="conversation-meta">'+role+' · '+esc(c.listings?.city||"")+' · '+esc(title)+'</small><small class="conversation-preview">'+esc(preview.slice(0,110))+'</small></span><span class="conversation-card-side"><span class="conversation-date">'+dateLabel+'</span>'+(listingPhoto?'<img class="conversation-listing-thumb" src="'+esc(listingPhoto)+'" alt="Photo de l’annonce '+esc(title)+'" loading="lazy">':'')+(c.unread?'<span class="unread-pill">'+c.unread+'</span>':'')+'<span class="conversation-chevron">›</span></span></button><button type="button" class="conversation-archive" onclick="toggleArchivedConversation(event,\''+c.id+'\')" aria-label="'+(isArchived?'Désarchiver':'Archiver')+' la conversation">'+(isArchived?'↩':'⌑')+'</button></div>';
+ }).join(""):'<div class="conversation-list-empty">Aucune conversation dans ce filtre pour le moment.</div>')+'</div></div><div class="conversation-thread" id="conversationThread">'+emptyScene+'</div></div>';
 }
 function setConversationSearch(value){conversationSearch=value;renderConversationList();const input=$("memberAreaContent").querySelector(".messages-search input");if(input){input.focus();input.setSelectionRange(value.length,value.length)}}
 async function openConversation(id){
@@ -4505,4 +4639,64 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 
 </style>
 
+
+<style id="bazarama-account-premium-redesign">
+#accountPanel.account-premium{--acc-pink:#ff25c5;--acc-cyan:#28eaff;--acc-purple:#9b38ff;position:relative!important;isolation:isolate;width:100%!important;max-width:none!important;min-height:100dvh!important;margin:0!important;padding:14px 14px calc(112px + env(safe-area-inset-bottom))!important;overflow:hidden!important;border:1px solid #a93edc!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 12%,#37104d 0%,#1b1034 42%,#0b1022 100%)!important;color:#f8f3ff!important;box-shadow:inset 0 0 45px #a323c522,0 0 24px #d31bce22!important}
+#accountPanel.account-premium:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 38%,#ff20b51b,transparent 35%),radial-gradient(ellipse at 95% 68%,#1deaff13,transparent 36%)}
+#accountPanel .account-back-row{margin:2px 0 14px}
+#accountPanel .account-back{min-height:44px;padding:0 20px;border:1.5px solid var(--acc-cyan);border-radius:999px;background:#11132be8;color:#fff;font-weight:900;box-shadow:0 0 12px #20eaff66}
+#accountPanel .account-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(170px,47vw,280px);margin:0 0 18px;overflow:hidden;border:1.5px solid #28eaff;border-radius:20px;background:linear-gradient(90deg,#090817d9 0%,#09081772 44%,#09081705 100%),url("assets/bazarama-miami-hero.jpg") center 48%/cover no-repeat;box-shadow:0 0 15px #ff25c566,0 0 18px #25eaff33}
+#accountPanel .account-hero:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(0deg,#100b27e8,transparent);pointer-events:none}
+#accountPanel .account-hero-copy{position:relative;z-index:1;max-width:76%;padding:20px 18px}
+#accountPanel .account-kicker{display:inline-block;margin-bottom:8px;color:#67f4ff;font-size:10px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 9px #22eaff}
+#accountPanel .account-hero h1{margin:0;color:#fff;font-size:clamp(30px,8vw,52px);font-weight:1000;line-height:.98;letter-spacing:-1px;text-shadow:0 2px 12px #050313}
+#accountPanel .account-hero h1 em{display:block;color:#ff45c9;font-style:italic;text-shadow:0 0 15px #ff25c5}
+#accountPanel .account-hero p{margin:9px 0 0;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 6px #000}
+#accountPanel .account-title-row{display:flex;align-items:center;gap:12px;margin:12px 2px 18px}
+#accountPanel .account-title-icon,#accountPanel .account-section-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border:1.5px solid #ff37c8;border-radius:17px;color:#54f5ff;font-size:30px;box-shadow:0 0 12px #ff25c566,inset 0 0 12px #1ceaff22}
+#accountPanel .account-title-row h2{margin:0;color:#fff;font-size:clamp(18px,5vw,25px);font-weight:1000;line-height:1.1;text-shadow:0 0 12px #ff25c566}
+#accountPanel .account-title-row p,#accountPanel .account-section-heading p{margin:5px 0 0;color:#c8bfdc;font-size:13px;line-height:1.35}
+#accountPanel .account-connected{margin:0 0 16px;padding:13px 15px;border:1px solid #287dca;border-radius:16px;background:linear-gradient(100deg,#111a35,#26123e);color:#fff;font-size:13px;overflow-wrap:anywhere;box-shadow:0 0 12px #22dfff22}
+#accountPanel .account-settings-premium{display:grid;gap:15px}
+#accountPanel .account-card,#accountPanel .account-auth-card{min-width:0;margin:0;padding:16px;border:1.5px solid transparent;border-radius:21px;background:linear-gradient(145deg,#17132e,#100e25) padding-box,linear-gradient(120deg,#ff2cc4,#24eaff 55%,#a638ff) border-box;box-shadow:0 0 15px #ff20bd1d,inset 0 0 22px #29143c55;color:#f8f3ff}
+#accountPanel .account-section-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+#accountPanel .account-section-icon{width:48px;height:48px;border-color:#24eaff;border-radius:14px;font-size:25px}
+#accountPanel .account-section-heading h3,#accountPanel .account-card h3{margin:0;color:#fff;font-size:clamp(16px,4.4vw,22px);font-weight:1000;line-height:1.15}
+#accountPanel .account-profile-layout{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center}
+#accountPanel .account-avatar-column{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+#accountPanel .account-avatar-upload{position:relative;display:block;width:94px;height:94px;border:3px solid #ff39ce;border-radius:50%;padding:3px;background:#100e25;box-shadow:0 0 10px #ff27c9,0 0 18px #22eaff55;cursor:pointer}
+#accountPanel .account-avatar-upload img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#20133d}
+#accountPanel .account-avatar-camera{position:absolute;right:-3px;bottom:0;display:grid;place-items:center;width:34px;height:34px;border:2px solid #ff4bd4;border-radius:50%;background:#28103d;font-size:16px;box-shadow:0 0 10px #ff25c5}
+#accountPanel .account-avatar-column small{color:#c9bfda;font-size:10px;text-align:center}
+#accountPanel .account-fields{display:grid;gap:11px;min-width:0}
+#accountPanel .account-field{display:flex;align-items:center;gap:9px;min-width:0;margin:0}
+#accountPanel .account-field>span{width:22px;flex:none;color:#ff9be8;font-size:24px;text-align:center;text-shadow:0 0 8px #ff28c6}
+#accountPanel .account-field>div{flex:1;min-width:0}
+#accountPanel .account-field b{display:block;margin:0 0 4px;color:#fff;font-size:12px}
+#accountPanel .account-field b i{color:#ff65d6;font-style:normal}
+#accountPanel .account-field input,#accountPanel .account-email-edit input{width:100%;min-width:0;height:40px;padding:0 12px;border:1px solid #9c79c7;border-radius:13px;background:#0d1026;color:#fff;font-size:13px;box-shadow:inset 0 0 9px #0005}
+#accountPanel .account-field input:focus,#accountPanel .account-email-edit input:focus{outline:2px solid #24eaff;border-color:#24eaff}
+#accountPanel .account-field input::placeholder,#accountPanel .account-email-edit input::placeholder{color:#aaa0c2}
+#accountPanel .account-gps{width:40px;height:40px;flex:none;border:1.5px solid #26eaff;border-radius:12px;background:#10152c;color:#5cf4ff;font-size:25px;box-shadow:0 0 11px #22eaff66}
+#accountPanel .account-save{display:block;width:min(100%,520px);min-height:52px;margin:18px auto 10px;padding:10px 16px;border:1px solid #ff9de7;border-radius:999px;background:linear-gradient(100deg,#ff16aa,#a51aff);color:#fff;font-size:clamp(15px,4vw,19px);font-weight:1000;box-shadow:0 0 14px #ff24bd99,0 0 24px #982cff55}
+#accountPanel .account-privacy{margin:8px 0 0;color:#c9c1db;font-size:11px;text-align:center}
+#accountPanel .account-email-layout{display:grid;gap:10px}
+#accountPanel .account-current-email{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #8665b3;border-radius:16px;background:#0c1025}
+#accountPanel .account-current-email span{color:#63f4ff;font-size:22px}
+#accountPanel .account-current-email strong{min-width:0;color:#fff;font-size:13px;overflow-wrap:anywhere}
+#accountPanel .account-email-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#accountPanel .account-email-edit button,#accountPanel .account-outline-button{min-height:42px;padding:0 15px;border:1.5px solid #ff31c6;border-radius:999px;background:#170f2d;color:#fff;font-weight:900;box-shadow:0 0 10px #ff25c566}
+#accountPanel .account-email-note{margin:10px 0 0;color:#bfb5d2;font-size:11px}
+#accountPanel .account-card .field-label{display:block;margin:12px 0;color:#eee7fa;font-size:12px;font-weight:800}
+#accountPanel .account-card .field-label input{margin-top:6px}
+#accountPanel .account-danger-card{border-color:#9c4c72;background:#1a1025}
+#accountPanel .account-danger-card p,#accountPanel .account-session-card p{color:#c7bdd7;font-size:12px;line-height:1.5}
+#accountPanel .account-session-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#accountPanel .account-auth-card h3{margin:0 0 7px;color:#fff}
+#accountPanel .account-auth-card p{color:#c8bfdc;font-size:13px}
+#accountPanel .account-auth-card form{gap:10px}
+#accountPanel .account-auth-card input{background:#0d1026;color:#fff;border:1px solid #795d9b}
+@media(min-width:700px){#accountPanel.account-premium{max-width:980px!important;margin:20px auto!important;padding:22px 26px 130px!important}#accountPanel .account-hero{min-height:300px}#accountPanel .account-profile-layout{grid-template-columns:150px minmax(0,1fr);gap:22px}#accountPanel .account-avatar-upload{width:132px;height:132px}#accountPanel .account-fields{grid-template-columns:1fr 1fr;gap:14px}#accountPanel .account-field input{height:46px}}
+@media(max-width:390px){#accountPanel.account-premium{padding:10px 10px calc(108px + env(safe-area-inset-bottom))!important}#accountPanel .account-profile-layout{grid-template-columns:82px minmax(0,1fr);gap:9px}#accountPanel .account-avatar-upload{width:78px;height:78px}#accountPanel .account-avatar-camera{width:29px;height:29px}#accountPanel .account-field{gap:5px}#accountPanel .account-field>span{width:18px;font-size:19px}#accountPanel .account-field input{padding:0 8px;font-size:12px}#accountPanel .account-email-edit{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body></html>
