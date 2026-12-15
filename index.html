@@ -3670,7 +3670,7 @@ function renderCommunityMessages(){
  if(!communityMessages.length){feed.innerHTML='<div class="community-empty">Bienvenue dans la communauté !<br>Sois le premier à lancer la discussion. ✨</div>';return}
  feed.innerHTML=communityMessages.map(m=>{
   const own=m.visitor_id===communityVisitorId;
-  const avatar=m.avatar_url||communityAvatarMap[m.visitor_id]||(own?communityMyAvatar:"");
+  const avatar=m.avatar_url||communityAvatarMap[m.visitor_id]||(own?communityMyAvatar:"")||(m.nickname==="Créateur"&&currentUser?communityMyAvatar:"");
   const initial=esc((m.nickname||"B").trim().charAt(0).toUpperCase());
   const avatarHtml=avatar?'<img class="community-message-avatar-img" src="'+esc(avatar)+'" alt="Photo de profil de '+esc(m.nickname||"Membre")+'" loading="lazy" decoding="async">':'<span class="community-message-avatar-fallback">'+initial+'</span>';
   return '<article class="community-message '+(own?'mine':'')+'" data-initial="'+initial+'"><div class="community-message-avatar" aria-hidden="true">'+avatarHtml+'</div><div class="community-message-content"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></div></article>';
