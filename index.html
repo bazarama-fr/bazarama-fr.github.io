@@ -3862,4 +3862,122 @@ window.BazaLiveKit={Room,RoomEvent,Track};
   }
 }
 </style>
+
+<style id="bazarama-miami-reference-rebuild">
+/* Recomposition mobile BAZARAMA : hiérarchie et proportions rapprochées de la maquette de référence. */
+@media (max-width:650px){
+  :root{--miami-pink:#ff25b8;--miami-violet:#9c32ff;--miami-cyan:#25eaff;--miami-night:#080d20}
+  html,body{background:#080d20!important;color:#fff!important}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;background:radial-gradient(ellipse at 50% 12%,#241044 0,#0d1026 52%,#070b19 100%)!important}
+  header.miami-header{
+    position:relative!important;inset:auto!important;z-index:100!important;
+    padding:9px 12px 0!important;margin:0!important;
+    background:linear-gradient(180deg,#09091de8 0%,#09091d9c 65%,#09091d00 100%),url('assets/bazarama-miami-hero.jpg') center 26%/cover no-repeat!important;
+    border:0!important;box-shadow:0 7px 25px #05031388!important
+  }
+  .miami-header .top{
+    display:grid!important;grid-template-columns:44px minmax(0,1fr) 42px 42px!important;
+    grid-template-rows:66px!important;align-items:center!important;gap:5px!important;min-height:66px!important
+  }
+  .miami-header .menu-trigger{grid-column:4!important;grid-row:1!important;justify-self:end!important;width:40px!important;height:40px!important;border:1px solid #ffffff9c!important;background:#0a0c20b8!important;box-shadow:0 0 12px #ff31c866!important;border-radius:50%!important;font-size:23px!important}
+  .miami-header .logo{grid-column:2!important;grid-row:1!important;justify-self:center!important;width:100%!important;max-width:300px!important;padding:8px 0 0!important;font-size:clamp(25px,7.5vw,39px)!important;letter-spacing:-1.6px!important}
+  .miami-header .logo svg{display:block;width:100%!important;height:auto!important;max-height:62px!important;overflow:visible!important}
+  .miami-header .logo:after{content:none!important}
+  .miami-header .header-tools{display:contents!important}
+  .miami-header .community-trigger{display:none!important}
+  .miami-header .account-orb{grid-column:1!important;grid-row:1!important;justify-self:start!important;width:40px!important;height:40px!important;border:2px solid #28eaff!important;border-radius:50%!important;background:#10152b!important;box-shadow:0 0 12px #25eaff99!important;font-size:21px!important}
+  .miami-header .notification-orb{grid-column:3!important;grid-row:1!important;justify-self:center!important;width:40px!important;height:40px!important;border:1px solid #ffffffa8!important;border-radius:50%!important;background:#10152bcc!important;color:#fff!important;box-shadow:0 0 12px #ff2cba55!important}
+  .miami-header .actions{display:none!important}
+  .miami-action-strip{display:flex!important;gap:0!important;justify-content:space-between!important;overflow:hidden!important;margin:3px -4px 0!important;padding:8px 0 11px!important;border-top:1px solid #ff3ac744!important}
+  .miami-action-strip button{flex:1 1 0!important;min-width:0!important;padding:7px 1px!important;border:0!important;border-right:1px solid #ff4bdc88!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-size:clamp(8px,2.25vw,11px)!important;font-weight:1000!important;white-space:nowrap!important;text-shadow:0 1px 5px #000!important}
+  .miami-action-strip button:last-child{border-right:0!important}
+  main{width:100%!important;max-width:none!important;margin:0 auto!important;padding:0 0 22px!important}
+  .search{
+    width:92%!important;min-height:58px!important;margin:14px auto 13px!important;padding:5px!important;gap:4px!important;
+    display:flex!important;align-items:center!important;border:2px solid #25eaff!important;border-radius:22px!important;
+    background:linear-gradient(110deg,#0d1429,#11152d)!important;box-shadow:0 0 10px #25eaff88,0 0 24px #a32fff55!important
+  }
+  .search input{flex:1 1 auto!important;min-width:0!important;padding:12px 10px!important;border:0!important;background:transparent!important;color:#fff!important;font-size:14px!important}
+  .search input::placeholder{color:#a7afc5!important}
+  .search .neon{flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;padding:0!important;border:2px solid #ff9be6!important;border-radius:50%!important;background:linear-gradient(140deg,#ff1bb6,#9b25ff)!important;box-shadow:0 0 15px #ff2bbf!important}
+  .search .miami-radius{display:block!important;flex:0 0 86px!important;width:86px!important;min-width:86px!important;height:46px!important;padding:0 4px!important;border:0!important;border-left:1px solid #25eaff!important;border-radius:0 15px 15px 0!important;background:#101a31!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+  .quick-search-tools{width:94%!important;margin:0 auto 13px!important;padding:0!important;display:flex!important;gap:6px!important;justify-content:center!important;overflow-x:auto!important}
+  .quick-search-tools button{flex:0 0 auto!important;padding:7px 10px!important;border:1px solid #27eaff!important;border-radius:999px!important;background:#10172b!important;color:#fff!important;font-size:10px!important;white-space:nowrap!important}
+  .heading{margin:18px 4% 12px!important;color:#fff!important}
+  .heading h2{font-size:clamp(20px,5.3vw,26px)!important;font-style:italic!important;text-shadow:0 0 12px #ff2bc4!important}
+  .heading .line{height:3px!important;background:linear-gradient(90deg,#ff22b8,#8e3cff,#23dff7,transparent)!important}
+  #categories{
+    display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;
+    width:96%!important;margin:0 auto 15px!important;padding:0!important
+  }
+  #categories .category{
+    display:flex!important;visibility:visible!important;min-width:0!important;min-height:clamp(76px,21vw,94px)!important;
+    flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;
+    border:1.5px solid #25eaff!important;border-radius:13px!important;overflow:hidden!important;
+    background-color:#10172b!important;background-image:var(--img)!important;background-position:center!important;background-size:cover!important;
+    box-shadow:0 0 8px #25eaff77,0 4px 10px #0008!important
+  }
+  #categories .category:after{background:linear-gradient(0deg,#070b19f2 0%,#070b1940 65%,#070b1900 100%)!important}
+  #categories .category .cat-label{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:center!important;min-height:33px!important;padding:4px 1px!important;background:transparent!important;color:#fff!important;font-size:clamp(8px,2.1vw,10px)!important;line-height:1.05!important;font-weight:1000!important;text-align:center!important;overflow-wrap:anywhere!important;text-shadow:0 2px 4px #000!important}
+  #categories .category .cat-icon{display:block!important;font-size:clamp(14px,3.8vw,19px)!important;line-height:1.05!important}
+  #categories .category.category-extra.hidden{display:none!important;visibility:hidden!important}
+  #categories .category.category-extra:not(.hidden){display:flex!important;visibility:visible!important}
+  #categories .category-view-all{display:flex!important;visibility:visible!important}
+  .hero{
+    width:94%!important;height:clamp(205px,58vw,255px)!important;min-height:205px!important;margin:7px auto 13px!important;
+    border:2px solid #ff2cbd!important;border-radius:23px!important;overflow:hidden!important;position:relative!important;
+    background-color:#15102a!important;background-image:linear-gradient(90deg,#090b22c9 0%,#090b2260 56%,#090b2210 100%),url('assets/bazarama-miami-hero.jpg')!important;
+    background-position:center!important;background-size:cover!important;box-shadow:0 0 13px #ff25bd99,0 0 22px #23ddff55!important
+  }
+  .hero:before{inset:0!important;background:linear-gradient(0deg,#080d20a8 0%,transparent 62%)!important}
+  .hero:after{height:4px!important}
+  .hero-copy{left:4%!important;right:38%!important;bottom:22px!important;width:auto!important;padding:0!important;text-align:left!important}
+  .hero h1{font-size:clamp(23px,6.6vw,34px)!important;line-height:1!important;letter-spacing:-1px!important;text-align:left!important}
+  .hero h1:after{display:none!important}
+  .hero p{font-size:clamp(11px,3vw,14px)!important;line-height:1.25!important;letter-spacing:0!important;text-align:left!important}
+  .home-promo-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 3% 12px!important;padding:0!important;overflow:visible!important}
+  .home-promo-tabs button{min-width:0!important;padding:10px 3px!important;border:1px solid #68708b!important;border-radius:22px!important;background:linear-gradient(145deg,#19243d,#0b1021)!important;color:#fff!important;font-size:clamp(9px,2.5vw,11px)!important;font-weight:900!important;white-space:nowrap!important}
+  .home-promo-tabs button:first-child{background:linear-gradient(100deg,#ff20ad,#9a28ff)!important;border-color:#ff5bda!important;box-shadow:0 0 12px #ff25bd77!important}
+  #listingsPanel{margin:0 3% 17px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  #listingsPanel .category-page-head{display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;margin:10px 0 12px!important}
+  #listingsPanel .category-page-head h2{font-size:clamp(17px,4.7vw,23px)!important;font-style:italic!important;text-align:left!important;text-shadow:0 0 12px #ff2bc4!important}
+  #listingsPanel .miami-see-all{margin:0!important;font-size:11px!important}
+  #listings{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:0!important}
+  #listings .listing-feed-card{min-width:0!important;padding:4px!important;border:1.3px solid #25eaff!important;border-radius:13px!important;overflow:hidden!important;background:linear-gradient(150deg,#24183d,#111128)!important;box-shadow:0 0 8px #22dff544!important}
+  #listings .listing-feed-card .listing-photo-link{height:clamp(82px,25vw,112px)!important;border-radius:9px!important}
+  #listings .listing-feed-card .content{padding:5px 2px 2px!important}
+  #listings .listing-feed-card .content h3{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.12!important;margin:2px 0 4px!important;color:#fff!important}
+  #listings .listing-feed-card .price{display:inline-block!important;padding:2px 4px!important;border-radius:8px!important;background:transparent!important;color:#ff8de2!important;font-size:clamp(10px,2.7vw,13px)!important}
+  #listings .listing-feed-card .feed-details,#listings .listing-feed-card .feed-location{font-size:clamp(8px,2vw,10px)!important;line-height:1.15!important;color:#e5e0f3!important}
+  #listings .listing-feed-card .favorite-float{width:26px!important;height:26px!important;right:4px!important;top:4px!important;font-size:15px!important}
+  .home-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 3% 13px!important;padding:0!important}
+  .home-shortcut{display:flex!important;min-width:0!important;min-height:94px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:7px 3px!important;border:1.5px solid #ff32c8!important;border-radius:15px!important;background:linear-gradient(145deg,#17152f,#0a1427)!important;box-shadow:0 0 10px #ff28bd55!important;color:#fff!important;text-align:center!important}
+  .home-shortcut:nth-child(even){border-color:#20eaff!important;box-shadow:0 0 10px #20eaff55!important}
+  .home-shortcut .hs-icon{font-size:clamp(21px,6vw,29px)!important;line-height:1!important}
+  .home-shortcut strong{display:block!important;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.1!important}
+  .home-shortcut small{display:block!important;font-size:clamp(8px,2.1vw,10px)!important;line-height:1.1!important}
+  .home-game-banner{
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;
+    justify-content:center!important;align-items:center!important;min-height:155px!important;margin:0 3% 18px!important;padding:16px 21% 15px!important;
+    border:2px solid #f42bd0!important;border-radius:20px!important;
+    background:radial-gradient(ellipse at 50% 0,#5d1768 0%,#21113e 48%,#091226 100%)!important;
+    box-shadow:0 0 16px #f32bcc88,0 0 22px #22dff544!important;text-align:center!important
+  }
+  .home-game-banner:before{content:"🎮"!important;position:absolute!important;left:8px!important;bottom:8px!important;font-size:clamp(36px,11vw,57px)!important;filter:drop-shadow(0 0 9px #22eaff)!important;z-index:-1!important}
+  .home-game-banner:after{content:"🎁"!important;position:absolute!important;right:7px!important;bottom:7px!important;font-size:clamp(39px,12vw,62px)!important;filter:drop-shadow(0 0 9px #ff2bbf)!important;z-index:-1!important}
+  .home-game-banner strong{font-size:clamp(19px,5.4vw,25px)!important;line-height:1.05!important;color:#ff8de2!important;text-shadow:0 0 12px #ff28c4!important}
+  .home-game-banner span{font-size:11px!important;color:#fff!important}
+  .home-game-banner button{margin-top:9px!important;padding:10px 15px!important;border-radius:30px!important;background:linear-gradient(90deg,#ff20b7,#a52bff)!important;box-shadow:0 0 14px #ff28c477!important;color:#fff!important;font-size:12px!important}
+  .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;background:#080d1ef2!important;border-top:1px solid #ff3acb!important;backdrop-filter:blur(16px)!important;padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}
+  .mobile-bottom-nav button{font-size:10px!important}
+  .mobile-bottom-nav button.active{color:#ff70d8!important;text-shadow:0 0 12px #ff2acb!important}
+  .mobile-bottom-nav button .nav-icon{font-size:23px!important}
+  .ai-launch{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  .ai-panel{bottom:145px!important}
+}
+@media (min-width:651px) and (max-width:1000px){
+  #listings{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+
 </body></html>
