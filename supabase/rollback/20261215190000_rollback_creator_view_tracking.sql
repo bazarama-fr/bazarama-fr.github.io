@@ -38,6 +38,8 @@ $function$;
 
 revoke all on function public.start_creator_view(uuid, text) from public, anon, authenticated;
 drop function if exists public.start_creator_view(uuid, text);
+drop function if exists private.record_creator_view_internal(uuid, text, integer);
+drop function if exists private.start_creator_view_internal(uuid, text);
 drop function if exists private.resolve_creator_view_identity(text);
 drop table if exists private.creator_view_rate_limits;
 drop table if exists private.creator_view_sessions;
