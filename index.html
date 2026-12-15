@@ -2561,13 +2561,26 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
  <div class="community-window">
+  <section class="community-hero" aria-label="BAZARAMA SOCIAL, communauté Miami">
+   <img src="assets/bazarama-social-miami.webp" alt="Univers Miami Bazarama Social : voiture de sport, skyline et ambiance néon" fetchpriority="high">
+   <div class="community-hero-shade"></div>
+   <div class="community-hero-copy">
+    <div class="community-hero-crown">♛</div>
+    <div class="community-hero-brand">BAZARAMA</div>
+    <div class="community-hero-social">SOCIAL</div>
+    <strong>COMMUNAUTÉ BAZARAMA</strong>
+    <p>Échange, discute, partage et fais vivre la communauté !</p>
+   </div>
+  </section>
   <div class="community-head">
    <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><b id="communityOnline">0 en ligne</b></div></div>
    <button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer">×</button>
   </div>
-  <div class="community-tabs">
-   <button type="button" class="community-tab active" id="communityTabGlobal" onclick="showCommunityView('global')">💬 Salon général</button>
-   <button type="button" class="community-tab" id="communityTabGroups" onclick="showCommunityView('groups')">👥 Groupes</button>
+  <div class="community-tabs" role="tablist" aria-label="Espaces de la communauté">
+   <button type="button" class="community-tab active" id="communityTabGlobal" role="tab" aria-selected="true" onclick="showCommunityView('global')"><span>💬</span> Salon général</button>
+   <button type="button" class="community-tab" id="communityTabGroups" role="tab" aria-selected="false" onclick="showCommunityView('groups')"><span>👥</span> Groupes</button>
+   <button type="button" class="community-tab" id="communityTabAnnouncements" role="tab" aria-selected="false" onclick="showCommunityView('announcements')"><span>📣</span> Annonces</button>
+   <button type="button" class="community-tab" id="communityTabMembers" role="tab" aria-selected="false" onclick="showCommunityView('members')"><span>🧑‍🤝‍🧑</span> Membres</button>
   </div>
   <div id="communityGlobalView">
    <div class="community-notice">Salon public : tout le monde peut lire les messages. Évite de partager ton numéro, ton adresse ou des informations personnelles.</div>
@@ -2578,6 +2591,16 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
     <small id="communityHint">500 caractères maximum · Respecte les autres membres.</small>
    </form>
   </div>
+  <section id="communityAnnouncementsView" class="community-extra-view hidden">
+   <div class="community-extra-art" aria-hidden="true">🌴 ✨ 🚘</div>
+   <h3>LES BONNES AFFAIRES T'ATTENDENT</h3>
+   <p>Retrouve les annonces publiées sur BAZARAMA et échange avec les vendeurs.</p>
+   <button type="button" class="community-primary-action" onclick="communityOpenAnnouncements()">DÉCOUVRIR LES ANNONCES <span>→</span></button>
+  </section>
+  <section id="communityMembersView" class="community-extra-view hidden">
+   <div class="community-extra-heading"><div><h3>MEMBRES EN LIGNE</h3><p>Les personnes présentes dans la communauté en ce moment.</p></div><span id="communityMembersCount">0 en ligne</span></div>
+   <div id="communityMembersList" class="community-members-list"><div class="community-empty">Chargement des membres connectés…</div></div>
+  </section>
   <div id="communityGroupsView" class="community-groups-view hidden">
    <div class="community-groups-toolbar"><div><strong>Les groupes Bazarama</strong><small>Choisis ton sujet et échange avec les bonnes personnes.</small></div><button type="button" onclick="showCreateCommunityGroup()">＋ Créer</button></div>
    <form id="communityCreateGroupForm" class="community-create-form hidden" onsubmit="createCommunityGroup(event)">
@@ -3577,7 +3600,7 @@ function communityTime(value){return new Date(value).toLocaleTimeString("fr-FR",
 function renderCommunityMessages(){
  const feed=$("communityFeed");if(!feed)return;
  if(!communityMessages.length){feed.innerHTML='<div class="community-empty">Bienvenue dans la communauté !<br>Sois le premier à lancer la discussion. ✨</div>';return}
- feed.innerHTML=communityMessages.map(m=>'<article class="community-message '+(m.visitor_id===communityVisitorId?'mine':'')+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");
+ feed.innerHTML=communityMessages.map(m=>'<article class="community-message '+(m.visitor_id===communityVisitorId?'mine':'')+'" data-initial="'+esc((m.nickname||"B").trim().charAt(0).toUpperCase())+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");
  feed.scrollTop=feed.scrollHeight;
 }
 function addCommunityMessage(message){
@@ -3594,10 +3617,10 @@ async function initCommunityChat(){
  communityMessages=(data||[]).reverse();renderCommunityMessages();
  communityChannel=db.channel("bazarama-community-global",{config:{presence:{key:communityVisitorId}}})
  .on("postgres_changes",{event:"INSERT",schema:"public",table:"community_messages"},payload=>addCommunityMessage(payload.new))
- .on("presence",{event:"sync"},()=>{const state=communityChannel.presenceState();const people=Object.keys(state).length;setCommunityStatus(people,true)})
+ .on("presence",{event:"sync"},()=>{const state=communityChannel.presenceState();const people=Object.keys(state).length;setCommunityStatus(people,true);renderCommunityMembers()})
  .subscribe(async status=>{
    if(status==="SUBSCRIBED"){
-     await communityChannel.track({visitor_id:communityVisitorId,joined_at:new Date().toISOString()});
+     await communityChannel.track({visitor_id:communityVisitorId,nickname:communityNickname||currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Membre",joined_at:new Date().toISOString()});
      setCommunityStatus(Object.keys(communityChannel.presenceState()).length,true);
    }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){setCommunityStatus(0,false);communityChannel=null}
  });
@@ -3629,14 +3652,32 @@ function communityGroupNickname(){
 }
 function showCommunityView(view){
  if(communityGroupChannel){db.removeChannel(communityGroupChannel);communityGroupChannel=null}communityCurrentGroup=null;
- const groups=view==="groups";
- $("communityTabGlobal").classList.toggle("active",!groups);
- $("communityTabGroups").classList.toggle("active",groups);
- $("communityGlobalView").classList.toggle("hidden",groups);
- $("communityGroupsView").classList.toggle("hidden",!groups);
+ const views={global:"communityTabGlobal",groups:"communityTabGroups",announcements:"communityTabAnnouncements",members:"communityTabMembers"};
+ Object.keys(views).forEach(function(key){const button=$(views[key]);if(button){button.classList.toggle("active",key===view);button.setAttribute("aria-selected",key===view?"true":"false")}});
+ $("communityGlobalView").classList.toggle("hidden",view!=="global");
+ $("communityGroupsView").classList.toggle("hidden",view!=="groups");
+ $("communityAnnouncementsView").classList.toggle("hidden",view!=="announcements");
+ $("communityMembersView").classList.toggle("hidden",view!=="members");
  $("communityGroupRoom").classList.add("hidden");
- if(groups)loadCommunityGroups();
- else if(!communityChannel)initCommunityChat();
+ if(view==="groups")loadCommunityGroups();
+ else if(view==="members")renderCommunityMembers();
+ else if(view==="global"&&!communityChannel)initCommunityChat();
+}
+function renderCommunityMembers(){
+ const list=$("communityMembersList");if(!list)return;
+ const state=communityChannel?communityChannel.presenceState():{};
+ const people=Object.values(state||{}).flat().filter(Boolean);
+ const unique=new Map();
+ people.forEach(function(person){const id=person.visitor_id||person.user_id||person.nickname||Math.random().toString(36);if(!unique.has(id))unique.set(id,person)});
+ const members=Array.from(unique.values());
+ $("communityMembersCount").textContent=members.length+" en ligne";
+ if(!members.length){list.innerHTML='<div class="community-empty">Aucun autre membre visible pour le moment.<br>Invite tes proches à rejoindre BAZARAMA SOCIAL !</div>';return}
+ list.innerHTML=members.map(function(person){const name=String(person.nickname||"Membre Bazarama").slice(0,24);const initial=esc(name.trim().charAt(0).toUpperCase()||"B");return '<article class="community-member-card"><span class="community-member-avatar">'+initial+'</span><span class="community-member-name">'+esc(name)+'</span><i aria-label="En ligne"></i></article>'}).join("");
+}
+function communityOpenAnnouncements(){
+ closeCommunity();
+ if(typeof mobileNavigate==="function")mobileNavigate("search");else if(typeof goHome==="function")goHome();
+ setTimeout(function(){const target=document.querySelector(".listings")||$("listingsPanel")||$("listings");if(target)target.scrollIntoView({behavior:"smooth",block:"start"})},220);
 }
 function showCreateCommunityGroup(){
  if(!currentUser){closeCommunity();showAccount();return}
@@ -3740,7 +3781,7 @@ async function openCommunityGroup(groupId){
 function renderCommunityGroupMessages(){
  const feed=$("communityGroupFeed");if(!feed)return;
  if(!communityGroupMessages.length){feed.innerHTML='<div class="community-empty">Ce groupe vient d’ouvrir ses portes.<br>Lance la première discussion ! ✨</div>';return}
- feed.innerHTML=communityGroupMessages.map(m=>'<article class="community-message '+(m.user_id===currentUser?.id?'mine':'')+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");feed.scrollTop=feed.scrollHeight;
+ feed.innerHTML=communityGroupMessages.map(m=>'<article class="community-message '+(m.user_id===currentUser?.id?'mine':'')+'" data-initial="'+esc((m.nickname||"B").trim().charAt(0).toUpperCase())+'"><div class="community-message-top"><strong>'+esc(m.nickname)+'</strong><time>'+communityTime(m.created_at)+'</time></div><p>'+esc(m.body)+'</p></article>').join("");feed.scrollTop=feed.scrollHeight;
 }
 function addCommunityGroupMessage(m){
  if(!m||communityGroupMessages.some(x=>x.id===m.id))return;
@@ -4698,5 +4739,160 @@ window.BazaLiveKit={Room,RoomEvent,Track};
 #accountPanel .account-auth-card input{background:#0d1026;color:#fff;border:1px solid #795d9b}
 @media(min-width:700px){#accountPanel.account-premium{max-width:980px!important;margin:20px auto!important;padding:22px 26px 130px!important}#accountPanel .account-hero{min-height:300px}#accountPanel .account-profile-layout{grid-template-columns:150px minmax(0,1fr);gap:22px}#accountPanel .account-avatar-upload{width:132px;height:132px}#accountPanel .account-fields{grid-template-columns:1fr 1fr;gap:14px}#accountPanel .account-field input{height:46px}}
 @media(max-width:390px){#accountPanel.account-premium{padding:10px 10px calc(108px + env(safe-area-inset-bottom))!important}#accountPanel .account-profile-layout{grid-template-columns:82px minmax(0,1fr);gap:9px}#accountPanel .account-avatar-upload{width:78px;height:78px}#accountPanel .account-avatar-camera{width:29px;height:29px}#accountPanel .account-field{gap:5px}#accountPanel .account-field>span{width:18px;font-size:19px}#accountPanel .account-field input{padding:0 8px;font-size:12px}#accountPanel .account-email-edit{grid-template-columns:minmax(0,1fr)}}
+
+
+/* BAZARAMA SOCIAL · refonte Miami premium, espace communauté uniquement */
+.community-modal{padding:0!important;background:radial-gradient(ellipse at 50% 0%,#4a145e 0%,#10091f 48%,#070b1d 100%)!important}
+.community-window{width:min(980px,100%)!important;height:min(960px,calc(100dvh - 28px))!important;max-height:calc(100dvh - 28px)!important;border:1px solid #e34bd7!important;border-radius:26px!important;background:linear-gradient(155deg,#1c1034 0%,#100d29 62%,#09152c 100%)!important;box-shadow:0 0 0 1px #36eaff33,0 0 30px #f21db766,0 24px 80px #000b!important}
+.community-hero{position:relative;isolation:isolate;flex:0 0 auto;min-height:clamp(190px,29vw,290px);margin:14px 14px 0;border:1px solid #ff50d2;border-radius:22px;overflow:hidden;background:#1a1031;box-shadow:0 0 18px #ed20bd77,0 0 34px #2ceaff35}
+.community-hero>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 48%;z-index:-2}
+.community-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,7,31,.91) 0%,rgba(23,8,43,.66) 43%,rgba(15,8,33,.08) 100%),linear-gradient(0deg,rgba(10,8,29,.45),transparent 65%)}
+.community-hero-copy{position:relative;width:min(58%,520px);padding:22px 24px;color:white;text-shadow:0 2px 14px #000}
+.community-hero-crown{font-size:30px;color:#ffd65a;line-height:1;text-shadow:0 0 14px #ffb82d}
+.community-hero-brand{font-size:clamp(28px,5vw,54px);font-weight:1000;font-style:italic;letter-spacing:-2px;line-height:1.02}
+.community-hero-social{font-size:clamp(34px,6vw,65px);font-weight:1000;font-style:italic;line-height:.98;color:#ff35c6;text-shadow:0 0 16px #f000b8}
+.community-hero-copy>strong{display:block;margin-top:12px;font-size:clamp(15px,2.2vw,22px);letter-spacing:.3px}
+.community-hero-copy p{margin:7px 0 0;color:#f5eafa;font-size:clamp(12px,1.6vw,16px);line-height:1.4}
+.community-head{order:0;flex:0 0 auto;align-items:center;padding:15px 20px 11px!important;background:linear-gradient(100deg,#24113d,#10132d)!important;border-bottom:1px solid #693a7e!important}
+.community-kicker{color:#ff6bd9!important;letter-spacing:2.2px}
+.community-head h2{font-size:clamp(20px,3vw,27px)!important;font-weight:950;letter-spacing:.2px}
+.community-status{font-size:12px!important;flex-wrap:wrap}
+.community-status b{color:#62f1ff!important}
+.community-close{border:1px solid #6c4a91!important;background:#1c1536!important;box-shadow:0 0 12px #ec32c655}
+.community-tabs{flex:0 0 auto;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px!important;padding:13px 15px 10px!important}
+.community-tab{min-width:0!important;min-height:48px;border:1px solid #7750a0!important;border-radius:15px!important;background:linear-gradient(145deg,#211536,#11152d)!important;color:#f7efff!important;font-size:clamp(10px,1.4vw,14px)!important;font-weight:900!important;padding:8px 5px!important;white-space:normal;box-shadow:inset 0 1px #ffffff12,0 5px 15px #0002}
+.community-tab span{margin-right:4px;font-size:16px}
+.community-tab.active{border-color:#ff40ce!important;background:linear-gradient(105deg,#ec0aa8,#822be7)!important;color:white!important;box-shadow:0 0 16px #ef20bc88,0 0 24px #a331ff55!important}
+#communityGlobalView{background:transparent!important}
+.community-notice{margin:8px 15px 0!important;padding:11px 13px!important;border:1px solid #4d83b6!important;border-radius:14px!important;background:linear-gradient(100deg,#111d3b,#21143a)!important;color:#e5e5fa!important;font-size:12px!important;line-height:1.45!important;box-shadow:0 0 14px #36dcff20}
+.community-feed{padding:15px!important;gap:13px!important;background:radial-gradient(ellipse at 50% 100%,#1b1040 0%,transparent 60%)}
+.community-message{position:relative;max-width:min(86%,720px)!important;padding:13px 15px!important;border:1px solid #8e55bd!important;border-radius:20px 20px 20px 5px!important;background:linear-gradient(135deg,#24183f,#14264a)!important;box-shadow:0 0 13px #d22bc744,inset 0 1px #ffffff12!important}
+.community-message.mine{align-self:flex-end!important;border-color:#27dff5!important;border-radius:20px 20px 5px 20px!important;background:linear-gradient(135deg,#4b176c,#1b315b)!important;box-shadow:0 0 14px #20dfff44,inset 0 1px #ffffff18!important}
+.community-message-top strong{font-size:13px!important;color:#ff8ce2!important}
+.community-message-top time{font-size:11px!important;color:#c9c0df!important}
+.community-message p{font-size:clamp(14px,1.8vw,17px)!important;line-height:1.48!important;color:#fff!important}
+.community-empty{color:#cdbbdf!important}
+.community-compose{flex:0 0 auto!important;gap:10px!important;padding:13px 15px calc(13px + env(safe-area-inset-bottom))!important;border-top:1px solid #77418c!important;background:linear-gradient(120deg,#1a1230,#10142e)!important;box-shadow:0 -8px 25px #07051688}
+.community-identity{grid-template-columns:minmax(90px,160px) minmax(0,1fr)!important;gap:10px!important}
+.community-identity label{font-size:12px!important;color:#e7d8f6!important}
+.community-identity input,.community-sendrow input{border:1px solid #8051a5!important;border-radius:14px!important;background:#0d1026!important;color:#fff!important;padding:13px 14px!important;font-size:15px!important;box-shadow:inset 0 2px 8px #0005}
+.community-sendrow{align-items:stretch!important;gap:9px!important}
+.community-sendrow input{flex:1}
+.community-sendrow button{width:58px!important;border:1px solid #ff8be5!important;border-radius:15px!important;background:linear-gradient(120deg,#f00da8,#8e2de2)!important;box-shadow:0 0 16px #f01cac88!important}
+.community-compose small{font-size:11px!important;color:#c4b3d5!important}
+.community-groups-view{padding:15px!important;background:radial-gradient(ellipse at 50% 0%,#251342,transparent 65%)}
+.community-groups-toolbar{padding:13px;border:1px solid #68488e;border-radius:16px;background:linear-gradient(130deg,#25163f,#11172e)}
+.community-groups-toolbar strong{color:#fff!important}
+.community-groups-toolbar small{color:#c8b7dc!important}
+.community-group-card{border:1px solid #76509a!important;background:linear-gradient(135deg,#27163d,#121c38)!important;box-shadow:0 0 13px #a22bba33}
+.community-group-card h3{color:#fff!important}
+.community-group-card p,.community-group-card .meta{color:#d0c0e0!important}
+.community-create-form,.community-join-invite{background:linear-gradient(130deg,#241536,#11172d)!important;border-color:#77509a!important}
+.community-create-form strong,.community-join-invite label{color:#fff!important}
+.community-create-form input,.community-create-form select,.community-join-invite input{background:#0d1026!important;color:white!important;border-color:#8051a5!important}
+.community-extra-view{flex:1 1 0;min-height:0;overflow:auto;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 20%,#3b1762 0%,#16102f 48%,#0b142d 100%)}
+.community-extra-view.hidden{display:none!important}
+.community-extra-art{font-size:clamp(42px,9vw,76px);letter-spacing:10px;filter:drop-shadow(0 0 18px #ef2ac8);margin-bottom:18px}
+.community-extra-view h3{color:#fff;font-size:clamp(19px,3vw,27px);font-weight:1000;margin:0 0 10px;text-shadow:0 0 16px #f22cc5}
+.community-extra-view p{color:#d7c8e8;max-width:480px;line-height:1.55;margin:0 0 22px}
+.community-primary-action{border:1px solid #ff8ce8;border-radius:999px;padding:15px 22px;background:linear-gradient(100deg,#ed0aa7,#8b2de7);color:white;font-weight:1000;box-shadow:0 0 18px #f126c788;font-size:14px}
+.community-primary-action span{margin-left:10px}
+.community-extra-heading{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;margin-bottom:18px}
+.community-extra-heading h3{margin:0 0 5px;text-align:left}
+.community-extra-heading p{margin:0;text-align:left;font-size:13px}
+.community-extra-heading>span{white-space:nowrap;color:#5df2ff;font-weight:900;font-size:12px}
+.community-members-list{width:min(620px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.community-member-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #684a91;border-radius:15px;background:linear-gradient(135deg,#26163e,#121b38);color:#fff;box-shadow:0 0 12px #ad2ec533}
+.community-member-avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid #36e9ff;border-radius:50%;background:linear-gradient(135deg,#e915ad,#652ee5);font-weight:1000;box-shadow:0 0 12px #28dfff66}
+.community-member-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:850;font-size:13px}
+.community-member-card i{width:9px;height:9px;flex:none;border-radius:50%;background:#32ef9b;box-shadow:0 0 10px #32ef9b}
+@media(max-width:650px){
+ .community-modal{padding:0!important;align-items:stretch!important}
+ .community-window{width:100%!important;height:100dvh!important;height:100svh!important;max-height:100svh!important;border:0!important;border-radius:0!important}
+ .community-hero{min-height:clamp(170px,48vw,225px);margin:calc(8px + env(safe-area-inset-top)) 10px 0;border-radius:17px}
+ .community-hero-copy{width:68%;padding:14px 13px}
+ .community-hero-crown{font-size:21px}
+ .community-hero-brand{font-size:clamp(25px,8vw,37px)}
+ .community-hero-social{font-size:clamp(30px,9vw,43px)}
+ .community-hero-copy>strong{font-size:13px;margin-top:8px}
+ .community-hero-copy p{font-size:11px;max-width:240px}
+ .community-head{padding:11px 14px 9px!important}
+ .community-head h2{font-size:19px!important;margin:3px 0 6px}
+ .community-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:10px!important}
+ .community-tab{min-height:42px;font-size:12px!important;border-radius:13px!important}
+ .community-tab span{font-size:15px}
+ .community-notice{margin:5px 10px 0!important;font-size:11px!important}
+ .community-feed{padding:11px!important;gap:11px!important}
+ .community-message{max-width:92%!important;padding:11px 12px!important}
+ .community-compose{padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important}
+ .community-identity{grid-template-columns:1fr!important;gap:5px!important}
+ .community-identity label{font-size:11px!important}
+ .community-sendrow button{width:52px!important}
+ .community-members-list{grid-template-columns:1fr}
+ .community-extra-view{padding:20px 14px calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.community-hero-copy{width:74%}.community-tab{font-size:11px!important}.community-status{gap:5px}}
+
+
+/* Avatars initials des membres, sans fabriquer de profils ni de fausses photos */
+.community-message{position:relative!important;margin-left:40px!important}
+.community-message::before{content:attr(data-initial);position:absolute;left:-42px;top:3px;width:32px;height:32px;display:grid;place-items:center;border:1px solid #35eaff;border-radius:50%;background:linear-gradient(135deg,#ed16ac,#6930df);color:#fff;font-size:13px;font-weight:1000;box-shadow:0 0 12px #35dfff77}
+.community-message.mine{margin-left:0!important;margin-right:40px!important}
+.community-message.mine::before{left:auto;right:-42px;border-color:#ff65d5;background:linear-gradient(135deg,#ff28b8,#7430d8);box-shadow:0 0 12px #ff42d077}
+@media(max-width:650px){.community-message{max-width:calc(100% - 40px)!important}.community-message.mine{max-width:calc(100% - 40px)!important}}
+
+/* BAZARAMA SOCIAL · verrouillage du rendu mobile sur la maquette officielle */
+.community-hero{position:relative!important;isolation:isolate!important;background:#170b2c!important}
+.community-hero>img{z-index:0!important;display:block!important;object-fit:cover!important;object-position:center 48%!important}
+.community-hero-shade{z-index:1!important}
+.community-hero-copy{z-index:2!important}
+@media(max-width:650px){
+  #communityModal.open{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;height:100svh!important;padding:0!important;overflow:hidden!important;align-items:stretch!important;justify-content:stretch!important}
+  #communityModal .community-window{display:flex!important;flex-direction:column!important;width:100%!important;height:100dvh!important;height:100svh!important;max-height:100svh!important;min-height:0!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important}
+  #communityModal .community-hero{flex:0 0 205px!important;height:205px!important;min-height:205px!important;margin:0!important;border:0!important;border-bottom:1px solid #ff50d2!important;border-radius:0 0 18px 18px!important;box-shadow:0 5px 24px #e91bb866!important}
+  #communityModal .community-hero>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important}
+  #communityModal .community-hero-shade{background:linear-gradient(90deg,rgba(10,5,28,.76) 0%,rgba(13,7,31,.38) 46%,rgba(13,7,31,.02) 100%),linear-gradient(0deg,rgba(8,5,25,.32),transparent 65%)!important}
+  #communityModal .community-hero-copy{width:64%!important;padding:13px 15px!important}
+  #communityModal .community-hero-crown{font-size:21px!important}
+  #communityModal .community-hero-brand{font-size:clamp(29px,8.5vw,39px)!important;letter-spacing:-1.6px!important}
+  #communityModal .community-hero-social{font-size:clamp(34px,10vw,46px)!important}
+  #communityModal .community-hero-copy>strong{font-size:14px!important;margin-top:8px!important}
+  #communityModal .community-hero-copy p{font-size:11px!important;line-height:1.28!important;max-width:235px!important}
+  #communityModal .community-head{order:0!important;display:flex!important;flex:0 0 62px!important;min-height:62px!important;padding:8px 14px!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;background:linear-gradient(100deg,#111d3b,#21133d)!important;border:1px solid #3c9fca!important;border-radius:15px!important;margin:10px 12px 0!important;box-shadow:0 0 15px #26dcff2c!important}
+  #communityModal .community-kicker,#communityModal .community-head h2{display:none!important}
+  #communityModal .community-status{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:nowrap!important;font-size:13px!important;white-space:nowrap!important}
+  #communityModal .community-status i{width:10px!important;height:10px!important;flex:0 0 10px!important}
+  #communityModal .community-status b{font-size:13px!important;color:#63f1ff!important}
+  #communityModal .community-close{width:43px!important;height:43px!important;flex:0 0 43px!important;border-radius:50%!important;font-size:25px!important}
+  #communityModal .community-tabs{order:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;flex:0 0 auto!important;padding:11px 12px 9px!important}
+  #communityModal .community-tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:56px!important;padding:6px 2px!important;border-radius:14px!important;font-size:clamp(9px,2.55vw,11px)!important;line-height:1.12!important;white-space:nowrap!important;overflow:hidden!important}
+  #communityModal .community-tab span{display:block!important;margin:0!important;font-size:17px!important;line-height:1!important}
+  #communityModal #communityGlobalView{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;flex:1 1 0!important;height:0!important;min-height:0!important;overflow:hidden!important}
+  #communityModal .community-notice{flex:0 0 auto!important;margin:4px 12px 0!important;padding:10px 12px!important;border-radius:14px!important;font-size:11px!important;line-height:1.4!important}
+  #communityModal .community-feed{min-height:0!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:13px 12px!important;gap:14px!important}
+  #communityModal .community-message{max-width:calc(100% - 42px)!important;margin-left:40px!important;padding:12px 14px!important;border-radius:20px 20px 20px 5px!important}
+  #communityModal .community-message.mine{max-width:calc(100% - 42px)!important;margin-left:0!important;margin-right:40px!important;border-radius:20px 20px 5px 20px!important}
+  #communityModal .community-message::before{left:-40px!important;top:3px!important;width:32px!important;height:32px!important;border-radius:50%!important}
+  #communityModal .community-message.mine::before{left:auto!important;right:-40px!important}
+  #communityModal .community-message-top{gap:9px!important;margin-bottom:5px!important}
+  #communityModal .community-message-top strong{font-size:13px!important}
+  #communityModal .community-message-top time{font-size:11px!important}
+  #communityModal .community-message p{font-size:clamp(14px,4.1vw,16px)!important;line-height:1.43!important}
+  #communityModal .community-compose{position:relative!important;z-index:4!important;flex:0 0 auto!important;gap:9px!important;padding:11px 12px calc(11px + env(safe-area-inset-bottom))!important;border-top:1px solid #6f4a99!important;background:linear-gradient(120deg,#1b1034,#10142e)!important;box-shadow:0 -8px 24px #07051699!important}
+  #communityModal .community-identity{grid-template-columns:112px minmax(0,1fr)!important;gap:8px!important}
+  #communityModal .community-identity label{font-size:11px!important}
+  #communityModal .community-identity input,#communityModal .community-sendrow input{min-width:0!important;min-height:48px!important;padding:11px 13px!important;border:1px solid #8754ad!important;border-radius:16px!important;background:#0d1026!important;color:#fff!important;font-size:15px!important}
+  #communityModal .community-sendrow{display:flex!important;gap:9px!important}
+  #communityModal .community-sendrow button{width:55px!important;min-width:55px!important;height:52px!important;border:1px solid #ff8be5!important;border-radius:16px!important;font-size:25px!important}
+  #communityModal .community-compose small{font-size:10px!important;line-height:1.35!important}
+  #communityModal #communityAnnouncementsView,#communityModal #communityMembersView,#communityModal #communityGroupsView,#communityModal #communityGroupRoom{min-height:0!important;flex:1 1 0!important;overflow-y:auto!important}
+}
+@media(max-width:380px){
+  #communityModal .community-hero{flex-basis:190px!important;height:190px!important;min-height:190px!important}
+  #communityModal .community-hero-copy{width:68%!important}
+  #communityModal .community-tab{font-size:9px!important}
+  #communityModal .community-identity{grid-template-columns:96px minmax(0,1fr)!important}
+}
+
 </style>
 </body></html>
