@@ -44,3 +44,4 @@ drop function if exists private.resolve_creator_view_identity(text);
 drop table if exists private.creator_view_rate_limits;
 drop table if exists private.creator_view_sessions;
 drop table if exists private.creator_view_config;
+revoke usage on schema private from anon;
