@@ -2479,7 +2479,8 @@ async function loadCategories(){
  const extras=categories.filter(c=>!priority.includes(c.slug));
  const labels={"automobile":"Véhicules","maison-jardin":"Maison","informatique":"High-Tech","mode-vetements":"Mode","animaux":"Animaux"};
  const renderCategory=function(c,extra){
-  if(!c)return "";\n  const v=visuals[c.slug]||["📦",""];
+  if(!c)return "";
+  const v=visuals[c.slug]||["📦",""];
   const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#18294a,#090e20)";
   return '<button class="category'+(extra?' category-extra hidden':'')+'" type="button" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(labels[c.slug]||c.name)+'</span></button>';
  };
