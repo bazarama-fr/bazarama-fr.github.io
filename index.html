@@ -1681,6 +1681,105 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
   background-size:cover !important;
  }
 }
+
+/* BAZARAMA REFERENCE LOCK — overrides placed after legacy mobile styles */
+@media(max-width:650px){
+ header.miami-header{
+  min-height:0!important;
+  padding:10px 12px 7px!important;
+  background:linear-gradient(180deg,#10091bdc 0%,#100d29e8 100%)!important;
+ }
+ .miami-header .top{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) 38px 38px!important;
+  min-height:52px!important;
+  gap:6px!important;
+ }
+ .miami-header .header-tools{display:contents!important}
+ .miami-header .community-trigger{display:none!important}
+ .miami-header .account-orb{
+  grid-column:1!important;grid-row:1!important;
+  width:40px!important;height:40px!important;
+  border:2px solid #ff38c9!important;
+  background:linear-gradient(145deg,#172e58,#24113e)!important;
+  box-shadow:0 0 12px #ff28bd88!important;
+ }
+ .miami-header .logo{grid-column:2!important;grid-row:1!important}
+ .miami-header .notification-orb{grid-column:3!important;grid-row:1!important}
+ .miami-header .menu-trigger{
+  grid-column:4!important;grid-row:1!important;
+  width:38px!important;height:38px!important;
+  border:1px solid #fff!important;background:#11152ddd!important;
+  box-shadow:0 0 10px #27eaff55!important;font-size:23px!important;
+ }
+ .miami-action-strip{margin-top:8px!important}
+ .categories{
+  display:grid!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:5px!important;
+  margin:10px 9px 14px!important;
+ }
+ .category{
+  min-width:0!important;height:78px!important;min-height:78px!important;
+  border:1.5px solid #25eaff!important;border-radius:12px!important;
+  box-shadow:0 0 9px #20eaff66!important;
+ }
+ .cat-label{
+  padding:4px 1px!important;
+  font-size:clamp(7px,1.9vw,9px)!important;
+  line-height:1.05!important;
+  overflow-wrap:anywhere!important;
+ }
+ .cat-icon{font-size:clamp(16px,4.4vw,21px)!important}
+ .hero{
+  aspect-ratio:3.35/1!important;height:auto!important;
+  min-height:0!important;max-height:190px!important;
+  margin:8px 12px 12px!important;
+  border:1.5px solid #ff35c9!important;border-radius:18px!important;
+ }
+ #listingsPanel{margin:0 7px 14px!important;padding:0!important}
+ #listings{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:5px!important;padding:0 2px!important;
+ }
+ #listings .listing-feed-card{
+  min-width:0!important;overflow:hidden!important;
+  border:1px solid #25eaff!important;border-radius:10px!important;
+ }
+ #listings .listing-feed-card .listing-photo-link{
+  width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+ }
+ #listings .listing-feed-card .favorite-float{
+  width:21px!important;height:21px!important;right:3px!important;top:3px!important;
+  font-size:13px!important;
+ }
+ #listings .listing-feed-card .content{padding:4px!important}
+ #listings .listing-feed-card .content h3{
+  font-size:clamp(8px,2.25vw,10px)!important;line-height:1.1!important;
+  margin:2px 0!important;overflow-wrap:anywhere!important;
+ }
+ #listings .listing-feed-card .price{
+  font-size:clamp(9px,2.55vw,12px)!important;margin:2px 0!important;
+ }
+ #listings .listing-feed-card .feed-location{font-size:7px!important}
+ #listings .listing-feed-card .feed-details,
+ #listings .listing-feed-card .feed-pills{display:none!important}
+ .home-shortcuts{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:6px!important;margin:12px 9px!important;
+ }
+ .home-shortcut{
+  min-width:0!important;min-height:76px!important;padding:6px 3px!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  gap:4px!important;text-align:center!important;
+ }
+ .home-shortcut .hs-icon{font-size:21px!important}
+ .home-shortcut strong{font-size:clamp(9px,2.6vw,11px)!important}
+ .home-shortcut small{font-size:7px!important;line-height:1.1!important}
+ .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
