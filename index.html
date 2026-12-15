@@ -2882,28 +2882,52 @@ if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Él
 function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
 function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+let accountRefreshToken=0;
+function rememberHeaderAvatar(userId,url){
+ if(!userId||!url)return;
+ try{localStorage.setItem("bazarama_avatar_"+userId,String(url))}catch(e){}
+}
+function getRememberedHeaderAvatar(userId){
+ if(!userId)return "";
+ try{return localStorage.getItem("bazarama_avatar_"+userId)||""}catch(e){return ""}
+}
 function setHeaderAvatar(url){
  const button=$("accountButton");if(!button)return;
  button.replaceChildren();
- if(url){
+ const imageUrl=typeof url==="string"?url.trim():"";
+ if(imageUrl){
   const img=document.createElement("img");
-  img.alt="Photo de profil";img.src=url;img.decoding="async";img.referrerPolicy="no-referrer";
-  img.style.cssText="display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;";
-  img.onerror=function(){setHeaderAvatar("");};
+  img.alt="Photo de profil";img.decoding="async";img.loading="eager";img.referrerPolicy="no-referrer";
+  img.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;";
+  img.onload=function(){button.dataset.avatarState="loaded"};
+  img.onerror=function(){
+   if(button.firstElementChild!==img)return;
+   button.replaceChildren(document.createTextNode("♙"));
+   button.dataset.avatarState="error";
+   button.style.removeProperty("background-image");
+   button.setAttribute("aria-label",currentUser?"Mon compte, photo indisponible":"Mon compte");
+   console.warn("Bazarama : la photo de profil enregistrée ne peut pas être chargée.");
+  };
+  img.src=imageUrl;
   button.appendChild(img);
   button.style.setProperty("background-image","none","important");
+  button.dataset.avatarState="loading";
   button.setAttribute("aria-label","Mon compte, photo de profil");
  }else{
   button.textContent="♙";
+  button.dataset.avatarState="default";
   button.style.removeProperty("background-image");
   button.setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  }
 }
 async function updateAccount(){
  if(!db)return;
+ const refreshToken=++accountRefreshToken;
  const {data}=await db.auth.getSession();
+ if(refreshToken!==accountRefreshToken)return;
  currentUser=data.session?.user||null;
- setHeaderAvatar("");
+ const accountUserId=currentUser?.id||null;
+ setHeaderAvatar(getRememberedHeaderAvatar(accountUserId));
  $("accountButton").setAttribute("aria-label",currentUser?"Mon compte, connecté":"Mon compte");
  $("accountStatus").textContent=currentUser?"Connecté : "+currentUser.email:"Vous n'êtes pas connecté.";
  $("authGuest").classList.toggle("hidden",!!currentUser);
@@ -2926,8 +2950,11 @@ async function updateAccount(){
   const confirmed=!!(currentUser.email_confirmed_at||currentUser.confirmed_at);
   const emailNote=$("accountEmailNote");
   if(emailNote)emailNote.textContent=confirmed?"Adresse e-mail confirmée. Les changements d'adresse restent soumis à la vérification Supabase.":"Adresse e-mail en attente de confirmation. Supabase gère la vérification du compte.";
-  const {data:profile}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
-  const profileAvatar=profile?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||"";
+  const {data:profile,error:profileError}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+  if(refreshToken!==accountRefreshToken||currentUser?.id!==accountUserId)return;
+  const profileAvatar=profile?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||getRememberedHeaderAvatar(accountUserId)||"";
+  if(profileAvatar)rememberHeaderAvatar(accountUserId,profileAvatar);
+  if(profileError)console.warn("Bazarama : lecture de la photo de profil Supabase impossible, utilisation du dernier avatar mémorisé.",profileError.message);
   setHeaderAvatar(profileAvatar);
   const avatar=$("settingsAvatarPreview");
   if(avatar)avatar.src=profileAvatar||"assets/bazarama-avatar-default.svg";
@@ -2993,6 +3020,7 @@ $("settingsAvatarFile")?.addEventListener("change",async function(event){
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
  if(preview){preview.src=url;preview.style.opacity="1"}
+ rememberHeaderAvatar(currentUser.id,url);
  setHeaderAvatar(url);
  status.textContent="Photo de profil mise à jour.";
 });
@@ -4449,7 +4477,7 @@ $("bvAvatarFile").addEventListener("change",async e=>{
  const {data:p}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
  const save=await db.from("profiles").upsert({id:currentUser.id,display_name:p?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:p?.city||null,username:p?.username||null,bio:p?.bio||"",avatar_url:url},{onConflict:"id"});
  if(save.error){status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;return}
- $("bvProfileAvatar").src=url;setHeaderAvatar(url);status.textContent="Photo de profil mise à jour.";
+ $("bvProfileAvatar").src=url;rememberHeaderAvatar(currentUser.id,url);setHeaderAvatar(url);status.textContent="Photo de profil mise à jour.";
 });
 
 
