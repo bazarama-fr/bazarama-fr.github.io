@@ -1655,13 +1655,6 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <button type="button" onclick="loadLatestListings()">🆕 Nouvelles</button>
 <button type="button" onclick="openGeoPage()">📍 Autour de moi</button>
 </div>
-<div class="home-shortcuts" aria-label="Les univers Bazarama">
-<button class="home-shortcut" type="button" onclick="openBazaramaSocial()"><span class="hs-icon">▶️</span><span><strong>Baza Vibe</strong><small>Vidéos · Lives · Communauté</small></span></button>
-<button class="home-shortcut" type="button" onclick="openCommunity()"><span class="hs-icon">👥</span><span><strong>Bazarama</strong><small>Réseau social</small></span></button>
-<button class="home-shortcut" type="button" onclick="openBazaramaGames()"><span class="hs-icon">🎮</span><span><strong>Jeux</strong><small>Multijoueurs · bientôt</small></span></button>
-<button class="home-shortcut" type="button" onclick="bazaramaComingSoon('Cadeaux, challenges et récompenses')"><span class="hs-icon">🎁</span><span><strong>Cadeaux</strong><small>Challenges & récompenses · bientôt</small></span></button>
-</div>
-<div class="home-game-banner"><strong>Joue, gagne des cadeaux !</strong><span>Défis et récompenses Bazarama arrivent bientôt.</span><button type="button" onclick="openBazaramaGames()">JOUER MAINTENANT</button></div>
 <section class="panel hidden" id="filterPanel">
 <div class="filter-page-title"><button type="button" onclick="closeFiltersPage()" aria-label="Retour">←</button><h2>Filtres</h2></div>
 <div class="filter-grid">
@@ -1739,6 +1732,14 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </div><button class="dark" type="submit">Publier mon annonce</button></form><p class="muted">Vous devez être connecté pour publier une annonce. Les coordonnées GPS ne sont enregistrées que si vous autorisez leur partage.</p></section>
 
 <section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<div class="home-shortcuts" aria-label="Les univers Bazarama">
+<button class="home-shortcut" type="button" onclick="openBazaramaSocial()"><span class="hs-icon">▶️</span><span><strong>Baza Vibe</strong><small>Vidéos · Lives · Communauté</small></span></button>
+<button class="home-shortcut" type="button" onclick="openCommunity()"><span class="hs-icon">👥</span><span><strong>Bazarama</strong><small>Réseau social</small></span></button>
+<button class="home-shortcut" type="button" onclick="openBazaramaGames()"><span class="hs-icon">🎮</span><span><strong>Jeux</strong><small>Multijoueurs · bientôt</small></span></button>
+<button class="home-shortcut" type="button" onclick="bazaramaComingSoon('Cadeaux, challenges et récompenses')"><span class="hs-icon">🎁</span><span><strong>Cadeaux</strong><small>Challenges & récompenses · bientôt</small></span></button>
+</div>
+<div class="home-game-banner"><strong>Joue, gagne des cadeaux !</strong><span>Défis et récompenses Bazarama arrivent bientôt.</span><button type="button" onclick="openBazaramaGames()">JOUER MAINTENANT</button></div>
+
 <section id="growthHub" class="growth-hub"><h2>BAZARAMA PLUS · Trouve les bonnes affaires</h2><div class="growth-grid"><article><b>🔔 Alertes de recherche</b><p>Enregistre une recherche et retrouve les nouvelles annonces correspondantes.</p><button onclick="saveSearchAlert()">Créer une alerte</button></article><article><b>🎁 Parrainage</b><p>Invite tes proches avec ton lien personnel.</p><div id="referralBox"><button onclick="openReferral()">Créer mon lien</button></div></article><article><b>🔥 Bonnes affaires</b><p>Les annonces les plus ajoutées aux favoris.</p><button onclick="loadTrendingListings()">Voir les tendances</button></article><article><b>📍 Autour de moi</b><p>Recherche par ville, département ou GPS.</p><button onclick="openGeoPage()">Voir près de moi</button></article><article><b>📲 Partage</b><p>Partage le site ou une annonce.</p><button onclick="shareBazarama()">Partager Bazarama</button></article><article><b>⭐ Avis vendeurs</b><p>Consulte les avis d’acheteurs ayant échangé avec le vendeur.</p></article></div><div id="growthResults"></div></section><div class="miami-benefits"><div><strong>ϟ</strong><span>100%<br>Gratuit</span></div><div><strong>♢</strong><span>Annonces<br>sécurisées</span></div><div><strong>🚀</strong><span>Rapide<br>& simple</span></div><div><strong>♧</strong><span>Communauté<br>active</span></div></div>
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section>
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
