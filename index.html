@@ -2583,11 +2583,11 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><small id="bvLiveViewerCount">LIVE</small></header>
  <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
- <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div>
+ <div class="bv-live-vote">⚡ Les votes seront activés lorsque le comptage anti-fraude côté serveur sera installé.</div>
  <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
  <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button></form>
  <div id="bvGiftTray" class="bv-gift-tray hidden"><div class="bv-gift-tray-head"><strong>🎁 Cadeaux Baza</strong><span id="bvGiftBalance">Solde : …</span><button type="button" onclick="toggleBvGiftTray(false)" aria-label="Fermer">×</button></div><div id="bvGiftGrid" class="bv-gift-grid"><p>Chargement des cadeaux…</p></div><p id="bvGiftStatus" role="status"></p></div>
- <button type="button" class="bv-live-chat-form" style="justify-content:center;border:0;color:#fff" onclick="sendBvLiveVote()">⚡ VOTER POUR LE DÉFI</button>
+ <p class="bv-live-vote" role="status">Votes sécurisés : activation après installation du contrôle serveur.</p>
 </section>
 <section id="bvPublicCreator" class="bv-public-creator hidden" role="dialog" aria-modal="true" aria-label="Profil public du créateur">
  <header class="bv-public-head"><button type="button" onclick="closePublicCreator()">← Retour</button><strong>BAZA VIBE · CRÉATEUR</strong><button type="button" onclick="sharePublicCreator()">↗ Partager</button></header>
@@ -4281,21 +4281,39 @@ let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
+async function loadBvLiveChatHistory(liveId,targetId){
+ const box=$(targetId);if(!box||!db||!liveId)return;
+ box.innerHTML="<p>Chargement de l'historique…</p>";
+ const {data:rows,error}=await db.from("baza_live_chat_messages").select("user_id,body,created_at").eq("live_session_id",liveId).order("created_at",{ascending:true}).limit(100);
+ if(error){box.innerHTML="<p>Historique du chat indisponible.</p>";console.warn("Historique LIVE:",error);return}
+ const ids=[...new Set((rows||[]).map(row=>row.user_id))];
+ const {data:profiles}=ids.length?await db.from("profiles").select("id,display_name,username").in("id",ids):{data:[]};
+ const names=new Map((profiles||[]).map(profile=>[profile.id,profile.display_name||profile.username||"Membre"]));
+ box.innerHTML="";
+ (rows||[]).forEach(row=>appendBvLiveChat(targetId,row.user_id===currentUser?.id?"Moi":names.get(row.user_id)||"Membre",row.body));
+ if(!rows?.length)box.innerHTML="<p>Sois le premier à discuter !</p>";
+}
 function handleBvLiveData(payload,participant){
   try{
    const msg=JSON.parse(new TextDecoder().decode(payload));
-   if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
+   if(msg.type==="chat"&&typeof msg.text==="string"){const senderName=participant?.identity===currentUser?.id?"Moi":(msg.name||"Membre");appendBvLiveChat("bvLiveViewerChat",senderName,msg.text);appendBvLiveChat("bvLiveHostChat",senderName,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
-   if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
+
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
 async function sendBvLiveChat(event,where){
-  event.preventDefault();const input=$(where==="viewer"?"bvLiveViewerMessage":"bvLiveHostMessage"),textValue=input.value.trim(),room=where==="viewer"?bvLiveViewerRoom:bvLiveRoom;if(!textValue||!room)return;
-  const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Membre";
-  try{await sendBvLivePacket({type:"chat",name,text:textValue.slice(0,240)},room);input.value="";appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",textValue.slice(0,240))}catch(e){console.warn(e)}
+  event.preventDefault();
+  const input=$(where==="viewer"?"bvLiveViewerMessage":"bvLiveHostMessage"),textValue=input.value.trim().slice(0,240),room=where==="viewer"?bvLiveViewerRoom:bvLiveRoom,liveId=where==="viewer"?bvLiveViewerSession?.id:bvLiveSession?.id;
+  if(!textValue||!room||!liveId||!currentUser)return;
+  const name=currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Membre";
+  try{
+   const {error}=await db.rpc("baza_send_live_chat_message",{p_live_session_id:liveId,p_body:textValue});
+   if(error)throw error;
+   await sendBvLivePacket({type:"chat",name,text:textValue},room);
+   input.value="";appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",textValue);
+  }catch(e){console.warn("Message LIVE non envoyé:",e);showBvHostToast(e.message||"Message LIVE non envoyé.")}
 }
-async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ J'ai voté pour la mission !")}catch(e){console.warn(e)}}
 function showBvHostToast(message){
   let toast=$("bvHostToast");if(!toast){toast=document.createElement("div");toast.id="bvHostToast";toast.style.cssText="position:fixed;z-index:10260;left:12%;right:12%;bottom:105px;padding:12px 14px;border-radius:14px;background:#171322ed;color:#fff;text-align:center;font-size:12px";$("bvLiveHostStage").appendChild(toast)}
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
@@ -4334,6 +4352,7 @@ async function startBazaVibeLive(){
    button.disabled=false;button.textContent="Terminer le LIVE";status.textContent="🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.";
    $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
    openBvLiveHostStage();
+   await loadBvLiveChatHistory(bvLiveSession.id,"bvLiveHostChat");
    bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
    bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
    loadBvLiveRooms();
@@ -4345,12 +4364,13 @@ async function startBazaVibeLive(){
   }
 }
 async function endBazaVibeLive(){
- const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
+ const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");let cleanupFailed=false;
  button.disabled=true;status.textContent="Fermeture du direct…";
- try{if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
+ if(bvLiveRoom){try{await bvLiveRoom.disconnect()}catch(e){cleanupFailed=true;console.warn("Déconnexion LiveKit:",e)}}
+ if(bvLiveSession?.id){try{const result=await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}});if(result.error)throw result.error}catch(e){cleanupFailed=true;console.warn("Clôture serveur du LIVE:",e)}}
  bvLiveRoom=null;bvLiveSession=null;$("bvLiveHostStage").hidden=true;$("bvLiveHostVideo").srcObject=null;button.disabled=false;button.textContent="Démarrer le LIVE";
  if(bvLiveStream){bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null}
- $("bvLivePreview").srcObject=null;status.textContent="Direct terminé.";loadBvLiveRooms();
+ $("bvLivePreview").srcObject=null;status.textContent=cleanupFailed?"Direct fermé sur cet appareil, mais l'état serveur doit être vérifié.":"Direct terminé.";loadBvLiveRooms();
 }
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
@@ -4395,6 +4415,7 @@ async function joinBazaVibeLive(liveId){
    const element=track.attach();element.autoplay=true;element.playsInline=true;if(track.kind==="video"){stage.querySelector("p")?.remove();stage.appendChild(element)}else{element.style.display="none";element.dataset.bvLiveAudio="1";document.body.appendChild(element)}
   });
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
+  await loadBvLiveChatHistory(bvLiveViewerSession.id,"bvLiveViewerChat");
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
 async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
