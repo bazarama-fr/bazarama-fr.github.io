@@ -1456,27 +1456,6 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  .hero-copy p{margin:0!important;color:#fff!important;font-size:clamp(12px,3.2vw,16px)!important;font-weight:800!important;text-shadow:0 1px 5px #000!important}
 }
 
-/* FINAL MIAMI HERO ASSET WIRING: keep this after all legacy hero overrides. */
-.hero{
- background-image:
-  linear-gradient(180deg,#100d2918 0%,#100d2920 48%,#100d29a8 100%),
-  url('assets/bazarama-miami-hero.jpg') !important;
- background-position:center 43% !important;
- background-size:cover !important;
- background-repeat:no-repeat !important;
-}
-@media(max-width:650px){
- .hero{
-  height:clamp(190px,58vw,270px) !important;
-  min-height:190px !important;
-  margin:8px 12px 12px !important;
-  border:1.5px solid #ff35c9 !important;
-  border-radius:20px !important;
-  background-position:center 43% !important;
-  background-size:cover !important;
- }
-}
-
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -1607,6 +1586,27 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 }
 @media(min-width:651px){.home-promo-tabs,.home-shortcuts,.home-game-banner{max-width:1180px;margin-left:auto;margin-right:auto}}
 
+
+/* FINAL MIAMI HERO ASSET WIRING: keep this after every legacy hero override. */
+.hero{
+ background-image:
+  linear-gradient(180deg,#100d2918 0%,#100d2920 48%,#100d29a8 100%),
+  url('assets/bazarama-miami-hero.jpg') !important;
+ background-position:center 43% !important;
+ background-size:cover !important;
+ background-repeat:no-repeat !important;
+}
+@media(max-width:650px){
+ .hero{
+  height:clamp(190px,58vw,270px) !important;
+  min-height:190px !important;
+  margin:8px 12px 12px !important;
+  border:1.5px solid #ff35c9 !important;
+  border-radius:20px !important;
+  background-position:center 43% !important;
+  background-size:cover !important;
+ }
+}
 </style>
 </head>
 <body>
