@@ -2539,10 +2539,6 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
  <div class="community-window">
-  <div class="community-head">
-   <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><b id="communityOnline">0 en ligne</b></div></div>
-   <button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer">×</button>
-  </div>
   <section class="community-hero" aria-label="BAZARAMA SOCIAL, communauté Miami">
    <img src="assets/bazarama-social-miami.webp" alt="Univers Miami Bazarama Social : voiture de sport, skyline et ambiance néon" fetchpriority="high">
    <div class="community-hero-shade"></div>
@@ -2554,6 +2550,10 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
     <p>Échange, discute, partage et fais vivre la communauté !</p>
    </div>
   </section>
+  <div class="community-head">
+   <div><div class="community-kicker">✦ BAZARAMA SOCIAL</div><h2 id="communityTitle">Communauté Bazarama</h2><div class="community-status"><i id="communityStatusDot"></i><span id="communityStatusText">Connexion…</span><b id="communityOnline">0 en ligne</b></div></div>
+   <button type="button" class="community-close" onclick="closeCommunity()" aria-label="Fermer">×</button>
+  </div>
   <div class="community-tabs" role="tablist" aria-label="Espaces de la communauté">
    <button type="button" class="community-tab active" id="communityTabGlobal" role="tab" aria-selected="true" onclick="showCommunityView('global')"><span>💬</span> Salon général</button>
    <button type="button" class="community-tab" id="communityTabGroups" role="tab" aria-selected="false" onclick="showCommunityView('groups')"><span>👥</span> Groupes</button>
