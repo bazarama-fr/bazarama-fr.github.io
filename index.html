@@ -1454,6 +1454,59 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 /* BAZA VIBE LIVE GIFTS */
 .bv-gift-tray{padding:12px;background:linear-gradient(135deg,#17102b,#25133d);border-top:1px solid #ffffff25;max-height:42vh;overflow:auto;color:#fff}.bv-gift-tray.hidden{display:none!important}.bv-gift-tray-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bv-gift-tray-head strong{font-size:14px}.bv-gift-tray-head span{margin-left:auto;font-size:12px;color:#ffe08a}.bv-gift-tray-head button{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:30px;height:30px;font-size:20px}.bv-gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bv-gift-choice{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid #ffffff30;border-radius:13px;background:#ffffff10;color:#fff;min-width:0}.bv-gift-choice:disabled{opacity:.45}.bv-gift-choice .gift-emoji{font-size:27px}.bv-gift-choice strong{font-size:11px}.bv-gift-choice small{font-size:10px;color:#ffe08a}.bv-gift-tray #bvGiftStatus{font-size:12px;min-height:16px;margin:8px 0}
+
+/* BAZARAMA MIAMI HOME REDESIGN v1 */
+:root{--miami-pink:#ff28b8;--miami-cyan:#27eaff;--miami-purple:#a54cff;--miami-night:#080d20}
+@media(max-width:650px){
+ html,body{background:#080d20!important;color:#fff}
+ body{background:radial-gradient(ellipse at 50% -10%,#42105b 0,#10142c 48%,#070b19 100%)!important;background-attachment:fixed}
+ header.miami-header{position:relative!important;padding:12px 12px 8px;background:linear-gradient(180deg,#10091beF,#10091b55)!important;border-bottom:1px solid #ff3acb55}
+ .miami-header .top{grid-template-columns:42px minmax(0,1fr) 42px;gap:8px}
+ .miami-header .logo{font-size:clamp(29px,8vw,40px);color:#fff;text-shadow:0 0 8px #fff,0 0 18px var(--miami-pink),3px 4px 0 #070714}
+ .miami-header .menu-trigger,.miami-header .account-orb{border:1.5px solid #fff;background:#15152cdd;box-shadow:0 0 12px #ff28b877}
+ .miami-header .header-tools{display:contents}
+ .miami-header .community-trigger{display:none!important}
+ main{width:100%!important;padding:0 0 100px!important}
+ .hero{min-height:145px!important;margin:0 12px 12px!important;border:1px solid var(--miami-cyan);border-radius:18px!important;box-shadow:0 0 12px #24eaff88,0 0 28px #ff28b855!important;overflow:hidden}
+ .hero-scene-brand{max-width:64%!important}
+ .hero-copy{width:100%!important;margin:0!important;padding:12px!important;text-align:center}
+ .hero-copy p{font-size:13px!important;text-shadow:0 0 10px var(--miami-pink)}
+ .search{width:calc(100% - 24px)!important;margin:10px 12px 12px!important;padding:5px!important;gap:4px!important;border:2px solid var(--miami-cyan)!important;border-radius:16px!important;background:#10162beF!important;box-shadow:0 0 12px #27eaff77!important}
+ .search input{background:transparent!important;color:#fff!important;padding:11px 8px!important;min-width:0}
+ .search input::placeholder{color:#d9dced}
+ .search button{font-size:10px!important;padding:9px 8px!important}
+ .quick-search-tools{margin:0 12px 12px!important}
+ .quick-search-tools button{background:#12182d!important;color:#fff!important;border-color:#27eaff!important}
+ .heading{margin:16px 14px 10px!important;color:#fff}
+ .heading h2{color:#fff;text-shadow:0 0 10px #ff28b8}
+ .categories{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:10px 12px 16px!important}
+ .category{min-height:78px!important;border:1.5px solid var(--miami-cyan)!important;border-radius:15px!important;box-shadow:0 0 10px #27eaff55!important;background:#11182d!important}
+ .cat-label{justify-content:center!important;padding:7px 3px!important;font-size:10px!important;background:#060a18c9!important}
+ .cat-icon{font-size:22px!important}
+ .panel{background:linear-gradient(145deg,#14172d,#0c1022)!important;color:#fff!important;border:1px solid #ff35c577!important;box-shadow:0 0 14px #ff28b833!important}
+ .panel h2,.panel h3,.panel p,.panel label{color:#fff}
+ .listings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0 12px!important}
+ .card{background:#11172a!important;border:1px solid #27eaff88!important;border-radius:15px!important;box-shadow:0 0 10px #27eaff22!important;color:#fff!important}
+ .content{padding:9px!important}.content h3{color:#fff!important;font-size:14px!important}.price{color:#ff75d4!important;font-size:18px!important}.muted{color:#c6c9d8!important}
+ .photo{height:125px!important;background:linear-gradient(135deg,#25204c,#10172d)!important}
+ .feature-directory{display:none!important}
+ .home-promo-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px}
+ .home-promo-tabs button{min-width:0;border:1px solid #69708d;border-radius:999px;background:#15192d;color:#fff;padding:10px 3px;font-size:10px;font-weight:900;box-shadow:inset 0 0 8px #ffffff12}
+ .home-promo-tabs button:first-child{background:linear-gradient(90deg,#ff26b5,#a52cff);border-color:#ff8ce0;box-shadow:0 0 14px #ff28b888}
+ .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 12px}
+ .home-shortcut{min-height:88px;border:1.5px solid #ff35c5;border-radius:16px;background:linear-gradient(145deg,#1b1234,#10172c);color:#fff;display:flex;align-items:center;gap:10px;padding:11px;box-shadow:0 0 13px #ff28b844;text-align:left}
+ .home-shortcut:nth-child(even){border-color:#27eaff;box-shadow:0 0 13px #27eaff44}
+ .home-shortcut .hs-icon{font-size:27px}.home-shortcut strong{display:block;font-size:14px}.home-shortcut small{display:block;color:#d4d7e8;font-size:10px;margin-top:3px}
+ .home-game-banner{margin:14px 12px 18px;padding:17px 12px;border:2px solid #ff28b8;border-radius:18px;text-align:center;background:radial-gradient(ellipse at 50% 0,#5b1b76,#15132f 70%);box-shadow:0 0 18px #ff28b877}
+ .home-game-banner strong{display:block;font-size:22px;color:#ff8de1;text-shadow:0 0 12px #ff28b8}.home-game-banner span{display:block;font-size:13px;color:#fff;margin:4px 0 10px}
+ .home-game-banner button{border:0;border-radius:999px;padding:11px 22px;background:linear-gradient(90deg,#ff20ad,#a52cff);color:#fff;font-weight:900;box-shadow:0 0 14px #ff28b8}
+ .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;background:#0b1021f5!important;border-top:1px solid #ff35c5!important;box-shadow:0 -5px 25px #ff28b833!important}
+ .mobile-bottom-nav button{color:#fff!important;font-size:10px!important}
+ .mobile-bottom-nav button .nav-icon{font-size:23px!important}
+ .mobile-bottom-nav button.active{color:#ff72d5!important;text-shadow:0 0 10px #ff28b8}
+}
+@media(min-width:651px){.home-promo-tabs,.home-shortcuts,.home-game-banner{max-width:1180px;margin-left:auto;margin-right:auto}}
+
 </style>
 </head>
 <body>
@@ -1526,6 +1579,19 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </section>
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
+<div class="home-promo-tabs" aria-label="Explorer les annonces">
+<button type="button" onclick="showAllListings()">🔥 À la une</button>
+<button type="button" onclick="showAllListings();">⭐ Promotions</button>
+<button type="button" onclick="loadLatestListings()">🆕 Nouvelles</button>
+<button type="button" onclick="openGeoPage()">📍 Autour de moi</button>
+</div>
+<div class="home-shortcuts" aria-label="Les univers Bazarama">
+<button class="home-shortcut" type="button" onclick="openBazaramaSocial()"><span class="hs-icon">▶️</span><span><strong>Baza Vibe</strong><small>Vidéos · Lives · Communauté</small></span></button>
+<button class="home-shortcut" type="button" onclick="openCommunity()"><span class="hs-icon">👥</span><span><strong>Bazarama</strong><small>Réseau social</small></span></button>
+<button class="home-shortcut" type="button" onclick="openBazaramaGames()"><span class="hs-icon">🎮</span><span><strong>Jeux</strong><small>Multijoueurs · bientôt</small></span></button>
+<button class="home-shortcut" type="button" onclick="document.getElementById('bazaramaGamesPanel')?.scrollIntoView({behavior:'smooth'})"><span class="hs-icon">🎁</span><span><strong>Cadeaux</strong><small>Challenges & récompenses · bientôt</small></span></button>
+</div>
+<div class="home-game-banner"><strong>Joue, gagne des cadeaux !</strong><span>Défis et récompenses Bazarama arrivent bientôt.</span><button type="button" onclick="openBazaramaGames()">JOUER MAINTENANT</button></div>
 <section class="panel hidden" id="filterPanel">
 <div class="filter-page-title"><button type="button" onclick="closeFiltersPage()" aria-label="Retour">←</button><h2>Filtres</h2></div>
 <div class="filter-grid">
@@ -1708,11 +1774,10 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 <nav class="mobile-bottom-nav" aria-label="Navigation principale mobile">
 <button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon">⌂</span><span>Accueil</span></button>
-<button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Annonces</span></button>
-<button id="navFavorites" type="button" onclick="mobileNavigate('favorites')"><span class="nav-icon">♡</span><span>Favoris</span></button>
-<button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">▤</span><span>Messages</span></button>
-<button id="navVibe" type="button" onclick="mobileNavigate('vibe')"><span class="nav-icon">✦</span><span>Vibe</span></button>
-<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Compte</span></button>
+<button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
+<button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon">＋</span><span>Publier</span></button>
+<button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">☏</span><span>Messages</span></button>
+<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Profil</span></button>
 </nav>
 
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
