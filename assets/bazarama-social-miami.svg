@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">BAZARAMA SOCIAL, Miami néon</title><desc id="d">Coucher de soleil rose et violet sur une skyline tropicale avec palmiers et reflets sur l'eau.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#090e29"/><stop offset=".48" stop-color="#35124f"/><stop offset=".78" stop-color="#fa258e"/><stop offset="1" stop-color="#ff9b72"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff5c5"/><stop offset=".42" stop-color="#ff8bc1"/><stop offset="1" stop-color="#ff2da8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#f42b9c"/><stop offset=".4" stop-color="#39205f"/><stop offset="1" stop-color="#07142d"/></linearGradient>
+ <linearGradient id="neon"><stop stop-color="#27edff"/><stop offset=".52" stop-color="#f735d1"/><stop offset="1" stop-color="#a44aff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<circle cx="640" cy="275" r="205" fill="url(#sun)"/><circle cx="640" cy="275" r="105" fill="#ffb5c5" opacity=".58"/>
+<path d="M0 365h1200v195H0z" fill="url(#water)"/>
+<g fill="#0b1230" stroke="#1fe9ff" stroke-opacity=".5" stroke-width="2">
+<path d="M0 350V250h55v100h18V205h65v145h28V275h49v75h26V228h72v122h28V285h65v65h28V242h68v108h35V280h53v70h31V220h77v130h27V260h58v90h28V235h80v115h26V275h55v75h30V220h60v130h35V267h52v83z"/>
+</g>
+<g fill="#7af6ff" opacity=".75">
+<path d="M30 274h8v13h-8zm24 0h8v13h-8zm105-38h7v12h-7zm45 55h7v12h-7zm72-38h7v12h-7zm52 10h7v12h-7zm98 13h7v12h-7zm79-29h7v12h-7zm113 6h7v12h-7zm89-45h7v12h-7zm72 26h7v12h-7zm103-9h7v12h-7zm90 30h7v12h-7zm83-36h7v12h-7zm59 43h7v12h-7z"/>
+</g>
+<path d="M0 365q120-20 240 0t240 0 240 0 240 0 240 0v195H0z" fill="url(#water)" opacity=".88"/>
+<g stroke="url(#neon)" stroke-width="4" opacity=".8" filter="url(#glow)"><path d="M0 395q150-18 300 0t300 0 300 0 300 0"/><path d="M120 435h250m70 28h180m90-30h220m-780 72h210m250-8h150m80 28h170" stroke-width="2"/></g>
+<g fill="none" stroke="#071126" stroke-width="18" stroke-linecap="round">
+<path d="M90 390Q112 235 95 86M95 105Q38 20 7 28M95 105Q150 8 225 12M95 105Q10 80 0 110M95 105Q170 70 205 91M95 105Q74 12 95 0"/>
+<path d="M1080 390q-12-170 24-290m-24 75q-70-90-130-70m130 70q54-105 120-90m-120 90q-100-12-125 30m125-30q78-18 120 18m-120-18q-8-90 22-140"/>
+</g>
+<g fill="none" stroke="url(#neon)" stroke-width="5" filter="url(#glow)" opacity=".95">
+<path d="M95 104Q38 20 7 28M95 104Q150 8 225 12M95 104Q10 80 0 110M95 104Q170 70 205 91M95 104Q74 12 95 0"/>
+<path d="M1104 100q-70-90-130-70m130 70q54-105 120-90m-120 90q-100-12-125 30m125-30q78-18 120 18m-120-18q-8-90 22-140"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle" filter="url(#glow)">
+<text x="600" y="115" fill="#fff" font-size="24" font-weight="700" letter-spacing="12">BAZARAMA</text>
+<text x="600" y="205" fill="#fff" font-size="78" font-weight="900" font-style="italic" letter-spacing="2">SOCIAL</text>
+<path d="M390 224h420" stroke="#27edff" stroke-width="4"/>
+<text x="600" y="270" fill="#fff" font-size="27" font-weight="800" letter-spacing="2">TES CONVERSATIONS, TON UNIVERS.</text>
+<text x="600" y="310" fill="#f8dff8" font-size="20">Connecte-toi, discute et partage avec la communauté BAZARAMA.</text>
+</g>
+<g fill="none" stroke="#29efff" stroke-width="5" filter="url(#glow)"><path d="M510 370q-25-38 20-54h145q45 16 20 54l-42 38H552z"/><path d="M564 370h76m-38-38v76"/></g>
+</svg>
