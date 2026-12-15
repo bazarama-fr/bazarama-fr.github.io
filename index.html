@@ -2903,8 +2903,8 @@ $("settingsAvatarFile")?.addEventListener("change",async function(event){
  if(upload.error){if(preview)preview.style.opacity="1";status.textContent="Photo non envoyée : "+upload.error.message;alert(status.textContent);return}
  const url=db.storage.from("social-media").getPublicUrl(path).data.publicUrl;
  const {data:existing}=await db.from("profiles").select("id,display_name,city,username,bio").eq("id",currentUser.id).maybeSingle();
- const save=await db.from("profiles").upsert({id:currentUser.id,display_name:existing?.display_name||currentUser.user_metadata?.display_name||"Membre Bazarama",city:existing?.city||currentUser.user_metadata?.city||null,username:existing?.username||null,bio:existing?.bio||"",avatar_url:url},{onConflict:"id"});
- if(save.error){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+save.error.message;alert(status.textContent);return}
+ const {data:savedProfile,error:saveError}=await db.from("profiles").update({avatar_url:url}).eq("id",currentUser.id).select("id").maybeSingle();
+ if(saveError||!savedProfile){if(preview){preview.src=oldSrc;preview.style.opacity="1"}status.textContent="Photo envoyée, profil non actualisé : "+(saveError?.message||"Aucune fiche de profil autorisée pour ce compte.");alert(status.textContent);return}
  if(preview){preview.src=url;preview.style.opacity="1"}
  status.textContent="Photo de profil mise à jour.";
 });
