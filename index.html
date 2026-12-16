@@ -4989,7 +4989,7 @@ async function startBvLiveCamera(facing,profile="native"){
   if(caps.zoom&&Number.isFinite(caps.zoom.min)){try{await track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})}catch(error){console.info("BAZA LIVE : zoom minimal non réglable.",error)}}
   if(generation!==bvLiveCameraGeneration||track.readyState!=="live"){await bvLiveStopCandidate(candidate);candidate=null;return}
   video.srcObject=candidate;
-  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:"none",filter:"none"}))video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
+  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:facing==="user"?"scaleX(-1)":"none",filter:"none"}))video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
   await new Promise((resolve,reject)=>{
    if(video.readyState>=1&&video.videoWidth&&video.videoHeight){resolve();return}
    const timeout=setTimeout(()=>{cleanup();reject(new Error("Délai dépassé pendant le chargement des métadonnées caméra."))},9000);
@@ -5045,9 +5045,8 @@ async function setBvLiveRawDiagnostic(enabled){
   video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");
   video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
   video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
-  // Flux brut strict : aucune transformation CSS, aucun effet miroir.
-  // Le rendu Canvas LIVE est lui aussi non miroir.
-  video.style.setProperty("transform","none","important");video.style.setProperty("filter","none","important");
+  // Aperçu local miroir pour le créateur. drawImage(video) lit les pixels source sans appliquer ce transform CSS ; la sortie Canvas diffusée reste donc non miroir.
+  video.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
   if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
   const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),settings=track?.getSettings?.()||{};
@@ -5061,7 +5060,7 @@ async function setBvLiveRawDiagnostic(enabled){
  try{
   bvLiveRawMode=false;
   const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)throw new Error("Le navigateur ne permet pas le rendu Canvas requis.");
-  canvas.style.setProperty("display","block","important");resizeBvLiveCanvas();
+  canvas.style.setProperty("display","block","important");canvas.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");canvas.style.setProperty("transform-origin","center center","important");resizeBvLiveCanvas();
   const output=startBvLiveCanvasOutput();if(!output)throw new Error("Impossible de démarrer le flux de sortie Canvas.");
   if(shade)shade.style.removeProperty("display");
   video.style.setProperty("opacity","0","important");video.style.setProperty("pointer-events","none","important");
