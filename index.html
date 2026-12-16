@@ -4688,11 +4688,28 @@ function setBvLiveZoom(value){
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 async function openVibeLiveSetup(){
- if(!currentUser){closeBazaramaSocial();showAccount();return}
- $("vibeLiveSetupModal").classList.remove("hidden");
- $("bvLiveStatus").textContent="Connexion à la caméra…";
+ const modal=$("vibeLiveSetupModal"),status=$("bvLiveStatus");
+ if(!modal||!status){console.error("Studio Baza Live introuvable dans le document.");showMessage("Le studio Baza Live est momentanément indisponible.");return}
+ // Rafraîchir la session avant de décider si l'accès au studio est autorisé.
+ if(db){
+  try{const {data,error}=await db.auth.getSession();if(!error)currentUser=data.session?.user||null;}
+  catch(error){console.warn("Vérification de session Baza Live :",error)}
+ }
+ if(!currentUser){
+  closeBazaramaSocial();
+  showAccount();
+  $("accountStatus").textContent="Connecte-toi pour accéder à ton studio Baza Live.";
+  return;
+ }
+ // Le studio est monté directement sous body pour éviter qu'un panneau parent masqué le cache.
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ modal.classList.remove("hidden");
+ modal.setAttribute("aria-hidden","false");
+ document.body.classList.add("baza-live-studio-open");
+ status.textContent="Studio ouvert · Connexion à la caméra…";
  await startBvLiveCamera("user");
 }
+
 function getBvLiveFramingAudit(video,track){
  const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},vw=video?.videoWidth||settings.width||0,vh=video?.videoHeight||settings.height||0,rect=video?.getBoundingClientRect?.(),cw=rect?.width||0,ch=rect?.height||0;
  let cropX=0,cropY=0,cropTotal=0;
