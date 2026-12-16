@@ -4089,7 +4089,7 @@ async function bvRefreshMissionBoard(){
 }
 function bvOpenAccountFromVibe(){closeBazaramaSocial();showAccount()}
 function bvBackToMenu(){
- if(history.state?.bazaramaView){history.back();return}
+ if(history.state?.bazaramaView&&history.state?.visibility?.bvSectionPage===false){history.back();return}
  $("bvSectionPage")?.classList.add("hidden");
 }
 async function loadBvPageLiveRooms(){
