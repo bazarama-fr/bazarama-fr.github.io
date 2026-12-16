@@ -4896,6 +4896,7 @@ async function startBvLiveCamera(facing,profile="native"){
   let cameraDevices=devices.filter(device=>device.kind==="videoinput");
   let activeDevice=cameraDevices.find(device=>settings.deviceId&&device.deviceId===settings.deviceId)||null;
   const reportedFacing=String(settings.facingMode||"").toLowerCase();
+  let selectedByLabelExact=false;
   const reportedMismatch=reportedFacing&&reportedFacing!==facing;
   const labelMismatch=!!(activeDevice?.label&&!bvLiveFacingLabelMatches(activeDevice.label,facing));
   if(reportedMismatch||labelMismatch){
@@ -4911,7 +4912,7 @@ async function startBvLiveCamera(facing,profile="native"){
     }catch(error){lastError=error}
    }
    if(!selected)throw lastError||new Error("Aucune caméra correspondant à la direction demandée n'a pu être ouverte.");
-   candidate=selected;track=candidate.getVideoTracks()[0];settings=track.getSettings?.()||{};
+   candidate=selected;selectedByLabelExact=true;track=candidate.getVideoTracks()[0];settings=track.getSettings?.()||{};
    devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
    activeDevice=cameraDevices.find(device=>settings.deviceId&&device.deviceId===settings.deviceId)||matching.find(device=>device.deviceId===settings.deviceId)||null;
   }
@@ -4934,10 +4935,10 @@ async function startBvLiveCamera(facing,profile="native"){
   const activeTrack=bvLiveStream.getVideoTracks()[0],activeSettings=activeTrack.getSettings?.()||{},activeCaps=activeTrack.getCapabilities?.()||{},activeConstraints=activeTrack.getConstraints?.()||{};
   devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
   activeDevice=cameraDevices.find(device=>activeSettings.deviceId&&device.deviceId===activeSettings.deviceId)||activeDevice;
-  const facingVerified=String(activeSettings.facingMode||"").toLowerCase()===facing||!!(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing));
+  const facingVerified=String(activeSettings.facingMode||"").toLowerCase()===facing||!!(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing))||selectedByLabelExact;
   const audit={
    mode:"RAW_HTML_VIDEO_NO_CANVAS",requestedFacing:facing,reportedFacing:activeSettings.facingMode||"non exposé",facingVerified,
-   facingEvidence:String(activeSettings.facingMode||"").toLowerCase()===facing?"getSettings().facingMode":(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing)?"libellé du périphérique":"contrainte facingMode exacte acceptée, confirmation périphérique indisponible"),
+   facingEvidence:String(activeSettings.facingMode||"").toLowerCase()===facing?"getSettings().facingMode":(selectedByLabelExact?"deviceId exact d'un périphérique identifié par son libellé":(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing)?"libellé du périphérique":"contrainte facingMode exacte acceptée, confirmation périphérique indisponible")),
    selectedCameraLabel:activeDevice?.label||"nom masqué/non fourni",selectedDeviceIdHint:bvLiveMaskDeviceId(activeSettings.deviceId),
    availableCameras:cameraDevices.map(device=>({label:device.label||"nom masqué",deviceIdHint:bvLiveMaskDeviceId(device.deviceId),matchesRequestedFacing:bvLiveFacingLabelMatches(device.label,facing)})),
    cameraCount:cameraDevices.length,videoWidth:video.videoWidth,videoHeight:video.videoHeight,sourceRatio:+(video.videoWidth/video.videoHeight).toFixed(5),
