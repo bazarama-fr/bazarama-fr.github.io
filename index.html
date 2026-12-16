@@ -4259,7 +4259,7 @@ async function bvUpdateFeedAvatar(){
 }
 function bvRenderStoryRail(profiles){
  const rail=$("bvFeedStories");if(!rail)return;
- const selfUrl=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
+ const selfUrl=$("bvFeedHeaderAvatar")?.src||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
  let html='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self"><img src="'+esc(selfUrl)+'" alt=""></span><span class="bv-feed-story-name">Votre Story</span></button>';
  const rows=(profiles||[]).filter(p=>p.id!==currentUser?.id).slice(0,12);
  html+=rows.map(p=>'<button class="bv-feed-story" type="button" onclick="openPublicCreator(\''+esc(p.username||"")+'\')"><span class="bv-feed-story-ring"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Créateur")+'</span></button>').join("");
@@ -4512,7 +4512,7 @@ async function loadSocialFeed(){
  }
  const ids=[...new Set(posts.map(p=>p.author_id))],postIds=posts.map(p=>p.id);
  const [profiles,likes,comments,myLikes,myFollows,listings]=await Promise.all([
- db.from("profiles").select("id,display_name,avatar_url,city").in("id",ids),
+ db.from("profiles").select("id,display_name,avatar_url,city,username").in("id",ids),
  db.from("social_likes").select("post_id").in("post_id",postIds),
  db.from("social_comments").select("post_id").in("post_id",postIds),
  currentUser?db.from("social_likes").select("post_id").eq("user_id",currentUser.id).in("post_id",postIds):Promise.resolve({data:[]}),
