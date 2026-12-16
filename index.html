@@ -4028,6 +4028,94 @@ async function updateBvLandingIdentity(){
  const clock=$("bvLandingClock");if(clock)clock.textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 }
 
+
+/* BAZA VIBE SECTION ROUTER — isolated from marketplace navigation. */
+const bvSectionLabels={feed:"Fil d’actualité",live:"Live Vibe",clash:"Clash Vibe",missions:"Défis & Missions",maps:"Vibe Maps",communities:"Communautés",studio:"Créa Studio AI",shop:"Vibe Shop",wallet:"Bazar Coin",rewards:"Récompenses du jour"};
+let bvFeedNodesMoved=false;
+function bvPrepareFeedPage(){
+ if(bvFeedNodesMoved)return;
+ const wrap=$("bvFeedWrapper");if(!wrap)return;
+ const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),document.querySelector("#bazaramaSocialPanel > .bv-community-boost"),document.querySelector("#bazaramaSocialPanel > .bv-live-rooms"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
+ nodes.forEach(node=>wrap.appendChild(node));
+ bvFeedNodesMoved=true;
+}
+async function bvOpenSection(section){
+ if(!bvSectionLabels[section])return;
+ const page=$("bvSectionPage"),content=$("bvSectionContent"),feed=$("bvFeedWrapper");
+ if(!page||!content||!feed)return;
+ if(page.classList.contains("hidden"))history.pushState(typeof bazaramaCaptureView==="function"?bazaramaCaptureView():{bazaramaView:true},"",location.href);
+ $("bvSectionTitle").textContent=bvSectionLabels[section];
+ page.dataset.section=section;page.classList.remove("hidden");
+ if(section==="feed"){
+  bvPrepareFeedPage();content.classList.add("hidden");feed.classList.remove("hidden");
+  setSocialFeed("for_you");await loadCreatorLeaderboard();await loadBvLiveRooms();return;
+ }
+ feed.classList.add("hidden");content.classList.remove("hidden");
+ if(section==="live"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">DIRECTS EN COURS</span><h3>Retrouve les créateurs en direct</h3><p>Les diffusions utilisent le service LiveKit et le système de jetons déjà présents dans Baza Vibe.</p><button class="bv-section-action" type="button" onclick="openVibeLiveSetup()">Démarrer mon LIVE</button><button class="bv-section-action cyan" type="button" onclick="loadBvPageLiveRooms()">Actualiser les directs</button></div><div class="bv-section-card"><div id="bvPageLiveRooms"><p>Chargement des directs…</p></div></div>';
+  await loadBvPageLiveRooms();return;
+ }
+ if(section==="clash"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">DUELS DE CRÉATEURS</span><h3>Clash Vibe</h3><p>Cette page est créée et séparée du reste de BAZARAMA.</p><div class="bv-section-empty"><strong>Fonctionnalité non disponible pour le moment.</strong><p>Le schéma Supabase actuel ne contient pas encore de système dédié aux invitations de duels, aux votes et aux résultats Clash Vibe. La table de matchs existante appartient à un autre espace et n’est volontairement pas réutilisée.</p></div></div>';return;
+ }
+ if(section==="missions"){
+  const title=esc($("bvChallengeTitle")?.textContent||"Défi créateur de la semaine");
+  const desc=esc($("bvChallengeText")?.textContent||"Publie une vidéo pour participer.");
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">DÉFI CRÉATEUR EXISTANT</span><h3>'+title+'</h3><p>'+desc+'</p><button class="bv-section-action" type="button" onclick="openVibeCamera()">Publier une vidéo pour participer</button><button class="bv-section-action cyan" type="button" onclick="bvRefreshMissionBoard()">Actualiser le classement</button><div id="bvPageLeaderboard" class="bv-section-empty" style="margin-top:12px">Chargement du classement…</div></div><div class="bv-section-card"><h3>Missions quotidiennes et hebdomadaires</h3><div class="bv-section-empty"><strong>Suivi automatique non activé.</strong><p>Aucun registre de missions ni moteur de validation des objectifs n’est actuellement configuré. Les coins ne seront pas crédités sur la base d’un simple clic.</p></div></div>';
+  await bvRefreshMissionBoard();return;
+ }
+ if(section==="maps"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">CARTE BAZA VIBE</span><h3>Créateurs et événements près de toi</h3><div class="bv-section-empty"><strong>Carte sociale non activée.</strong><p>Le projet ne possède pas encore de stockage dédié aux positions publiques des créateurs avec consentement explicite. Les coordonnées du marketplace et les événements de la communauté générale ne seront pas détournés pour cette carte.</p><p class="bv-section-muted">Aucune position n’est collectée ni partagée depuis cette page.</p></div></div>';return;
+ }
+ if(section==="communities"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">TRIBUS BAZA VIBE</span><h3>Communautés du réseau social</h3><div class="bv-section-empty"><strong>Communautés Baza Vibe en attente de leur backend dédié.</strong><p>Les groupes actuellement présents dans Supabase servent à la communauté générale de BAZARAMA. Ils ne seront pas utilisés ici afin de garder les deux espaces totalement séparés.</p><p class="bv-section-muted">La création, les adhésions, les rôles et les discussions de Baza Vibe nécessitent leurs propres tables et règles de sécurité.</p></div></div>';return;
+ }
+ if(section==="studio"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">CRÉATION VIDÉO</span><h3>Ton studio de création</h3><p>La caméra Baza Vibe et l’enregistrement vidéo déjà présents dans le projet sont réutilisés.</p><button class="bv-section-action" type="button" onclick="openVibeCamera()">Ouvrir la caméra de création</button><p class="bv-section-muted">Enregistrement et publication disponibles selon les autorisations du téléphone.</p></div><div class="bv-section-card"><h3>Montage avancé et outils IA</h3><div class="bv-section-empty"><strong>Outils non connectés.</strong><p>Le montage multipiste, les effets avancés, la retouche IA et l’export avec rendu nécessitent un moteur de traitement et un service IA qui ne sont pas configurés dans le projet actuel. Aucun faux bouton ne sera affiché.</p></div></div>';return;
+ }
+ if(section==="shop"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">BOUTIQUE DES CRÉATEURS</span><h3>Vibe Shop</h3><div class="bv-section-empty"><strong>Catalogue non configuré.</strong><p>Aucune table de produits Vibe Shop ni système de commandes dédié n’existe dans le schéma actuel. Les annonces du marketplace ne seront pas affichées dans cette boutique.</p></div></div>';return;
+ }
+ if(section==="wallet"||section==="rewards"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">'+(section==="wallet"?"PORTEFEUILLE BAZA VIBE":"COFFRE DES RÉCOMPENSES")+'</span><h3>'+(section==="wallet"?"Ton solde Bazar Coin":"Récompenses du jour")+'</h3><div id="bvPageWallet"><p>Chargement du portefeuille…</p></div></div><div class="bv-section-card"><h3>Cadeaux disponibles en LIVE</h3><div id="bvPageGifts"><p>Chargement du catalogue…</p></div></div><div class="bv-section-card"><h3>Missions et récompenses à débloquer</h3><div class="bv-section-empty"><strong>Récompenses automatiques non activées.</strong><p>Le portefeuille et son historique existants sont connectés. En revanche, aucun système de missions, de coffre à réclamer ou d’historique de récompenses récupérées n’est configuré.</p></div></div>';
+  await loadBvWalletPage();return;
+ }
+}
+async function bvRefreshMissionBoard(){
+ const target=$("bvPageLeaderboard");if(!target)return;
+ target.textContent="Actualisation du classement…";
+ try{await loadCreatorLeaderboard();const source=$("bvLeaderboardList");target.innerHTML=source?.innerHTML||"Le classement n’est pas disponible."}
+ catch(e){target.textContent="Le classement n’est pas disponible pour le moment."}
+}
+function bvBackToMenu(){
+ if(history.state?.bazaramaView){history.back();return}
+ $("bvSectionPage")?.classList.add("hidden");
+}
+async function loadBvPageLiveRooms(){
+ const box=$("bvPageLiveRooms");if(!box||!db)return;
+ box.innerHTML="<p>Recherche des directs…</p>";
+ const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(30);
+ if(error){box.innerHTML='<div class="bv-section-empty">Les directs ne peuvent pas être chargés : '+esc(error.message)+'</div>';return}
+ if(!data?.length){box.innerHTML='<div class="bv-section-empty">Aucun direct en cours pour le moment. Tu peux démarrer le premier LIVE.</div>';return}
+ const ids=[...new Set(data.map(x=>x.host_id))],pr=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids),profiles=new Map((pr.data||[]).map(x=>[x.id,x]));
+ box.innerHTML=data.map(x=>{const p=profiles.get(x.host_id)||{};return '<div class="bv-page-live-card"><div><strong><i class="bv-page-live-dot"></i>'+esc(x.title)+'</strong><small>'+esc(p.display_name||"Créateur Baza Vibe")+(x.goal?" · "+esc(x.goal):"")+'</small></div><button class="bv-section-action cyan" type="button" data-bv-live-id="'+esc(x.id)+'">Regarder</button></div>'}).join("");
+ box.querySelectorAll("[data-bv-live-id]").forEach(button=>button.addEventListener("click",()=>joinBazaVibeLive(button.dataset.bvLiveId)));
+}
+async function loadBvWalletPage(){
+ const wallet=$("bvPageWallet"),giftsBox=$("bvPageGifts");if(!wallet||!db)return;
+ if(!currentUser){wallet.innerHTML='<div class="bv-section-empty">Connecte-toi pour consulter ton solde et ton historique.<br><button class="bv-section-action" type="button" onclick="showAccount()">Se connecter</button></div>';if(giftsBox)giftsBox.innerHTML="<p>Le catalogue des cadeaux LIVE est public après connexion.</p>";return}
+ wallet.innerHTML="<p>Chargement du solde…</p>";
+ const [w,l,g]=await Promise.all([
+  db.from("baza_wallets").select("coin_balance,creator_earnings_cents,updated_at").eq("user_id",currentUser.id).maybeSingle(),
+  db.from("baza_wallet_ledger").select("id,entry_type,coins_delta,earnings_cents_delta,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30),
+  db.from("baza_gift_catalog").select("code,name,emoji,price_coins,active").eq("active",true).order("sort_order")
+ ]);
+ if(w.error||l.error){wallet.innerHTML='<div class="bv-section-empty">Portefeuille indisponible : '+esc(w.error?.message||l.error?.message||"Erreur inconnue")+'</div>';return}
+ const coins=Number(w.data?.coin_balance||0),earned=Number(w.data?.creator_earnings_cents||0);
+ wallet.innerHTML='<div class="bv-page-balance">'+coins.toLocaleString("fr-FR")+' <span style="font-size:15px">BAZAR COINS</span></div><p class="bv-section-muted">Gains créateur enregistrés : '+(earned/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+'</p><h3 style="margin-top:16px">Historique du portefeuille</h3>'+(l.data?.length?l.data.map(x=>'<div class="bv-page-ledger-row"><div><strong>'+esc(x.description||x.entry_type)+'</strong><small>'+new Date(x.created_at).toLocaleString("fr-FR")+'</small></div><strong style="color:'+(Number(x.coins_delta)>=0?"#ffe45b":"#ff8bba")+'">'+(Number(x.coins_delta)>0?"+":"")+Number(x.coins_delta).toLocaleString("fr-FR")+'</strong></div>').join(""):'<div class="bv-section-empty">Aucune opération enregistrée pour le moment.</div>');
+ if(giftsBox)giftsBox.innerHTML=g.error?'<div class="bv-section-empty">Catalogue indisponible : '+esc(g.error.message)+'</div>':(g.data||[]).length?g.data.map(x=>'<div class="bv-page-ledger-row"><strong>'+esc(x.emoji||"🎁")+' '+esc(x.name)+'</strong><small>'+Number(x.price_coins).toLocaleString("fr-FR")+' coins</small></div>').join(""):'<div class="bv-section-empty">Aucun cadeau LIVE actif.</div>';
+}
+
 async function openBazaramaSocial(){closeMemberMenu();document.body.classList.add("social-mode");$("bazaramaSocialPanel").classList.remove("hidden");$("bazaramaSocialPanel").classList.add("bv-landing-active");setMobileNav("vibe");updateBvLandingIdentity();await Promise.all([loadCreatorLeaderboard(),loadSocialFeed(),loadSocialListings(),loadBvLiveRooms()]);if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);bvLiveRoomsTimer=setInterval(loadBvLiveRooms,15000);const sharedId=new URL(location.href).searchParams.get("social_post");if(sharedId){const target=$("socialPost_"+sharedId);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("social-shared-highlight");setTimeout(()=>target.classList.remove("social-shared-highlight"),2600)}}}
 function closeBazaramaSocial(){if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
 function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}
