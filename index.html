@@ -2455,6 +2455,23 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 #bvSectionPage[data-section="feed"] .bv-feed-live{border-color:#ff72ec!important;background:linear-gradient(100deg,#e916a7,#7c20d5)!important;box-shadow:0 0 7px #fff,0 0 16px #ff22dc,0 0 27px #ff22dc99!important}
 #bvSectionPage[data-section="feed"] .bv-feed-bottom{box-shadow:0 -4px 12px #fff2,0 -7px 22px #00eaff99,0 -12px 30px #ff22dc44!important}
 </style>
+<style id="baza-live-home-cta-style">
+.baza-live-home{position:relative;display:flex;align-items:center;gap:14px;width:calc(100% - 24px);min-height:94px;margin:0 12px 18px;padding:15px 20px;overflow:hidden;text-align:left;border:2px solid #ff37c8;border-radius:22px;background:radial-gradient(ellipse at 12% 50%,#ff2b8b55,transparent 42%),linear-gradient(110deg,#17082e 0%,#301052 48%,#071d3a 100%);color:#fff;box-shadow:0 0 12px #ff29c888,0 0 26px #13dfff55,inset 0 0 22px #a72aff22;cursor:pointer;isolation:isolate}
+.baza-live-home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 15%,#ffffff12 48%,transparent 72%);transform:translateX(-110%);animation:bazaLiveShine 4.5s ease-in-out infinite}
+.baza-live-home-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border:2px solid #ff3c87;border-radius:18px;background:linear-gradient(145deg,#ff315d,#a90083);box-shadow:0 0 15px #ff286e99;color:#fff}
+.baza-live-home-icon span{font-size:23px;margin-left:3px;text-shadow:0 0 8px #fff}
+.baza-live-home-copy{display:grid;gap:5px;min-width:0;flex:1}
+.baza-live-home-copy strong{font-size:clamp(20px,4vw,27px);font-weight:1000;line-height:1;letter-spacing:1.5px;text-shadow:0 0 10px #ff39c9,0 0 18px #ff39c977}
+.baza-live-home-copy small{font-size:clamp(11px,2.4vw,14px);font-weight:750;color:#e8e7ff;line-height:1.25}
+.baza-live-home-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:7px 10px;border:1px solid #ff5b83;border-radius:999px;background:#520d35cc;color:#fff;font-size:10px;font-weight:1000;letter-spacing:.7px;box-shadow:0 0 12px #ff315d66}
+.baza-live-home-status i{width:8px;height:8px;border-radius:50%;background:#ff315d;box-shadow:0 0 9px #ff315d;animation:bazaLivePulse 1.4s ease-in-out infinite}
+.baza-live-home-arrow{font-size:32px;line-height:1;color:#36eaff;text-shadow:0 0 10px #00dfff}
+.baza-live-home:active{transform:scale(.99)}
+@keyframes bazaLivePulse{50%{opacity:.42;transform:scale(.78)}}
+@keyframes bazaLiveShine{0%,62%{transform:translateX(-110%)}82%,100%{transform:translateX(110%)}}
+@media(max-width:520px){.baza-live-home{gap:10px;min-height:82px;margin:0 10px 13px;padding:11px 12px;border-radius:18px}.baza-live-home-icon{flex-basis:46px;width:46px;height:46px;border-radius:15px}.baza-live-home-status{font-size:8px;gap:4px;padding:6px 7px}.baza-live-home-status i{width:7px;height:7px}.baza-live-home-arrow{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.baza-live-home:before,.baza-live-home-status i{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2560,6 +2577,12 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
+<button id="bazaLiveHome" class="baza-live-home" type="button" onclick="openBazaLiveHome()" aria-label="Ouvrir Baza Live, regarder les directs ou lancer le vôtre">
+ <span class="baza-live-home-icon" aria-hidden="true"><span>▶</span></span>
+ <span class="baza-live-home-copy"><strong>BAZA LIVE</strong><small>Regarde les directs. Lance le tien.</small></span>
+ <span class="baza-live-home-status"><i aria-hidden="true"></i> ACCÈS LIVE</span>
+ <span class="baza-live-home-arrow" aria-hidden="true">›</span>
+</button>
 
 <div class="home-promo-tabs" aria-label="Explorer les annonces">
 <button type="button" onclick="showAllListings()">🔥 À la une</button>
@@ -2972,7 +2995,7 @@ function mobileNavigate(where){
  closeSearchResults();
  const ids=["accountPanel","publishPanel","detailPanel","memberArea","filterPanel","geoPanel"];
  ids.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden")});
- const homeParts=[document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
+ const homeParts=[document.querySelector(".hero"),$("bazaLiveHome"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")];
  homeParts.forEach(el=>{if(el)el.classList.add("hidden")});
  if(where==="vibe"){openBazaramaSocial();return;}
  if(where==="search"){
@@ -3049,7 +3072,7 @@ function chooseCategory(id){
   const category=id===null?null:categories.find(c=>Number(c.id)===Number(id));
   $("listingsHeading").textContent=id===null?"Toutes les annonces":"Annonces : "+(category?.name||"Catégorie");
   $("categoryBackButton").classList.remove("hidden");
-  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
+  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),$("bazaLiveHome"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
   filtersPageActive=false;geoPageActive=false;$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.remove("hidden");
   document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
   loadBrands();loadListings();window.scrollTo({top:0,behavior:"smooth"});
@@ -3063,7 +3086,7 @@ function returnToCategories(){
 function showAllListings(){
   selectedCategory=null;categoryPageActive=true;filtersPageActive=false;geoPageActive=false;
   $("listingsHeading").textContent="Toutes les annonces";$("categoryBackButton").classList.remove("hidden");
-  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
+  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),$("bazaLiveHome"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
   $("filterPanel").classList.remove("hidden");$("listingsPanel").classList.remove("hidden");
   document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
   loadBrands();loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"});
@@ -3346,7 +3369,7 @@ $("listingForm").addEventListener("submit",async e=>{
 let currentDetailId=null;
 let currentDetailImages=[];
 let currentLightboxIndex=0;
-function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||(!filtersPageActive&&!categoryPageActive));['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const featureDirectory=$('featureDirectory');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,heading,cats,featureDirectory].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
+function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||(!filtersPageActive&&!categoryPageActive));['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const featureDirectory=$('featureDirectory');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,$('bazaLiveHome'),heading,cats,featureDirectory].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
 async function removeMyListingFromDetail(listingId,title){
  if(!currentUser||!db)return;
  const choice=prompt("Pourquoi retirer cette annonce ?\n\n1 = Vendue grâce à Bazarama\n2 = Vendue ailleurs\n3 = Autre raison\n\nSaisissez 1, 2 ou 3.");
@@ -4428,6 +4451,10 @@ async function openBazaramaSocial(){
   const target=$("socialPost_"+sharedId);
   if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("social-shared-highlight");setTimeout(()=>target.classList.remove("social-shared-highlight"),2600)}
  }
+}
+async function openBazaLiveHome(){
+ await openBazaramaSocial();
+ await bvOpenSection("live");
 }
 function closeBazaramaSocial(){if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);$("bvSectionPage")?.classList.add("hidden");$("bazaramaSocialPanel")?.classList.remove("bv-landing-active");document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
 function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}
