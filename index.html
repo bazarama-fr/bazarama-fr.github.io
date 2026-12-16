@@ -2826,7 +2826,7 @@ body.baza-live-studio-open{overflow:hidden!important}
  <div class="bv-live-reward"><button type="button" onclick="showBvLiveRewards()">✦ Missions hebdomadaires</button><button type="button" onclick="showBvLiveRewards()">🏅 4</button><button type="button" onclick="switchBvLiveCamera()">↻</button></div>
  <div id="bvLiveTip" class="bv-live-tip"><strong>LES LIVES BAZA VIBE</strong><br>Prépare ton direct, fixe un objectif et invite la communauté à participer.</div>
  <div class="bv-live-focus"></div>
- <div id="bvLiveSettings" class="bv-live-settings hidden"><p class="bv-section-muted">Diagnostic V7 : caméra brute sans Canvas ni transformation. Le LIVE reste verrouillé jusqu’à activation explicite de l’aperçu.</p><button type="button" onclick="setBvLiveRawDiagnostic(true)">Afficher le flux BRUT</button><button type="button" onclick="setBvLiveRawDiagnostic(false)">Revenir à l’aperçu LIVE</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'native')">Tester capture native</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'portrait')">Tester préférence portrait</button><pre id="bvLiveRawAudit" style="max-height:150px;overflow:auto;white-space:pre-wrap;font-size:10px;text-align:left;color:#fff"></pre><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
+ <div id="bvLiveSettings" class="bv-live-settings hidden"><label class="bv-live-mirror-setting" for="bvLiveMirrorToggle"><span><strong>Effet miroir</strong><small>Inverser uniquement ton aperçu caméra. Les spectateurs verront toujours une image normale.</small></span><input id="bvLiveMirrorToggle" type="checkbox" checked onchange="setBvLiveMirrorPreview(this.checked)"></label><p class="bv-section-muted">Diagnostic V7 : caméra brute sans Canvas ni transformation. Le LIVE reste verrouillé jusqu’à activation explicite de l’aperçu.</p><button type="button" onclick="setBvLiveRawDiagnostic(true)">Afficher le flux BRUT</button><button type="button" onclick="setBvLiveRawDiagnostic(false)">Revenir à l’aperçu LIVE</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'native')">Tester capture native</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'portrait')">Tester préférence portrait</button><pre id="bvLiveRawAudit" style="max-height:150px;overflow:auto;white-space:pre-wrap;font-size:10px;text-align:left;color:#fff"></pre><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
  <div class="bv-live-tools">
   <button class="bv-live-tool" type="button" onclick="switchBvLiveCamera()">↻<small>Retourner</small></button>
   
@@ -4741,7 +4741,7 @@ $("socialPostForm").addEventListener("submit",async e=>{
 
 
 // BAZA VIBE LIVE · préparation caméra et commandes créateur.
-let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0;
+let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0,bvLiveMirrorPreview=true;
 let bvLiveCameraBusy=false,bvLiveRawMode=true,bvLiveCameraGeneration=0,bvLivePendingStream=null;
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
@@ -4989,7 +4989,7 @@ async function startBvLiveCamera(facing,profile="native"){
   if(caps.zoom&&Number.isFinite(caps.zoom.min)){try{await track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})}catch(error){console.info("BAZA LIVE : zoom minimal non réglable.",error)}}
   if(generation!==bvLiveCameraGeneration||track.readyState!=="live"){await bvLiveStopCandidate(candidate);candidate=null;return}
   video.srcObject=candidate;
-  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:facing==="user"?"scaleX(-1)":"none",filter:"none"}))video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
+  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:facing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none",filter:"none"}))video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
   await new Promise((resolve,reject)=>{
    if(video.readyState>=1&&video.videoWidth&&video.videoHeight){resolve();return}
    const timeout=setTimeout(()=>{cleanup();reject(new Error("Délai dépassé pendant le chargement des métadonnées caméra."))},9000);
@@ -5046,7 +5046,7 @@ async function setBvLiveRawDiagnostic(enabled){
   video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
   video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
   // Aperçu local miroir pour le créateur. drawImage(video) lit les pixels source sans appliquer ce transform CSS ; la sortie Canvas diffusée reste donc non miroir.
-  video.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
+  video.style.setProperty("transform",bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
   if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
   const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),settings=track?.getSettings?.()||{};
@@ -5060,7 +5060,7 @@ async function setBvLiveRawDiagnostic(enabled){
  try{
   bvLiveRawMode=false;
   const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)throw new Error("Le navigateur ne permet pas le rendu Canvas requis.");
-  canvas.style.setProperty("display","block","important");canvas.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");canvas.style.setProperty("transform-origin","center center","important");resizeBvLiveCanvas();
+  canvas.style.setProperty("display","block","important");canvas.style.setProperty("transform",bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none","important");canvas.style.setProperty("transform-origin","center center","important");resizeBvLiveCanvas();
   const output=startBvLiveCanvasOutput();if(!output)throw new Error("Impossible de démarrer le flux de sortie Canvas.");
   if(shade)shade.style.removeProperty("display");
   video.style.setProperty("opacity","0","important");video.style.setProperty("pointer-events","none","important");
@@ -5076,6 +5076,15 @@ async function setBvLiveRawDiagnostic(enabled){
 }
 async function switchBvLiveCamera(){if(bvLiveCameraBusy)return;const next=bvLiveFacing==="user"?"environment":"user";await startBvLiveCamera(next,"native")}
 async function closeVibeLiveSetup(){bvLiveCameraGeneration++;if(bvLiveRoom){await endBazaVibeLive()}else{await bvLiveReleaseCurrentCamera()}$("vibeLiveSetupModal").classList.add("hidden")}
+function setBvLiveMirrorPreview(enabled){
+ bvLiveMirrorPreview=!!enabled;
+ const transform=bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none";
+ const video=$("bvLivePreview"),canvas=$("bvLivePortraitCanvas"),toggle=$("bvLiveMirrorToggle");
+ if(video)video.style.setProperty("transform",transform,"important");
+ if(canvas){canvas.style.setProperty("transform",transform,"important");canvas.style.setProperty("transform-origin","center center","important")}
+ if(toggle)toggle.checked=bvLiveMirrorPreview;
+ const status=$("bvLiveStatus");if(status)status.textContent="Effet miroir "+(bvLiveMirrorPreview?"activé":"désactivé")+" pour ton aperçu uniquement. La diffusion reste non miroir.";
+}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
