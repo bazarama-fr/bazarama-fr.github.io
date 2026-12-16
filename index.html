@@ -5628,13 +5628,13 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
   window.loadSocialFeed=async function(){await originalLoad();bvRenderFeedStories()};
  }
  window.bvFeedOpenComposer=function(){
-  if(!window.currentUser){closeBazaramaSocial();showAccount();return}
+  if(typeof currentUser==="undefined"||!currentUser){closeBazaramaSocial();showAccount();return}
   const sheet=document.getElementById("socialComposer");
   if(sheet)sheet.classList.remove("hidden");
   if(typeof loadSocialListings==="function")loadSocialListings();
  };
  window.bvFeedPickMedia=function(){
-  if(!window.currentUser){closeBazaramaSocial();showAccount();return}
+  if(typeof currentUser==="undefined"||!currentUser){closeBazaramaSocial();showAccount();return}
   const input=document.getElementById("socialMediaFile");
   if(input)input.click();
  };
@@ -5648,7 +5648,7 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
   try{
    const landing=document.getElementById("bvLandingAvatar");
    url=landing?.src||"";
-   if(window.currentUser&&window.db){
+   if(typeof currentUser!=="undefined"&&currentUser&&typeof db!=="undefined"&&db){
     const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
     url=data?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||url;
    }
@@ -5666,7 +5666,6 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
    const avatar=card.querySelector(".social-avatar img")?.src||card.querySelector(".social-media-wrap>img")?.src||"";
    creators.push({name,avatar,id:card.id.replace("socialPost_","")});
   });
-  const own=window.currentUser;
   const ownAvatar=document.getElementById("bvFeedBrandAvatar")?.src||"assets/bazarama-avatar-default.svg";
   box.innerHTML='<button class="bv-feed-story add" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring"><span>＋</span></span><span>Votre Story</span></button>'+creators.slice(0,10).map(item=>'<button class="bv-feed-story" type="button" onclick="bvOpenSocialPost(\''+item.id+'\')"><span class="bv-feed-story-ring"><img src="'+(item.avatar||ownAvatar)+'" alt=""></span><span>'+esc(item.name)+'</span></button>').join("");
  };
