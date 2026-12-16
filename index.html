@@ -4106,13 +4106,13 @@ function bvLandingNotice(message){
  let toast=document.getElementById("bvLandingNotice");if(!toast){toast=document.createElement("div");toast.id="bvLandingNotice";toast.className="bv-landing-notice";document.body.appendChild(toast)}
  toast.textContent=message;clearTimeout(window.bvLandingNoticeTimer);window.bvLandingNoticeTimer=setTimeout(()=>toast.remove(),2800);
 }
-function bvLandingShowFeed(){const panel=$("bazaramaSocialPanel");panel?.classList.remove("bv-landing-active");$("socialFeed")?.scrollTo({top:0,behavior:"instant"});setSocialFeed("for_you")}
-function bvLandingOpenLive(){if(!currentUser){closeBazaramaSocial();showAccount();return}$("bazaramaSocialPanel")?.classList.remove("bv-landing-active");openVibeLiveSetup()}
-function bvLandingOpenChallenges(){bvLandingShowFeed();document.querySelector(".bv-community-boost")?.scrollIntoView({behavior:"smooth",block:"start"})}
-function bvLandingOpenMaps(){closeBazaramaSocial();openGeoPage()}
-function bvLandingOpenCommunity(){closeBazaramaSocial();openCommunity()}
-function bvLandingOpenStudio(){if(!currentUser){closeBazaramaSocial();showAccount();return}closeBazaramaSocial();showCreatorDashboard()}
-function bvLandingOpenRewards(){if(!currentUser){closeBazaramaSocial();showAccount();return}bvLandingShowFeed();openVibeCamera()}
+function bvLandingShowFeed(){bvOpenSection("feed")}
+function bvLandingOpenLive(){bvOpenSection("live")}
+function bvLandingOpenChallenges(){bvOpenSection("missions")}
+function bvLandingOpenMaps(){bvOpenSection("maps")}
+function bvLandingOpenCommunity(){bvOpenSection("communities")}
+function bvLandingOpenStudio(){bvOpenSection("studio")}
+function bvLandingOpenRewards(){bvOpenSection("rewards")}
 async function updateBvLandingIdentity(){
  const avatar=$("bvLandingAvatar");if(!avatar)return;
  let url=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
