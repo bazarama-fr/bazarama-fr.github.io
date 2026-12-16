@@ -3047,7 +3047,7 @@ async function loadCategories(){
  const priority=["automobile","maison-jardin","informatique","mode-vetements","animaux"];
  const gameCategory=categories.find(c=>{
   const key=(String(c.slug||"")+" "+String(c.name||"")).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
-  return /jeux?/.test(key)&&/(console|video)/.test(key);
+  return /(jeu|console|video|gaming)/.test(key);
  });
  const featured=priority.map(slug=>categories.find(c=>c.slug===slug)).filter(Boolean);
  const extras=categories.filter(c=>!priority.includes(c.slug)&&Number(c.id)!==Number(gameCategory?.id));
@@ -3059,12 +3059,17 @@ async function loadCategories(){
   const label=Number(c.id)===Number(gameCategory?.id)?"Jeux Console":(labels[c.slug]||c.name);
   return '<button class="category'+(extra?' category-extra hidden':'')+'" type="button" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+(Number(c.id)===Number(gameCategory?.id)?"🎮":v[0])+'</span>'+esc(label)+'</span></button>';
  };
- // « Jeux Console » est une catégorie de vente : elle doit filtrer les annonces, pas ouvrir les mini-jeux Bazarama.
- const gameTile=renderCategory(gameCategory,false);
+ // Tuile toujours visible : elle ouvre la catégorie de vente si elle existe, jamais les mini-jeux.
+ const gameTile=gameCategory?renderCategory(gameCategory,false):'<button class="category category-game" type="button" onclick="openGameSalesCategory()" aria-label="Afficher les annonces de jeux console" style="--img:linear-gradient(145deg,#27205b,#10172b)"><span class="cat-label"><span class="cat-icon">🎮</span>Jeux Console</span></button>';
  const visible=[renderCategory(featured[0],false),renderCategory(featured[1],false),gameTile,renderCategory(featured[2],false),renderCategory(featured[3],false),renderCategory(featured[4],false)].filter(Boolean);
  $("categories").innerHTML=visible.join("")+extras.map(c=>renderCategory(c,true)).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
  $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>'<option value="'+Number(c.id)+'">'+esc(c.name)+'</option>').join("");
   updatePublishCategoryFields();
+}
+function openGameSalesCategory(){
+ const match=categories.find(c=>/(jeu|console|video|gaming)/i.test((String(c.slug||"")+" "+String(c.name||"")).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")));
+ if(match){chooseCategory(Number(match.id));return}
+ showMessage("La catégorie de vente « Jeux Console » n’existe pas dans le catalogue. Elle doit être ajoutée dans les catégories avant de pouvoir afficher ses annonces.");
 }
 function toggleAllCategories(){
  const extras=[...document.querySelectorAll("#categories .category-extra")];
