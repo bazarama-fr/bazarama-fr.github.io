@@ -5045,8 +5045,7 @@ async function setBvLiveRawDiagnostic(enabled){
   video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");
   video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
   video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
-  // Flux brut strict : aucune transformation CSS, aucun effet miroir.
-  // Le rendu Canvas LIVE est lui aussi non miroir.
+  // Aperçu local miroir pour le créateur. drawImage(video) lit les pixels source sans appliquer ce transform CSS ; la sortie Canvas diffusée reste donc non miroir.
   video.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
   if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
