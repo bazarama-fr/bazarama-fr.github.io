@@ -4853,9 +4853,10 @@ async function startBvLiveCamera(facing,profile="portrait"){
  }catch(e){status.textContent="Échec caméra : "+(e.message||"autorisation ou mode non disponible");console.error("Baza Live V6 acquisition :",e)}
 }
 function setBvLiveRawDiagnostic(enabled){
- const video=$("bvLivePreview"),canvas=bvLiveCanvas,shade=$("vibeLiveSetupModal")?.querySelector(".bv-live-shade");
+ const video=$("bvLivePreview"),canvas=bvLiveCanvas,shade=$("vibeLiveSetupModal")?.querySelector(".bv-live-shade"),startButton=document.querySelector(".bv-live-start button");
  if(!video||!bvLiveStream)return;
  if(enabled){
+  if(startButton){startButton.disabled=true;startButton.title="Démarrage désactivé pendant le diagnostic du flux brut."}
   if(canvas)canvas.style.setProperty("display","none","important");
   video.style.setProperty("opacity","1","important");video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");video.style.setProperty("transform","none","important");video.style.setProperty("filter","none","important");video.style.setProperty("pointer-events","auto","important");
   if(shade)shade.style.setProperty("display","none","important");
@@ -4864,6 +4865,7 @@ function setBvLiveRawDiagnostic(enabled){
   console.info("BAZA LIVE FLUX BRUT SANS CANVAS",audit);
   $("bvLiveStatus").textContent="DIAGNOSTIC BRUT : vidéo HTML directe, sans Canvas, rotation, scale ni filtre.";
  }else{
+  if(startButton){startButton.disabled=false;startButton.title=""}
   if(shade)shade.style.removeProperty("display");video.style.setProperty("opacity","0","important");video.style.setProperty("pointer-events","none","important");if(canvas)canvas.style.removeProperty("display");$("bvLiveStatus").textContent="Aperçu LIVE restauré · rendu intermédiaire actif.";
  }
 }
