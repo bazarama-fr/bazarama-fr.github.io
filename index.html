@@ -3045,16 +3045,22 @@ async function loadCategories(){
  if(error)console.warn("Catégories affichées depuis la sauvegarde locale:",error.message);
  // Les six raccourcis de la maquette sont fixes visuellement; les catégories métier restent toutes disponibles dans « Voir tout ».
  const priority=["automobile","maison-jardin","informatique","mode-vetements","animaux"];
+ const gameCategory=categories.find(c=>{
+  const key=(String(c.slug||"")+" "+String(c.name||"")).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  return /jeux?/.test(key)&&/(console|video)/.test(key);
+ });
  const featured=priority.map(slug=>categories.find(c=>c.slug===slug)).filter(Boolean);
- const extras=categories.filter(c=>!priority.includes(c.slug));
+ const extras=categories.filter(c=>!priority.includes(c.slug)&&Number(c.id)!==Number(gameCategory?.id));
  const labels={"automobile":"Véhicules","maison-jardin":"Maison","informatique":"High-Tech","mode-vetements":"Mode","animaux":"Animaux"};
  const renderCategory=function(c,extra){
   if(!c)return "";
   const v=visuals[c.slug]||["📦",""];
   const img=v[1]?"url('"+v[1]+"')":"linear-gradient(135deg,#18294a,#090e20)";
-  return '<button class="category'+(extra?' category-extra hidden':'')+'" type="button" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+v[0]+'</span>'+esc(labels[c.slug]||c.name)+'</span></button>';
+  const label=Number(c.id)===Number(gameCategory?.id)?"Jeux Console":(labels[c.slug]||c.name);
+  return '<button class="category'+(extra?' category-extra hidden':'')+'" type="button" onclick="chooseCategory('+Number(c.id)+')" style="--img:'+img+'"><span class="cat-label"><span class="cat-icon">'+(Number(c.id)===Number(gameCategory?.id)?"🎮":v[0])+'</span>'+esc(label)+'</span></button>';
  };
- const gameTile='<button class="category category-game" type="button" onclick="openBazaramaGames()" aria-label="Ouvrir les jeux Bazarama" style="--img:linear-gradient(145deg,#27205b,#10172b)"><span class="cat-label"><span class="cat-icon">🎮</span>Jeux Console</span></button>';
+ // « Jeux Console » est une catégorie de vente : elle doit filtrer les annonces, pas ouvrir les mini-jeux Bazarama.
+ const gameTile=renderCategory(gameCategory,false);
  const visible=[renderCategory(featured[0],false),renderCategory(featured[1],false),gameTile,renderCategory(featured[2],false),renderCategory(featured[3],false),renderCategory(featured[4],false)].filter(Boolean);
  $("categories").innerHTML=visible.join("")+extras.map(c=>renderCategory(c,true)).join("")+'<button class="category category-view-all" type="button" onclick="toggleAllCategories()" style="--img:linear-gradient(135deg,#18294a,#090e20)"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button>';
  $("listingCategory").innerHTML='<option value="">Choisir une catégorie</option>'+categories.map(c=>'<option value="'+Number(c.id)+'">'+esc(c.name)+'</option>').join("");
