@@ -4678,7 +4678,7 @@ $("socialPostForm").addEventListener("submit",async e=>{
 
 // BAZA VIBE LIVE · préparation caméra et commandes créateur.
 let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0;
-let bvLiveCameraBusy=false,bvLiveRawMode=true,bvLiveCameraGeneration=0;
+let bvLiveCameraBusy=false,bvLiveRawMode=true,bvLiveCameraGeneration=0,bvLivePendingStream=null;
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
 let bvLiveCanvas=null,bvLiveCanvasStream=null,bvLiveOutputStream=null,bvLiveRenderFrame=0,bvLiveCanvasContext=null;
@@ -4833,11 +4833,12 @@ function bvLiveDisposeCanvasForRaw(){
  bvLiveCanvas=null;bvLiveCanvasContext=null;
 }
 async function bvLiveReleaseCurrentCamera(){
- const video=$("bvLivePreview"),oldStream=bvLiveStream;
+ const video=$("bvLivePreview"),oldStream=bvLiveStream,pendingStream=bvLivePendingStream;
  bvLiveDisposeCanvasForRaw();
  if(video){try{video.pause()}catch(e){}try{video.srcObject=null;video.removeAttribute("src");video.load()}catch(e){}}
- if(oldStream)oldStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});
- bvLiveStream=null;
+ const streams=[...new Set([oldStream,pendingStream].filter(Boolean))];
+ streams.forEach(stream=>stream.getTracks().forEach(track=>{try{track.stop()}catch(e){}}));
+ bvLiveStream=null;bvLivePendingStream=null;
  await bvLiveWait(450);
 }
 async function bvLiveGetUserMediaWithRetry(constraints){
@@ -4870,6 +4871,7 @@ async function bvLiveStopCandidate(stream){
  const video=$("bvLivePreview");
  if(video?.srcObject===stream){try{video.pause();video.srcObject=null;video.load()}catch(e){}}
  stream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});
+ if(bvLivePendingStream===stream)bvLivePendingStream=null;
  await bvLiveWait(300);
 }
 async function startBvLiveCamera(facing,profile="native"){
@@ -4888,7 +4890,8 @@ async function startBvLiveCamera(facing,profile="native"){
   const devicesBefore=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);
   const initialCameras=devicesBefore.filter(device=>device.kind==="videoinput");
   status.textContent="Ouverture de la caméra "+(facing==="user"?"frontale":"arrière")+"…";
-  candidate=await bvLiveAcquireFacing(facing,profile,null);
+  candidate=await bvLiveAcquireFacing(facing,profile,null);bvLivePendingStream=candidate;
+  if(generation!==bvLiveCameraGeneration){await bvLiveStopCandidate(candidate);candidate=null;return}
   let track=candidate.getVideoTracks()[0];
   if(!track)throw new Error("Android n'a fourni aucune piste vidéo.");
   let settings=track.getSettings?.()||{};
@@ -4912,7 +4915,7 @@ async function startBvLiveCamera(facing,profile="native"){
     }catch(error){lastError=error}
    }
    if(!selected)throw lastError||new Error("Aucune caméra correspondant à la direction demandée n'a pu être ouverte.");
-   candidate=selected;selectedByLabelExact=true;track=candidate.getVideoTracks()[0];settings=track.getSettings?.()||{};
+   candidate=selected;bvLivePendingStream=candidate;selectedByLabelExact=true;track=candidate.getVideoTracks()[0];settings=track.getSettings?.()||{};
    devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
    activeDevice=cameraDevices.find(device=>settings.deviceId&&device.deviceId===settings.deviceId)||matching.find(device=>device.deviceId===settings.deviceId)||null;
   }
@@ -4930,8 +4933,9 @@ async function startBvLiveCamera(facing,profile="native"){
    video.addEventListener("loadedmetadata",loaded,{once:true});video.addEventListener("error",failed,{once:true});
   });
   await video.play();
+  if(generation!==bvLiveCameraGeneration){await bvLiveStopCandidate(candidate);candidate=null;return}
   if(!video.videoWidth||!video.videoHeight)throw new Error("Le flux est actif mais ses dimensions vidéo sont invalides.");
-  bvLiveStream=candidate;candidate=null;
+  bvLiveStream=candidate;bvLivePendingStream=null;candidate=null;
   const activeTrack=bvLiveStream.getVideoTracks()[0],activeSettings=activeTrack.getSettings?.()||{},activeCaps=activeTrack.getCapabilities?.()||{},activeConstraints=activeTrack.getConstraints?.()||{};
   devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
   activeDevice=cameraDevices.find(device=>activeSettings.deviceId&&device.deviceId===activeSettings.deviceId)||activeDevice;
@@ -5005,7 +5009,7 @@ async function setBvLiveRawDiagnostic(enabled){
  }
 }
 async function switchBvLiveCamera(){if(bvLiveCameraBusy)return;const next=bvLiveFacing==="user"?"environment":"user";await startBvLiveCamera(next,"native")}
-async function closeVibeLiveSetup(){if(bvLiveRoom){await endBazaVibeLive()}else{await bvLiveReleaseCurrentCamera()}$("vibeLiveSetupModal").classList.add("hidden")}
+async function closeVibeLiveSetup(){bvLiveCameraGeneration++;if(bvLiveRoom){await endBazaVibeLive()}else{await bvLiveReleaseCurrentCamera()}$("vibeLiveSetupModal").classList.add("hidden")}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
