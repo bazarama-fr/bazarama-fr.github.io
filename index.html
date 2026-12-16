@@ -4284,7 +4284,6 @@ async function openBazaramaSocial(){
  $("bvSectionPage")?.classList.add("hidden");
  $("bvSectionContent")?.classList.remove("hidden");
  $("bvFeedWrapper")?.classList.add("hidden");
- setMobileNav("vibe");
  await updateBvLandingIdentity();
  await Promise.all([loadCreatorLeaderboard(),loadSocialFeed(),loadSocialListings(),loadBvLiveRooms()]);
  if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);
