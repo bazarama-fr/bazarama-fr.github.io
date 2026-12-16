@@ -2349,6 +2349,47 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 @media(max-width:390px){.bv-section-page{padding-left:10px;padding-right:10px}.bv-section-card{padding:14px}.bv-section-head-copy strong{font-size:19px}}
 </style>
+<style id="bv-reference-feed-style">
+#bvSectionPage[data-section="feed"]{padding:0!important;background:#020b26!important;overflow:hidden!important}
+#bvSectionPage[data-section="feed"]>.bv-section-head,#bvSectionPage[data-section="feed"]>#bvSectionContent{display:none!important}
+#bvSectionPage[data-section="feed"]>#bvFeedWrapper{display:flex!important;position:absolute;inset:0;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 0 calc(74px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#092c69 0%,#040c29 48%,#020716 100%);scrollbar-width:none}
+#bvSectionPage[data-section="feed"]>#bvFeedWrapper::-webkit-scrollbar{display:none}
+.bv-reference-hero{position:relative;min-height:145px;flex:0 0 145px;overflow:hidden;display:flex;align-items:flex-end;padding:0 18px 17px;box-sizing:border-box;background:radial-gradient(ellipse at 74% 44%,#ffb72b 0%,#fa4b9b 13%,transparent 34%),linear-gradient(110deg,#00162f 0%,#06194b 38%,#24105b 68%,#07112e 100%);border-bottom:2px solid #12dfff;box-shadow:0 4px 18px #00dfff80}
+.bv-reference-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 19px,#12dfff18 20px 21px),linear-gradient(0deg,#02091fe8,transparent 72%)}
+.bv-reference-hero-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bv-ref-crown{position:absolute;top:3px;left:48%;font-size:30px;color:#ffe45c;text-shadow:0 0 12px #ffbd24}
+.bv-ref-palm{position:absolute;right:21%;top:0;font-size:76px;opacity:.5;filter:drop-shadow(0 0 9px #ff26d5)}
+.bv-ref-car{position:absolute;right:18px;bottom:5px;font-size:55px;filter:drop-shadow(0 0 12px #08dfff)}
+.bv-reference-brand{position:relative;z-index:1;display:grid;gap:2px;text-shadow:0 0 12px #12dfff}
+.bv-reference-brand strong{font-size:clamp(29px,8vw,42px);font-weight:1000;font-style:italic;letter-spacing:-2px;background:linear-gradient(90deg,#12edff,#fff,#ff32cf);background-clip:text;-webkit-background-clip:text;color:transparent}
+.bv-reference-brand span{font-size:11px;font-weight:900;letter-spacing:2px;color:#9dfaff}
+.bv-reference-account{position:absolute;z-index:2;right:12px;top:13px;display:flex;gap:9px;align-items:center}
+.bv-ref-avatar,.bv-ref-icon{width:48px;height:48px;border-radius:50%;border:2px solid #ed42ff;background:#080b2ccc;color:#fff;box-shadow:0 0 12px #e32dff;position:relative;display:grid;place-items:center;font-size:24px}
+.bv-ref-avatar{overflow:hidden;padding:0;border-color:#1ceaff}.bv-ref-avatar img{width:100%;height:100%;object-fit:cover}
+.bv-ref-icon span{position:absolute;right:-4px;top:-5px;border-radius:20px;background:#ff148e;padding:1px 5px;font-size:10px}
+.bv-reference-title{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 15px 9px;color:#fff}
+.bv-reference-title h1{font-size:clamp(21px,6vw,29px);font-style:italic;margin:0;text-shadow:0 0 10px #ff39dd}
+.bv-reference-title>button{border:1px solid #ec37f5;border-radius:24px;padding:9px 12px;background:linear-gradient(100deg,#40105f,#071d4d);color:#fff;font-weight:900;box-shadow:0 0 12px #e52aff}
+.bv-reference-tabs{display:flex;align-items:center;gap:0;margin:3px 14px 12px;border:1px solid #3c78ba;border-radius:30px;background:#06142f;overflow:hidden;min-height:49px;box-shadow:inset 0 0 12px #00bfff22}
+.bv-reference-tabs button{flex:1;min-width:0;padding:10px 6px;border:0;border-right:1px solid #25456f;background:transparent;color:#fff;font-size:clamp(11px,3.3vw,15px);font-weight:850;white-space:nowrap}
+.bv-reference-tabs button.active{border-radius:24px;background:linear-gradient(100deg,#f000b8,#7315c9);box-shadow:0 0 15px #f000cc}
+.bv-reference-tabs .bv-ref-search{flex:0 0 48px;font-size:27px;border:0}
+.bv-reference-composer{margin:0 14px 12px;min-height:72px;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #1feaff;border-radius:28px;background:linear-gradient(100deg,#071d48,#151039);color:#dbe9ff;box-shadow:0 0 12px #08cfff88}
+.bv-reference-composer img{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid #ff35dc}
+.bv-reference-composer span{flex:1;min-width:0;text-align:left;font-size:14px}
+.bv-reference-composer i{font-style:normal;font-size:19px;color:#8ceeff}.bv-reference-composer b{background:linear-gradient(130deg,#ff149a,#9b25ff);border-radius:50%;padding:10px;color:#fff}
+.bv-reference-stories{display:flex;align-items:center;gap:12px;min-height:118px;padding:0 15px 12px;overflow-x:auto;scrollbar-width:none}
+.bv-ref-story-add{flex:0 0 78px;height:108px;border:2px solid #10eaff;border-radius:19px;background:linear-gradient(160deg,#102b60,#1a063c);color:#fff;box-shadow:0 0 12px #08dfff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-weight:900}
+.bv-ref-story-add strong{font-size:36px;line-height:1;text-shadow:0 0 12px #ff2bdf}.bv-ref-story-add span{font-size:12px}
+.bv-ref-story-note{font-size:12px;color:#aab8d8;max-width:210px;line-height:1.4}
+#bvSectionPage[data-section="feed"] #socialFeed{position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:220px!important;max-height:none!important;overflow:visible!important;padding:0 14px 12px;box-sizing:border-box;scroll-snap-type:none!important}
+#bvSectionPage[data-section="feed"] #socialFeed .social-post{height:auto!important;min-height:0!important;max-height:none!important;margin:0 0 16px;border:1px solid #1deaff;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#151039,#061a3e);box-shadow:0 0 10px #00cfff,0 0 17px #f000bd66;scroll-snap-align:none!important}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap{height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:#07142f}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap video,#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap img{width:100%;height:auto!important;max-height:68vh!important;object-fit:cover}
+#bvSectionPage[data-section="feed"] .bv-bottom{position:fixed!important;z-index:8;left:0;right:0;bottom:0;height:68px!important;padding-bottom:env(safe-area-inset-bottom);background:#03091df2!important;border-top:1px solid #15dfff!important;box-shadow:0 -4px 20px #ed20d755}
+@media(min-width:700px){#bvSectionPage[data-section="feed"]>#bvFeedWrapper{max-width:720px;left:50%;right:auto;width:100%;transform:translateX(-50%);border-left:1px solid #124c83;border-right:1px solid #124c83}.bv-reference-hero{min-height:175px;flex-basis:175px}}
+@media(max-width:390px){.bv-reference-title{padding-left:10px;padding-right:10px}.bv-reference-title>button{font-size:11px;padding:8px}.bv-reference-tabs{margin-left:9px;margin-right:9px}.bv-reference-composer{margin-left:9px;margin-right:9px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4128,9 +4169,26 @@ let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
  const wrap=$("bvFeedWrapper");if(!wrap)return;
+ wrap.insertAdjacentHTML("afterbegin",`
+  <section class="bv-reference-hero" aria-label="Baza Vibe">
+   <div class="bv-reference-hero-art" aria-hidden="true"><span class="bv-ref-crown">♛</span><span class="bv-ref-palm">🌴</span><span class="bv-ref-car">🏎️</span></div>
+   <div class="bv-reference-brand"><strong>BAZARAMA</strong><span>BAZA VIBE · ESPACE SOCIAL</span></div>
+   <div class="bv-reference-account">
+    <button type="button" class="bv-ref-avatar" onclick="openBazaVibeProfile()" aria-label="Mon profil Baza Vibe"><img id="bvReferenceAvatar" src="assets/bazarama-avatar-default.svg" alt=""></button>
+    <button type="button" class="bv-ref-icon" onclick="bvOpenSection('notifications')" aria-label="Notifications">♧<span id="bvReferenceNotifCount">0</span></button>
+    <button type="button" class="bv-ref-icon" onclick="bvBackToMenu()" aria-label="Ouvrir le menu Baza Vibe">☰</button>
+   </div>
+  </section>
+  <div class="bv-reference-title"><h1>◉ Fil d’actualité</h1><button type="button" onclick="bvOpenSection('live')">🔥 LIVE maintenant <span id="bvReferenceLiveCount">•</span> ›</button></div>
+  <div class="bv-reference-tabs" role="group" aria-label="Filtres du fil"><button type="button" class="active" onclick="setSocialFeed('for_you')">BAZA VIBE</button><button type="button" onclick="setSocialFeed('following')">Suivis</button><button type="button" onclick="setSocialFeed('for_you')">Pour toi</button><button type="button" onclick="bvOpenSection('search')">▥ Tendances</button><button type="button" class="bv-ref-search" onclick="bvOpenSection('search')" aria-label="Rechercher">⌕</button></div>
+  <button type="button" class="bv-reference-composer" onclick="openVibeCamera()"><img id="bvReferenceComposerAvatar" src="assets/bazarama-avatar-default.svg" alt=""><span>Quoi de neuf sur Baza Vibe ?</span><i>▧</i><i>▣</i><i>☺</i><b>➤</b></button>
+  <div class="bv-reference-stories"><button type="button" class="bv-ref-story-add" onclick="openVibeCamera()"><strong>＋</strong><span>Votre<br>Story</span></button><div class="bv-ref-story-note">Les stories des créateurs apparaîtront ici lorsqu'elles seront publiées.</div></div>
+ `);
  const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
  nodes.forEach(node=>wrap.appendChild(node));
  bvFeedNodesMoved=true;
+ const avatar=$("bvLandingAvatar")?.src;
+ if(avatar){["bvReferenceAvatar","bvReferenceComposerAvatar"].forEach(id=>{const img=$(id);if(img)img.src=avatar})}
 }
 function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}
 async function bvOpenSection(section){
