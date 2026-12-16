@@ -2664,7 +2664,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div id="bvSectionContent"></div>
  <div id="bvFeedWrapper" class="hidden"></div>
 </section>
-<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" onclick="alert('Recherche Vibe bientôt disponible')">⌕</button></header>
+<header class="bv-top"><div class="bv-wordmark">BAZA<span>VIBE</span></div><nav class="bv-top-tabs"><button onclick="setSocialFeed('following')">Suivis</button><button onclick="setSocialFeed('for_you')" class="active">Pour toi</button></nav><button class="bv-live-entry" type="button" onclick="openVibeLiveSetup()">● LIVE</button><button class="bv-search" onclick="bvOpenSection('search')">⌕</button></header>
 <section class="bv-community-boost" aria-label="Défi et classement Baza Vibe">
  <div class="bv-weekly-challenge"><div><small>✦ DÉFI CRÉATEUR DE LA SEMAINE</small><strong id="bvChallengeTitle">Le meilleur moment de ta semaine</strong><p id="bvChallengeText">Publie une vidéo courte qui donne envie de découvrir ton univers. Sois original, amuse-toi et partage-la.</p></div><button type="button" onclick="openVibeCamera()">Participer ＋</button></div>
  <div class="bv-leaderboard"><div class="bv-leaderboard-head"><div><small>🏆 DÉFI HEBDOMADAIRE · CLASSEMENT EN DIRECT</small><strong>Créateurs de la semaine</strong><small id="bvContestPeriod">Chargement des dates…</small></div><button type="button" onclick="loadCreatorLeaderboard()">Actualiser</button></div><div id="bvLeaderboardList" class="bv-leaderboard-list"><p>Chargement du classement…</p></div><p id="bvContestRules" class="bv-contest-rules">Règles publiques du défi en cours de chargement.</p></div>
@@ -2696,12 +2696,12 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div class="bv-live-reward"><button type="button" onclick="showBvLiveRewards()">✦ Missions hebdomadaires</button><button type="button" onclick="showBvLiveRewards()">🏅 4</button><button type="button" onclick="switchBvLiveCamera()">↻</button></div>
  <div id="bvLiveTip" class="bv-live-tip"><strong>LES LIVES BAZA VIBE</strong><br>Prépare ton direct, fixe un objectif et invite la communauté à participer.</div>
  <div class="bv-live-focus"></div>
- <div id="bvLiveSettings" class="bv-live-settings hidden"><label>Mode Fan Club <input id="bvLiveFanClub" type="checkbox"></label><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
+ <div id="bvLiveSettings" class="bv-live-settings hidden"><p class="bv-section-muted">Caméra naturelle : sans zoom ni filtre. Les contrôles avancés ne sont pas activés.</p><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
  <div class="bv-live-tools">
   <button class="bv-live-tool" type="button" onclick="switchBvLiveCamera()">↻<small>Retourner</small></button>
   
   <button class="bv-live-tool" type="button" onclick="toggleBvLiveSettings()">⚙<small>Paramètres</small></button>
-  <button id="bvLiveFanButton" class="bv-live-tool" type="button" onclick="toggleBvLiveFan()">♡<small>Fan Club</small></button>
+  
  </div>
  <div class="bv-live-compose">
   <div class="bv-live-fields"><label>TITRE DU DIRECT<input id="bvLiveTitle" maxlength="70" placeholder="On se retrouve en direct !"></label><label>OBJECTIF DU LIVE<input id="bvLiveGoal" maxlength="55" placeholder="Ex : atteindre 100 votes"></label></div>
@@ -4123,7 +4123,7 @@ async function updateBvLandingIdentity(){
 
 
 /* BAZA VIBE SECTION ROUTER — isolated from marketplace navigation. */
-const bvSectionLabels={feed:"Fil d’actualité",live:"Live Vibe",clash:"Clash Vibe",missions:"Défis & Missions",maps:"Vibe Maps",communities:"Communautés",studio:"Créa Studio AI",shop:"Vibe Shop",wallet:"Bazar Coin",rewards:"Récompenses du jour",notifications:"Notifications",messages:"Messages privés"};
+const bvSectionLabels={feed:"Fil d’actualité",live:"Live Vibe",clash:"Clash Vibe",missions:"Défis & Missions",maps:"Vibe Maps",communities:"Communautés",studio:"Créa Studio AI",shop:"Vibe Shop",wallet:"Bazar Coin",rewards:"Récompenses du jour",notifications:"Notifications",messages:"Messages privés",search:"Recherche Baza Vibe"};
 let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
@@ -4148,6 +4148,10 @@ async function bvOpenSection(section){
  if(section==="live"){
   content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">DIRECTS EN COURS</span><h3>Retrouve les créateurs en direct</h3><p>Les diffusions utilisent le service LiveKit et le système de jetons déjà présents dans Baza Vibe.</p><button class="bv-section-action" type="button" onclick="openVibeLiveSetup()">Démarrer mon LIVE</button><button class="bv-section-action cyan" type="button" onclick="loadBvPageLiveRooms()">Actualiser les directs</button></div><div class="bv-section-card"><div id="bvPageLiveRooms"><p>Chargement des directs…</p></div></div>';
   await loadBvPageLiveRooms();return;
+ }
+ if(section==="search"){
+  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">DÉCOUVERTE</span><h3>Rechercher des créateurs et des publications</h3><form id="bvSearchForm" onsubmit="runBvSearch(event)" style="display:flex;gap:8px"><input id="bvSearchQuery" type="search" maxlength="80" placeholder="Pseudo, créateur, vidéo…" required style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #b44be8;background:#100923;color:#fff"><button class="bv-section-action" type="submit">Rechercher</button></form><div id="bvSearchResults" style="margin-top:14px"><p class="bv-section-muted">Recherche dans les profils publics et les légendes des publications.</p></div></div>';
+  return;
  }
  if(section==="notifications"){
   content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">CENTRE SOCIAL</span><h3>Notifications Baza Vibe</h3><div id="bvPageNotifications"><p>Chargement…</p></div></div>';
@@ -4187,6 +4191,35 @@ async function bvRefreshMissionBoard(){
  target.textContent="Actualisation du classement…";
  try{await loadCreatorLeaderboard();const source=$("bvLeaderboardList");target.innerHTML=source?.innerHTML||"Le classement n’est pas disponible."}
  catch(e){target.textContent="Le classement n’est pas disponible pour le moment."}
+}
+
+
+async function runBvSearch(event){
+ event?.preventDefault();
+ const input=$("bvSearchQuery"),box=$("bvSearchResults"),term=(input?.value||"").trim();
+ if(!box||term.length<2){if(box)box.textContent="Saisis au moins deux caractères.";return}
+ if(!db){box.textContent="Connexion Supabase indisponible.";return}
+ box.innerHTML="<p>Recherche en cours…</p>";
+ const pattern="%"+term.replace(/[%_]/g,"\\async function loadBvNotificationsPage(){")+"%";
+ const [posts,byName,byHandle]=await Promise.all([
+  db.from("social_posts").select("id,author_id,caption,media_type,created_at").ilike("caption",pattern).order("created_at",{ascending:false}).limit(20),
+  db.from("profiles").select("id,display_name,username,avatar_url").ilike("display_name",pattern).limit(20),
+  db.from("profiles").select("id,display_name,username,avatar_url").ilike("username",pattern).limit(20)
+ ]);
+ const error=posts.error||byName.error||byHandle.error;
+ if(error){box.textContent="La recherche n’a pas abouti : "+error.message;return}
+ const profiles=new Map();[...(byName.data||[]),...(byHandle.data||[])].forEach(p=>profiles.set(p.id,p));
+ const profileHtml=[...profiles.values()].map(p=>'<div class="bv-page-ledger-row"><div><strong>'+esc(p.display_name||"Créateur Baza Vibe")+'</strong><small>@'+esc(p.username||"membre")+'</small></div><button class="bv-section-action cyan" type="button" data-bv-profile="'+esc(p.username||"")+'">Profil</button></div>').join("");
+ const postHtml=(posts.data||[]).map(p=>'<div class="bv-page-ledger-row"><div><strong>'+(p.media_type==="video"?"▶ Vidéo":"▧ Publication")+'</strong><small>'+esc((p.caption||"").slice(0,120))+'</small></div><button class="bv-section-action" type="button" data-bv-post="'+esc(p.id)+'">Voir</button></div>').join("");
+ box.innerHTML=(profileHtml?'<h4>Créateurs</h4>'+profileHtml:"")+(postHtml?'<h4 style="margin-top:18px">Publications</h4>'+postHtml:"")||'<div class="bv-section-empty">Aucun profil ou contenu trouvé pour cette recherche.</div>';
+ box.querySelectorAll("[data-bv-profile]").forEach(button=>button.addEventListener("click",()=>{if(button.dataset.bvProfile)openPublicCreator(button.dataset.bvProfile)}));
+ box.querySelectorAll("[data-bv-post]").forEach(button=>button.addEventListener("click",()=>bvOpenSocialPost(button.dataset.bvPost)));
+}
+async function bvOpenSocialPost(postId){
+ const url=new URL(location.href);url.searchParams.set("social_post",postId);history.replaceState(history.state,"",url);
+ await bvOpenSection("feed");
+ await loadSocialFeed();
+ const target=$("socialPost_"+postId);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 async function loadBvNotificationsPage(){
