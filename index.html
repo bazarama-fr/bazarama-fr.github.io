@@ -3086,7 +3086,7 @@ function returnToCategories(){
 function showAllListings(){
   selectedCategory=null;categoryPageActive=true;filtersPageActive=false;geoPageActive=false;
   $("listingsHeading").textContent="Toutes les annonces";$("categoryBackButton").classList.remove("hidden");
-  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
+  [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),$("bazaLiveHome"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
   $("filterPanel").classList.remove("hidden");$("listingsPanel").classList.remove("hidden");
   document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
   loadBrands();loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"});
