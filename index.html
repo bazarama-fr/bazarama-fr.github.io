@@ -2349,6 +2349,96 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 @media(max-width:390px){.bv-section-page{padding-left:10px;padding-right:10px}.bv-section-card{padding:14px}.bv-section-head-copy strong{font-size:19px}}
 </style>
+
+<style id="bv-feed-reference-redesign-20261216">
+#bvSectionPage[data-section="feed"]{position:fixed;inset:0;z-index:60;padding:0!important;overflow-y:auto!important;overscroll-behavior:contain;background:#05091d!important;color:#fff}
+#bvSectionPage[data-section="feed"]>.bv-section-head{display:none!important}
+#bvSectionPage[data-section="feed"] #bvFeedWrapper{display:block;min-height:100dvh;padding:0 0 calc(82px + env(safe-area-inset-bottom));box-sizing:border-box}
+#bvSectionPage[data-section="feed"] #bvFeedWrapper>.bv-top,
+#bvSectionPage[data-section="feed"] #bvFeedWrapper>.bv-empty-create,
+#bvSectionPage[data-section="feed"] #bvFeedWrapper>.bv-bottom{display:none!important}
+.bv-feed-reference{width:100%;max-width:760px;margin:0 auto;padding:0 15px 24px;box-sizing:border-box}
+.bv-feed-hero{position:relative;height:146px;margin:0 -15px 0;padding:12px 16px 13px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;overflow:hidden;background:#080d2c url("assets/bazarama-social-miami.svg") center 48%/cover no-repeat;border-bottom:2px solid #21eaff;box-shadow:0 4px 24px #00dfff44}
+.bv-feed-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05091cdd 0%,#080b22a8 42%,#08051b38 100%),linear-gradient(0deg,#07091dcc,transparent 58%)}
+.bv-feed-hero-brand,.bv-feed-hero-actions{position:relative;z-index:1}
+.bv-feed-hero-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.bv-feed-hero-brand img{width:58px;height:58px;border:2px solid #24eaff;border-radius:50%;object-fit:cover;box-shadow:0 0 12px #00dfff,0 0 22px #ff27ce77}
+.bv-feed-hero-wordmark{font-size:clamp(29px,8vw,48px);font-weight:1000;font-style:italic;letter-spacing:-2px;line-height:.95;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #16dfff,0 0 22px #fa2acb}
+.bv-feed-hero-wordmark small{display:block;margin-top:8px;font-size:10px;font-style:normal;letter-spacing:2.1px;color:#8ef8ff;text-shadow:0 0 8px #00dfff}
+.bv-feed-hero-actions{display:flex;gap:9px;align-items:center}
+.bv-feed-icon-btn{position:relative;width:49px;height:49px;display:grid;place-items:center;border:1.5px solid #d947ff;border-radius:50%;background:#09051dcc;color:#fff;font-size:23px;box-shadow:0 0 12px #ed20ff88}
+.bv-feed-icon-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bv-feed-icon-btn .bv-feed-count{position:absolute;right:-5px;top:-5px;min-width:17px;padding:2px 5px;border-radius:20px;background:#ff238f;font-size:10px;font-weight:900}
+.bv-feed-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0 13px}
+.bv-feed-title{margin:0;font-size:clamp(24px,6.6vw,35px);font-weight:1000;font-style:italic;letter-spacing:-.7px;text-shadow:0 0 10px #fa2acb}
+.bv-feed-live{flex-shrink:0;min-height:43px;padding:8px 13px;border:1.5px solid #f13bdc;border-radius:30px;background:linear-gradient(100deg,#310d53,#160d42);color:#fff;font-weight:900;font-size:12px;box-shadow:0 0 13px #f32bd988}
+.bv-feed-tabs{display:grid;grid-template-columns:1.08fr .8fr .95fr 1.2fr 48px;align-items:center;gap:0;min-height:53px;padding:4px;border:1px solid #5372a5;border-radius:30px;background:linear-gradient(100deg,#101d43,#07142c);box-shadow:inset 0 0 12px #00cfff12}
+.bv-feed-tabs button{min-width:0;height:43px;padding:0 5px;border:0;border-right:1px solid #53628a88;background:transparent;color:#fff;font-size:clamp(11px,3vw,15px);font-weight:850;white-space:nowrap}
+.bv-feed-tabs button.active{border:1.5px solid #ff3de1;border-radius:25px;background:linear-gradient(100deg,#ff16a8,#9417d6);box-shadow:0 0 12px #ff22d9,0 0 22px #c020ff77}
+.bv-feed-tabs button:last-child{border:0;font-size:23px}
+.bv-feed-composer{display:flex;align-items:center;gap:10px;margin:13px 0 14px;padding:10px 11px;border:1.5px solid #25eaff;border-radius:25px;background:linear-gradient(110deg,#10234c,#0c1231 60%,#17103b);box-shadow:0 0 13px #00dfff55,inset 0 0 17px #1a76c622}
+.bv-feed-composer-avatar{width:48px;height:48px;flex:0 0 48px;border:2px solid #ff38df;border-radius:50%;object-fit:cover;box-shadow:0 0 10px #ed20ff}
+.bv-feed-composer-main{min-width:0;flex:1}
+.bv-feed-composer-main button{width:100%;padding:5px 0;border:0;background:none;color:#d9e3f7;text-align:left;font-size:14px}
+.bv-feed-composer-tools{display:flex;align-items:center;gap:7px}
+.bv-feed-composer-tools button{width:29px;height:34px;border:0;background:none;color:#9beeff;font-size:20px}
+.bv-feed-composer-tools .bv-feed-send{width:47px;height:47px;border-radius:50%;background:linear-gradient(135deg,#ff1bb7,#9b22db);color:#fff;font-size:23px;box-shadow:0 0 13px #fa24d7}
+.bv-feed-stories{display:flex;gap:13px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}
+.bv-feed-stories::-webkit-scrollbar{display:none}
+.bv-feed-story{flex:0 0 72px;display:grid;justify-items:center;gap:5px;min-width:0;border:0;background:none;color:#fff;text-align:center}
+.bv-feed-story-ring{position:relative;width:67px;height:67px;padding:3px;border:2px solid #f32de4;border-radius:50%;background:linear-gradient(135deg,#ff21bc,#7b35ff 55%,#24eaff);box-shadow:0 0 10px #ff23da,0 0 17px #24dfff55}
+.bv-feed-story-ring img{width:100%;height:100%;border:2px solid #071027;border-radius:50%;object-fit:cover;background:#111b3b}
+.bv-feed-story-ring.is-self{display:grid;place-items:center;border-color:#1deaff;background:linear-gradient(135deg,#0d3a66,#5e18a5);font-size:35px}
+.bv-feed-story-name{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800}
+.bv-feed-story-live{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:2px 7px;border-radius:12px;background:#ff159c;font-size:9px;font-weight:1000}
+.bv-feed-posts-label{display:flex;align-items:center;justify-content:space-between;margin:1px 0 10px;color:#dce7ff;font-size:12px;font-weight:900;letter-spacing:.7px}
+.bv-feed-posts-label span{color:#7befff}
+#bvSectionPage[data-section="feed"] #socialFeed{position:static!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:grid;gap:14px;background:transparent!important;scroll-snap-type:none!important;padding:0 0 12px}
+#bvSectionPage[data-section="feed"] #socialFeed .social-post{height:auto!important;min-height:0!important;width:100%!important;max-height:none!important;overflow:hidden;border:1.5px solid transparent;border-radius:22px!important;background:linear-gradient(145deg,#101b42,#0a102c 65%,#140d34) padding-box,linear-gradient(120deg,#1beaff,#f32ee0 48%,#20dfff) border-box!important;box-shadow:0 0 13px #00dfff55,0 0 20px #ec20db33!important;scroll-snap-align:none!important}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-head{display:flex;align-items:center;gap:10px;padding:12px 13px 7px}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-avatar{width:45px;height:45px;flex:0 0 45px;overflow:hidden;border:2px solid #ff37df;border-radius:50%;box-shadow:0 0 10px #ff25df}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-avatar img{width:100%;height:100%;object-fit:cover}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-author{min-width:0;flex:1}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-author strong{display:block;font-size:15px}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-author small{display:block;margin-top:3px;color:#b9c9e8;font-size:11px}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-menu{border:0;background:none;color:#fff;font-size:23px}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-caption{margin:3px 13px 10px;color:#fff;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1.62/1!important;margin:0 12px;border:1px solid #5a65bd;border-radius:17px;overflow:hidden;background:#070c1e}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap:after{display:none!important}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap video,
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+#bvSectionPage[data-section="feed"] #socialFeed .social-post-meta{display:none!important}
+#bvSectionPage[data-section="feed"] #socialFeed .social-actions{position:static!important;display:flex!important;align-items:center;justify-content:space-around;gap:4px;padding:10px 8px 12px}
+#bvSectionPage[data-section="feed"] #socialFeed .social-action{display:flex;align-items:center;gap:5px;padding:4px 5px;color:#fff;font-size:21px;text-shadow:none}
+#bvSectionPage[data-section="feed"] #socialFeed .social-action small{font-size:11px}
+#bvSectionPage[data-section="feed"] #socialFeed .social-action.liked{color:#ff46c8}
+#bvSectionPage[data-section="feed"] #socialFeed .social-product{margin:0 12px 12px;border:1px solid #25eaff;border-radius:14px;background:#0c1a39;color:#fff}
+#bvSectionPage[data-section="feed"] #socialFeed .social-product-info span{color:#b9c9e8}
+#bvSectionPage[data-section="feed"] #socialFeed .social-buy{background:linear-gradient(100deg,#ff28bd,#8d2cff);box-shadow:0 0 10px #ff25d6}
+#bvSectionPage[data-section="feed"] #socialFeed .social-comments{background:#0b112b;border-top:1px solid #263d6b}
+#bvSectionPage[data-section="feed"] #socialFeed .social-comment-form input{background:#101b3c;color:#fff}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-member,
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-guest,
+#bvSectionPage[data-section="feed"] #socialFeed .bv-signup-gate,
+#bvSectionPage[data-section="feed"] #socialFeed .social-empty{margin:4px 0 18px;padding:25px 18px;border:1.5px solid #20dfff;border-radius:22px;background:linear-gradient(140deg,#111b43,#100c31);color:#fff;text-align:center;box-shadow:0 0 15px #00dfff44}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-member strong,
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-guest strong{display:block;font-size:21px;color:#fff}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-member span,
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-guest span{display:block;margin:10px 0 15px;color:#c5d5ef}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-member button,
+#bvSectionPage[data-section="feed"] #socialFeed .bv-empty-guest button{padding:12px 18px;border:1px solid #ff39df;border-radius:25px;background:linear-gradient(100deg,#ff1cac,#8f25d8);color:#fff;font-weight:900}
+.bv-feed-bottom{position:fixed;z-index:65;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;min-height:68px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #16dfff;background:linear-gradient(180deg,#07112bf2,#030817 72%);box-shadow:0 -6px 22px #ee1acb22}
+.bv-feed-bottom button{display:grid;justify-items:center;gap:3px;min-width:0;border:0;background:none;color:#f2f4ff}
+.bv-feed-bottom button i{font-style:normal;font-size:24px;line-height:26px}
+.bv-feed-bottom button small{font-size:10px;font-weight:800}
+.bv-feed-bottom .bv-feed-create{width:53px;height:48px;justify-self:center;border:2px solid #24eaff;border-radius:17px;background:linear-gradient(90deg,#27eaff 0 15%,#fff 15% 85%,#ff3b9f 85%);color:#090c1d;box-shadow:0 0 14px #22eaff}
+.bv-feed-bottom .bv-feed-create i{font-size:36px;line-height:40px}
+.bv-feed-bottom button.active{color:#ff5de3;text-shadow:0 0 10px #f329d7}
+.bv-feed-story-empty{align-self:center;flex:1;color:#9baed0;font-size:12px;line-height:1.4;padding:8px}
+@media(min-width:700px){.bv-feed-reference{padding-left:22px;padding-right:22px}.bv-feed-hero{margin-left:-22px;margin-right:-22px;height:190px}.bv-feed-posts-label{font-size:14px}}
+@media(max-width:390px){.bv-feed-reference{padding-left:10px;padding-right:10px}.bv-feed-hero{margin-left:-10px;margin-right:-10px;height:132px;padding-left:12px;padding-right:12px}.bv-feed-title-row{padding-top:14px}.bv-feed-live{font-size:11px;padding:7px 10px}.bv-feed-tabs{grid-template-columns:1fr .75fr .9fr 1.08fr 42px}.bv-feed-tabs button{font-size:10px}.bv-feed-composer{gap:7px;padding:8px}.bv-feed-composer-avatar{width:42px;height:42px;flex-basis:42px}.bv-feed-story-ring{width:61px;height:61px}.bv-feed-story{flex-basis:66px}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4128,9 +4218,27 @@ let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
  const wrap=$("bvFeedWrapper");if(!wrap)return;
+ wrap.insertAdjacentHTML("afterbegin",'<div class="bv-feed-reference"><div class="bv-feed-hero"><div class="bv-feed-hero-brand"><img id="bvFeedHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt="Profil Baza Vibe" onclick="openBazaVibeProfile()"><div class="bv-feed-hero-wordmark">BAZARAMA<small>BAZA VIBE · ESPACE SOCIAL</small></div></div><div class="bv-feed-hero-actions"><button class="bv-feed-icon-btn" type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧<span class="bv-feed-count" id="bvFeedNotificationCount">0</span></button><button class="bv-feed-icon-btn" type="button" onclick="bvBackToMenu()" aria-label="Menu Baza Vibe">☰</button></div></div><div class="bv-feed-title-row"><h1 class="bv-feed-title">◉ Fil d’actualité</h1><button class="bv-feed-live" type="button" onclick="openVibeLiveSetup()">🔥 LIVE maintenant ›</button></div><nav class="bv-feed-tabs bv-top-tabs" aria-label="Filtres du fil"><button type="button" data-feed-mode="for_you" class="active" onclick="setSocialFeed(\'for_you\')">BAZA VIBE</button><button type="button" data-feed-mode="following" onclick="setSocialFeed(\'following\')">Suivis</button><button type="button" data-feed-mode="for_you" onclick="setSocialFeed(\'for_you\')">Pour toi</button><button type="button" data-feed-mode="trending" onclick="setSocialFeed(\'trending\')">▥ Tendances</button><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button></nav><div class="bv-feed-composer"><img class="bv-feed-composer-avatar" id="bvFeedComposerAvatar" src="assets/bazarama-avatar-default.svg" alt=""><div class="bv-feed-composer-main"><button type="button" onclick="showSocialComposer()">Quoi de neuf sur Baza Vibe ?</button></div><div class="bv-feed-composer-tools"><button type="button" onclick="document.getElementById(\'vibeGalleryInput\').click()" aria-label="Ajouter une photo">▧</button><button type="button" onclick="openVibeCamera()" aria-label="Créer une vidéo">▣</button><button type="button" onclick="showSocialComposer()" aria-label="Écrire une publication">☻</button><button type="button" class="bv-feed-send" onclick="showSocialComposer()" aria-label="Publier">➤</button></div></div><div class="bv-feed-stories" id="bvFeedStories"><button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button><span class="bv-feed-story-empty">Les créateurs apparaîtront ici au fil des publications.</span></div><div class="bv-feed-posts-label"><span>LE FIL DE LA COMMUNAUTÉ</span><span>✦ BAZA VIBE</span></div><div id="bvFeedListHost"></div></div><nav class="bv-feed-bottom" aria-label="Navigation Baza Vibe"><button class="active" type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="bv-feed-create" type="button" onclick="openVibeCamera()" aria-label="Créer"><i>＋</i></button><button type="button" onclick="openVibeLiveSetup()"><i>▣</i><small>LIVE</small></button><button type="button" onclick="bvOpenSection(\'messages\')"><i>▤</i><small>Messages</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>');
  const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
- nodes.forEach(node=>wrap.appendChild(node));
+ const host=$("bvFeedListHost");
+ nodes.forEach(node=>{if(node.id==="socialFeed"&&host)host.appendChild(node);else wrap.appendChild(node)});
+ const oldHead=$("bvSectionPage")?.querySelector(".bv-section-head");if(oldHead)oldHead.style.display="none";
+ bvUpdateFeedAvatar();
  bvFeedNodesMoved=true;
+}
+async function bvUpdateFeedAvatar(){
+ const urls=[];let url=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
+ try{if(currentUser&&db){const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(data?.avatar_url)url=data.avatar_url}}catch(error){console.warn("Avatar fil Baza Vibe:",error)}
+ ["bvFeedHeaderAvatar","bvFeedComposerAvatar"].forEach(id=>{const el=$(id);if(el)el.src=url});
+}
+function bvRenderStoryRail(profiles){
+ const rail=$("bvFeedStories");if(!rail)return;
+ const selfUrl=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
+ let html='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self"><img src="'+esc(selfUrl)+'" alt=""></span><span class="bv-feed-story-name">Votre Story</span></button>';
+ const rows=(profiles||[]).filter(p=>p.id!==currentUser?.id).slice(0,12);
+ html+=rows.map(p=>'<button class="bv-feed-story" type="button" onclick="openPublicCreator(\''+esc(p.username||"")+'\')"><span class="bv-feed-story-ring"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Créateur")+'</span></button>').join("");
+ if(!rows.length)html+='<span class="bv-feed-story-empty">Les stories et créateurs apparaîtront ici.</span>';
+ rail.innerHTML=html;
 }
 function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}
 async function bvOpenSection(section){
@@ -4305,7 +4413,7 @@ function openBazaVibeSignup(){
  $("authForm").scrollIntoView({behavior:"smooth",block:"center"});
  $("email").focus({preventScroll:true});
 }
-function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList.toggle("active",mode==="for_you");$("socialTabFollowing")?.classList.toggle("active",mode==="following");document.querySelectorAll(".bv-top-tabs button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(mode==="following"?"Suivis":"Pour toi")));loadSocialFeed()}
+function setSocialFeed(mode){socialFeedMode=mode;document.querySelectorAll("#bvFeedWrapper [data-feed-mode]").forEach(b=>b.classList.toggle("active",b.dataset.feedMode===mode));document.querySelectorAll(".bv-top-tabs button").forEach(b=>{const label=b.textContent.trim();if(label==="Suivis")b.classList.toggle("active",mode==="following");else if(label==="Tendances"||label.includes("Tendances"))b.classList.toggle("active",mode==="trending");else if(label==="Pour toi"||label==="BAZA VIBE")b.classList.toggle("active",mode==="for_you"&&label==="Pour toi")});loadSocialFeed()}
 function showSocialComposer(){if(!currentUser){closeBazaramaSocial();showAccount();return}openVibeCamera()}
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
 async function loadSocialListings(){if(!db||!currentUser)return;const {data,error}=await db.from("listings").select("id,title,price").eq("seller_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(100);if(error)return;const sel=$("socialListingSelect");sel.innerHTML='<option value="">Aucune annonce liée</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+Number(x.price).toLocaleString("fr-FR")+' €</option>').join("")}
@@ -4367,6 +4475,7 @@ async function loadSocialFeed(){
  const sharedPostId=new URL(location.href).searchParams.get("social_post");let q=db.from("social_posts").select("*").order("created_at",{ascending:false}).limit(sharedPostId?1:40);if(sharedPostId)q=q.eq("id",sharedPostId);if(socialFeedMode==="following"&&!sharedPostId)q=q.in("author_id",followed);
  const {data,error}=await q;if(error){feed.innerHTML='<div class="social-empty">Le fil Social est indisponible : '+esc(error.message)+'</div>';return}
  const posts=data||[];if(!posts.length){
+  bvRenderStoryRail([]);
   feed.classList.add("is-empty");
   if(currentUser){feed.innerHTML='<div class="bv-empty-member"><strong>Bienvenue sur Baza Vibe !</strong><span>Les vidéos arrivent bientôt. Tu peux être parmi les premiers à publier.</span><button type="button" onclick="openVibeCamera()">＋ Publier ma première vidéo</button></div>';return}
   let dismissed=false;try{dismissed=sessionStorage.getItem("bazaVibeSignupDismissed")==="1"}catch(e){}
@@ -4388,7 +4497,13 @@ async function loadSocialFeed(){
  socialPostsCache=posts;
  feed.addEventListener("pointerdown",unlockSocialFeedAudio,{capture:true});
  feed.addEventListener("touchstart",unlockSocialFeedAudio,{capture:true,passive:true});
- feed.innerHTML=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+p.id+'" preload="auto"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
+ bvRenderStoryRail(ids.map(id=>pmap.get(id)).filter(Boolean));
+ if(socialFeedMode==="trending")posts.sort((a,b)=>count(likes.data,b.id)-count(likes.data,a.id));
+ feed.innerHTML=posts.map(p=>{
+  const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama";
+  const media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+esc(p.id)+'"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';
+  return '<article class="social-post bv-post-card" id="socialPost_'+esc(p.id)+'"><header class="bv-post-head"><span class="bv-post-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><div class="bv-post-author"><strong>'+esc(name)+'</strong><small>Il y a '+timeAgo(p.created_at)+' · 🌐 Public</small></div>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'<button class="bv-post-menu" type="button" onclick="reportSocialPost(\''+p.id+'\')" aria-label="Signaler la publication">⋮</button></header><p class="bv-post-caption">'+esc(p.caption||"")+'</p><div class="social-media-wrap">'+media+'</div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">♡<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir la boutique</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+esc(p.id)+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+esc(p.id)+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>';
+ }).join("");
  if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
 }
 async function reportSocialPost(postId){
