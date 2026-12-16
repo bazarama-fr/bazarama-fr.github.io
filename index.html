@@ -4680,45 +4680,76 @@ $("socialPostForm").addEventListener("submit",async e=>{
 let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0;
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
+let bvLiveCanvas=null,bvLiveCanvasStream=null,bvLiveOutputStream=null,bvLiveRenderFrame=0,bvLiveCanvasContext=null;
+function stopBvLiveCanvasOutput(){
+ if(bvLiveRenderFrame)cancelAnimationFrame(bvLiveRenderFrame);
+ bvLiveRenderFrame=0;
+ if(bvLiveCanvasStream)bvLiveCanvasStream.getTracks().forEach(t=>t.stop());
+ bvLiveCanvasStream=null;bvLiveOutputStream=null;
+}
+function ensureBvLiveCanvas(){
+ const modal=$("vibeLiveSetupModal"),video=$("bvLivePreview"),shade=modal?.querySelector(".bv-live-shade");
+ if(!modal||!video||!shade)return null;
+ if(!bvLiveCanvas){
+  bvLiveCanvas=document.createElement("canvas");bvLiveCanvas.id="bvLivePortraitCanvas";
+  bvLiveCanvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;z-index:0;pointer-events:none;background:#080713";
+  modal.insertBefore(bvLiveCanvas,shade);
+  bvLiveCanvasContext=bvLiveCanvas.getContext("2d",{alpha:false,desynchronized:true});
+ }
+ video.style.setProperty("opacity","0","important");
+ video.style.setProperty("pointer-events","none","important");
+ return bvLiveCanvas;
+}
+function drawBvLivePortraitFrame(){
+ const video=$("bvLivePreview"),canvas=ensureBvLiveCanvas(),ctx=bvLiveCanvasContext;
+ if(!video||!canvas||!ctx||video.readyState<2||!video.videoWidth||!video.videoHeight){bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);return}
+ const parent=canvas.parentElement,rect=parent.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
+ if(landscape){
+  ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);if(bvLiveFacing==="user")ctx.scale(-1,1);
+  const targetW=h,targetH=w,scale=Math.max(targetW/sh,targetH/sw),dw=sh*scale,dh=sw*scale;
+  ctx.drawImage(video,-dw/2,-dh/2,dw,dh);
+ }else{
+  const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+  ctx.translate(w/2,h/2);if(bvLiveFacing==="user")ctx.scale(-1,1);
+  ctx.drawImage(video,-dw/2,-dh/2,dw,dh);
+ }
+ ctx.restore();
+ bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
+}
+function startBvLiveCanvasOutput(){
+ stopBvLiveCanvasOutput();
+ const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)return null;
+ bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
+ bvLiveCanvasStream=canvas.captureStream(30);
+ bvLiveOutputStream=new MediaStream([...bvLiveCanvasStream.getVideoTracks(),...(bvLiveStream?.getAudioTracks()||[])]);
+ return bvLiveOutputStream;
+}
 function applyBvLivePortraitOrientation(video,mirror){
  if(!video)return null;
- const parent=video.parentElement;
- if(!parent)return null;
- const rect=parent.getBoundingClientRect();
- const boxWidth=Math.max(1,rect.width),boxHeight=Math.max(1,rect.height);
- const sourceWidth=video.videoWidth||video.srcObject?.getVideoTracks?.()[0]?.getSettings?.().width||0;
- const sourceHeight=video.videoHeight||video.srcObject?.getVideoTracks?.()[0]?.getSettings?.().height||0;
- const sourceLandscape=sourceWidth>sourceHeight;
- const rotate=sourceLandscape&&boxWidth<boxHeight;
- video.dataset.bvRotated=rotate?"90":"0";
+ if(video.id==="bvLivePreview"){
+  ensureBvLiveCanvas();
+  const rect=bvLiveCanvas?.getBoundingClientRect(),sourceWidth=video.videoWidth||0,sourceHeight=video.videoHeight||0;
+  return {method:"canvas portrait renderer",sourceWidth,sourceHeight,containerWidth:Math.round(rect?.width||0),containerHeight:Math.round(rect?.height||0),rotation:sourceWidth>sourceHeight?90:0,mirror:!!mirror};
+ }
  video.style.setProperty("position","absolute","important");
- video.style.setProperty("left","50%","important");
- video.style.setProperty("top","50%","important");
- video.style.setProperty("right","auto","important");
- video.style.setProperty("bottom","auto","important");
- video.style.setProperty("inset","auto","important");
- video.style.setProperty("width",(rotate?boxHeight:boxWidth)+"px","important");
- video.style.setProperty("height",(rotate?boxWidth:boxHeight)+"px","important");
- video.style.setProperty("min-width","0","important");
- video.style.setProperty("min-height","0","important");
+ video.style.setProperty("inset","0","important");
+ video.style.setProperty("width","100%","important");
+ video.style.setProperty("height","100%","important");
  video.style.setProperty("max-width","none","important");
  video.style.setProperty("max-height","none","important");
- video.style.setProperty("object-fit","cover","important");
- video.style.setProperty("object-position","center center","important");
- video.style.setProperty("aspect-ratio","auto","important");
- video.style.transformOrigin="center center";
- video.style.transform="translate(-50%,-50%)"+(mirror?" scaleX(-1)":"")+(rotate?" rotate(90deg)":"");
- const rendered=video.getBoundingClientRect();
- const result={parentWidth:Math.round(boxWidth),parentHeight:Math.round(boxHeight),elementWidth:Math.round(rendered.width),elementHeight:Math.round(rendered.height),sourceWidth,sourceHeight,sourceRatio:sourceWidth&&sourceHeight?+(sourceWidth/sourceHeight).toFixed(4):null,containerRatio:+(boxWidth/boxHeight).toFixed(4),rotation:rotate?90:0,method:rotate?"parent-relative rotate(90deg) + cover":"native orientation + cover"};
- video.dataset.bvGeometry=JSON.stringify(result);
- console.info("BAZA LIVE VIDEO GEOMETRY",result);
- return result;
+ video.style.setProperty("object-fit","fill","important");
+ video.style.setProperty("object-position","center","important");
+ video.style.setProperty("transform","none","important");
+ video.style.setProperty("transform-origin","center","important");
+ return {method:"canvas stream video playback",rotation:0};
 }
 function setBvLiveZoom(value){
  bvLiveZoomLevel=1;
- const preview=$("bvLivePreview"),stage=$("bvLiveHostVideo");
- applyBvLivePortraitOrientation(preview,bvLiveFacing==="user");
- applyBvLivePortraitOrientation(stage,false);
+ applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");
+ applyBvLivePortraitOrientation($("bvLiveHostVideo"),false);
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 let bvLiveGeometryResizeTimer=null;
@@ -4778,9 +4809,12 @@ async function startBvLiveCamera(facing){
     catch(zoomError){console.warn("BAZA LIVE: zoom minimal non réglable sur cet appareil.",zoomError)}
    }
   }
+  stopBvLiveCanvasOutput();
   video.srcObject=bvLiveStream;await video.play();
   bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const liveOutput=startBvLiveCanvasOutput();
+  if(!liveOutput)throw new Error("Le navigateur ne permet pas le rendu vidéo intermédiaire requis.");
   const audit=getBvLiveFramingAudit(video,bvVideoTrack);
   const devices=await navigator.mediaDevices.enumerateDevices();
   const cameras=devices.filter(d=>d.kind==="videoinput").map(d=>({label:d.label||"Caméra sans nom",deviceId:d.deviceId,groupId:d.groupId}));
@@ -4799,7 +4833,7 @@ async function startBvLiveCamera(facing){
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
 }
 async function switchBvLiveCamera(){await startBvLiveCamera(bvLiveFacing==="user"?"environment":"user")}
-function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}$("vibeLiveSetupModal").classList.add("hidden")}
+function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{stopBvLiveCanvasOutput();if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}$("vibeLiveSetupModal").classList.add("hidden")}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
@@ -4831,7 +4865,7 @@ function showBvHostToast(message){
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
 }
 function openBvLiveHostStage(){
-  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
+  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveOutputStream||bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","fill","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
@@ -4860,7 +4894,7 @@ async function startBazaVibeLive(){
    bvLiveSession=data.live;bvLiveRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
    bindBvLiveRoom(bvLiveRoom);
    await bvLiveRoom.connect(data.serverUrl,data.token);
-   for(const track of bvLiveStream.getTracks())await bvLiveRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
+   for(const track of (bvLiveOutputStream||bvLiveStream).getTracks())await bvLiveRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
    button.disabled=false;button.textContent="Terminer le LIVE";status.textContent="🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.";
    $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
    openBvLiveHostStage();
@@ -4874,6 +4908,7 @@ async function endBazaVibeLive(){
  button.disabled=true;status.textContent="Fermeture du direct…";
  try{if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
  bvLiveRoom=null;bvLiveSession=null;$("bvLiveHostStage").hidden=true;$("bvLiveHostVideo").srcObject=null;button.disabled=false;button.textContent="Démarrer le LIVE";
+ stopBvLiveCanvasOutput();
  if(bvLiveStream){bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null}
  $("bvLivePreview").srcObject=null;status.textContent="Direct terminé.";loadBvLiveRooms();
 }
