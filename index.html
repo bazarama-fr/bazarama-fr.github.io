@@ -4823,6 +4823,9 @@ function bvLiveMaskDeviceId(value){const id=String(value||"");return id?"…"+id
 function bvLiveSafeTrackSettings(settings){
  const safe={...(settings||{})};delete safe.deviceId;delete safe.groupId;return safe;
 }
+function bvLiveSafeTrackConstraints(constraints){
+ const safe={...(constraints||{})};delete safe.deviceId;delete safe.groupId;return safe;
+}
 function bvLiveDisposeCanvasForRaw(){
  stopBvLiveCanvasOutput();
  if(bvLiveCanvasResizeObserver){try{bvLiveCanvasResizeObserver.disconnect()}catch(e){}bvLiveCanvasResizeObserver=null}
@@ -4864,6 +4867,8 @@ async function bvLiveAcquireFacing(facing,profile,deviceId){
 }
 async function bvLiveStopCandidate(stream){
  if(!stream)return;
+ const video=$("bvLivePreview");
+ if(video?.srcObject===stream){try{video.pause();video.srcObject=null;video.load()}catch(e){}}
  stream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});
  await bvLiveWait(300);
 }
@@ -4874,6 +4879,7 @@ async function startBvLiveCamera(facing,profile="native"){
  if(bvLiveRoom){status.textContent="Termine le direct avant de changer de caméra.";return}
  if(!navigator.mediaDevices?.getUserMedia){status.textContent="Caméra indisponible : vérifie les autorisations du navigateur.";return}
  bvLiveCameraBusy=true;const generation=++bvLiveCameraGeneration;let candidate=null;
+ const startButton=document.querySelector(".bv-live-start button");if(startButton)startButton.disabled=true;
  try{
   status.textContent="Libération de la caméra précédente…";bvLiveRawMode=true;
   await bvLiveReleaseCurrentCamera();
@@ -4935,7 +4941,7 @@ async function startBvLiveCamera(facing,profile="native"){
    selectedCameraLabel:activeDevice?.label||"nom masqué/non fourni",selectedDeviceIdHint:bvLiveMaskDeviceId(activeSettings.deviceId),
    availableCameras:cameraDevices.map(device=>({label:device.label||"nom masqué",deviceIdHint:bvLiveMaskDeviceId(device.deviceId),matchesRequestedFacing:bvLiveFacingLabelMatches(device.label,facing)})),
    cameraCount:cameraDevices.length,videoWidth:video.videoWidth,videoHeight:video.videoHeight,sourceRatio:+(video.videoWidth/video.videoHeight).toFixed(5),
-   trackSettings:bvLiveSafeTrackSettings(activeSettings),trackCapabilities:activeCaps,trackConstraints:activeConstraints,
+   trackSettings:bvLiveSafeTrackSettings(activeSettings),trackCapabilities:activeCaps,trackConstraints:bvLiveSafeTrackConstraints(activeConstraints),
    zoomApplied:activeSettings.zoom??"non exposé",frameRate:activeSettings.frameRate??"non exposé",canvasCreated:!!bvLiveCanvas,canvasOutputActive:!!bvLiveCanvasStream,
    videoRect:(()=>{const r=video.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}})(),
    initialCameraCount:initialCameras.length
@@ -4954,6 +4960,7 @@ async function startBvLiveCamera(facing,profile="native"){
  }catch(error){
   if(candidate)await bvLiveStopCandidate(candidate);
   if(bvLiveStream)await bvLiveReleaseCurrentCamera();
+  if(startButton){startButton.disabled=true;startButton.title="La caméra doit être réinitialisée avant de démarrer."}
   status.textContent="Échec caméra : "+(error?.message||"autorisation ou périphérique indisponible")+". Appuie sur Retourner pour réessayer.";
   console.error("BAZA LIVE V7 acquisition :",error);
  }finally{bvLiveCameraBusy=false}
