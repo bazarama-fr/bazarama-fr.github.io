@@ -4095,7 +4095,7 @@ function bvBackToMenu(){
  $("bvSectionPage")?.classList.add("hidden");
 }
 async function loadBvPageLiveRooms(){
- const box=$("bvPageLiveRooms");if(!box||!db)return;
+ const box=$("bvPageLiveRooms");if(!box)return;if(!db){box.textContent="Connexion Supabase indisponible.";return}
  box.innerHTML="<p>Recherche des directs…</p>";
  const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(30);
  if(error){box.innerHTML='<div class="bv-section-empty">Les directs ne peuvent pas être chargés : '+esc(error.message)+'</div>';return}
@@ -4105,7 +4105,7 @@ async function loadBvPageLiveRooms(){
  box.querySelectorAll("[data-bv-live-id]").forEach(button=>button.addEventListener("click",()=>joinBazaVibeLive(button.dataset.bvLiveId)));
 }
 async function loadBvWalletPage(){
- const wallet=$("bvPageWallet"),giftsBox=$("bvPageGifts");if(!wallet||!db)return;
+ const wallet=$("bvPageWallet"),giftsBox=$("bvPageGifts");if(!wallet)return;if(!db){wallet.textContent="Connexion Supabase indisponible.";return}
  if(!currentUser){wallet.innerHTML='<div class="bv-section-empty">Connecte-toi pour consulter ton solde et ton historique.<br><button class="bv-section-action" type="button" onclick="bvOpenAccountFromVibe()">Se connecter</button></div>';if(giftsBox)giftsBox.innerHTML="<p>Le catalogue des cadeaux LIVE est public après connexion.</p>";return}
  wallet.innerHTML="<p>Chargement du solde…</p>";
  const [w,l,g]=await Promise.all([
