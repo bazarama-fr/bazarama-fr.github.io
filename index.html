@@ -4687,34 +4687,58 @@ function stopBvLiveCanvasOutput(){
  if(bvLiveCanvasStream)bvLiveCanvasStream.getTracks().forEach(t=>t.stop());
  bvLiveCanvasStream=null;bvLiveOutputStream=null;
 }
+let bvLiveCanvasResizeObserver=null;
 function ensureBvLiveCanvas(){
  const modal=$("vibeLiveSetupModal"),video=$("bvLivePreview"),shade=modal?.querySelector(".bv-live-shade");
  if(!modal||!video||!shade)return null;
  if(!bvLiveCanvas){
   bvLiveCanvas=document.createElement("canvas");bvLiveCanvas.id="bvLivePortraitCanvas";
-  bvLiveCanvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;z-index:0;pointer-events:none;background:#080713";
-  modal.insertBefore(bvLiveCanvas,shade);
+  bvLiveCanvas.setAttribute("aria-hidden","true");
+  bvLiveCanvas.style.cssText="position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block!important;object-fit:fill!important;z-index:0!important;pointer-events:none!important;background:#080713";
+  modal.insertBefore(bvLiveCanvas,video);
   bvLiveCanvasContext=bvLiveCanvas.getContext("2d",{alpha:false,desynchronized:true});
+  if(typeof ResizeObserver!=="undefined"){
+   bvLiveCanvasResizeObserver=new ResizeObserver(()=>resizeBvLiveCanvas());
+   bvLiveCanvasResizeObserver.observe(modal);
+  }
  }
  video.style.setProperty("opacity","0","important");
  video.style.setProperty("pointer-events","none","important");
+ resizeBvLiveCanvas();
  return bvLiveCanvas;
+}
+function resizeBvLiveCanvas(){
+ if(!bvLiveCanvas)return;
+ const modal=$("vibeLiveSetupModal");
+ if(!modal)return;
+ const rect=modal.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ const width=Math.max(2,Math.round((modal.clientWidth||rect.width||window.innerWidth)*dpr));
+ const height=Math.max(2,Math.round((modal.clientHeight||rect.height||window.innerHeight)*dpr));
+ if(bvLiveCanvas.width!==width||bvLiveCanvas.height!==height){
+  bvLiveCanvas.width=width;bvLiveCanvas.height=height;
+ }
 }
 function drawBvLivePortraitFrame(){
  const video=$("bvLivePreview"),canvas=ensureBvLiveCanvas(),ctx=bvLiveCanvasContext;
- if(!video||!canvas||!ctx||video.readyState<2||!video.videoWidth||!video.videoHeight){bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);return}
- const parent=canvas.parentElement,rect=parent.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
- const sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter=getComputedStyle(video).filter||"none";ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
+ if(!video||!canvas||!ctx){bvLiveRenderFrame=0;return}
+ resizeBvLiveCanvas();
+ if(video.readyState<2||!video.videoWidth||!video.videoHeight){
+  bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);return;
+ }
+ const w=canvas.width,h=canvas.height,sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter=getComputedStyle(video).filter||"none";
+ ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
  if(landscape){
-  ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);if(bvLiveFacing==="user")ctx.scale(-1,1);
-  const targetW=h,targetH=w,scale=Math.max(targetW/sh,targetH/sw),dw=sh*scale,dh=sw*scale;
-  ctx.drawImage(video,-dw/2,-dh/2,dw,dh);
+  // Rotation dans un repère portrait : le rectangle final reste exactement dans le Canvas.
+  ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);
+  if(bvLiveFacing==="user")ctx.scale(-1,1);
+  const rotatedW=sh,rotatedH=sw,scale=Math.max(h/rotatedW,w/rotatedH);
+  const drawW=rotatedW*scale,drawH=rotatedH*scale;
+  ctx.drawImage(video,-drawW/2,-drawH/2,drawW,drawH);
  }else{
-  const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
-  ctx.translate(w/2,h/2);if(bvLiveFacing==="user")ctx.scale(-1,1);
-  ctx.drawImage(video,-dw/2,-dh/2,dw,dh);
+  if(bvLiveFacing==="user")ctx.translate(w,0),ctx.scale(-1,1);
+  const scale=Math.max(w/sw,h/sh),drawW=sw*scale,drawH=sh*scale;
+  ctx.drawImage(video,(w-drawW)/2,(h-drawH)/2,drawW,drawH);
  }
  ctx.restore();
  bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
@@ -4722,6 +4746,7 @@ function drawBvLivePortraitFrame(){
 function startBvLiveCanvasOutput(){
  stopBvLiveCanvasOutput();
  const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)return null;
+ resizeBvLiveCanvas();
  bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
  bvLiveCanvasStream=canvas.captureStream(30);
  bvLiveOutputStream=new MediaStream([...bvLiveCanvasStream.getVideoTracks(),...(bvLiveStream?.getAudioTracks()||[])]);
@@ -4783,7 +4808,7 @@ function getBvLiveFramingAudit(video,track){
  let cropX=0,cropY=0,cropTotal=0;
  if(displaySourceWidth&&displaySourceHeight&&cw&&ch){const scale=Math.max(cw/displaySourceWidth,ch/displaySourceHeight),visibleW=cw/scale,visibleH=ch/scale;cropX=Math.max(0,(1-visibleW/displaySourceWidth)*100);cropY=Math.max(0,(1-visibleH/displaySourceHeight)*100);cropTotal=100*(1-(visibleW*visibleH)/(displaySourceWidth*displaySourceHeight))}
  const canvasTrack=bvLiveCanvasStream?.getVideoTracks?.()[0],outputSettings=canvasTrack?.getSettings?.()||{},canvasRect=canvas?.getBoundingClientRect?.();
- const audit={settings,outputSettings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotationApplied:landscape?90:0,renderMethod:"Canvas 2D portrait renderer + captureStream",canvasPixelWidth:canvas?.width||0,canvasPixelHeight:canvas?.height||0,elementWidth:Math.round(canvasRect?.width||0),elementHeight:Math.round(canvasRect?.height||0),containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),zoomSetting:settings.zoom??null};
+ const audit={settings,outputSettings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotationApplied:landscape?90:0,renderMethod:"Canvas 2D portrait renderer + captureStream",canvasPixelWidth:canvas?.width||0,canvasPixelHeight:canvas?.height||0,elementWidth:Math.round(canvasRect?.width||0),elementHeight:Math.round(canvasRect?.height||0),canvasCssWidth:Math.round(parseFloat(canvas?.style.width)||0),canvasCssHeight:Math.round(parseFloat(canvas?.style.height)||0),containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),zoomSetting:settings.zoom??null};
  console.info("BAZA LIVE CAMERA AUDIT V6",audit);return audit;
 }
 async function startBvLiveCamera(facing){
