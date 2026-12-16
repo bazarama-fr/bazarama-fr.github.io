@@ -4665,6 +4665,14 @@ function openBvLiveHostStage(){
   $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
 }
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent)return;
+ const events=window.BazaLiveKit.RoomEvent;
+ if(events.DataReceived)room.on(events.DataReceived,(payload,participant)=>handleBvLiveData(payload,participant));
+ if(events.ParticipantConnected)room.on(events.ParticipantConnected,()=>updateBvHostViewerCount());
+ if(events.ParticipantDisconnected)room.on(events.ParticipantDisconnected,()=>updateBvHostViewerCount());
+ if(events.Disconnected)room.on(events.Disconnected,()=>updateBvHostViewerCount());
+}
 function shareBvHostLive(){
   const url=location.href.split("#")[0]+"#baza-vibe-live";
   if(navigator.share){navigator.share({title:"Mon LIVE sur Bazarama",text:"Rejoins mon direct Baza Vibe !",url}).catch(()=>{})}
