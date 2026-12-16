@@ -4706,7 +4706,7 @@ function drawBvLivePortraitFrame(){
  const parent=canvas.parentElement,rect=parent.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter=getComputedStyle(video).filter||"none";ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
  if(landscape){
   ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);if(bvLiveFacing==="user")ctx.scale(-1,1);
   const targetW=h,targetH=w,scale=Math.max(targetW/sh,targetH/sw),dw=sh*scale,dh=sw*scale;
@@ -4779,11 +4779,12 @@ async function openVibeLiveSetup(){
 }
 
 function getBvLiveFramingAudit(video,track){
- const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},vw=video?.videoWidth||settings.width||0,vh=video?.videoHeight||settings.height||0,rect=video?.getBoundingClientRect?.(),cw=rect?.width||0,ch=rect?.height||0,rotated=video?.dataset?.bvRotated==="90",displaySourceWidth=rotated?vh:vw,displaySourceHeight=rotated?vw:vh;
+ const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},vw=video?.videoWidth||settings.width||0,vh=video?.videoHeight||settings.height||0,canvas=bvLiveCanvas,rect=canvas?.getBoundingClientRect?.(),cw=rect?.width||0,ch=rect?.height||0,landscape=vw>vh,displaySourceWidth=landscape?vh:vw,displaySourceHeight=landscape?vw:vh;
  let cropX=0,cropY=0,cropTotal=0;
  if(displaySourceWidth&&displaySourceHeight&&cw&&ch){const scale=Math.max(cw/displaySourceWidth,ch/displaySourceHeight),visibleW=cw/scale,visibleH=ch/scale;cropX=Math.max(0,(1-visibleW/displaySourceWidth)*100);cropY=Math.max(0,(1-visibleH/displaySourceHeight)*100);cropTotal=100*(1-(visibleW*visibleH)/(displaySourceWidth*displaySourceHeight))}
- const geometry=video?.dataset?.bvGeometry?JSON.parse(video.dataset.bvGeometry):null; const audit={settings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotated90:rotated,containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),objectFit:video?getComputedStyle(video).objectFit:null,transform:video?getComputedStyle(video).transform:null,zoomSetting:settings.zoom??null,geometry};
- console.info("BAZA LIVE CAMERA AUDIT",audit);return audit;
+ const canvasTrack=bvLiveCanvasStream?.getVideoTracks?.()[0],outputSettings=canvasTrack?.getSettings?.()||{},canvasRect=canvas?.getBoundingClientRect?.();
+ const audit={settings,outputSettings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotationApplied:landscape?90:0,renderMethod:"Canvas 2D portrait renderer + captureStream",canvasPixelWidth:canvas?.width||0,canvasPixelHeight:canvas?.height||0,elementWidth:Math.round(canvasRect?.width||0),elementHeight:Math.round(canvasRect?.height||0),containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),zoomSetting:settings.zoom??null};
+ console.info("BAZA LIVE CAMERA AUDIT V6",audit);return audit;
 }
 async function startBvLiveCamera(facing){
  const video=$("bvLivePreview"),status=$("bvLiveStatus");
@@ -4827,7 +4828,7 @@ async function startBvLiveCamera(facing){
   console.info("BAZA LIVE CAMERAS DISPONIBLES",cameras);
   console.info("BAZA LIVE CAPACITÉS COMPLÈTES",caps);
   console.info("BAZA LIVE RÉGLAGES EFFECTIFS",settings);
-  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · flux "+audit.videoWidth+"×"+audit.videoHeight+" · "+zoomText+" · orientation affichée "+audit.displayWidth+"×"+audit.displayHeight+" · perte cover après rotation "+audit.coverTotalSourceLossPercent+" % · "+(portraitOk?"aperçu portrait":"aperçu adapté")+" · "+cameras.length+" caméra(s). "+capabilityText+" · "+cameraText;
+  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · source "+audit.videoWidth+"×"+audit.videoHeight+" · "+zoomText+" · rendu Canvas "+audit.canvasPixelWidth+"×"+audit.canvasPixelHeight+" · rotation "+audit.rotationApplied+"° · perte de champ calculée "+audit.coverTotalSourceLossPercent+" % · "+(portraitOk?"portrait":"adapté")+" · "+cameras.length+" caméra(s). "+capabilityText+" · "+cameraText;
   if(!portraitCapture)console.warn("BAZA LIVE: mode portrait exact refusé par le navigateur/appareil.");
   applyBvLiveLook();
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
