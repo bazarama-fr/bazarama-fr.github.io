@@ -2420,7 +2420,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 
 /* BAZA VIBE independent section pages: separate overlay, shared Miami neon visual language. */
-@keyframes bvVaultDoorOpen{0%{transform:perspective(220px) rotateY(0)}35%{transform:perspective(220px) rotateY(-17deg)}72%{transform:perspective(220px) translateX(9px) rotateY(-38deg)}100%{transform:perspective(220px) rotateY(0)}}\n#bvLandingMenu .bv-vault-door{transform-origin:20% 50%;transform-box:fill-box}\n#bvLandingMenu .bv-vault-door.bv-vault-opening{animation:bvVaultDoorOpen .72s ease-in-out}\n.bv-section-page{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 10% 0%,#ed24dc28,transparent 34%),radial-gradient(ellipse at 100% 30%,#00dfff1c,transparent 38%),linear-gradient(180deg,#09001d 0%,#11002a 60%,#050d2b 100%);color:#fff}
+@keyframes bvVaultDoorOpen{0%{transform:perspective(220px) rotateY(0)}35%{transform:perspective(220px) rotateY(-17deg)}72%{transform:perspective(220px) translateX(9px) rotateY(-38deg)}100%{transform:perspective(220px) rotateY(0)}}
+#bvLandingMenu .bv-vault-door{transform-origin:20% 50%;transform-box:fill-box}\n#bvLandingMenu .bv-vault-door.bv-vault-opening{animation:bvVaultDoorOpen .72s ease-in-out}\n.bv-section-page{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 10% 0%,#ed24dc28,transparent 34%),radial-gradient(ellipse at 100% 30%,#00dfff1c,transparent 38%),linear-gradient(180deg,#09001d 0%,#11002a 60%,#050d2b 100%);color:#fff}
 .bv-section-page.hidden{display:none!important}
 .bv-section-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:8px 0 15px;background:linear-gradient(180deg,#09001df5 78%,#09001d00)}
 .bv-section-back{flex:0 0 44px;width:44px;height:44px;border:1.5px solid #22dfff;border-radius:15px;background:#10052b;color:#fff;font-size:26px;box-shadow:0 0 12px #00dfff66}
@@ -4039,7 +4040,8 @@ function bvPrepareFeedPage(){
  nodes.forEach(node=>wrap.appendChild(node));
  bvFeedNodesMoved=true;
 }
-function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}\nasync function bvOpenSection(section){
+function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}
+async function bvOpenSection(section){
  if(!bvSectionLabels[section])return;
  const page=$("bvSectionPage"),content=$("bvSectionContent"),feed=$("bvFeedWrapper");
  if(!page||!content||!feed)return;
