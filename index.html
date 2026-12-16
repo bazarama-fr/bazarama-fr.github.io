@@ -4849,6 +4849,7 @@ async function startBvLiveCamera(facing,profile="portrait"){
   console.info("BAZA LIVE V6 RAW CAMERA AUDIT",audit);
   status.textContent="Caméra prête · "+(facing==="user"?"frontale":"arrière")+" · profil "+profile+" · flux brut "+video.videoWidth+"×"+video.videoHeight+" · zoom "+(settings.zoom??"non exposé")+" · "+cameras.length+" caméra(s). Ouvre Paramètres pour le flux brut.";
   applyBvLiveLook();
+  setBvLiveRawDiagnostic(true);
  }catch(e){status.textContent="Échec caméra : "+(e.message||"autorisation ou mode non disponible");console.error("Baza Live V6 acquisition :",e)}
 }
 function setBvLiveRawDiagnostic(enabled){
