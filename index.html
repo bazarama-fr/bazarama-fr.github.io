@@ -4529,10 +4529,46 @@ async function loadSocialFeed(){
  if(socialFeedMode==="trending")posts.sort((a,b)=>count(likes.data,b.id)-count(likes.data,a.id));
  feed.innerHTML=posts.map(p=>{
   const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama";
-  const media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+esc(p.id)+'"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';
+  const media=p.media_type==="video"
+   ?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+esc(p.id)+'" aria-label="Vidéo publiée par '+esc(name)+'"></video><button class="bv-post-video-play" type="button" onclick="toggleSocialFeedPlayback(event,\''+esc(p.id)+'\')" aria-label="Lire la vidéo">▶</button><span class="bv-post-video-duration" data-video-duration="'+esc(p.id)+'">▶ Vidéo</span><button class="bv-post-video-fullscreen" type="button" onclick="toggleSocialVideoFullscreen(event,\''+esc(p.id)+'\')" aria-label="Plein écran">⛶</button>'
+   :'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';
   return '<article class="social-post bv-post-card" id="socialPost_'+esc(p.id)+'"><header class="bv-post-head"><span class="bv-post-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><div class="bv-post-author"><strong>'+esc(name)+'</strong><small>Il y a '+timeAgo(p.created_at)+' · 🌐 Public</small></div>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'<button class="bv-post-menu" type="button" onclick="reportSocialPost(\''+p.id+'\')" aria-label="Signaler la publication">⋮</button></header><p class="bv-post-caption">'+esc(p.caption||"")+'</p><div class="social-media-wrap">'+media+'</div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">♡<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir la boutique</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+esc(p.id)+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+esc(p.id)+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>';
  }).join("");
+ feed.querySelectorAll("video[data-social-video]").forEach(video=>{
+  const updateDuration=()=>{
+   const label=feed.querySelector('[data-video-duration="'+video.dataset.socialVideo+'"]');
+   if(!label||!Number.isFinite(video.duration))return;
+   const seconds=Math.floor(video.duration),minutes=Math.floor(seconds/60),remaining=String(seconds%60).padStart(2,"0");
+   label.textContent="▶ "+minutes+":"+remaining;
+  };
+  video.addEventListener("loadedmetadata",updateDuration,{once:true});
+  if(video.readyState>=1)updateDuration();
+  video.addEventListener("play",()=>video.closest(".social-media-wrap")?.classList.add("is-playing"));
+  video.addEventListener("pause",()=>video.closest(".social-media-wrap")?.classList.remove("is-playing"));
+ });
  if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
+}
+async function toggleSocialFeedPlayback(event,postId){
+ event?.preventDefault();event?.stopPropagation();
+ const video=document.querySelector('[data-social-video="'+postId+'"]');
+ if(!video)return;
+ const wrap=video.closest(".social-media-wrap");
+ if(video.paused){
+  video.muted=false;video.volume=1;
+  try{await video.play();wrap?.classList.add("is-playing")}
+  catch(error){wrap?.classList.remove("is-playing");const label=wrap?.querySelector(".bv-post-video-duration");if(label)label.textContent="Appuie pour lire";}
+ }else video.pause();
+}
+async function toggleSocialVideoFullscreen(event,postId){
+ event?.preventDefault();event?.stopPropagation();
+ const video=document.querySelector('[data-social-video="'+postId+'"]');
+ const target=video?.closest(".social-media-wrap")||video;
+ if(!target)return;
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(target.requestFullscreen)await target.requestFullscreen();
+  else if(video?.webkitEnterFullscreen)video.webkitEnterFullscreen();
+ }catch(error){console.warn("Plein écran vidéo Baza Vibe indisponible:",error)}
 }
 async function reportSocialPost(postId){
  if(!currentUser){showAccount();return}
@@ -5763,4 +5799,23 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+<style id="bv-social-video-playback-fix">
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap{position:relative!important;isolation:isolate}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-video-play{
+ position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:64px;height:64px;display:grid;place-items:center;padding:0;
+ border:2px solid #fff;border-radius:50%;background:#100d2dcc;color:#fff;
+ font-size:29px;line-height:1;box-shadow:0 0 12px #fff,0 0 25px #ff27d9,0 0 34px #00dfff;
+}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap.is-playing .bv-post-video-play{opacity:0;pointer-events:none}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-video-duration{
+ position:absolute;z-index:4;left:12px;bottom:11px;padding:4px 8px;border-radius:20px;
+ background:#080b20d9;color:#fff;font-size:11px;font-weight:900;box-shadow:0 0 8px #00dfff88;
+}
+#bvSectionPage[data-section="feed"] #socialFeed .bv-post-video-fullscreen{
+ position:absolute;z-index:4;right:11px;bottom:8px;width:34px;height:34px;
+ border:0;border-radius:9px;background:#080b20b8;color:#fff;font-size:22px;
+}
+#bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap video{cursor:pointer}
+</style>
 </body></html>
