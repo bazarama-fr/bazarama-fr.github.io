@@ -4141,8 +4141,22 @@ async function bvOpenSection(section){
  $("bvSectionTitle").textContent=bvSectionLabels[section];
  page.dataset.section=section;page.classList.remove("hidden");
  if(section==="feed"){
-  bvPrepareFeedPage();content.classList.add("hidden");feed.classList.remove("hidden");
-  setSocialFeed("for_you");await loadCreatorLeaderboard();await loadBvLiveRooms();return;
+  /* Le fil et le studio LIVE sont deux écrans exclusifs. Fermer uniquement
+     la préparation caméra si aucun direct n'est déjà en cours. */
+  const liveSetup=$("vibeLiveSetupModal");
+  if(liveSetup&&!liveSetup.classList.contains("hidden")&&!bvLiveRoom){
+   if(typeof closeVibeLiveSetup==="function")closeVibeLiveSetup();
+   else liveSetup.classList.add("hidden");
+  }
+  $("bvLiveViewer")?.classList.add("hidden");
+  $("bvLiveHostStage")?.setAttribute("hidden","");
+  bvPrepareFeedPage();
+  content.classList.add("hidden");
+  feed.classList.remove("hidden");
+  page.dataset.section="feed";
+  setSocialFeed("for_you");
+  await loadCreatorLeaderboard();
+  return;
  }
  feed.classList.add("hidden");content.classList.remove("hidden");
  if(section==="live"){
@@ -4586,6 +4600,16 @@ function openBvLiveHostStage(){
   const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
   $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
+}
+/* Liaison des événements LiveKit commune à l'hôte et au spectateur.
+   Elle centralise les données sociales et les mises à jour de participants. */
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent)return;
+ const events=window.BazaLiveKit.RoomEvent;
+ if(events.DataReceived)room.on(events.DataReceived,(payload,participant)=>handleBvLiveData(payload,participant));
+ if(events.ParticipantConnected)room.on(events.ParticipantConnected,()=>updateBvHostViewerCount());
+ if(events.ParticipantDisconnected)room.on(events.ParticipantDisconnected,()=>updateBvHostViewerCount());
+ if(events.Disconnected)room.on(events.Disconnected,()=>updateBvHostViewerCount());
 }
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 function shareBvHostLive(){
