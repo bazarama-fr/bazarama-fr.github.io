@@ -4796,12 +4796,12 @@ function drawBvLivePortraitFrame(){
  if(landscape){
   // Rotation dans un repère portrait : le rectangle final reste exactement dans le Canvas.
   ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);
-  if(bvLiveFacing==="user")ctx.scale(-1,1);
+  // Image non miroir : gauche à gauche et droite à droite, y compris en caméra frontale.
   const rotatedW=sh,rotatedH=sw,scale=Math.max(h/rotatedW,w/rotatedH);
   const drawW=rotatedW*scale,drawH=rotatedH*scale;
   ctx.drawImage(video,-drawW/2,-drawH/2,drawW,drawH);
  }else{
-  if(bvLiveFacing==="user")ctx.translate(w,0),ctx.scale(-1,1);
+  // Ne pas inverser horizontalement le flux frontal.
   const scale=Math.max(w/sw,h/sh),drawW=sw*scale,drawH=sh*scale;
   ctx.drawImage(video,(w-drawW)/2,(h-drawH)/2,drawW,drawH);
  }
@@ -5045,6 +5045,10 @@ async function setBvLiveRawDiagnostic(enabled){
   video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");
   video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
   video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
+  // Correction du miroir de la caméra frontale dans l'aperçu direct.
+  // La caméra arrière conserve son orientation native.
+  video.style.setProperty("transform",bvLiveFacing==="user"?"scaleX(-1)":"none","important");
+  video.style.setProperty("transform-origin","center center","important");
   video.style.setProperty("transform","none","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
   if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
