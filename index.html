@@ -2349,6 +2349,115 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 
 @media(max-width:390px){.bv-section-page{padding-left:10px;padding-right:10px}.bv-section-card{padding:14px}.bv-section-head-copy strong{font-size:19px}}
 </style>
+
+<style id="bv-feed-reference-redesign">
+/* BAZA VIBE FEED — reproduction lumineuse de la maquette Miami */
+#bvSectionPage[data-section="feed"]{
+ padding:0!important;overflow:hidden!important;
+ background:
+  radial-gradient(ellipse at 10% 18%,rgba(255,0,214,.22),transparent 36%),
+  radial-gradient(ellipse at 92% 38%,rgba(0,221,255,.2),transparent 40%),
+  linear-gradient(180deg,#07091f 0%,#090b29 58%,#070d2b 100%)!important;
+}
+#bvSectionPage[data-section="feed"]>.bv-section-head{display:none!important}
+#bvFeedWrapper{position:absolute;inset:0;display:block!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 calc(82px + env(safe-area-inset-bottom));box-sizing:border-box}
+#bvFeedWrapper::-webkit-scrollbar{display:none}
+#bvFeedWrapper.hidden{display:none!important}
+.bv-feed-brand{
+ position:relative;isolation:isolate;min-height:132px;padding:calc(10px + env(safe-area-inset-top)) 16px 14px;
+ display:flex;align-items:center;gap:12px;overflow:hidden;
+ background-image:linear-gradient(90deg,rgba(5,5,28,.32),rgba(7,4,28,.05) 55%,rgba(7,4,28,.28)),url("assets/bazarama-miami-hero.jpg");
+ background-position:center 48%;background-size:cover;
+ border-bottom:2px solid #23eaff;box-shadow:0 5px 25px #00dfff8c,0 10px 35px #ff24d45c;
+}
+.bv-feed-brand:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05051b30,#05051b05 55%,#05051b42)}
+.bv-feed-brand-avatar{width:62px;height:62px;flex:0 0 62px;border-radius:50%;object-fit:cover;border:3px solid #25eaff;box-shadow:0 0 8px #fff,0 0 17px #00eaff,0 0 28px #ff28df}
+.bv-feed-brand-center{min-width:0;flex:1;text-align:center;text-shadow:0 0 8px #fff,0 0 16px #00dfff,0 0 26px #ff22df}
+.bv-feed-brand-crown{display:block;color:#ffe66a;font-size:19px;line-height:18px;filter:drop-shadow(0 0 8px #ffb900)}
+.bv-feed-brand-name{font-size:clamp(25px,6vw,36px);line-height:1;font-weight:1000;font-style:italic;letter-spacing:-1.5px;color:#fff}
+.bv-feed-brand-sub{display:block;margin-top:5px;font-size:10px;font-weight:1000;letter-spacing:2px;color:#9cfaff;text-shadow:0 0 12px #00eaff}
+.bv-feed-brand-actions{display:flex;gap:8px;align-items:center}
+.bv-feed-brand-actions button{width:43px;height:43px;border-radius:50%;border:1.5px solid #ff4de6;background:#100b2bdc;color:#fff;font-size:21px;box-shadow:0 0 8px #fff,0 0 17px #f0f,0 0 28px #00dfff}
+.bv-feed-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 17px 10px}
+.bv-feed-heading h2{margin:0;color:#fff;font-size:clamp(23px,5.6vw,31px);font-weight:1000;font-style:italic;text-shadow:0 0 7px #fff,0 0 15px #f02bdc,0 0 27px #f02bdc}
+.bv-feed-heading h2:before{content:"◉ ";color:#ff4de7}
+.bv-feed-live{flex:0 0 auto;border:1.5px solid #ff55ed;border-radius:999px;padding:10px 13px;background:linear-gradient(100deg,#a500a9,#6519d8);color:#fff;font-size:12px;font-weight:1000;box-shadow:0 0 8px #fff,0 0 17px #ff2bdd,0 0 28px #00dfff}
+#bvFeedWrapper>.bv-top{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;height:auto!important;
+ min-height:51px;margin:4px 15px 12px;padding:5px 8px!important;display:flex;justify-content:space-around;gap:4px;
+ border:1.5px solid #21dfff;border-radius:999px;background:linear-gradient(110deg,#071d48ed,#17103bed);
+ box-shadow:0 0 8px #fff,0 0 16px #00dfff,0 0 25px #ff25dd;backdrop-filter:blur(14px)
+}
+#bvFeedWrapper .bv-wordmark{display:none}
+#bvFeedWrapper .bv-top-tabs{display:flex;flex:1;justify-content:space-around;gap:0;overflow:visible}
+#bvFeedWrapper .bv-top-tabs button{padding:8px 10px;border:0;border-right:1px solid #ffffff27;background:none;color:#f7f5ff;font-size:13px;font-weight:900}
+#bvFeedWrapper .bv-top-tabs button.active{border:1px solid #ff4ee8;border-radius:999px;background:linear-gradient(110deg,#ff28c9,#7b22ff);color:#fff;font-size:14px;box-shadow:0 0 7px #fff,0 0 17px #ff20e4}
+#bvFeedWrapper .bv-top-tabs button.active:after{display:none}
+#bvFeedWrapper .bv-live-entry{display:none}
+#bvFeedWrapper .bv-search{width:38px;height:38px;border:1px solid #27ddff;border-radius:50%;background:#08183a;color:#fff;font-size:24px;box-shadow:0 0 12px #00dfff}
+.bv-feed-composer{display:flex;align-items:center;gap:9px;margin:12px 15px 16px;padding:9px 11px;border:1.5px solid #25eaff;border-radius:20px;background:linear-gradient(110deg,#0b2858,#18113f 75%);box-shadow:0 0 7px #fff,0 0 14px #00dfff,0 0 23px #ff20d8}
+.bv-feed-composer-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;border:2px solid #ff45df;box-shadow:0 0 12px #ff2bdd}
+.bv-feed-composer-prompt{flex:1;min-width:0;border:0;background:transparent;color:#fff;text-align:left;font-size:14px;font-style:italic;padding:8px 0}
+.bv-feed-composer-prompt:after{content:""}
+.bv-feed-composer-actions{display:flex;gap:9px;align-items:center}
+.bv-feed-composer-actions button{border:0;background:none;color:#fff;font-size:21px;padding:3px;text-shadow:0 0 9px #00eaff}
+.bv-feed-composer-actions .bv-feed-send{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff20d4,#7b22ff);box-shadow:0 0 8px #fff,0 0 18px #ff20dd;font-size:20px}
+.bv-feed-stories{display:flex;gap:15px;overflow-x:auto;scrollbar-width:none;padding:3px 15px 18px}
+.bv-feed-stories::-webkit-scrollbar{display:none}
+.bv-feed-story{flex:0 0 76px;display:grid;justify-items:center;gap:5px;min-width:0;border:0;background:none;color:#fff;padding:0;font-size:11px;font-weight:800}
+.bv-feed-story-ring{width:68px;height:68px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#24f4ff,#ff28dd,#7e29ff);box-shadow:0 0 7px #fff,0 0 15px #ff28df,0 0 22px #00eaff}
+.bv-feed-story-ring img,.bv-feed-story-ring span{display:grid;place-items:center;width:100%;height:100%;border:3px solid #0a0b24;border-radius:50%;object-fit:cover;background:#17113d;color:#fff;font-size:25px}
+.bv-feed-story.add .bv-feed-story-ring{background:linear-gradient(135deg,#24f4ff,#ff28dd);border-radius:16px}
+.bv-feed-story.add .bv-feed-story-ring span{border-radius:13px;background:#0a1c43;font-size:32px}
+#bvFeedWrapper>.bv-feed{
+ position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+ display:grid;gap:15px;overflow:visible!important;scroll-snap-type:none!important;background:transparent!important;
+ padding:0 14px 20px;box-sizing:border-box
+}
+#bvFeedWrapper>.bv-feed .social-post{
+ position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:hidden;border:1.5px solid #21dcff!important;border-radius:23px!important;
+ background:linear-gradient(145deg,#12183e,#100b2b 58%,#191044)!important;
+ box-shadow:0 0 7px #fff,0 0 15px #00dfff,0 0 23px #ff22dc,inset 0 0 16px #00cfff20!important;
+ scroll-snap-align:none!important;scroll-snap-stop:normal!important
+}
+#bvFeedWrapper>.bv-feed .social-media-wrap{
+ position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;aspect-ratio:auto!important;background:transparent!important;overflow:visible!important
+}
+#bvFeedWrapper>.bv-feed .social-media-wrap:after{display:none!important}
+#bvFeedWrapper>.bv-feed .social-post-meta{position:relative!important;inset:auto!important;order:0;padding:13px 14px 10px;text-shadow:none!important;color:#fff}
+#bvFeedWrapper>.bv-feed .social-author{gap:9px;margin:0 0 8px;align-items:center}
+#bvFeedWrapper>.bv-feed .social-avatar{width:44px;height:44px;flex:0 0 44px;border:2px solid #ff3de1;box-shadow:0 0 9px #ff24dc}
+#bvFeedWrapper>.bv-feed .social-author strong{font-size:15px;text-shadow:0 0 8px #00eaff}
+#bvFeedWrapper>.bv-feed .social-follow{margin-left:auto;background:linear-gradient(100deg,#ff24d7,#702aff);border:1px solid #ff8af2;box-shadow:0 0 10px #ff22dd}
+#bvFeedWrapper>.bv-feed .social-caption{font-size:14px;line-height:1.45;color:#fff;margin:4px 0 0}
+#bvFeedWrapper>.bv-feed .social-media-wrap>video,
+#bvFeedWrapper>.bv-feed .social-media-wrap>img{position:relative!important;order:1;display:block;width:calc(100% - 24px)!important;height:auto!important;max-height:none!important;aspect-ratio:16/9;object-fit:cover;margin:0 12px;border:1px solid #31dcff;border-radius:16px;box-shadow:0 0 8px #fff,0 0 17px #00dfff,0 0 19px #ff24dd}
+#bvFeedWrapper>.bv-feed .social-actions{position:relative!important;inset:auto!important;order:2;display:flex!important;flex-direction:row!important;justify-content:space-around;align-items:center;gap:6px;padding:11px 8px 13px;margin:0!important;background:transparent}
+#bvFeedWrapper>.bv-feed .social-action{display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;color:#fff;font-size:22px;text-shadow:0 0 8px #ff2bdd}
+#bvFeedWrapper>.bv-feed .social-action small{font-size:11px;color:#fff;text-shadow:none}
+#bvFeedWrapper>.bv-feed .social-action.liked{color:#ff4bda}
+#bvFeedWrapper>.bv-feed .social-product{position:relative!important;inset:auto!important;margin:0 12px 10px;border:1px solid #ff38df;border-radius:14px;background:linear-gradient(100deg,#39105d,#102b60);color:#fff;box-shadow:0 0 12px #ff2bdd;padding:10px}
+#bvFeedWrapper>.bv-feed .social-comments{display:block!important;padding:0 12px 12px}
+#bvFeedWrapper>.bv-feed .social-loading,#bvFeedWrapper>.bv-feed .social-empty{position:relative!important;inset:auto!important;margin:10px 0;padding:18px;border:1px solid #25eaff;border-radius:17px;background:#111633;color:#fff;text-align:center;box-shadow:0 0 13px #00dfff}
+#bvFeedWrapper>.bv-bottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:90;height:62px!important;box-sizing:content-box!important;padding:6px 8px calc(5px + env(safe-area-inset-bottom))!important;border-top:1.5px solid #23eaff;background:linear-gradient(180deg,#10153df5,#07091dfc)!important;box-shadow:0 -4px 22px #00dfff8c!important;backdrop-filter:blur(18px)}
+#bvFeedWrapper>.bv-bottom button{color:#f7f5ff!important;gap:3px}
+#bvFeedWrapper>.bv-bottom button.active{color:#ff64e7!important;text-shadow:0 0 8px #ff24dc,0 0 16px #ff24dc}
+#bvFeedWrapper>.bv-bottom button i{font-size:26px;text-shadow:0 0 9px #00dfff}
+#bvFeedWrapper>.bv-bottom button small{font-size:10px}
+#bvFeedWrapper>.bv-bottom .bv-plus{width:62px;height:55px;min-width:62px;border:2px solid #26eaff;border-radius:19px;background:linear-gradient(90deg,#27eaff 0 13%,#fff 13% 87%,#ff31d4 87%)!important;box-shadow:0 0 8px #fff,0 0 18px #00eaff,0 0 23px #ff28df}
+@media(max-width:390px){
+ .bv-feed-brand{min-height:118px;padding-left:11px;padding-right:11px;gap:8px}
+ .bv-feed-brand-avatar{width:54px;height:54px;flex-basis:54px}
+ .bv-feed-brand-actions button{width:38px;height:38px}
+ .bv-feed-heading{padding-left:13px;padding-right:13px}
+ .bv-feed-heading h2{font-size:22px}
+ .bv-feed-composer{margin-left:12px;margin-right:12px;gap:6px;padding:8px}
+ .bv-feed-composer-actions{gap:5px}
+ .bv-feed-composer-actions button{font-size:18px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -5484,4 +5593,92 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 
 </style>
+
+<script id="bv-feed-reference-redesign-script">
+(function(){
+ const originalPrepare=window.bvPrepareFeedPage;
+ window.bvPrepareFeedPage=function(){
+  if(typeof originalPrepare==="function")originalPrepare();
+  const wrap=document.getElementById("bvFeedWrapper");
+  if(!wrap||wrap.querySelector(".bv-feed-brand"))return;
+  const brand=document.createElement("section");
+  brand.className="bv-feed-brand";
+  brand.innerHTML='<img class="bv-feed-brand-avatar" id="bvFeedBrandAvatar" src="assets/bazarama-avatar-default.svg" alt="Mon profil" onclick="openBazaVibeProfile()"><div class="bv-feed-brand-center"><span class="bv-feed-brand-crown">♛</span><div class="bv-feed-brand-name">BAZARAMA</div><small class="bv-feed-brand-sub">BAZA VIBE · ESPACE SOCIAL</small></div><div class="bv-feed-brand-actions"><button type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧</button><button type="button" onclick="bvBackToMenu()" aria-label="Menu Baza Vibe">☰</button></div>';
+  const heading=document.createElement("div");
+  heading.className="bv-feed-heading";
+  heading.innerHTML='<h2>Fil d’actualité</h2><button class="bv-feed-live" type="button" onclick="openVibeLiveSetup()">🔥 LIVE maintenant ›</button>';
+  const composer=document.createElement("section");
+  composer.className="bv-feed-composer";
+  composer.innerHTML='<img class="bv-feed-composer-avatar" id="bvFeedComposerAvatar" src="assets/bazarama-avatar-default.svg" alt=""><button class="bv-feed-composer-prompt" type="button" onclick="bvFeedOpenComposer()">Quoi de neuf sur Baza Vibe ?</button><div class="bv-feed-composer-actions"><button type="button" onclick="bvFeedPickMedia()" aria-label="Ajouter une photo">▧</button><button type="button" onclick="openVibeCamera()" aria-label="Créer une vidéo">▣</button><button type="button" onclick="bvFeedAddEmoji()" aria-label="Ajouter un emoji">☺</button><button type="button" class="bv-feed-send" onclick="bvFeedOpenComposer()" aria-label="Publier">➤</button></div>';
+  const stories=document.createElement("div");
+  stories.className="bv-feed-stories";
+  stories.id="bvFeedStories";
+  stories.setAttribute("aria-label","Stories et créateurs");
+  const top=wrap.querySelector(".bv-top");
+  const feed=wrap.querySelector("#socialFeed");
+  if(top)wrap.insertBefore(brand,top);else wrap.prepend(brand);
+  if(top)wrap.insertBefore(heading,top);else wrap.appendChild(heading);
+  if(top)wrap.insertBefore(composer,top);else wrap.appendChild(composer);
+  if(top)wrap.insertBefore(stories,top);else wrap.appendChild(stories);
+  bvSyncFeedAvatars();
+  bvRenderFeedStories();
+ };
+ const originalLoad=window.loadSocialFeed;
+ if(typeof originalLoad==="function"){
+  window.loadSocialFeed=async function(){await originalLoad();bvRenderFeedStories()};
+ }
+ window.bvFeedOpenComposer=function(){
+  if(!window.currentUser){closeBazaramaSocial();showAccount();return}
+  const sheet=document.getElementById("socialComposer");
+  if(sheet)sheet.classList.remove("hidden");
+  if(typeof loadSocialListings==="function")loadSocialListings();
+ };
+ window.bvFeedPickMedia=function(){
+  if(!window.currentUser){closeBazaramaSocial();showAccount();return}
+  const input=document.getElementById("socialMediaFile");
+  if(input)input.click();
+ };
+ window.bvFeedAddEmoji=function(){
+  bvFeedOpenComposer();
+  const field=document.getElementById("socialCaption");
+  if(field){field.focus();const start=field.selectionStart??field.value.length;field.value=field.value.slice(0,start)+" ✨ "+field.value.slice(field.selectionEnd??start);field.setSelectionRange(start+3,start+3)}
+ };
+ window.bvSyncFeedAvatars=async function(){
+  let url="";
+  try{
+   const landing=document.getElementById("bvLandingAvatar");
+   url=landing?.src||"";
+   if(window.currentUser&&window.db){
+    const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+    url=data?.avatar_url||currentUser.user_metadata?.avatar_url||currentUser.user_metadata?.picture||url;
+   }
+  }catch(e){}
+  if(!url)url="assets/bazarama-avatar-default.svg";
+  ["bvFeedBrandAvatar","bvFeedComposerAvatar"].forEach(id=>{const el=document.getElementById(id);if(el)el.src=url});
+ };
+ window.bvRenderFeedStories=function(){
+  const box=document.getElementById("bvFeedStories"),feed=document.getElementById("socialFeed");
+  if(!box||!feed)return;
+  const cards=[...feed.querySelectorAll(".social-post")],seen=new Set(),creators=[];
+  cards.forEach(card=>{
+   const name=card.querySelector(".social-author strong")?.textContent?.trim()||"Créateur";
+   if(seen.has(name))return;seen.add(name);
+   const avatar=card.querySelector(".social-avatar img")?.src||card.querySelector(".social-media-wrap>img")?.src||"";
+   creators.push({name,avatar,id:card.id.replace("socialPost_","")});
+  });
+  const own=window.currentUser;
+  const ownAvatar=document.getElementById("bvFeedBrandAvatar")?.src||"assets/bazarama-avatar-default.svg";
+  box.innerHTML='<button class="bv-feed-story add" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring"><span>＋</span></span><span>Votre Story</span></button>'+creators.slice(0,10).map(item=>'<button class="bv-feed-story" type="button" onclick="bvOpenSocialPost(\''+item.id+'\')"><span class="bv-feed-story-ring"><img src="'+(item.avatar||ownAvatar)+'" alt=""></span><span>'+esc(item.name)+'</span></button>').join("");
+ };
+ const input=document.getElementById("socialMediaFile");
+ if(input)input.addEventListener("change",function(){
+  if(!input.files||!input.files[0])return;
+  const sheet=document.getElementById("socialComposer");
+  const preview=document.getElementById("vibeSelectedMedia");
+  if(preview)preview.textContent=(input.files[0].type.startsWith("video/")?"Vidéo sélectionnée : ":"Photo sélectionnée : ")+input.files[0].name;
+  if(sheet)sheet.classList.remove("hidden");
+  if(typeof loadSocialListings==="function")loadSocialListings();
+ });
+})();
+</script>
 </body></html>
