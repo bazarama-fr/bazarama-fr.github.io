@@ -4685,18 +4685,18 @@ function applyBvLivePortraitOrientation(video,mirror){
  const viewportWidth=Math.max(1,window.innerWidth||document.documentElement.clientWidth||1);
  const viewportHeight=Math.max(1,window.innerHeight||document.documentElement.clientHeight||1);
  video.dataset.bvRotated="90";
- video.style.position="absolute";
- video.style.width=viewportHeight+"px";
- video.style.height=viewportWidth+"px";
- video.style.left="50%";
- video.style.top="50%";
- video.style.right="auto";
- video.style.bottom="auto";
- video.style.inset="auto";
- video.style.maxWidth="none";
- video.style.maxHeight="none";
- video.style.objectFit="cover";
- video.style.objectPosition="center center";
+ video.style.setProperty("position","absolute","important");
+ video.style.setProperty("width",viewportHeight+"px","important");
+ video.style.setProperty("height",viewportWidth+"px","important");
+ video.style.setProperty("left","50%","important");
+ video.style.setProperty("top","50%","important");
+ video.style.setProperty("right","auto","important");
+ video.style.setProperty("bottom","auto","important");
+ video.style.setProperty("inset","auto","important");
+ video.style.setProperty("max-width","none","important");
+ video.style.setProperty("max-height","none","important");
+ video.style.setProperty("object-fit","cover","important");
+ video.style.setProperty("object-position","center center","important");
  video.style.transformOrigin="center center";
  video.style.transform="translate(-50%,-50%) rotate(90deg)"+(mirror?" scaleX(-1)":"");
 }
@@ -4763,21 +4763,21 @@ async function startBvLiveCamera(facing){
    }
   }
   video.srcObject=bvLiveStream;await video.play();
+  bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const audit=getBvLiveFramingAudit(video,bvVideoTrack);
   const devices=await navigator.mediaDevices.enumerateDevices();
   const cameras=devices.filter(d=>d.kind==="videoinput").map(d=>({label:d.label||"Caméra sans nom",deviceId:d.deviceId,groupId:d.groupId}));
   const caps=bvVideoTrack?.getCapabilities?.()||{},settings=bvVideoTrack?.getSettings?.()||{};
   const range=(v)=>v&&typeof v==="object"?(String(v.min??"?")+"–"+String(v.max??"?")):"non exposé";
-  bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
-  const portraitOk=audit.streamRatio!==null&&Math.abs(audit.streamRatio-9/16)<0.035;
+  const portraitOk=audit.displayRatio!==null&&Math.abs(audit.displayRatio-9/16)<0.035;
   const zoomText=settings.zoom===undefined?"zoom matériel non exposé":("zoom matériel "+settings.zoom+"× (plage "+range(caps.zoom)+")");
   const cameraText=cameras.map((c,i)=>(i+1)+": "+c.label).join(" | ");
   const capabilityText="Capacités caméra · largeur "+range(caps.width)+" · hauteur "+range(caps.height)+" · ratio "+range(caps.aspectRatio);
   console.info("BAZA LIVE CAMERAS DISPONIBLES",cameras);
   console.info("BAZA LIVE CAPACITÉS COMPLÈTES",caps);
   console.info("BAZA LIVE RÉGLAGES EFFECTIFS",settings);
-  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · flux "+audit.videoWidth+"×"+audit.videoHeight+" · "+zoomText+" · perte cover "+audit.coverTotalSourceLossPercent+" % · "+(portraitOk?"portrait natif":"flux non portrait")+" · "+cameras.length+" caméra(s). "+capabilityText+" · "+cameraText;
+  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · flux "+audit.videoWidth+"×"+audit.videoHeight+" · "+zoomText+" · orientation affichée "+audit.displayWidth+"×"+audit.displayHeight+" · perte cover après rotation "+audit.coverTotalSourceLossPercent+" % · "+(portraitOk?"aperçu portrait":"aperçu adapté")+" · "+cameras.length+" caméra(s). "+capabilityText+" · "+cameraText;
   if(!portraitCapture)console.warn("BAZA LIVE: mode portrait exact refusé par le navigateur/appareil.");
   applyBvLiveLook();
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
@@ -4815,7 +4815,7 @@ function showBvHostToast(message){
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
 }
 function openBvLiveHostStage(){
-  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveStream;video.style.filter=preview.style.filter||"";video.style.objectFit="cover";setBvLiveZoom(bvLiveZoomLevel);
+  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
