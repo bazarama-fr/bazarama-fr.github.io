@@ -2656,7 +2656,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
    <button type="button" class="bv-landing-item" onclick="bvOpenSection('wallet')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="15"/><path d="M29 16c-2-3-11-3-11 2 0 6 12 2 12 9 0 6-10 7-14 3M24 11v26"/></svg></span><span class="bv-landing-copy"><strong>Bazar Coin</strong><small>Gagnez des coins et débloquez des avantages</small></span></button>
   </div>
   <button type="button" class="bv-landing-reward" onclick="bvOpenRewardsWithAnimation()"><span class="bv-landing-reward-icon"><svg viewBox="0 0 140 112" role="img" aria-label="Coffre-fort doré avec roue de combinaison"><defs><linearGradient id="bvVaultGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff6a0"/><stop offset=".35" stop-color="#ffbf16"/><stop offset=".7" stop-color="#a95b00"/><stop offset="1" stop-color="#ffe76b"/></linearGradient><linearGradient id="bvVaultDoor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a95bff"/><stop offset=".5" stop-color="#4c168c"/><stop offset="1" stop-color="#160b45"/></linearGradient></defs><path d="M17 25 70 7l54 18v70l-54 24L17 94z" fill="#34106a" stroke="url(#bvVaultGold)" stroke-width="4"/><path d="M17 25 70 42l54-17M70 42v69" fill="none" stroke="#ffd84b" stroke-width="3"/><g class="bv-vault-door"><path d="M27 32 70 46l44-14v54L70 105 27 88z" fill="url(#bvVaultDoor)" stroke="#ffdf4d" stroke-width="4"/><rect x="34" y="39" width="72" height="56" rx="8" fill="none" stroke="#ffce36" stroke-width="3"/><circle cx="70" cy="67" r="22" fill="#35104e" stroke="url(#bvVaultGold)" stroke-width="5"/><circle cx="70" cy="67" r="15" fill="#160d32" stroke="#ffdb4b" stroke-width="2.5"/><circle cx="70" cy="67" r="5" fill="#ffd43b"/><path d="M70 52v8m0 14v8m-15-15h8m14 0h8M59 56l5 5m12 12 5 5m0-22-5 5m-12 12-5 5" stroke="#ffe985" stroke-width="2.5" stroke-linecap="round"/><circle cx="39" cy="44" r="3" fill="#fff3a0"/><circle cx="101" cy="44" r="3" fill="#fff3a0"/><circle cx="39" cy="89" r="3" fill="#fff3a0"/><circle cx="101" cy="89" r="3" fill="#fff3a0"/></g><path d="M9 29 17 25v69l-8-4zM124 25l8 4v61l-8 4" fill="url(#bvVaultGold)" stroke="#fff1a0" stroke-width="2"/><path d="M48 13 70 5l23 8-23 8z" fill="#20dfff" stroke="#fff" stroke-width="1.5"/></svg></span><span class="bv-landing-reward-copy"><strong>Récompenses du jour</strong><small>Connecte-toi, publie, like et gagne des Bazar Coins !</small></span></button>
-  <button type="button" class="bv-landing-exit" onclick="closeBazaramaSocial()">← Retour à BAZARAMA</button>
+  <button type="button" class="bv-landing-exit" onclick="bvExitToMarketplace()">← Retour à BAZARAMA</button>
  </div>
 </div>
 <section id="bvSectionPage" class="bv-section-page hidden" aria-label="Espace Baza Vibe">
@@ -4202,6 +4202,16 @@ async function loadBvNotificationsPage(){
 }
 
 function bvOpenAccountFromVibe(){closeBazaramaSocial();showAccount()}
+function bvExitToMarketplace(){
+ const page=$("bvSectionPage"),pageVisible=page&&!page.classList.contains("hidden");
+ const state=history.state;
+ if(state?.bazaramaView){
+  const statePageVisible=state.visibility?.bvSectionPage===false;
+  history.go(pageVisible&&statePageVisible?-2:-1);
+  return;
+ }
+ closeBazaramaSocial();
+}
 function bvBackToMenu(){
  if(history.state?.bazaramaView&&history.state?.visibility?.bvSectionPage===false){history.back();return}
  $("bvSectionPage")?.classList.add("hidden");
