@@ -2390,6 +2390,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 @media(min-width:700px){#bvSectionPage[data-section="feed"]>#bvFeedWrapper{max-width:720px;left:50%;right:auto;width:100%;transform:translateX(-50%);border-left:1px solid #124c83;border-right:1px solid #124c83}.bv-reference-hero{min-height:175px;flex-basis:175px}}
 @media(max-width:390px){.bv-reference-title{padding-left:10px;padding-right:10px}.bv-reference-title>button{font-size:11px;padding:8px}.bv-reference-tabs{margin-left:9px;margin-right:9px}.bv-reference-composer{margin-left:9px;margin-right:9px}}
 </style>
+<style id="bv-feed-pagination-style">.bv-load-more{display:block;width:calc(100% - 28px);margin:14px auto 24px;padding:13px 16px;border:1px solid #13dfff;border-radius:14px;background:linear-gradient(100deg,#071d48,#28105b);color:#eafaff;font-weight:900;box-shadow:0 0 14px #00dfff55;cursor:pointer}.bv-load-more:disabled{opacity:.55}</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4363,7 +4364,8 @@ function openBazaVibeSignup(){
  $("authForm").scrollIntoView({behavior:"smooth",block:"center"});
  $("email").focus({preventScroll:true});
 }
-function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList.toggle("active",mode==="for_you");$("socialTabFollowing")?.classList.toggle("active",mode==="following");document.querySelectorAll(".bv-top-tabs button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(mode==="following"?"Suivis":"Pour toi")));loadSocialFeed()}
+const SOCIAL_FEED_PAGE_SIZE=20;let socialFeedOffset=0,socialFeedHasMore=true,socialFeedLoading=false;
+function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList.toggle("active",mode==="for_you");$("socialTabFollowing")?.classList.toggle("active",mode==="following");document.querySelectorAll(".bv-top-tabs button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(mode==="following"?"Suivis":"Pour toi")));document.querySelectorAll(".bv-reference-tabs button").forEach(b=>b.classList.toggle("active",(mode==="following"?b.textContent.trim()==="Suivis":b.textContent.trim()==="Pour toi"||b.textContent.trim()==="BAZA VIBE")));loadSocialFeed(true)}
 function showSocialComposer(){if(!currentUser){closeBazaramaSocial();showAccount();return}openVibeCamera()}
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
 async function loadSocialListings(){if(!db||!currentUser)return;const {data,error}=await db.from("listings").select("id,title,price").eq("seller_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(100);if(error)return;const sel=$("socialListingSelect");sel.innerHTML='<option value="">Aucune annonce liée</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+Number(x.price).toLocaleString("fr-FR")+' €</option>').join("")}
@@ -4409,22 +4411,21 @@ function unlockSocialFeedAudio(event){
  socialFeedAudioUnlocked=true;
  const videos=[...feed.querySelectorAll("video[data-social-video]")];
  let active=videos.find(v=>{const r=v.getBoundingClientRect();return r.top<innerHeight*.7&&r.bottom>innerHeight*.3})||videos[0];
- videos.forEach(v=>{v.muted=false;v.volume=1;if(v!==active)v.pause()});
- if(active){active.muted=false;active.volume=1;active.play().catch(()=>{})}
-}
-function playSocialFeedVideo(video){
- if(!video)return;
- video.muted=false;video.volume=1;
- if(socialFeedAudioUnlocked)video.play().catch(()=>{});
- else video.play().catch(()=>{});
-}
-async function loadSocialFeed(){
- const feed=$("socialFeed");if(!feed||!db)return;feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des vidéos…</div>';
+ videos.async function loadSocialFeed(reset=true){
+ const feed=$("socialFeed");if(!feed||!db||socialFeedLoading)return;
+ socialFeedLoading=true;
+ if(reset){socialFeedOffset=0;socialFeedHasMore=true;feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des publications…</div>';}
+ try{
  let followed=[];
  if(socialFeedMode==="following"){if(!currentUser){feed.innerHTML='<div class="social-empty">Connecte-toi pour retrouver les vendeurs que tu suis.</div>';return}const f=await db.from("social_follows").select("followed_id").eq("follower_id",currentUser.id);followed=(f.data||[]).map(x=>x.followed_id);if(!followed.length){feed.innerHTML='<div class="social-empty">Tu ne suis personne pour le moment.</div>';return}}
- const sharedPostId=new URL(location.href).searchParams.get("social_post");let q=db.from("social_posts").select("*").order("created_at",{ascending:false}).limit(sharedPostId?1:40);if(sharedPostId)q=q.eq("id",sharedPostId);if(socialFeedMode==="following"&&!sharedPostId)q=q.in("author_id",followed);
+ const sharedPostId=new URL(location.href).searchParams.get("social_post");let q=db.from("social_posts").select("*").order("created_at",{ascending:false});
+ if(sharedPostId)q=q.eq("id",sharedPostId).limit(1);
+ else q=q.range(socialFeedOffset,socialFeedOffset+SOCIAL_FEED_PAGE_SIZE-1);
+ if(socialFeedMode==="following"&&!sharedPostId)q=q.in("author_id",followed);
  const {data,error}=await q;if(error){feed.innerHTML='<div class="social-empty">Le fil Social est indisponible : '+esc(error.message)+'</div>';return}
- const posts=data||[];if(!posts.length){
+ const posts=data||[];
+ if(!posts.length){
+  if(!reset){socialFeedHasMore=false;feed.querySelector("#bvLoadMorePosts")?.remove();return;}
   feed.classList.add("is-empty");
   if(currentUser){feed.innerHTML='<div class="bv-empty-member"><strong>Bienvenue sur Baza Vibe !</strong><span>Les vidéos arrivent bientôt. Tu peux être parmi les premiers à publier.</span><button type="button" onclick="openVibeCamera()">＋ Publier ma première vidéo</button></div>';return}
   let dismissed=false;try{dismissed=sessionStorage.getItem("bazaVibeSignupDismissed")==="1"}catch(e){}
@@ -4444,10 +4445,20 @@ async function loadSocialFeed(){
  const count=(arr,id)=>((arr||[]).filter(x=>x.post_id===id).length);
  const liked=new Set((myLikes.data||[]).map(x=>x.post_id)),following=new Set((myFollows.data||[]).map(x=>x.followed_id));
  socialPostsCache=posts;
- feed.addEventListener("pointerdown",unlockSocialFeedAudio,{capture:true});
- feed.addEventListener("touchstart",unlockSocialFeedAudio,{capture:true,passive:true});
- feed.innerHTML=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+p.id+'" preload="auto"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
- if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
+ if(!feed.dataset.audioUnlockBound){
+  feed.addEventListener("pointerdown",unlockSocialFeedAudio,{capture:true});
+  feed.addEventListener("touchstart",unlockSocialFeedAudio,{capture:true,passive:true});
+  feed.dataset.audioUnlockBound="1";
+ }
+ const postMarkup=posts.map(p=>{const u=pmap.get(p.author_id)||{},l=p.listing_id?lmap.get(p.listing_id):null,name=u.display_name||"Membre Bazarama",media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" playsinline loop preload="metadata" data-social-video="'+p.id+'" preload="auto"></video>':'<img src="'+esc(p.media_url)+'" alt="Publication Bazarama" loading="lazy">';return '<article class="social-post" id="socialPost_'+p.id+'"><div class="social-media-wrap">'+media+'<div class="social-post-meta"><div class="social-author"><span class="social-avatar">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="">':esc(name.slice(0,1).toUpperCase()))+'</span><strong>'+esc(name)+'</strong>'+(currentUser&&currentUser.id!==p.author_id?'<button class="social-follow" onclick="toggleSocialFollow(\''+p.author_id+'\',this)">'+(following.has(p.author_id)?"Suivi":"Suivre")+'</button>':'')+'</div><p class="social-caption">'+esc(p.caption)+'</p></div><div class="social-actions"><button class="social-action '+(liked.has(p.id)?"liked":"")+'" onclick="toggleSocialLike(\''+p.id+'\',this)">'+(liked.has(p.id)?"♥":"♡")+'<small>'+count(likes.data,p.id)+'</small></button><button class="social-action" onclick="openSocialComments(\''+p.id+'\')">▢<small>'+count(comments.data,p.id)+'</small></button><button class="social-action" onclick="shareSocialPost(\''+p.id+'\')">↗<small>Partager</small></button><button class="social-action" onclick="reportSocialPost(\''+p.id+'\')">⚑<small>Signaler</small></button></div></div>'+(l&&l.status==="active"?'<div class="social-product"><div class="social-product-info"><strong>'+esc(l.title)+'</strong><span>'+Number(l.price).toLocaleString("fr-FR")+' € · '+esc(l.city||"")+'</span></div><button class="social-buy" onclick="openListingDetail(\''+l.id+'\')">Voir l’annonce</button></div>':"")+'<div class="social-comments"><div class="social-comments-list" id="socialComments_'+p.id+'"></div><form class="social-comment-form" onsubmit="sendSocialComment(event,\''+p.id+'\')"><input id="socialComment_'+p.id+'" maxlength="500" placeholder="Écrire un commentaire…" required><button>Envoyer</button></form></div></article>'}).join("");
+ if(reset)feed.innerHTML=postMarkup;else{feed.querySelector("#bvLoadMorePosts")?.remove();feed.insertAdjacentHTML("beforeend",postMarkup);}
+ socialFeedOffset+=posts.length;
+ socialFeedHasMore=!sharedPostId&&posts.length===SOCIAL_FEED_PAGE_SIZE;
+ if(socialFeedHasMore)feed.insertAdjacentHTML("beforeend",'<button id="bvLoadMorePosts" class="bv-load-more" type="button" onclick="loadSocialFeed(false)">Charger plus de publications</button>');
+ else feed.querySelector("#bvLoadMorePosts")?.remove();
+ if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post:not([data-view-observed])").forEach(card=>{card.dataset.viewObserved="1";observer.observe(card)})}
+ }finally{socialFeedLoading=false}
+}ntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
 }
 async function reportSocialPost(postId){
  if(!currentUser){showAccount();return}
