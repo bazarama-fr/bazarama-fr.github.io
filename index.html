@@ -2819,7 +2819,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div class="bv-live-reward"><button type="button" onclick="showBvLiveRewards()">✦ Missions hebdomadaires</button><button type="button" onclick="showBvLiveRewards()">🏅 4</button><button type="button" onclick="switchBvLiveCamera()">↻</button></div>
  <div id="bvLiveTip" class="bv-live-tip"><strong>LES LIVES BAZA VIBE</strong><br>Prépare ton direct, fixe un objectif et invite la communauté à participer.</div>
  <div class="bv-live-focus"></div>
- <div id="bvLiveSettings" class="bv-live-settings hidden"><p class="bv-section-muted">Diagnostic caméra V6 : flux brut sans Canvas ni transformation.</p><button type="button" onclick="setBvLiveRawDiagnostic(true)">Afficher le flux BRUT</button><button type="button" onclick="setBvLiveRawDiagnostic(false)">Revenir à l’aperçu LIVE</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'native')">Tester capture native</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'portrait')">Tester préférence portrait</button><pre id="bvLiveRawAudit" style="max-height:150px;overflow:auto;white-space:pre-wrap;font-size:10px;text-align:left;color:#fff"></pre><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
+ <div id="bvLiveSettings" class="bv-live-settings hidden"><p class="bv-section-muted">Diagnostic V7 : caméra brute sans Canvas ni transformation. Le LIVE reste verrouillé jusqu’à activation explicite de l’aperçu.</p><button type="button" onclick="setBvLiveRawDiagnostic(true)">Afficher le flux BRUT</button><button type="button" onclick="setBvLiveRawDiagnostic(false)">Revenir à l’aperçu LIVE</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'native')">Tester capture native</button><button type="button" onclick="startBvLiveCamera(bvLiveFacing,'portrait')">Tester préférence portrait</button><pre id="bvLiveRawAudit" style="max-height:150px;overflow:auto;white-space:pre-wrap;font-size:10px;text-align:left;color:#fff"></pre><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
  <div class="bv-live-tools">
   <button class="bv-live-tool" type="button" onclick="switchBvLiveCamera()">↻<small>Retourner</small></button>
   
@@ -4678,6 +4678,7 @@ $("socialPostForm").addEventListener("submit",async e=>{
 
 // BAZA VIBE LIVE · préparation caméra et commandes créateur.
 let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=0;
+let bvLiveCameraBusy=false,bvLiveRawMode=true,bvLiveCameraGeneration=0;
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
 let bvLiveCanvas=null,bvLiveCanvasStream=null,bvLiveOutputStream=null,bvLiveRenderFrame=0,bvLiveCanvasContext=null;
@@ -4773,13 +4774,13 @@ function applyBvLivePortraitOrientation(video,mirror){
 }
 function setBvLiveZoom(value){
  bvLiveZoomLevel=1;
- applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");
+ if(!bvLiveRawMode)applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");
  applyBvLivePortraitOrientation($("bvLiveHostVideo"),false);
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 let bvLiveGeometryResizeTimer=null;
-window.addEventListener("resize",()=>{clearTimeout(bvLiveGeometryResizeTimer);bvLiveGeometryResizeTimer=setTimeout(()=>{if(bvLiveStream){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}},80)});
-if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if(bvLiveStream){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}});
+window.addEventListener("resize",()=>{clearTimeout(bvLiveGeometryResizeTimer);bvLiveGeometryResizeTimer=setTimeout(()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}},80)});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}});
 async function openVibeLiveSetup(){
  const modal=$("vibeLiveSetupModal"),status=$("bvLiveStatus");
  if(!modal||!status){console.error("Studio Baza Live introuvable dans le document.");showMessage("Le studio Baza Live est momentanément indisponible.");return}
@@ -4809,68 +4810,194 @@ function getBvLiveFramingAudit(video,track){
  if(displaySourceWidth&&displaySourceHeight&&cw&&ch){const scale=Math.max(cw/displaySourceWidth,ch/displaySourceHeight),visibleW=cw/scale,visibleH=ch/scale;cropX=Math.max(0,(1-visibleW/displaySourceWidth)*100);cropY=Math.max(0,(1-visibleH/displaySourceHeight)*100);cropTotal=100*(1-(visibleW*visibleH)/(displaySourceWidth*displaySourceHeight))}
  const canvasTrack=bvLiveCanvasStream?.getVideoTracks?.()[0],outputSettings=canvasTrack?.getSettings?.()||{},canvasRect=canvas?.getBoundingClientRect?.();
  const audit={settings,outputSettings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotationApplied:landscape?90:0,renderMethod:"Canvas 2D portrait renderer + captureStream",canvasPixelWidth:canvas?.width||0,canvasPixelHeight:canvas?.height||0,elementWidth:Math.round(canvasRect?.width||0),elementHeight:Math.round(canvasRect?.height||0),canvasCssWidth:Math.round(parseFloat(canvas?.style.width)||0),canvasCssHeight:Math.round(parseFloat(canvas?.style.height)||0),containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),zoomSetting:settings.zoom??null};
- console.info("BAZA LIVE CAMERA AUDIT V6",audit);return audit;
+ console.info("BAZA LIVE CAMERA AUDIT V7",audit);return audit;
 }
-async function startBvLiveCamera(facing,profile="portrait"){
- const video=$("bvLivePreview"),status=$("bvLiveStatus");
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible : vérifie les autorisations du navigateur.";return}
- try{
-  stopBvLiveCanvasOutput();
-  if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());
-  bvLiveFacing=facing;
-  const common={facingMode:{ideal:facing},frameRate:{ideal:30,max:30}};
-  const videoConstraints=profile==="native"?{...common}:{...common,width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16},resizeMode:{ideal:"none"}};
-  bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:videoConstraints});
-  const track=bvLiveStream.getVideoTracks()[0];
-  if(track){
-   track.contentHint="detail";
-   const caps=track.getCapabilities?.()||{};
-   if(caps.zoom&&Number.isFinite(caps.zoom.min)){
-    try{await track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})}catch(e){console.warn("Zoom minimal non applicable :",e)}
-   }
-  }
-  video.srcObject=bvLiveStream;
-  video.style.setProperty("opacity","1","important");
-  video.style.setProperty("transform","none","important");
-  video.style.setProperty("filter","none","important");
-  await video.play();
-  await new Promise(resolve=>{if(video.readyState>=2&&video.videoWidth)resolve();else video.addEventListener("loadedmetadata",resolve,{once:true})});
-  bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
-  ensureBvLiveCanvas();resizeBvLiveCanvas();
-  const liveOutput=startBvLiveCanvasOutput();
-  if(!liveOutput)throw new Error("Canvas.captureStream indisponible.");
-  const devices=await navigator.mediaDevices.enumerateDevices();
-  const cameras=devices.filter(d=>d.kind==="videoinput").map((d,i)=>({index:i,label:d.label||"(nom masqué avant autorisation)",deviceId:d.deviceId,groupId:d.groupId}));
-  const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},constraints=track?.getConstraints?.()||{};
-  const canvasRect=bvLiveCanvas?.getBoundingClientRect?.(),modalRect=$("vibeLiveSetupModal")?.getBoundingClientRect?.();
-  const audit={profile,selectedFacing:facing,videoWidth:video.videoWidth,videoHeight:video.videoHeight,sourceRatio:video.videoWidth&&video.videoHeight?+(video.videoWidth/video.videoHeight).toFixed(5):null,trackSettings:settings,trackCapabilities:caps,trackConstraints:constraints,availableCameras:cameras,cameraCount:cameras.length,canvas:{pixelWidth:bvLiveCanvas?.width||0,pixelHeight:bvLiveCanvas?.height||0,cssRect:canvasRect?{x:Math.round(canvasRect.x),y:Math.round(canvasRect.y),width:Math.round(canvasRect.width),height:Math.round(canvasRect.height)}:null},modalRect:modalRect?{width:Math.round(modalRect.width),height:Math.round(modalRect.height)}:null,devicePixelRatio:window.devicePixelRatio||1,zoomApplied:settings.zoom??"non exposé",outputVideoSettings:bvLiveCanvasStream?.getVideoTracks?.()[0]?.getSettings?.()||{}};
-  window.__BAZA_LIVE_CAMERA_AUDIT__=audit;
-  const report=$("bvLiveRawAudit");if(report)report.textContent=JSON.stringify(audit,null,2);
-  console.info("BAZA LIVE V6 RAW CAMERA AUDIT",audit);
-  status.textContent="Caméra prête · "+(facing==="user"?"frontale":"arrière")+" · profil "+profile+" · flux brut "+video.videoWidth+"×"+video.videoHeight+" · zoom "+(settings.zoom??"non exposé")+" · "+cameras.length+" caméra(s). Ouvre Paramètres pour le flux brut.";
-  applyBvLiveLook();
-  setBvLiveRawDiagnostic(true);
- }catch(e){status.textContent="Échec caméra : "+(e.message||"autorisation ou mode non disponible");console.error("Baza Live V6 acquisition :",e)}
+function bvLiveWait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+function bvLiveFacingLabelMatches(label,facing){
+ const value=String(label||"").toLowerCase();
+ return facing==="user"
+  ? /(front|user|selfie|avant|facade|façade|前置)/i.test(value)
+  : /(back|rear|environment|arriere|arrière|main camera|后置)/i.test(value);
 }
-function setBvLiveRawDiagnostic(enabled){
- const video=$("bvLivePreview"),canvas=bvLiveCanvas,shade=$("vibeLiveSetupModal")?.querySelector(".bv-live-shade"),startButton=document.querySelector(".bv-live-start button");
- if(!video||!bvLiveStream)return;
- if(enabled){
-  if(startButton){startButton.disabled=true;startButton.title="Démarrage désactivé pendant le diagnostic du flux brut."}
-  if(canvas)canvas.style.setProperty("display","none","important");
-  video.style.setProperty("opacity","1","important");video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");video.style.setProperty("transform","none","important");video.style.setProperty("filter","none","important");video.style.setProperty("pointer-events","auto","important");
-  if(shade)shade.style.setProperty("display","none","important");
-  const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),audit={mode:"RAW HTML VIDEO",videoWidth:video.videoWidth,videoHeight:video.videoHeight,settings:track?.getSettings?.()||{},capabilities:track?.getCapabilities?.()||{},constraints:track?.getConstraints?.()||{},videoRect:{x:r.x,y:r.y,width:r.width,height:r.height},computed:{objectFit:getComputedStyle(video).objectFit,objectPosition:getComputedStyle(video).objectPosition,transform:getComputedStyle(video).transform,filter:getComputedStyle(video).filter}};
-  const report=$("bvLiveRawAudit");if(report)report.textContent=JSON.stringify(audit,null,2);
-  console.info("BAZA LIVE FLUX BRUT SANS CANVAS",audit);
-  $("bvLiveStatus").textContent="DIAGNOSTIC BRUT : vidéo HTML directe, sans Canvas, rotation, scale ni filtre.";
- }else{
-  if(startButton){startButton.disabled=false;startButton.title=""}
-  if(shade)shade.style.removeProperty("display");video.style.setProperty("opacity","0","important");video.style.setProperty("pointer-events","none","important");if(canvas)canvas.style.removeProperty("display");$("bvLiveStatus").textContent="Aperçu LIVE restauré · rendu intermédiaire actif.";
+function bvLiveMaskDeviceId(value){const id=String(value||"");return id?"…"+id.slice(-6):"non exposé"}
+function bvLiveSafeTrackSettings(settings){
+ const safe={...(settings||{})};delete safe.deviceId;delete safe.groupId;return safe;
+}
+function bvLiveDisposeCanvasForRaw(){
+ stopBvLiveCanvasOutput();
+ if(bvLiveCanvasResizeObserver){try{bvLiveCanvasResizeObserver.disconnect()}catch(e){}bvLiveCanvasResizeObserver=null}
+ if(bvLiveCanvas){try{bvLiveCanvas.remove()}catch(e){}}
+ bvLiveCanvas=null;bvLiveCanvasContext=null;
+}
+async function bvLiveReleaseCurrentCamera(){
+ const video=$("bvLivePreview"),oldStream=bvLiveStream;
+ bvLiveDisposeCanvasForRaw();
+ if(video){try{video.pause()}catch(e){}try{video.srcObject=null;video.removeAttribute("src");video.load()}catch(e){}}
+ if(oldStream)oldStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});
+ bvLiveStream=null;
+ await bvLiveWait(450);
+}
+async function bvLiveGetUserMediaWithRetry(constraints){
+ let lastError=null;
+ for(const delay of [0,350,800]){
+  if(delay)await bvLiveWait(delay);
+  try{return await navigator.mediaDevices.getUserMedia(constraints)}
+  catch(error){lastError=error;if(!["NotReadableError","AbortError"].includes(error?.name))throw error}
+ }
+ throw lastError||new Error("La caméra Android n'a pas pu être ouverte.");
+}
+function bvLiveCameraConstraints(facing,profile,deviceId){
+ const video={frameRate:{ideal:30,max:30}};
+ if(profile==="portrait"){video.width={ideal:1080};video.height={ideal:1920};video.aspectRatio={ideal:9/16}}
+ if(deviceId)video.deviceId={exact:deviceId};else video.facingMode={exact:facing};
+ return {audio:true,video};
+}
+async function bvLiveAcquireFacing(facing,profile,deviceId){
+ try{return await bvLiveGetUserMediaWithRetry(bvLiveCameraConstraints(facing,profile,deviceId))}
+ catch(error){
+  if(deviceId||!["OverconstrainedError","ConstraintNotSatisfiedError"].includes(error?.name))throw error;
+  const video={frameRate:{ideal:30,max:30},facingMode:{ideal:facing}};
+  if(profile==="portrait"){video.width={ideal:1080};video.height={ideal:1920};video.aspectRatio={ideal:9/16}}
+  console.warn("BAZA LIVE : contrainte facingMode exacte indisponible, essai ideal puis vérification stricte.",error);
+  return await bvLiveGetUserMediaWithRetry({audio:true,video});
  }
 }
-async function switchBvLiveCamera(){await startBvLiveCamera(bvLiveFacing==="user"?"environment":"user")}
-function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{stopBvLiveCanvasOutput();if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}$("vibeLiveSetupModal").classList.add("hidden")}
+async function bvLiveStopCandidate(stream){
+ if(!stream)return;
+ stream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});
+ await bvLiveWait(300);
+}
+async function startBvLiveCamera(facing,profile="native"){
+ const video=$("bvLivePreview"),status=$("bvLiveStatus");
+ if(!video||!status)return;
+ if(bvLiveCameraBusy){status.textContent="Changement de caméra déjà en cours…";return}
+ if(bvLiveRoom){status.textContent="Termine le direct avant de changer de caméra.";return}
+ if(!navigator.mediaDevices?.getUserMedia){status.textContent="Caméra indisponible : vérifie les autorisations du navigateur.";return}
+ bvLiveCameraBusy=true;const generation=++bvLiveCameraGeneration;let candidate=null;
+ try{
+  status.textContent="Libération de la caméra précédente…";bvLiveRawMode=true;
+  await bvLiveReleaseCurrentCamera();
+  if(generation!==bvLiveCameraGeneration)return;
+  bvLiveFacing=facing;
+  const devicesBefore=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);
+  const initialCameras=devicesBefore.filter(device=>device.kind==="videoinput");
+  status.textContent="Ouverture de la caméra "+(facing==="user"?"frontale":"arrière")+"…";
+  candidate=await bvLiveAcquireFacing(facing,profile,null);
+  let track=candidate.getVideoTracks()[0];
+  if(!track)throw new Error("Android n'a fourni aucune piste vidéo.");
+  let settings=track.getSettings?.()||{};
+  let devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);
+  let cameraDevices=devices.filter(device=>device.kind==="videoinput");
+  let activeDevice=cameraDevices.find(device=>settings.deviceId&&device.deviceId===settings.deviceId)||null;
+  const reportedFacing=String(settings.facingMode||"").toLowerCase();
+  const reportedMismatch=reportedFacing&&reportedFacing!==facing;
+  const labelMismatch=!!(activeDevice?.label&&!bvLiveFacingLabelMatches(activeDevice.label,facing));
+  if(reportedMismatch||labelMismatch){
+   await bvLiveStopCandidate(candidate);candidate=null;
+   const matching=cameraDevices.filter(device=>device.deviceId&&bvLiveFacingLabelMatches(device.label,facing));
+   if(!matching.length)throw new Error("Android a fourni une caméra "+(reportedFacing||activeDevice?.label||"non identifiée")+" au lieu de la caméra "+(facing==="user"?"frontale":"arrière")+". Aucun périphérique correspondant identifiable n'est exposé.");
+   let selected=null,lastError=null;
+   for(const device of matching){
+    try{
+     const test=await bvLiveAcquireFacing(facing,profile,device.deviceId),testTrack=test.getVideoTracks()[0],testSettings=testTrack?.getSettings?.()||{};
+     if(testSettings.facingMode&&String(testSettings.facingMode).toLowerCase()!==facing){await bvLiveStopCandidate(test);continue}
+     selected=test;break;
+    }catch(error){lastError=error}
+   }
+   if(!selected)throw lastError||new Error("Aucune caméra correspondant à la direction demandée n'a pu être ouverte.");
+   candidate=selected;track=candidate.getVideoTracks()[0];settings=track.getSettings?.()||{};
+   devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
+   activeDevice=cameraDevices.find(device=>settings.deviceId&&device.deviceId===settings.deviceId)||matching.find(device=>device.deviceId===settings.deviceId)||null;
+  }
+  if(track.readyState!=="live")throw new Error("La piste caméra n'est pas active.");
+  track.contentHint="detail";
+  const caps=track.getCapabilities?.()||{};
+  if(caps.zoom&&Number.isFinite(caps.zoom.min)){try{await track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})}catch(error){console.info("BAZA LIVE : zoom minimal non réglable.",error)}}
+  video.srcObject=candidate;
+  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:"none",filter:"none"}))video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
+  await new Promise((resolve,reject)=>{
+   if(video.readyState>=1&&video.videoWidth&&video.videoHeight){resolve();return}
+   const timeout=setTimeout(()=>{cleanup();reject(new Error("Délai dépassé pendant le chargement des métadonnées caméra."))},9000);
+   const loaded=()=>{cleanup();resolve()},failed=()=>{cleanup();reject(new Error("Le navigateur n'a pas pu démarrer la source vidéo."))};
+   function cleanup(){clearTimeout(timeout);video.removeEventListener("loadedmetadata",loaded);video.removeEventListener("error",failed)}
+   video.addEventListener("loadedmetadata",loaded,{once:true});video.addEventListener("error",failed,{once:true});
+  });
+  await video.play();
+  if(!video.videoWidth||!video.videoHeight)throw new Error("Le flux est actif mais ses dimensions vidéo sont invalides.");
+  bvLiveStream=candidate;candidate=null;
+  const activeTrack=bvLiveStream.getVideoTracks()[0],activeSettings=activeTrack.getSettings?.()||{},activeCaps=activeTrack.getCapabilities?.()||{},activeConstraints=activeTrack.getConstraints?.()||{};
+  devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);cameraDevices=devices.filter(device=>device.kind==="videoinput");
+  activeDevice=cameraDevices.find(device=>activeSettings.deviceId&&device.deviceId===activeSettings.deviceId)||activeDevice;
+  const facingVerified=String(activeSettings.facingMode||"").toLowerCase()===facing||!!(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing));
+  const audit={
+   mode:"RAW_HTML_VIDEO_NO_CANVAS",requestedFacing:facing,reportedFacing:activeSettings.facingMode||"non exposé",facingVerified,
+   facingEvidence:String(activeSettings.facingMode||"").toLowerCase()===facing?"getSettings().facingMode":(activeDevice?.label&&bvLiveFacingLabelMatches(activeDevice.label,facing)?"libellé du périphérique":"contrainte facingMode exacte acceptée, confirmation périphérique indisponible"),
+   selectedCameraLabel:activeDevice?.label||"nom masqué/non fourni",selectedDeviceIdHint:bvLiveMaskDeviceId(activeSettings.deviceId),
+   availableCameras:cameraDevices.map(device=>({label:device.label||"nom masqué",deviceIdHint:bvLiveMaskDeviceId(device.deviceId),matchesRequestedFacing:bvLiveFacingLabelMatches(device.label,facing)})),
+   cameraCount:cameraDevices.length,videoWidth:video.videoWidth,videoHeight:video.videoHeight,sourceRatio:+(video.videoWidth/video.videoHeight).toFixed(5),
+   trackSettings:bvLiveSafeTrackSettings(activeSettings),trackCapabilities:activeCaps,trackConstraints:activeConstraints,
+   zoomApplied:activeSettings.zoom??"non exposé",frameRate:activeSettings.frameRate??"non exposé",canvasCreated:!!bvLiveCanvas,canvasOutputActive:!!bvLiveCanvasStream,
+   videoRect:(()=>{const r=video.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}})(),
+   initialCameraCount:initialCameras.length
+  };
+  window.__BAZA_LIVE_CAMERA_AUDIT__=audit;
+  const report=$("bvLiveRawAudit");if(report)report.textContent=JSON.stringify(audit,null,2);
+  console.info("BAZA LIVE V7 ACQUISITION AUDIT",audit);
+  bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";
+  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
+  await setBvLiveRawDiagnostic(true);
+  status.textContent=facingVerified
+   ?"DIAGNOSTIC BRUT ACTIF · caméra "+(facing==="user"?"frontale":"arrière")+" · "+video.videoWidth+"×"+video.videoHeight+" · "+(activeSettings.frameRate||"?")+" FPS · Canvas désactivé."
+   :"Flux brut actif, mais l'identité de la caméra n'est pas confirmée par Android. Consulte le diagnostic.";
+  activeTrack.addEventListener("ended",()=>{if(bvLiveStream?.getVideoTracks?.()[0]===activeTrack){status.textContent="La caméra a été interrompue par Android. Appuie sur Retourner pour réessayer.";setBvLiveRawDiagnostic(true)}},{once:true});
+  applyBvLiveLook();
+ }catch(error){
+  if(candidate)await bvLiveStopCandidate(candidate);
+  if(bvLiveStream)await bvLiveReleaseCurrentCamera();
+  status.textContent="Échec caméra : "+(error?.message||"autorisation ou périphérique indisponible")+". Appuie sur Retourner pour réessayer.";
+  console.error("BAZA LIVE V7 acquisition :",error);
+ }finally{bvLiveCameraBusy=false}
+}
+async function setBvLiveRawDiagnostic(enabled){
+ const video=$("bvLivePreview"),shade=$("vibeLiveSetupModal")?.querySelector(".bv-live-shade"),startButton=document.querySelector(".bv-live-start button");
+ if(!video||!bvLiveStream)return false;
+ if(bvLiveRoom){$("bvLiveStatus").textContent="Le mode caméra ne peut pas être changé pendant un direct.";return false}
+ if(enabled){
+  bvLiveRawMode=true;bvLiveDisposeCanvasForRaw();
+  video.style.setProperty("opacity","1","important");video.style.setProperty("pointer-events","auto","important");
+  video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");
+  video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
+  video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
+  video.style.setProperty("transform","none","important");video.style.setProperty("filter","none","important");
+  if(shade)shade.style.setProperty("display","none","important");
+  if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
+  const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),settings=track?.getSettings?.()||{};
+  const safeAudit={...(window.__BAZA_LIVE_CAMERA_AUDIT__||{}),mode:"RAW_HTML_VIDEO_NO_CANVAS",videoWidth:video.videoWidth,videoHeight:video.videoHeight,trackSettings:bvLiveSafeTrackSettings(settings),videoRect:{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)},computed:{objectFit:getComputedStyle(video).objectFit,objectPosition:getComputedStyle(video).objectPosition,transform:getComputedStyle(video).transform,filter:getComputedStyle(video).filter},canvasCreated:!!bvLiveCanvas,canvasOutputActive:!!bvLiveCanvasStream};
+  window.__BAZA_LIVE_CAMERA_AUDIT__=safeAudit;
+  const report=$("bvLiveRawAudit");if(report)report.textContent=JSON.stringify(safeAudit,null,2);
+  console.info("BAZA LIVE V7 FLUX BRUT SANS CANVAS",safeAudit);
+  $("bvLiveStatus").textContent="DIAGNOSTIC BRUT : caméra directe, sans Canvas, rotation, scale, zoom CSS ni filtre. Le bouton LIVE reste verrouillé pendant ce test.";
+  return true;
+ }
+ try{
+  bvLiveRawMode=false;
+  const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)throw new Error("Le navigateur ne permet pas le rendu Canvas requis.");
+  canvas.style.setProperty("display","block","important");resizeBvLiveCanvas();
+  const output=startBvLiveCanvasOutput();if(!output)throw new Error("Impossible de démarrer le flux de sortie Canvas.");
+  if(shade)shade.style.removeProperty("display");
+  video.style.setProperty("opacity","0","important");video.style.setProperty("pointer-events","none","important");
+  if(startButton){startButton.disabled=false;startButton.title=""}
+  $("bvLiveStatus").textContent="Aperçu LIVE activé · rendu intermédiaire prêt.";
+  return true;
+ }catch(error){
+  bvLiveRawMode=true;bvLiveDisposeCanvasForRaw();
+  if(startButton){startButton.disabled=true;startButton.title="Le rendu LIVE n'est pas disponible."}
+  $("bvLiveStatus").textContent="Impossible d'activer l'aperçu LIVE : "+(error?.message||"erreur Canvas");
+  console.error("BAZA LIVE V7 Canvas activation:",error);return false;
+ }
+}
+async function switchBvLiveCamera(){if(bvLiveCameraBusy)return;const next=bvLiveFacing==="user"?"environment":"user";await startBvLiveCamera(next,"native")}
+async function closeVibeLiveSetup(){if(bvLiveRoom){await endBazaVibeLive()}else{await bvLiveReleaseCurrentCamera()}$("vibeLiveSetupModal").classList.add("hidden")}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
@@ -4922,6 +5049,7 @@ async function startBazaVibeLive(){
   if(bvLiveRoom){await endBazaVibeLive();return}
   const title=$("bvLiveTitle").value.trim(),goal=$("bvLiveGoal").value.trim();
   if(!bvLiveStream){status.textContent="La caméra doit être autorisée avant de démarrer.";return}
+  if(bvLiveRawMode||!bvLiveOutputStream){status.textContent="Diagnostic brut en cours : vérifie le flux, puis ouvre Paramètres et sélectionne « Revenir à l’aperçu LIVE » avant de démarrer.";return}
   if(!title){$("bvLiveTitle").focus();status.textContent="Ajoute un titre à ton direct avant de continuer.";return}
   if(!window.BazaLiveKit){status.textContent="Le module vidéo ne s'est pas chargé. Recharge la page et réessaie.";return}
   button.disabled=true;status.textContent="Création du direct sécurisé…";
@@ -4945,9 +5073,8 @@ async function endBazaVibeLive(){
  button.disabled=true;status.textContent="Fermeture du direct…";
  try{if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
  bvLiveRoom=null;bvLiveSession=null;$("bvLiveHostStage").hidden=true;$("bvLiveHostVideo").srcObject=null;button.disabled=false;button.textContent="Démarrer le LIVE";
- stopBvLiveCanvasOutput();
- if(bvLiveStream){bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null}
- $("bvLivePreview").srcObject=null;status.textContent="Direct terminé.";loadBvLiveRooms();
+ await bvLiveReleaseCurrentCamera();
+ status.textContent="Direct terminé.";loadBvLiveRooms();
 }
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
