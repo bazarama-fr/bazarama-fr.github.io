@@ -4676,6 +4676,14 @@ async function openVibeLiveSetup(){
  $("bvLiveStatus").textContent="Connexion à la caméra…";
  await startBvLiveCamera("user");
 }
+function getBvLiveFramingAudit(video,track){
+ const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},vw=video?.videoWidth||settings.width||0,vh=video?.videoHeight||settings.height||0,rect=video?.getBoundingClientRect?.(),cw=rect?.width||0,ch=rect?.height||0;
+ let cropX=0,cropY=0,cropTotal=0;
+ if(vw&&vh&&cw&&ch){const scale=Math.max(cw/vw,ch/vh),visibleW=cw/scale,visibleH=ch/scale;cropX=Math.max(0,(1-visibleW/vw)*100);cropY=Math.max(0,(1-visibleH/vh)*100);cropTotal=100*(1-(visibleW*visibleH)/(vw*vh))}
+ const audit={settings,videoWidth:vw,videoHeight:vh,containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),objectFit:video?getComputedStyle(video).objectFit:null,transform:video?getComputedStyle(video).transform:null,zoomCapability:caps.zoom||null,zoomSetting:settings.zoom??null};
+ console.info("BAZA LIVE CAMERA AUDIT",audit);
+ return audit;
+}
 async function startBvLiveCamera(facing){
  const video=$("bvLivePreview"),status=$("bvLiveStatus");
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible : vérifie les autorisations du navigateur.";return}
@@ -4683,9 +4691,12 @@ async function startBvLiveCamera(facing){
   if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());
   bvLiveFacing=facing;
   bvLiveStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30,max:30}}});
-  const bvVideoTrack=bvLiveStream.getVideoTracks()[0];if(bvVideoTrack){bvVideoTrack.contentHint="detail";const bvActual=bvVideoTrack.getSettings();console.info("Baza Vibe caméra capturée :",bvActual.width+"x"+bvActual.height,"à",bvActual.frameRate||"FPS inconnus");}
-  video.srcObject=bvLiveStream;await video.play();bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
-  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · diffusion à connecter.";
+  const bvVideoTrack=bvLiveStream.getVideoTracks()[0];if(bvVideoTrack)bvVideoTrack.contentHint="detail";
+  video.srcObject=bvLiveStream;await video.play();
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const audit=getBvLiveFramingAudit(video,bvVideoTrack);
+  bvLiveZoomLevel=1;if($("bvLiveZoom"))$("bvLiveZoom").value="1";setBvLiveZoom(1);
+  status.textContent="Caméra prête · "+(facing==="user"?"caméra frontale":"caméra arrière")+" · flux "+audit.videoWidth+"×"+audit.videoHeight+" · recadrage cover estimé : "+audit.coverTotalSourceLossPercent+" %.";
   applyBvLiveLook();
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
 }
