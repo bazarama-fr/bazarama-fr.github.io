@@ -2467,6 +2467,11 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 @media(prefers-reduced-motion:reduce){.home-baza-live,.home-baza-live:before{animation:none}}
 @media(min-width:700px){.home-baza-live-wrap{max-width:760px;margin:18px auto}.home-baza-live{min-height:92px;padding:16px 22px}.home-baza-live-copy strong{font-size:22px}}
 </style>
+
+<style id="home-baza-live-studio-open-fix">
+body.baza-live-studio-open{overflow:hidden!important}
+#vibeLiveSetupModal[aria-hidden="false"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4736,9 +4741,25 @@ function setBvLiveZoom(value){
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 async function openVibeLiveSetup(){
- if(!currentUser){closeBazaramaSocial();showAccount();return}
- $("vibeLiveSetupModal").classList.remove("hidden");
- $("bvLiveStatus").textContent="Connexion à la caméra…";
+ const modal=$("vibeLiveSetupModal"),status=$("bvLiveStatus");
+ if(!modal||!status){console.error("Studio Baza Live introuvable dans le document.");showMessage("Le studio Baza Live est momentanément indisponible.");return}
+ // Rafraîchir la session avant de décider si l'accès au studio est autorisé.
+ if(db){
+  try{const {data,error}=await db.auth.getSession();if(!error)currentUser=data.session?.user||null;}
+  catch(error){console.warn("Vérification de session Baza Live :",error)}
+ }
+ if(!currentUser){
+  closeBazaramaSocial();
+  showAccount();
+  $("accountStatus").textContent="Connecte-toi pour accéder à ton studio Baza Live.";
+  return;
+ }
+ // Le studio est monté directement sous body pour éviter qu'un panneau parent masqué le cache.
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ modal.classList.remove("hidden");
+ modal.setAttribute("aria-hidden","false");
+ document.body.classList.add("baza-live-studio-open");
+ status.textContent="Studio ouvert · Connexion à la caméra…";
  await startBvLiveCamera("user");
 }
 async function startBvLiveCamera(facing){
@@ -4755,7 +4776,7 @@ async function startBvLiveCamera(facing){
  }catch(e){status.textContent="Autorise l'accès à la caméra et au micro pour préparer ton direct.";console.warn("Baza Vibe Live camera:",e)}
 }
 async function switchBvLiveCamera(){await startBvLiveCamera(bvLiveFacing==="user"?"environment":"user")}
-function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}$("vibeLiveSetupModal").classList.add("hidden")}
+function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{if(bvLiveStream)bvLiveStream.getTracks().forEach(t=>t.stop());bvLiveStream=null;$("bvLivePreview").srcObject=null}const modal=$("vibeLiveSetupModal");modal.classList.add("hidden");modal.setAttribute("aria-hidden","true");document.body.classList.remove("baza-live-studio-open")}
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
