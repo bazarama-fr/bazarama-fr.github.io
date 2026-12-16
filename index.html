@@ -4681,26 +4681,38 @@ let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
 function applyBvLivePortraitOrientation(video,mirror){
- if(!video)return;
- const viewportWidth=Math.max(1,window.innerWidth||document.documentElement.clientWidth||1);
- const viewportHeight=Math.max(1,window.innerHeight||document.documentElement.clientHeight||1);
- video.dataset.bvRotated="90";
+ if(!video)return null;
+ const parent=video.parentElement;
+ if(!parent)return null;
+ const rect=parent.getBoundingClientRect();
+ const boxWidth=Math.max(1,rect.width),boxHeight=Math.max(1,rect.height);
+ const sourceWidth=video.videoWidth||video.srcObject?.getVideoTracks?.()[0]?.getSettings?.().width||0;
+ const sourceHeight=video.videoHeight||video.srcObject?.getVideoTracks?.()[0]?.getSettings?.().height||0;
+ const sourceLandscape=sourceWidth>sourceHeight;
+ const rotate=sourceLandscape&&boxWidth<boxHeight;
+ video.dataset.bvRotated=rotate?"90":"0";
  video.style.setProperty("position","absolute","important");
- video.style.setProperty("width",viewportHeight+"px","important");
- video.style.setProperty("height",viewportWidth+"px","important");
- video.style.setProperty("min-width","0","important");
- video.style.setProperty("min-height","0","important");
  video.style.setProperty("left","50%","important");
  video.style.setProperty("top","50%","important");
  video.style.setProperty("right","auto","important");
  video.style.setProperty("bottom","auto","important");
  video.style.setProperty("inset","auto","important");
+ video.style.setProperty("width",(rotate?boxHeight:boxWidth)+"px","important");
+ video.style.setProperty("height",(rotate?boxWidth:boxHeight)+"px","important");
+ video.style.setProperty("min-width","0","important");
+ video.style.setProperty("min-height","0","important");
  video.style.setProperty("max-width","none","important");
  video.style.setProperty("max-height","none","important");
  video.style.setProperty("object-fit","cover","important");
  video.style.setProperty("object-position","center center","important");
+ video.style.setProperty("aspect-ratio","auto","important");
  video.style.transformOrigin="center center";
- video.style.transform="translate(-50%,-50%) rotate(90deg)"+(mirror?" scaleX(-1)":"");
+ video.style.transform="translate(-50%,-50%)"+(mirror?" scaleX(-1)":"")+(rotate?" rotate(90deg)":"");
+ const rendered=video.getBoundingClientRect();
+ const result={parentWidth:Math.round(boxWidth),parentHeight:Math.round(boxHeight),elementWidth:Math.round(rendered.width),elementHeight:Math.round(rendered.height),sourceWidth,sourceHeight,sourceRatio:sourceWidth&&sourceHeight?+(sourceWidth/sourceHeight).toFixed(4):null,containerRatio:+(boxWidth/boxHeight).toFixed(4),rotation:rotate?90:0,method:rotate?"parent-relative rotate(90deg) + cover":"native orientation + cover"};
+ video.dataset.bvGeometry=JSON.stringify(result);
+ console.info("BAZA LIVE VIDEO GEOMETRY",result);
+ return result;
 }
 function setBvLiveZoom(value){
  bvLiveZoomLevel=1;
@@ -4709,7 +4721,9 @@ function setBvLiveZoom(value){
  applyBvLivePortraitOrientation(stage,false);
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
-window.addEventListener("resize",()=>{if(bvLiveStream){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}});
+let bvLiveGeometryResizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(bvLiveGeometryResizeTimer);bvLiveGeometryResizeTimer=setTimeout(()=>{if(bvLiveStream){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}},80)});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if(bvLiveStream){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}});
 async function openVibeLiveSetup(){
  const modal=$("vibeLiveSetupModal"),status=$("bvLiveStatus");
  if(!modal||!status){console.error("Studio Baza Live introuvable dans le document.");showMessage("Le studio Baza Live est momentanément indisponible.");return}
@@ -4737,7 +4751,7 @@ function getBvLiveFramingAudit(video,track){
  const settings=track?.getSettings?.()||{},caps=track?.getCapabilities?.()||{},vw=video?.videoWidth||settings.width||0,vh=video?.videoHeight||settings.height||0,rect=video?.getBoundingClientRect?.(),cw=rect?.width||0,ch=rect?.height||0,rotated=video?.dataset?.bvRotated==="90",displaySourceWidth=rotated?vh:vw,displaySourceHeight=rotated?vw:vh;
  let cropX=0,cropY=0,cropTotal=0;
  if(displaySourceWidth&&displaySourceHeight&&cw&&ch){const scale=Math.max(cw/displaySourceWidth,ch/displaySourceHeight),visibleW=cw/scale,visibleH=ch/scale;cropX=Math.max(0,(1-visibleW/displaySourceWidth)*100);cropY=Math.max(0,(1-visibleH/displaySourceHeight)*100);cropTotal=100*(1-(visibleW*visibleH)/(displaySourceWidth*displaySourceHeight))}
- const audit={settings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotated90:rotated,containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),objectFit:video?getComputedStyle(video).objectFit:null,transform:video?getComputedStyle(video).transform:null,zoomSetting:settings.zoom??null};
+ const geometry=video?.dataset?.bvGeometry?JSON.parse(video.dataset.bvGeometry):null; const audit={settings,capabilities:{width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,zoom:caps.zoom||null,facingMode:caps.facingMode||null},videoWidth:vw,videoHeight:vh,displayWidth:displaySourceWidth,displayHeight:displaySourceHeight,rotated90:rotated,containerWidth:Math.round(cw),containerHeight:Math.round(ch),containerRatio:cw&&ch?+(cw/ch).toFixed(4):null,streamRatio:vw&&vh?+(vw/vh).toFixed(4):null,displayRatio:displaySourceWidth&&displaySourceHeight?+(displaySourceWidth/displaySourceHeight).toFixed(4):null,coverCropXPercent:+cropX.toFixed(1),coverCropYPercent:+cropY.toFixed(1),coverTotalSourceLossPercent:+cropTotal.toFixed(1),objectFit:video?getComputedStyle(video).objectFit:null,transform:video?getComputedStyle(video).transform:null,zoomSetting:settings.zoom??null,geometry};
  console.info("BAZA LIVE CAMERA AUDIT",audit);return audit;
 }
 async function startBvLiveCamera(facing){
@@ -4817,13 +4831,13 @@ function showBvHostToast(message){
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
 }
 function openBvLiveHostStage(){
-  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");setBvLiveZoom(bvLiveZoomLevel);
+  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
   const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
-  $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
+  $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,false);updateBvHostViewerCount();
 }
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 function shareBvHostLive(){
