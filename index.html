@@ -2455,6 +2455,17 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 #bvSectionPage[data-section="feed"] .bv-feed-live{border-color:#ff72ec!important;background:linear-gradient(100deg,#e916a7,#7c20d5)!important;box-shadow:0 0 7px #fff,0 0 16px #ff22dc,0 0 27px #ff22dc99!important}
 #bvSectionPage[data-section="feed"] .bv-feed-bottom{box-shadow:0 -4px 12px #fff2,0 -7px 22px #00eaff99,0 -12px 30px #ff22dc44!important}
 </style>
+<style id="home-baza-live-cta-style">
+.home-baza-live-wrap{margin:14px 12px 16px;position:relative;z-index:2}
+.home-baza-live{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:13px 16px;border:1.5px solid #ff63d4;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;cursor:pointer;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
+.home-baza-live:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
+.home-baza-live-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #ff8be3;border-radius:50%;font-size:27px;color:#fff;background:linear-gradient(145deg,#ff249e,#8b35ff);box-shadow:0 0 16px #ff28c9}
+.home-baza-live-copy{display:grid;gap:4px;min-width:0;flex:1}.home-baza-live-copy strong{font-size:19px;font-weight:1000;letter-spacing:1.8px;color:#fff;text-shadow:0 0 10px #ff38ce,0 0 18px #9a48ff}.home-baza-live-copy small{font-size:11px;font-weight:750;color:#d9d5ee;line-height:1.3}.home-baza-live-arrow{font-size:25px;font-weight:1000;color:#78f5ff;text-shadow:0 0 12px #22eaff}.home-baza-live-pulse{position:absolute;right:53px;top:13px;width:8px;height:8px;border-radius:50%;background:#ff4d9d;box-shadow:0 0 10px #ff4d9d}
+@keyframes homeBazaLiveGlow{0%,100%{box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c}50%{box-shadow:0 0 17px #ff25c9aa,0 0 32px #22dfff55,inset 0 0 25px #ff36c52b}}
+@keyframes homeBazaLiveShine{0%,55%,100%{transform:translateX(-120%)}75%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.home-baza-live,.home-baza-live:before{animation:none}}
+@media(min-width:700px){.home-baza-live-wrap{max-width:760px;margin:18px auto}.home-baza-live{min-height:92px;padding:16px 22px}.home-baza-live-copy strong{font-size:22px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2560,6 +2571,12 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
+<section class="home-baza-live-wrap" aria-label="Baza Live">
+ <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
+  <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
+  <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
+ </button>
+</section>
 
 <div class="home-promo-tabs" aria-label="Explorer les annonces">
 <button type="button" onclick="showAllListings()">🔥 À la une</button>
