@@ -2338,6 +2338,15 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-page-balance{font-size:34px;font-weight:1000;color:#ffe500;text-shadow:0 0 14px #ffb900}
 .bv-section-page .bv-top{position:relative;top:auto}.bv-section-page .bv-feed{min-height:180px}.bv-section-page .bv-bottom{position:relative;bottom:auto}
 .bv-section-page .bv-community-boost,.bv-section-page .bv-live-rooms{margin-top:12px}
+
+#bvSectionPage #bvFeedWrapper{min-height:calc(100dvh - 72px)}
+#bvSectionPage #socialFeed{height:calc(100dvh - 175px);min-height:calc(100dvh - 175px);max-height:none;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
+#bvSectionPage #socialFeed::-webkit-scrollbar{display:none}
+#bvSectionPage #socialFeed .social-post{height:calc(100dvh - 175px);min-height:calc(100dvh - 175px);max-height:none;scroll-snap-align:start;scroll-snap-stop:always;border-radius:18px}
+#bvSectionPage #socialFeed .social-media-wrap{height:100%;min-height:0;max-height:none;aspect-ratio:9/16}
+#bvSectionPage #socialFeed .social-media-wrap video,#bvSectionPage #socialFeed .social-media-wrap img{height:100%;max-height:none;object-fit:cover}
+@media(max-width:520px){#bvSectionPage #socialFeed{height:calc(100dvh - 165px);min-height:calc(100dvh - 165px)}#bvSectionPage #socialFeed .social-post{height:calc(100dvh - 165px);min-height:calc(100dvh - 165px);border-radius:0}}
+
 @media(max-width:390px){.bv-section-page{padding-left:10px;padding-right:10px}.bv-section-card{padding:14px}.bv-section-head-copy strong{font-size:19px}}
 </style>
 </head>
@@ -4119,7 +4128,7 @@ let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
  const wrap=$("bvFeedWrapper");if(!wrap)return;
- const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),document.querySelector("#bazaramaSocialPanel > .bv-community-boost"),document.querySelector("#bazaramaSocialPanel > .bv-live-rooms"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
+ const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
  nodes.forEach(node=>wrap.appendChild(node));
  bvFeedNodesMoved=true;
 }
