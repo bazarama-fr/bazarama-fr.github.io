@@ -4129,7 +4129,7 @@ function openBazaVibeSignup(){
  $("email").focus({preventScroll:true});
 }
 function setSocialFeed(mode){socialFeedMode=mode;$("socialTabForYou")?.classList.toggle("active",mode==="for_you");$("socialTabFollowing")?.classList.toggle("active",mode==="following");document.querySelectorAll(".bv-top-tabs button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(mode==="following"?"Suivis":"Pour toi")));loadSocialFeed()}
-function showSocialComposer(){if(!currentUser){showAccount();return}openVibeCamera()}
+function showSocialComposer(){if(!currentUser){closeBazaramaSocial();showAccount();return}openVibeCamera()}
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
 async function loadSocialListings(){if(!db||!currentUser)return;const {data,error}=await db.from("listings").select("id,title,price").eq("seller_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(100);if(error)return;const sel=$("socialListingSelect");sel.innerHTML='<option value="">Aucune annonce liée</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+Number(x.price).toLocaleString("fr-FR")+' €</option>').join("")}
 const creatorViewTimers=new WeakMap();
@@ -4466,7 +4466,7 @@ async function sendBvLiveGift(code){
   }catch(error){status.textContent=error.message||"Impossible d'envoyer ce cadeau.";if(button)button.disabled=false}
 }
 async function joinBazaVibeLive(liveId){
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeBazaramaSocial();showAccount();return}
  const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");$("bvLiveViewer").classList.remove("hidden");stage.innerHTML="<p>Connexion au direct…</p>";
  try{
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
