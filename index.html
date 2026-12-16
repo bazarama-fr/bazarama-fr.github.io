@@ -4087,6 +4087,7 @@ async function bvRefreshMissionBoard(){
  try{await loadCreatorLeaderboard();const source=$("bvLeaderboardList");target.innerHTML=source?.innerHTML||"Le classement n’est pas disponible."}
  catch(e){target.textContent="Le classement n’est pas disponible pour le moment."}
 }
+function bvOpenAccountFromVibe(){closeBazaramaSocial();showAccount()}
 function bvBackToMenu(){
  if(history.state?.bazaramaView){history.back();return}
  $("bvSectionPage")?.classList.add("hidden");
@@ -4103,7 +4104,7 @@ async function loadBvPageLiveRooms(){
 }
 async function loadBvWalletPage(){
  const wallet=$("bvPageWallet"),giftsBox=$("bvPageGifts");if(!wallet||!db)return;
- if(!currentUser){wallet.innerHTML='<div class="bv-section-empty">Connecte-toi pour consulter ton solde et ton historique.<br><button class="bv-section-action" type="button" onclick="showAccount()">Se connecter</button></div>';if(giftsBox)giftsBox.innerHTML="<p>Le catalogue des cadeaux LIVE est public après connexion.</p>";return}
+ if(!currentUser){wallet.innerHTML='<div class="bv-section-empty">Connecte-toi pour consulter ton solde et ton historique.<br><button class="bv-section-action" type="button" onclick="bvOpenAccountFromVibe()">Se connecter</button></div>';if(giftsBox)giftsBox.innerHTML="<p>Le catalogue des cadeaux LIVE est public après connexion.</p>";return}
  wallet.innerHTML="<p>Chargement du solde…</p>";
  const [w,l,g]=await Promise.all([
   db.from("baza_wallets").select("coin_balance,creator_earnings_cents,updated_at").eq("user_id",currentUser.id).maybeSingle(),
@@ -4334,7 +4335,7 @@ function setBvLiveZoom(value){
  const label=$("bvLiveZoomValue");if(label)label.textContent=bvLiveZoomLevel.toFixed(1).replace(".",",")+"×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent=bvLiveZoomLevel.toFixed(1).replace(".",",")+"×";
 }
 async function openVibeLiveSetup(){
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeBazaramaSocial();showAccount();return}
  $("vibeLiveSetupModal").classList.remove("hidden");
  $("bvLiveStatus").textContent="Connexion à la caméra…";
  await startBvLiveCamera("user");
@@ -4484,7 +4485,7 @@ async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.di
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
-async function openVibeCamera(){if(!currentUser){showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
+async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
 async function startVibeCamera(facing){const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}try{if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeFacing=facing;vibeStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},width:{ideal:1080},height:{ideal:1920}}});video.srcObject=vibeStream;await video.play();video.style.transform=facing==="user"?"scaleX(-1)":"none";status.textContent=facing==="user"?"Caméra frontale":"Caméra arrière";$("vibeUseVideo").classList.add("hidden")}catch(e){status.textContent="Autorise l’accès à la caméra et au micro, ou choisis un fichier.";console.warn("Vibe camera:",e)}}
 async function switchVibeCamera(){await startVibeCamera(vibeFacing==="user"?"environment":"user")}
 function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeStream=null;$("vibeCameraPreview").srcObject=null;$("vibeCameraModal").classList.add("hidden")}
@@ -4543,7 +4544,7 @@ async function openPublicCreator(username){
  $("bvPublicPostsGrid").innerHTML=posts.error?'<p>Publications indisponibles pour le moment.</p>':(posts.data||[]).length?(posts.data||[]).map(x=>'<article class="bv-public-post">'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication de '+esc(p.display_name||"créateur")+'" loading="lazy">')+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</article>').join(""):'<p>Ce créateur n’a pas encore publié de contenu.</p>';
 }
 async function openBazaVibeProfile(){
- if(!currentUser){showAccount();return}
+ if(!currentUser){closeBazaramaSocial();showAccount();return}
  const page=$("bazaVibeProfile");if(!page)return;
  page.classList.remove("hidden");$("bvProfileStatus").textContent="Chargement de ton profil…";
  document.querySelectorAll(".bv-bottom button").forEach((b,i)=>b.classList.toggle("active",i===4));
