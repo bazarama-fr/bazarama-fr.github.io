@@ -2313,11 +2313,13 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </style>
 
 <style id="bv-section-pages-style">
+.bv-landing-exit{display:block;margin:12px auto 2px;padding:8px 15px;border:1px solid #21dfff;border-radius:20px;background:#09001dcc;color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px;box-shadow:0 0 10px #00dfff55}.bv-landing-exit:active{transform:scale(.97)}
 @keyframes bvVaultDoorOpen{0%{transform:perspective(220px) rotateY(0)}35%{transform:perspective(220px) rotateY(-17deg)}72%{transform:perspective(220px) translateX(9px) rotateY(-38deg)}100%{transform:perspective(220px) rotateY(0)}}
 #bvLandingMenu .bv-vault-door{transform-origin:20% 50%;transform-box:fill-box}
 #bvLandingMenu .bv-vault-door.bv-vault-opening{animation:bvVaultDoorOpen .72s ease-in-out}
 .bv-section-page{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 10% 0%,#ed24dc28,transparent 34%),radial-gradient(ellipse at 100% 30%,#00dfff1c,transparent 38%),linear-gradient(180deg,#09001d 0%,#11002a 60%,#050d2b 100%);color:#fff}
 .bv-section-page.hidden{display:none!important}
+#bazaVibeProfile{z-index:10110!important}
 .bv-section-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:8px 0 15px;background:linear-gradient(180deg,#09001df5 78%,#09001d00)}
 .bv-section-back{flex:0 0 44px;width:44px;height:44px;border:1.5px solid #22dfff;border-radius:15px;background:#10052b;color:#fff;font-size:26px;box-shadow:0 0 12px #00dfff66}
 .bv-section-head-copy{display:grid;gap:2px;min-width:0}.bv-section-head-copy strong{font-size:21px;font-weight:950}.bv-section-head-copy small{font-size:10px;letter-spacing:2px;color:#27eaff;font-weight:900}
@@ -2645,6 +2647,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
    <button type="button" class="bv-landing-item" onclick="bvOpenSection('wallet')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="15"/><path d="M29 16c-2-3-11-3-11 2 0 6 12 2 12 9 0 6-10 7-14 3M24 11v26"/></svg></span><span class="bv-landing-copy"><strong>Bazar Coin</strong><small>Gagnez des coins et débloquez des avantages</small></span></button>
   </div>
   <button type="button" class="bv-landing-reward" onclick="bvOpenRewardsWithAnimation()"><span class="bv-landing-reward-icon"><svg viewBox="0 0 140 112" role="img" aria-label="Coffre-fort doré avec roue de combinaison"><defs><linearGradient id="bvVaultGold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff6a0"/><stop offset=".35" stop-color="#ffbf16"/><stop offset=".7" stop-color="#a95b00"/><stop offset="1" stop-color="#ffe76b"/></linearGradient><linearGradient id="bvVaultDoor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a95bff"/><stop offset=".5" stop-color="#4c168c"/><stop offset="1" stop-color="#160b45"/></linearGradient></defs><path d="M17 25 70 7l54 18v70l-54 24L17 94z" fill="#34106a" stroke="url(#bvVaultGold)" stroke-width="4"/><path d="M17 25 70 42l54-17M70 42v69" fill="none" stroke="#ffd84b" stroke-width="3"/><g class="bv-vault-door"><path d="M27 32 70 46l44-14v54L70 105 27 88z" fill="url(#bvVaultDoor)" stroke="#ffdf4d" stroke-width="4"/><rect x="34" y="39" width="72" height="56" rx="8" fill="none" stroke="#ffce36" stroke-width="3"/><circle cx="70" cy="67" r="22" fill="#35104e" stroke="url(#bvVaultGold)" stroke-width="5"/><circle cx="70" cy="67" r="15" fill="#160d32" stroke="#ffdb4b" stroke-width="2.5"/><circle cx="70" cy="67" r="5" fill="#ffd43b"/><path d="M70 52v8m0 14v8m-15-15h8m14 0h8M59 56l5 5m12 12 5 5m0-22-5 5m-12 12-5 5" stroke="#ffe985" stroke-width="2.5" stroke-linecap="round"/><circle cx="39" cy="44" r="3" fill="#fff3a0"/><circle cx="101" cy="44" r="3" fill="#fff3a0"/><circle cx="39" cy="89" r="3" fill="#fff3a0"/><circle cx="101" cy="89" r="3" fill="#fff3a0"/></g><path d="M9 29 17 25v69l-8-4zM124 25l8 4v61l-8 4" fill="url(#bvVaultGold)" stroke="#fff1a0" stroke-width="2"/><path d="M48 13 70 5l23 8-23 8z" fill="#20dfff" stroke="#fff" stroke-width="1.5"/></svg></span><span class="bv-landing-reward-copy"><strong>Récompenses du jour</strong><small>Connecte-toi, publie, like et gagne des Bazar Coins !</small></span></button>
+  <button type="button" class="bv-landing-exit" onclick="closeBazaramaSocial()">← Retour à BAZARAMA</button>
  </div>
 </div>
 <section id="bvSectionPage" class="bv-section-page hidden" aria-label="Espace Baza Vibe">
@@ -2684,11 +2687,10 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
  <div class="bv-live-reward"><button type="button" onclick="showBvLiveRewards()">✦ Missions hebdomadaires</button><button type="button" onclick="showBvLiveRewards()">🏅 4</button><button type="button" onclick="switchBvLiveCamera()">↻</button></div>
  <div id="bvLiveTip" class="bv-live-tip"><strong>LES LIVES BAZA VIBE</strong><br>Prépare ton direct, fixe un objectif et invite la communauté à participer.</div>
  <div class="bv-live-focus"></div>
- <div id="bvLiveSettings" class="bv-live-settings hidden"><label>Amélioration lumière <input id="bvLiveBeauty" type="checkbox" checked onchange="applyBvLiveLook()"></label><label>Effet couleur <select id="bvLiveEffect" onchange="applyBvLiveLook()"><option value="none">Naturel</option><option value="warm">Miami chaud</option><option value="cool">Néon froid</option><option value="dream">Rose électrique</option></select></label><label>Mode Fan Club <input id="bvLiveFanClub" type="checkbox"></label><label style="display:grid;gap:7px">Zoom caméra <span style="display:flex;align-items:center;gap:9px"><span>−</span><input id="bvLiveZoom" type="range" min="1" max="3" step="0.1" value="1" oninput="setBvLiveZoom(this.value)" style="flex:1"><span>＋</span><strong id="bvLiveZoomValue">1,0×</strong></span></label><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
+ <div id="bvLiveSettings" class="bv-live-settings hidden"><label>Mode Fan Club <input id="bvLiveFanClub" type="checkbox"></label><button type="button" onclick="toggleBvLiveSettings()">Fermer les paramètres</button></div>
  <div class="bv-live-tools">
   <button class="bv-live-tool" type="button" onclick="switchBvLiveCamera()">↻<small>Retourner</small></button>
-  <button id="bvLiveBeautyButton" class="bv-live-tool active" type="button" onclick="toggleBvLiveBeauty()">✧<small>Améliorer</small></button>
-  <button id="bvLiveEffectButton" class="bv-live-tool" type="button" onclick="cycleBvLiveEffect()">✨<small>Effets</small></button>
+  
   <button class="bv-live-tool" type="button" onclick="toggleBvLiveSettings()">⚙<small>Paramètres</small></button>
   <button id="bvLiveFanButton" class="bv-live-tool" type="button" onclick="toggleBvLiveFan()">♡<small>Fan Club</small></button>
  </div>
@@ -4468,13 +4470,11 @@ let bvLiveStream=null,bvLiveFacing="user",bvLiveBeautyOn=true,bvLiveEffectIndex=
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
 function setBvLiveZoom(value){
- bvLiveZoomLevel=Math.max(1,Math.min(3,Number(value)||1));
- const scale="scale("+bvLiveZoomLevel+")",mirror=bvLiveFacing==="user"?"scaleX(-1) ":"";
- const transform=mirror+scale;
+ bvLiveZoomLevel=1;
  const preview=$("bvLivePreview"),stage=$("bvLiveHostVideo");
- if(preview)preview.style.transform=transform;
- if(stage)stage.style.transform=transform;
- const label=$("bvLiveZoomValue");if(label)label.textContent=bvLiveZoomLevel.toFixed(1).replace(".",",")+"×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent=bvLiveZoomLevel.toFixed(1).replace(".",",")+"×";
+ if(preview)preview.style.transform=bvLiveFacing==="user"?"scaleX(-1)":"none";
+ if(stage)stage.style.transform="none";
+ const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 async function openVibeLiveSetup(){
  if(!currentUser){closeBazaramaSocial();showAccount();return}
@@ -4500,11 +4500,7 @@ function closeVibeLiveSetup(){if(bvLiveRoom){endBazaVibeLive()}else{if(bvLiveStr
 function toggleBvLiveSettings(){$("bvLiveSettings").classList.toggle("hidden")}
 function toggleBvLiveBeauty(){bvLiveBeautyOn=!bvLiveBeautyOn;$("bvLiveBeauty").checked=bvLiveBeautyOn;$("bvLiveBeautyButton").classList.toggle("active",bvLiveBeautyOn);applyBvLiveLook()}
 function cycleBvLiveEffect(){bvLiveEffectIndex=(bvLiveEffectIndex+1)%bvLiveEffects.length;$("bvLiveEffect").value=bvLiveEffects[bvLiveEffectIndex];$("bvLiveEffectButton").classList.toggle("active",bvLiveEffectIndex!==0);applyBvLiveLook()}
-function applyBvLiveLook(){
- const video=$("bvLivePreview"),beauty=$("bvLiveBeauty")?.checked??bvLiveBeautyOn,effect=$("bvLiveEffect")?.value||"none";
- const looks={none:"",warm:"sepia(.16) saturate(1.18)",cool:"saturate(1.12) hue-rotate(12deg)",dream:"saturate(1.35) hue-rotate(-12deg) brightness(1.08)"};
- video.style.filter=(beauty?"brightness(1.08) contrast(1.04) ":"")+looks[effect];
-}
+function applyBvLiveLook(){const video=$("bvLivePreview");if(video)video.style.filter="none"}
 function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.checked;$("bvLiveFanButton").classList.toggle("active",input.checked);$("bvLiveStatus").textContent=input.checked?"Fan Club activé pour ce projet de direct.":"Fan Club désactivé."}
 function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA VIBE</strong><br>Les créateurs pourront progresser avec des missions hebdomadaires. Notre mission collective permettra aux spectateurs de voter et de faire évoluer l'objectif du live."}
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
@@ -4628,7 +4624,7 @@ async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.di
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
 async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
-async function startVibeCamera(facing){const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}try{if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeFacing=facing;vibeStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},width:{ideal:1080},height:{ideal:1920}}});video.srcObject=vibeStream;await video.play();video.style.transform=facing==="user"?"scaleX(-1)":"none";status.textContent=facing==="user"?"Caméra frontale":"Caméra arrière";$("vibeUseVideo").classList.add("hidden")}catch(e){status.textContent="Autorise l’accès à la caméra et au micro, ou choisis un fichier.";console.warn("Vibe camera:",e)}}
+async function startVibeCamera(facing){const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}try{if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeFacing=facing;vibeStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30,max:30}}});video.srcObject=vibeStream;await video.play();video.style.transform=facing==="user"?"scaleX(-1)":"none";status.textContent=facing==="user"?"Caméra frontale":"Caméra arrière";$("vibeUseVideo").classList.add("hidden")}catch(e){status.textContent="Autorise l’accès à la caméra et au micro, ou choisis un fichier.";console.warn("Vibe camera:",e)}}
 async function switchVibeCamera(){await startVibeCamera(vibeFacing==="user"?"environment":"user")}
 function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeStream=null;$("vibeCameraPreview").srcObject=null;$("vibeCameraModal").classList.add("hidden")}
 $("vibeCameraStage").addEventListener("pointerup",()=>{const now=Date.now();if(now-vibeLastTap<320)switchVibeCamera();vibeLastTap=now});
