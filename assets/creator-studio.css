@@ -418,3 +418,62 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
  #creatorDashboardPanel #creatorTabStudio>.creator-studio-section:nth-last-child(2),
  #creatorDashboardPanel .creator-feature-grid{grid-column:1/-1!important}
 }
+
+
+/* BAZARAMA CREATOR STUDIO — direction artistique premium Miami */
+#creatorDashboardPanel .creator-hero{
+ flex-basis:clamp(132px,19dvh,176px)!important;
+ height:clamp(132px,19dvh,176px)!important;
+ border-radius:18px!important;
+ background:
+  linear-gradient(90deg,#05081725 0%,#09091b08 42%,#05081735 100%),
+  linear-gradient(0deg,#07091ce8 0%,transparent 55%),
+  url("creator-studio-miami-bg.svg") center 48%/cover no-repeat!important;
+ box-shadow:0 0 0 1px #ff56d7,0 0 14px #ff35d4aa,0 0 32px #883dff77,inset 0 0 30px #ff45d933!important;
+}
+#creatorDashboardPanel .creator-hero-top{grid-template-columns:46px minmax(0,1fr) 76px!important}
+#creatorDashboardPanel .creator-avatar-button,
+#creatorDashboardPanel .creator-hero-avatar{width:44px!important;height:44px!important}
+#creatorDashboardPanel .creator-hero-logo{font-size:clamp(17px,4.4vw,27px)!important;letter-spacing:-1px!important}
+#creatorDashboardPanel .creator-hero-title{margin-top:clamp(4px,1.2dvh,12px)!important}
+#creatorDashboardPanel .creator-hero-title h1{font-size:clamp(30px,8vw,52px)!important;letter-spacing:-2px!important;text-shadow:0 3px 0 #090b18,0 0 10px #fff,0 0 24px #ff3acb,0 0 38px #ff3acb!important}
+#creatorDashboardPanel .creator-hero-title p{font-size:clamp(10px,2.4vw,14px)!important;letter-spacing:.1px!important}
+#creatorDashboardPanel .creator-level{
+ flex-basis:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;
+ border-radius:15px!important;background:linear-gradient(105deg,#132b1c 0%,#15152f 52%,#11162b 100%)!important;
+ box-shadow:0 0 8px #a6ff00aa,0 0 20px #a6ff0044,inset 0 0 18px #a6ff0022!important;
+}
+#creatorDashboardPanel .creator-tabs{
+ flex-basis:43px!important;height:43px!important;min-height:43px!important;max-height:43px!important;
+ border-radius:15px!important;background:linear-gradient(90deg,#0b1022,#15102a,#0b1022)!important;
+ box-shadow:0 0 12px #9a42ff66,inset 0 0 15px #8b43ff22!important;
+}
+#creatorDashboardPanel #creatorTabStudio>.creator-studio-section,
+#creatorDashboardPanel #creatorTabStudio>.creator-two-col{
+ border-radius:16px!important;border-color:#6374a8!important;
+ background:linear-gradient(145deg,#182440 0%,#0d1429 58%,#090d20 100%)!important;
+ box-shadow:0 0 8px #27dfff44,0 0 18px #7b3dff33,inset 0 0 22px #4e6dff18!important;
+}
+#creatorDashboardPanel .creator-metric{
+ border-width:1.6px!important;border-radius:14px!important;
+ background:
+  linear-gradient(145deg,color-mix(in srgb,var(--metric) 22%,#17182d),#0b1125 76%),
+  url("creator-studio-miami-bg.svg") center/cover no-repeat!important;
+ box-shadow:0 0 7px var(--metric),0 0 18px color-mix(in srgb,var(--metric) 48%,transparent),inset 0 0 18px color-mix(in srgb,var(--metric) 18%,transparent)!important;
+}
+#creatorDashboardPanel .creator-action-card{
+ border-radius:15px!important;border-width:1.6px!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--action) 22%,#1a1734),#0b1125 82%)!important;
+ box-shadow:0 0 8px color-mix(in srgb,var(--action) 72%,transparent),inset 0 0 20px color-mix(in srgb,var(--action) 18%,transparent)!important;
+}
+#creatorDashboardPanel .creator-feature-card{
+ border-radius:15px!important;border-width:1.5px!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--feature) 20%,#19152e),#0b1125 82%)!important;
+ box-shadow:0 0 8px color-mix(in srgb,var(--feature) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--feature) 14%,transparent)!important;
+}
+#creatorDashboardPanel .creator-assistant-card{
+ border-radius:17px!important;border:1.5px solid #bd45ff!important;
+ background:radial-gradient(ellipse at 50% 0%,#5a167b 0%,#17112f 50%,#091326 100%)!important;
+ box-shadow:0 0 10px #bd45ff99,0 0 24px #bd45ff44,inset 0 0 22px #ff3acb22!important;
+}
+#creatorDashboardPanel .creator-content-list{background:transparent!important}
