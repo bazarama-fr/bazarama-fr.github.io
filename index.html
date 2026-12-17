@@ -5552,18 +5552,18 @@ async function showCreatorDashboard(){
  closeMemberMenu();document.body.classList.add("app-page-mode","creator-studio-mode");showHomeSections(false);
  ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
  $("growthHub")?.classList.add("hidden");$("featureDirectory")?.classList.add("hidden");
- $("creatorDashboardPanel")?.classList.remove("hidden");window.scrollTo(0,0);openCreatorTab("overview");await loadCreatorDashboard();
+ $("creatorDashboardPanel")?.classList.remove("hidden");window.scrollTo({top:0,left:0,behavior:"instant"});openCreatorTab("overview",false);await loadCreatorDashboard();window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function closeCreatorDashboard(){
  $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
  $("featureDirectory")?.classList.remove("hidden");goHome();
 }
-function openCreatorTab(tab){
+function openCreatorTab(tab,scrollToPanel=true){
  const allowed=["overview","videos","stats","earnings","program","challenges","bonuses","tips"];
  if(!allowed.includes(tab))return;
  document.querySelectorAll("#creatorDashboardPanel .cs2-tabs [data-creator-tab]").forEach(b=>b.classList.toggle("active",b.dataset.creatorTab===tab));
  document.querySelectorAll("#creatorDashboardPanel .cs2-tab-panel").forEach(p=>p.classList.toggle("active",p.id==="creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1)));
- const target=$("creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1));if(target)target.scrollIntoView({behavior:"smooth",block:"nearest"});
+ const target=$("creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1));if(target&&scrollToPanel)target.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function creatorEuro(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
 async function loadCreatorDashboardLegacy(){
