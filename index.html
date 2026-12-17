@@ -5149,28 +5149,53 @@ function openBvLiveHostStage(){
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 async function toggleBvLivePiP(){
  const video=$("bvLiveHostVideo"),stage=$("bvLiveHostStage");
- if(!video||!bvLiveRoom||!bvLiveStream){showBvHostToast("Le LIVE doit être démarré avant d'activer la fenêtre flottante.");return}
+ if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){
+  showBvHostToast("Démarre d'abord ton LIVE et attends que l'image soit affichée.");
+  return;
+ }
  if(document.pictureInPictureElement){
   try{await document.exitPictureInPicture();showBvHostToast("Retour au LIVE en plein écran.");}
-  catch(error){showBvHostToast("Impossible de fermer la fenêtre flottante.");console.warn("BAZA LIVE PiP:",error)}
+  catch(error){console.warn("BAZA LIVE PiP fermeture:",error);showBvHostToast("Impossible de fermer la fenêtre flottante : "+(error?.name||error?.message||"erreur inconnue"));}
   return;
  }
  if(!document.pictureInPictureEnabled||typeof video.requestPictureInPicture!=="function"){
-  showBvHostToast("La fenêtre flottante n'est pas prise en charge par ce navigateur. Essaie Chrome à jour.");
+  showBvHostToast("Ce mode d'application ne donne pas accès au Picture-in-Picture Android. Le LIVE reste actif ici.");
+  return;
+ }
+ const source=video.srcObject;
+ const videoTrack=source?.getVideoTracks?.().find(track=>track.readyState==="live");
+ if(!videoTrack||video.readyState<2||!video.videoWidth||!video.videoHeight){
+  showBvHostToast("L'image LIVE n'est pas encore prête pour la fenêtre flottante. Attends une seconde puis réessaie.");
   return;
  }
  try{
   video.disablePictureInPicture=false;
   video.playsInline=true;
-  if(video.paused)await video.play();
-  await video.requestPictureInPicture();
-  showBvHostToast("Mini LIVE activé. Tu peux changer d'application. Le navigateur peut toutefois suspendre la caméra en arrière-plan.");
+  video.setAttribute("playsinline","");
+  video.setAttribute("webkit-playsinline","");
+  // IMPORTANT : requestPictureInPicture doit partir directement dans le geste du clic.
+  // Aucun await ni lecture asynchrone ne doit précéder cet appel, sinon Android/Chrome
+  // peut perdre l'autorisation utilisateur temporaire et refuser l'ouverture.
+  const pipRequest=video.requestPictureInPicture();
+  await pipRequest;
+  showBvHostToast("Mini LIVE activé. Tu peux ouvrir une autre application. Android peut malgré tout suspendre la caméra en arrière-plan.");
  }catch(error){
   console.warn("BAZA LIVE PiP indisponible:",error);
-  showBvHostToast("Android ou le navigateur a refusé la fenêtre flottante. Le LIVE reste ouvert ici.");
+  const name=error?.name||"Erreur";
+  const detail={
+   NotAllowedError:"Android a refusé la demande. Appuie directement sur Mini LIVE pendant que le direct est affiché.",
+   InvalidStateError:"La vidéo n'est pas considérée comme en lecture. Vérifie que l'image du direct est bien animée.",
+   SecurityError:"Le système bloque le Picture-in-Picture pour cette fenêtre d'application.",
+   AbortError:"Android a interrompu l'ouverture de la fenêtre flottante."
+  }[name]||"Le navigateur n'a pas pu ouvrir la fenêtre flottante.";
+  showBvHostToast(detail+" ("+name+")");
  }
 }
 window.toggleBvLivePiP=toggleBvLivePiP;
+document.addEventListener("enterpictureinpicture",event=>{
+ const pipVideo=event.target;
+ if(pipVideo?.id==="bvLiveHostVideo")showBvHostToast("Mini LIVE actif. Garde Bazarama ouvert en arrière-plan si Android le permet.");
+});
 document.addEventListener("leavepictureinpicture",()=>{if(bvLiveRoom)showBvHostToast("Fenêtre flottante fermée. Ton LIVE reste ouvert dans Bazarama.");});
 
 function shareBvHostLive(){
