@@ -1,48 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Miami nocturne avec palmiers, skyline et voiture sportive">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Illustration originale de Miami futuriste pour BAZARAMA Creator Studio">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080a28"/><stop offset=".42" stop-color="#38105b"/><stop offset=".72" stop-color="#a51683"/><stop offset="1" stop-color="#100b2b"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#ff52cf" stop-opacity=".85"/><stop offset="1" stop-color="#ff2ab5" stop-opacity="0"/></radialGradient>
- <linearGradient id="city" x2="0" y2="1"><stop stop-color="#242b79"/><stop offset="1" stop-color="#080d29"/></linearGradient>
- <linearGradient id="car" x2=".15" y2="1"><stop stop-color="#5a72b9"/><stop offset=".35" stop-color="#171b43"/><stop offset=".78" stop-color="#080a1b"/><stop offset="1" stop-color="#30385f"/></linearGradient>
- <linearGradient id="pink" x2="1"><stop stop-color="#ff27c9"/><stop offset=".5" stop-color="#ff5ab8"/><stop offset="1" stop-color="#8d37ff"/></linearGradient>
- <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#62d9ff" stop-opacity=".8"/><stop offset="1" stop-color="#32216d" stop-opacity=".25"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#05091f"/><stop offset=".38" stop-color="#26104c"/><stop offset=".72" stop-color="#b51c91"/><stop offset="1" stop-color="#090d29"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ff9be8" stop-opacity=".95"/><stop offset=".45" stop-color="#ff35c8" stop-opacity=".45"/><stop offset="1" stop-color="#ff35c8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#4beaff"/><stop offset=".5" stop-color="#312a78"/><stop offset="1" stop-color="#080c24"/></linearGradient>
+ <linearGradient id="car" x2="0" y2="1"><stop stop-color="#ff72d8"/><stop offset=".35" stop-color="#9c27db"/><stop offset="1" stop-color="#080d25"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#14153c"/><stop offset="1" stop-color="#030612"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
 </defs>
 <rect width="1200" height="480" fill="url(#sky)"/>
-<ellipse cx="760" cy="215" rx="440" ry="180" fill="url(#sun)" filter="url(#soft)"/>
-<path d="M0 315 Q230 260 420 300 T820 285 T1200 300 V480 H0Z" fill="#100d32"/>
-<!-- skyline -->
-<g fill="url(#city)" stroke="#4b55c6" stroke-opacity=".35" stroke-width="2">
- <path d="M0 290h48v-78h24v-25h10v25h25v78h38v-112h18v-37h9v37h20v112h36v-65h24v-48h13v48h23v65h28v-138h24v-36h12v36h20v138h35v-88h25v-55h13v55h18v88h36v-170h27v-36h13v36h20v170h34v-110h24v-60h13v60h23v110h34v-145h30v-42h12v42h22v145h28v-95h20v-54h14v54h22v95h40v-130h25v-55h12v55h23v130h40v-180h28v-35h14v35h20v180h44v-100h26v-68h13v68h23v100h60v190H0Z"/>
+<circle cx="640" cy="210" r="205" fill="url(#sun)"/>
+<path d="M0 300 Q260 245 460 292T850 275T1200 290V480H0Z" fill="#111333" opacity=".8"/>
+<!-- distant skyline -->
+<g fill="#101a49" stroke="#24dfff" stroke-opacity=".35" stroke-width="2">
+ <path d="M250 300V185h48v115M304 300V142h66v158M376 300V215h43v85M430 300V165h60v135M500 300V120h73v180M586 300V184h52v116M650 300V150h68v150M730 300V204h48v96M790 300V132h65v168M868 300V185h48v115M925 300V160h70v140M1010 300V215h46v85"/>
+ <path d="M500 120l36-42 37 42M790 132l32-45 33 45" fill="#171c55"/>
 </g>
-<g fill="#72eaff" opacity=".8">
- <path d="M72 235h5v9h-5zm18 0h5v9h-5zm110-42h5v8h-5zm19 0h5v8h-5zm100-13h5v9h-5zm20 0h5v9h-5zm110-34h5v9h-5zm19 0h5v9h-5zm145 57h5v9h-5zm20 0h5v9h-5zm92-45h5v9h-5zm19 0h5v9h-5zm110 38h5v9h-5zm20 0h5v9h-5zm120-58h5v9h-5zm18 0h5v9h-5z"/>
+<g fill="#ff57d9" opacity=".8">
+ <path d="M316 164h8v8h-8zm18 0h8v8h-8zm0 22h8v8h-8zm112-4h8v8h-8zm22 0h8v8h-8zm49-42h8v8h-8zm25 0h8v8h-8zm-20 23h8v8h-8zm175 17h8v8h-8zm25 0h8v8h-8zm97-29h8v8h-8zm25 0h8v8h-8zm-12 24h8v8h-8zm103 23h8v8h-8z"/>
 </g>
-<g fill="#ff51d0" opacity=".75">
- <path d="M145 218h5v8h-5zm19 0h5v8h-5zm175-44h5v8h-5zm18 0h5v8h-5zm174 50h5v8h-5zm18 0h5v8h-5zm250-37h5v8h-5zm18 0h5v8h-5zm155 21h5v8h-5zm18 0h5v8h-5z"/>
+<!-- waterline and road -->
+<path d="M0 312Q250 286 480 315T900 310T1200 305V480H0Z" fill="url(#road)"/>
+<g stroke="#ff39d0" stroke-width="3" opacity=".65" filter="url(#glow)">
+ <path d="M0 342H1200M0 370H1200M0 408H1200M0 448H1200"/>
 </g>
-<!-- palm silhouettes -->
-<g fill="none" stroke="#08091d" stroke-linecap="round">
- <path stroke-width="17" d="M110 480Q120 320 88 190"/>
- <path stroke-width="8" d="M90 195Q34 145 9 157Q50 164 83 207Q38 180 0 193Q52 187 86 220Q42 212 15 235Q61 215 96 233Q67 239 49 265Q87 241 108 245Q87 280 84 306"/>
- <path stroke-width="16" d="M1045 480Q1055 300 1105 115"/>
- <path stroke-width="8" d="M1103 120Q1050 64 1005 82Q1055 90 1100 135Q1053 112 1008 129Q1060 124 1102 151Q1050 150 1025 176Q1070 158 1105 168Q1085 205 1090 228Q1111 191 1123 170Q1155 209 1195 207Q1154 185 1125 161Q1174 166 1200 148Q1150 151 1122 140"/>
+<g stroke="#28eaff" stroke-width="2" opacity=".45"><path d="M120 320l-55 160M260 320l-25 160M990 315l45 165M1080 315l85 165"/></g>
+<!-- palm trees -->
+<g fill="none" stroke-linecap="round" filter="url(#glow)">
+ <g stroke="#071024" stroke-width="17"><path d="M125 430Q130 280 170 95M1080 445Q1060 290 1015 75"/></g>
+ <g stroke="#20eaff" stroke-width="3"><path d="M125 430Q130 280 170 95M1080 445Q1060 290 1015 75"/></g>
+ <g stroke="#10102f" stroke-width="13">
+ <path d="M170 95Q80 12 12 48M170 95Q85 72 45 115M170 95Q145 5 170 0M170 95Q215 10 270 18M170 95Q250 70 290 110M170 95Q235 120 250 155"/>
+ <path d="M1015 75Q930 0 875 24M1015 75Q930 55 900 105M1015 75Q995 0 1020 0M1015 75Q1065 0 1135 18M1015 75Q1100 62 1170 105M1015 75Q1085 120 1100 165"/>
+ </g>
+ <g stroke="#ff42d1" stroke-width="3"><path d="M170 95Q80 12 12 48M170 95Q85 72 45 115M170 95Q145 5 170 0M170 95Q215 10 270 18M170 95Q250 70 290 110M170 95Q235 120 250 155M1015 75Q930 0 875 24M1015 75Q930 55 900 105M1015 75Q995 0 1020 0M1015 75Q1065 0 1135 18M1015 75Q1100 62 1170 105M1015 75Q1085 120 1100 165"/></g>
 </g>
-<!-- ground glow -->
-<ellipse cx="820" cy="428" rx="440" ry="30" fill="#ff27c9" opacity=".3" filter="url(#soft)"/>
-<!-- sports car -->
-<g transform="translate(550 245)">
- <path d="M40 118Q76 74 156 59L256 18Q310 0 376 20L467 78Q508 87 538 116L552 151H14Z" fill="url(#car)" stroke="#9c8cff" stroke-width="3"/>
- <path d="M165 58L267 24Q314 13 365 30L429 75H145Z" fill="url(#glass)" stroke="#b8d7ff" stroke-width="3"/>
- <path d="M275 25L284 72M374 31L399 74" stroke="#d7efff" stroke-opacity=".65" stroke-width="3"/>
- <path d="M26 116Q120 93 198 101L426 100Q493 102 543 128" fill="none" stroke="#f43bcf" stroke-width="6" filter="url(#glow)"/>
- <path d="M34 134H115M453 134H533" stroke="#ff4cdd" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
- <path d="M20 151H548" stroke="#74edff" stroke-width="3" opacity=".8"/>
- <path d="M64 150a39 39 0 1 0 78 0a39 39 0 1 0-78 0M418 150a39 39 0 1 0 78 0a39 39 0 1 0-78 0" fill="#070a1b" stroke="#6b76a9" stroke-width="7"/>
- <circle cx="103" cy="150" r="20" fill="#202c4c" stroke="#c5e8ff" stroke-width="3"/><circle cx="457" cy="150" r="20" fill="#202c4c" stroke="#c5e8ff" stroke-width="3"/>
- <path d="M20 105l65-20 23 5-44 24H23M475 88l54 24 11 15-70-20Z" fill="#ff4ad5" filter="url(#glow)"/>
- <path d="M180 91h230" stroke="#9cfbff" stroke-opacity=".4" stroke-width="3"/>
+<!-- futuristic sports car -->
+<g transform="translate(610 270)" filter="url(#glow)">
+ <path d="M45 95L95 43Q125 20 205 20H325Q375 25 420 75L490 95L515 133L492 160H35L12 135Z" fill="url(#car)" stroke="#ff43d2" stroke-width="5"/>
+ <path d="M120 49Q150 30 205 30H320Q355 35 390 75H95Z" fill="url(#glass)" stroke="#27eaff" stroke-width="4"/>
+ <path d="M245 31V77M95 80H420" stroke="#ff8ae8" stroke-width="3" opacity=".8"/>
+ <path d="M24 111L88 102M455 105L506 119" stroke="#baff25" stroke-width="8" stroke-linecap="round"/>
+ <path d="M60 155H470" stroke="#20eaff" stroke-width="4"/>
+ <circle cx="120" cy="157" r="29" fill="#050817" stroke="#8d8dff" stroke-width="7"/><circle cx="120" cy="157" r="12" fill="#202c62" stroke="#20eaff" stroke-width="4"/>
+ <circle cx="410" cy="157" r="29" fill="#050817" stroke="#8d8dff" stroke-width="7"/><circle cx="410" cy="157" r="12" fill="#202c62" stroke="#20eaff" stroke-width="4"/>
 </g>
-<rect width="1200" height="480" fill="none" stroke="#ff43d5" stroke-opacity=".45" stroke-width="3"/>
+<path d="M0 0H1200V480H0Z" fill="none" stroke="#ff45d4" stroke-opacity=".5" stroke-width="5"/>
 </svg>
