@@ -2767,6 +2767,75 @@ body.creator-studio-mode{
 @media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none!important}}
 </style>
 
+
+<style id="creator-studio-individual-artwork-and-mobile-tabs-20261217">
+/* Chaque carte dispose maintenant de son propre visuel dédié, sans découpe répétée du sprite commun. */
+#creatorDashboardPanel .cs2-shortcuts button:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;
+ opacity:.92!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.10)),url('/assets/cs-card-analytics.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.10)),url('/assets/cs-card-videos.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.72),rgba(5,7,23,.08)),url('/assets/cs-card-revenue.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.08)),url('/assets/cs-card-program.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.08)),url('/assets/cs-card-challenges.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.68),rgba(5,7,23,.04)),url('/assets/cs-card-bonus.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;opacity:.82!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-videos.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.cyan:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-views.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.gold:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-eligible.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.violet:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-watchtime.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{
+ background-image:linear-gradient(90deg,rgba(3,28,25,.72),rgba(3,20,29,.22)),url('/assets/cs-card-revenue.svg?v=1')!important;
+ background-size:cover!important;background-position:center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{
+ background-image:linear-gradient(90deg,rgba(3,28,25,.72),rgba(3,20,29,.22)),url('/assets/cs-card-program.svg?v=1')!important;
+ background-size:cover!important;background-position:center!important;
+}
+/* Sur téléphone, les onglets restent tous accessibles sans être coupés sur le bord droit. */
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-tabs{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;overflow:visible!important;padding:8px 16px 12px!important;
+  scroll-snap-type:none!important;
+ }
+ #creatorDashboardPanel .cs2-tabs button{
+  width:100%!important;min-width:0!important;white-space:normal!important;
+  min-height:46px!important;padding:10px 8px!important;font-size:clamp(12px,3.5vw,15px)!important;
+  line-height:1.2!important;text-align:center!important;
+ }
+ #creatorDashboardPanel .cs2-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #creatorDashboardPanel .cs2-shortcuts button{min-height:118px!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
