@@ -238,3 +238,13 @@ body.creator-studio-mode .mobile-bottom-nav #navPublish{color:#fff!important}
 @media(prefers-reduced-motion:reduce){
  #creatorDashboardPanel *,body.creator-studio-mode .mobile-bottom-nav *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* SVG sprite: scalable vector icons, no font-glyph alignment dependency. */
+#creatorDashboardPanel .creator-icon-library{position:absolute!important;width:0!important;height:0!important;overflow:hidden!important}
+#creatorDashboardPanel .creator-svg-icon{display:inline-block!important;width:1em!important;height:1em!important;flex:0 0 auto!important;vertical-align:middle!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#creatorDashboardPanel .creator-metric-icon .creator-svg-icon{width:1.15em!important;height:1.15em!important}
+#creatorDashboardPanel .creator-action-card .creator-svg-icon{width:1.35em!important;height:1.35em!important}
+#creatorDashboardPanel .creator-feature-card .creator-svg-icon{width:1.3em!important;height:1.3em!important}
+#creatorDashboardPanel .creator-section-title h2>span .creator-svg-icon{width:1.05em!important;height:1.05em!important}
+#creatorDashboardPanel .creator-hero-actions .creator-svg-icon{width:18px!important;height:18px!important}
+body.creator-studio-mode .mobile-bottom-nav .creator-svg-icon{width:1em!important;height:1em!important}
