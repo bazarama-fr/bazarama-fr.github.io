@@ -456,9 +456,7 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
 }
 #creatorDashboardPanel .creator-metric{
  border-width:1.6px!important;border-radius:14px!important;
- background:
-  linear-gradient(145deg,color-mix(in srgb,var(--metric) 22%,#17182d),#0b1125 76%),
-  url("creator-studio-miami-bg.svg?v=2") center/cover no-repeat!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--metric) 24%,#17182d),#0b1125 78%)!important;
  box-shadow:0 0 7px var(--metric),0 0 18px color-mix(in srgb,var(--metric) 48%,transparent),inset 0 0 18px color-mix(in srgb,var(--metric) 18%,transparent)!important;
 }
 #creatorDashboardPanel .creator-action-card{
@@ -477,3 +475,18 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
  box-shadow:0 0 10px #bd45ff99,0 0 24px #bd45ff44,inset 0 0 22px #ff3acb22!important;
 }
 #creatorDashboardPanel .creator-content-list{background:transparent!important}
+
+
+/* Lisibilité des données : le décor reste dans la bannière, pas sous les chiffres. */
+#creatorDashboardPanel .creator-metric strong,
+#creatorDashboardPanel .creator-metric small,
+#creatorDashboardPanel .creator-metric em{position:relative;z-index:1}
+#creatorDashboardPanel .creator-action-card:focus-visible,
+#creatorDashboardPanel .creator-feature-card:focus-visible,
+#creatorDashboardPanel .creator-tabs button:focus-visible{
+ outline:2px solid #fff!important;outline-offset:3px!important;
+}
+@media(max-width:380px){
+ #creatorDashboardPanel .creator-hero{background-position:center 48%!important}
+ #creatorDashboardPanel .creator-hero-title h1{font-size:clamp(27px,7.6vw,34px)!important}
+}
