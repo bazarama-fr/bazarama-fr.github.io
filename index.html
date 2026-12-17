@@ -5037,8 +5037,9 @@ async function startBvLiveCamera(facing,profile="native"){
   const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
   await setBvLiveRawDiagnostic(true);
   status.textContent=facingVerified
-   ?"DIAGNOSTIC BRUT ACTIF · caméra "+(facing==="user"?"frontale":"arrière")+" · "+video.videoWidth+"×"+video.videoHeight+" · "+(activeSettings.frameRate||"?")+" FPS · Canvas désactivé."
-   :"Flux brut actif, mais l'identité de la caméra n'est pas confirmée par Android. Consulte le diagnostic.";
+   ?"Caméra prête · "+(facing==="user"?"frontale":"arrière")+" · "+video.videoWidth+"×"+video.videoHeight+" · "+(activeSettings.frameRate||"?")+" FPS. Tu peux démarrer le LIVE."
+   :"Caméra active, mais son orientation n'est pas confirmée par Android. Consulte le diagnostic avant le direct.";
+  if(startButton){startButton.disabled=false;startButton.removeAttribute("disabled");startButton.title="Démarrer le LIVE";}
   activeTrack.addEventListener("ended",()=>{if(bvLiveStream?.getVideoTracks?.()[0]===activeTrack){status.textContent="La caméra a été interrompue par Android. Appuie sur Retourner pour réessayer.";setBvLiveRawDiagnostic(true)}},{once:true});
   applyBvLiveLook();
  }catch(error){
@@ -5068,7 +5069,7 @@ async function setBvLiveRawDiagnostic(enabled){
   window.__BAZA_LIVE_CAMERA_AUDIT__=safeAudit;
   const report=$("bvLiveRawAudit");if(report)report.textContent=JSON.stringify(safeAudit,null,2);
   console.info("BAZA LIVE V7 FLUX BRUT SANS CANVAS",safeAudit);
-  $("bvLiveStatus").textContent="DIAGNOSTIC BRUT : caméra directe, sans Canvas, rotation, scale, zoom CSS ni filtre. Le bouton LIVE reste verrouillé pendant ce test.";
+  $("bvLiveStatus").textContent="Caméra directe prête · diagnostic brut actif. Le bouton Démarrer le LIVE est disponible.";
   return true;
  }
  try{
@@ -5154,7 +5155,7 @@ function shareBvHostLive(){
 }
 async function startBazaVibeLive(){
  const status=$("bvLiveStatus"),button=document.querySelector(".bv-live-start button");
- if(!status||!button){console.error("BAZA LIVE: interface de démarrage introuvable.");return}
+ if(!status||!button){console.error("BAZA LIVE: interface de démarrage introuvable.");alert("Impossible de démarrer : le bouton ou le statut Baza Live est introuvable. Recharge le studio.");return}
  if(bvLiveRoom){await endBazaVibeLive();return}
  button.disabled=true;
  const originalLabel=button.textContent;
