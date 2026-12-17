@@ -2897,6 +2897,84 @@ body.creator-studio-mode{
 }
 </style>
 
+
+<style id="creator-studio-mobile-reference-v1">
+/* Composition mobile inspirée de la capture de référence BAZARAMA. */
+@media(max-width:650px){
+ body.creator-studio-mode{background:#080b1b!important}
+ #creatorDashboardPanel.creator-studio-v2{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+ #creatorDashboardPanel .cs2-hero{min-height:382px!important;padding:12px 13px 22px!important;background-position:center,center,60% center!important}
+ #creatorDashboardPanel .cs2-topline{min-height:42px}
+ #creatorDashboardPanel .cs2-back{min-height:38px;padding:0 11px;font-size:11px}
+ #creatorDashboardPanel .cs2-top-actions button{width:38px;height:38px;min-height:38px}
+ #creatorDashboardPanel .cs2-brand{margin:8px auto 10px!important;max-width:100%}
+ #creatorDashboardPanel .cs2-brand strong{font-size:clamp(34px,9vw,43px)!important;letter-spacing:-2px!important}
+ #creatorDashboardPanel .cs2-brand small{font-size:10px;padding:4px 12px}
+ #creatorDashboardPanel .cs2-hero-copy{margin-top:clamp(64px,18vw,112px)!important;max-width:76%!important}
+ #creatorDashboardPanel .cs2-hero-copy h1{font-size:clamp(25px,7vw,31px)!important}
+ #creatorDashboardPanel .cs2-hero-copy p{font-size:12px!important;line-height:1.35!important}
+ #creatorDashboardPanel .cs2-profile{
+   position:relative!important;z-index:5!important;grid-template-columns:66px minmax(0,1fr)!important;
+   gap:10px!important;margin:-84px 12px 12px!important;padding:9px!important;
+   border:0!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(8,10,27,.88),rgba(8,10,27,.40))!important;
+   box-shadow:none!important;backdrop-filter:blur(2px)
+ }
+ #creatorDashboardPanel .cs2-profile>img{width:64px!important;height:64px!important}
+ #creatorDashboardPanel .cs2-profile-info{gap:3px!important}
+ #creatorDashboardPanel .cs2-profile-info strong{font-size:15px!important}
+ #creatorDashboardPanel .cs2-profile-info small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-verified{font-size:9px!important;padding:3px 7px!important}
+ #creatorDashboardPanel .cs2-level{display:none!important}
+ #creatorDashboardPanel .cs2-status{margin:6px 12px!important;padding:7px 9px!important;font-size:10px!important}
+ #creatorDashboardPanel .cs2-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:10px 12px!important}
+ #creatorDashboardPanel .cs2-metric{min-height:112px!important;padding:10px 11px!important;align-items:flex-start!important;text-align:left!important;border-radius:16px!important;gap:3px!important}
+ #creatorDashboardPanel .cs2-metric>span{font-size:21px!important}
+ #creatorDashboardPanel .cs2-metric small{font-size:12px!important}
+ #creatorDashboardPanel .cs2-metric strong{font-size:28px!important}
+ #creatorDashboardPanel .cs2-metric em{font-size:9px!important}
+ #creatorDashboardPanel .cs2-revenue{grid-template-columns:1fr!important;margin:10px 12px!important;border-radius:17px!important}
+ #creatorDashboardPanel .cs2-revenue article{min-height:76px!important;padding:10px 15px!important;gap:12px!important}
+ #creatorDashboardPanel .cs2-revenue article+article{border-left:0!important;border-top:1px solid #36ff9a66!important}
+ #creatorDashboardPanel .cs2-revenue article>span{font-size:31px!important;min-width:34px;text-align:center}
+ #creatorDashboardPanel .cs2-revenue small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-revenue strong{font-size:24px!important}
+ #creatorDashboardPanel .cs2-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px!important}
+ #creatorDashboardPanel .cs2-shortcuts button{min-height:108px!important;padding:8px 5px!important;border-radius:15px!important}
+ #creatorDashboardPanel .cs2-shortcuts button span{font-size:26px!important}
+ #creatorDashboardPanel .cs2-shortcuts button strong{font-size:10px!important;line-height:1.2!important}
+ #creatorDashboardPanel .cs2-boost{display:none!important}
+ #creatorDashboardPanel .cs2-progress{margin:12px!important;padding:14px!important;border-radius:17px!important}
+ #creatorDashboardPanel .cs2-progress h2{font-size:17px!important;margin-bottom:12px!important}
+ #creatorDashboardPanel .cs2-progress-track{height:9px!important}
+ #creatorDashboardPanel .cs2-progress-note{gap:4px!important}
+ #creatorDashboardPanel .cs2-progress-note strong{font-size:12px!important}
+ #creatorDashboardPanel .cs2-progress-note small{font-size:10px!important}
+ #creatorDashboardPanel .cs2-tabs{
+   position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important;
+   display:flex!important;justify-content:space-around!important;align-items:center!important;gap:2px!important;
+   margin:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+   border-top:1px solid #9a45b9!important;background:rgba(8,10,28,.97)!important;
+   box-shadow:0 -8px 25px rgba(0,0,0,.42)!important;backdrop-filter:blur(14px)!important;
+   overflow:visible!important
+ }
+ #creatorDashboardPanel .cs2-tabs button{
+   flex:1 1 0!important;min-width:0!important;min-height:52px!important;padding:5px 2px!important;
+   display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+   gap:3px!important;border:0!important;border-radius:10px!important;background:transparent!important;
+   color:#eee!important;font-size:10px!important;white-space:nowrap!important
+ }
+ #creatorDashboardPanel .cs2-tabs button.active{color:#ff65dc!important;text-shadow:0 0 10px #ff35c8}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish{flex:1.1 1 0!important;color:#fff!important}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish span{
+   display:grid;place-items:center;width:43px;height:35px;border:2px solid #ff7bdf;border-radius:13px;
+   background:linear-gradient(120deg,#fa20b9,#a52cff);font-size:29px;line-height:1;
+   box-shadow:0 0 15px #f32bc8
+ }
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish small{font-size:10px}
+ #creatorDashboardPanel .cs2-tab-panel{margin:0 12px 12px!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -3175,7 +3253,7 @@ body.creator-studio-mode{
 <nav class="cs2-shortcuts" aria-label="Outils créateur"><button type="button" onclick="openCreatorTab('stats')"><span>▥</span><strong>Statistiques détaillées</strong></button><button type="button" onclick="openCreatorTab('videos')"><span>▷</span><strong>Mes vidéos</strong></button><button type="button" onclick="openCreatorTab('earnings')"><span>€</span><strong>Rémunération &amp; gains</strong></button><button type="button" onclick="openCreatorTab('program')"><span>▦</span><strong>Programme de rémunération</strong></button><button type="button" onclick="openCreatorTab('challenges')"><span>♜</span><strong>Défis créateurs</strong></button><button type="button" onclick="openCreatorTab('bonuses')"><span>✿</span><strong>Bonus &amp; avantages</strong></button></nav>
 <section class="cs2-boost"><div class="cs2-rocket">🚀</div><div><h2>Booste ta visibilité !</h2><p>Publie régulièrement, crée du contenu original et développe ta communauté.</p></div><button type="button" onclick="openCreatorTab('tips')">Voir les conseils 🚀</button></section>
 <section class="cs2-progress"><h2>Ta progression créateur</h2><div class="cs2-progress-track"><span></span></div><div class="cs2-progress-note"><strong>Progression non activée</strong><small>Le système officiel de niveaux et ses critères ne sont pas encore configurés. Aucun niveau fictif n'est affiché.</small></div></section>
-<nav class="cs2-tabs" aria-label="Sections du Creator Studio"><button class="active" type="button" data-creator-tab="overview" onclick="openCreatorTab('overview')">Vue d’ensemble</button><button type="button" data-creator-tab="videos" onclick="openCreatorTab('videos')">Mes vidéos</button><button type="button" data-creator-tab="stats" onclick="openCreatorTab('stats')">Statistiques</button><button type="button" data-creator-tab="earnings" onclick="openCreatorTab('earnings')">Gains</button></nav>
+<nav class="cs2-tabs" aria-label="Sections du Creator Studio"><button class="active" type="button" data-creator-tab="overview" onclick="openCreatorTab('overview')">Vue d’ensemble</button><button type="button" data-creator-tab="videos" onclick="openCreatorTab('videos')">Mes vidéos</button><button type="button" data-creator-tab="stats" onclick="openCreatorTab('stats')">Statistiques</button><button type="button" data-creator-tab="earnings" onclick="openCreatorTab('earnings')">Revenus</button><button type="button" class="cs2-mobile-publish" onclick="openVibeCamera()" aria-label="Publier une vidéo"><span>＋</span><small>Publier</small></button></nav>
 <section class="cs2-tab-panel active" id="creatorTabOverview"><h2>Bienvenue dans ton Creator Studio</h2><p>Retrouve ici les performances et les données réellement disponibles pour ton compte.</p><div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier une vidéo</button><button class="cs2-secondary" type="button" onclick="openVibeLiveSetup()">◉ Lancer un Baza Live</button></section>
 <section class="cs2-tab-panel" id="creatorTabVideos"><div class="cs2-panel-head"><h2>Mes vidéos et publications</h2><button type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="cs2-content-list">Chargement…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier</button></section>
 <section class="cs2-tab-panel" id="creatorTabStats"><h2>Statistiques détaillées</h2><div class="cs2-detail-stats"><article><small>Vues uniques</small><strong id="creatorStatsViews">0</strong></article><article><small>Vues éligibles</small><strong id="creatorStatsEligible">0</strong></article><article><small>Temps regardé</small><strong id="creatorStatsWatch">0 min</strong></article><article><small>Publications</small><strong id="creatorStatsPosts">0</strong></article><article><small>Abonnés</small><strong id="creatorStatsFollowers">0</strong></article><article><small>Abonnements</small><strong id="creatorStatsFollowing">0</strong></article></div><p class="cs2-muted">Les indicateurs affichent uniquement les données renvoyées par les services Bazarama.</p></section>
