@@ -2528,179 +2528,101 @@ body.creator-studio-mode #creatorDashboardPanel{display:block!important;visibili
 body.creator-studio-mode{padding-bottom:0!important;background:#050714!important;overflow-x:hidden!important}
 </style>
 <style id="creator-studio-cinematic-v2">
-/* BAZARAMA Creator Studio — compositions illustrées en sprite 3×3 */
+/* BAZARAMA Creator Studio — compositions distinctes depuis la planche 3x3 */
 body.creator-studio-mode{
  background:#050714!important;
- background-image:linear-gradient(180deg,rgba(5,7,20,.48),rgba(5,7,20,.78)),url('/assets/creator-studio-cinematic.svg')!important;
+ background-image:linear-gradient(180deg,rgba(5,7,20,.50),rgba(5,7,20,.84)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
  background-size:100% 100%,300% 300%!important;
  background-position:center,100% 0!important;
  background-attachment:fixed!important;
 }
 #creatorDashboardPanel.creator-studio-v2{
- background-color:#070b1b;
- background-image:linear-gradient(180deg,rgba(5,8,24,.56),rgba(5,8,24,.82)),url('/assets/creator-studio-cinematic.svg');
- background-size:100% 100%,300% 300%;background-position:center,100% 0;background-repeat:no-repeat;
+ background-color:#070b1b!important;
+ background-image:linear-gradient(180deg,rgba(5,8,24,.55),rgba(5,8,24,.82)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
+ background-size:100% 100%,300% 300%!important;
+ background-position:center,100% 0!important;
+ background-repeat:no-repeat!important;
 }
+/* Affiche principale : voiture, hélicoptère, palmiers et skyline. */
 #creatorDashboardPanel .cs2-hero{
- background-image:linear-gradient(90deg,rgba(5,7,23,.44),rgba(8,7,27,.12) 62%,rgba(7,8,24,.04)),linear-gradient(0deg,rgba(5,7,22,.64),transparent 58%),url('/assets/creator-studio-cinematic.svg');
- background-size:100% 100%,100% 100%,300% 300%;background-position:center,center,0 0;background-repeat:no-repeat;
+ min-height:390px!important;padding:14px 18px 26px!important;
+ background-color:#09091d!important;
+ background-image:linear-gradient(90deg,rgba(5,6,23,.66),rgba(5,6,23,.12) 65%,rgba(5,6,23,.02)),
+ linear-gradient(0deg,rgba(4,6,20,.76),transparent 58%),url('/assets/creator-studio-hero.svg?v=3')!important;
+ background-size:100% 100%,100% 100%,cover!important;
+ background-position:center,center,center 52%!important;background-repeat:no-repeat!important;
 }
-#creatorDashboardPanel .cs2-hero:before{background:linear-gradient(180deg,transparent 15%,rgba(6,8,24,.72) 100%);opacity:.82}
-#creatorDashboardPanel .cs2-hero:after{background:radial-gradient(circle,#ff39c955 0 15%,transparent 68%);filter:blur(12px)}
-#creatorDashboardPanel .cs2-profile{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(100deg,rgba(13,15,37,.68),rgba(8,22,44,.50)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
+#creatorDashboardPanel .cs2-hero:before{inset:auto 0 0!important;height:130px!important;background:linear-gradient(180deg,transparent,rgba(5,7,22,.86))!important;opacity:1!important}
+#creatorDashboardPanel .cs2-hero:after{width:320px!important;height:220px!important;right:-55px!important;top:10px!important;background:radial-gradient(ellipse,#ff36c944 0%,transparent 70%)!important}
+#creatorDashboardPanel .cs2-brand{position:relative;z-index:2;margin:5px auto 16px!important}
+#creatorDashboardPanel .cs2-brand strong{font-size:clamp(38px,8.5vw,66px)!important;-webkit-text-stroke:1.5px #fff!important;text-shadow:2px 4px 0 #16001f,0 0 18px #ff31cb,0 0 32px #ff31cb!important}
+#creatorDashboardPanel .cs2-hero-copy{position:relative;z-index:2;margin-top:clamp(38px,9vw,95px)!important;max-width:650px!important;padding:0 4px!important}
+#creatorDashboardPanel .cs2-hero-copy h1{font-size:clamp(28px,6.4vw,48px)!important;text-shadow:0 2px 8px #080718,0 0 18px #ff28bf!important}
+#creatorDashboardPanel .cs2-hero-copy p{max-width:530px!important;text-shadow:0 2px 7px #050616}
+#creatorDashboardPanel .cs2-skyline{display:none!important}
+/* Profil : skyline nocturne (case 3 du sprite), pas la bannière du héros. */
+#creatorDashboardPanel .cs2-profile{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:#0b1028!important;
+ background-image:linear-gradient(100deg,rgba(7,10,30,.82),rgba(8,22,44,.34)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
+ background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important;
+}
 #creatorDashboardPanel .cs2-profile>*{position:relative;z-index:1}
-#creatorDashboardPanel .cs2-profile:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.08),rgba(7,10,27,.50))}
-#creatorDashboardPanel .cs2-metric{position:relative;isolation:isolate;overflow:hidden;background:#0b1023}
-#creatorDashboardPanel .cs2-metric:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.78;background-image:linear-gradient(0deg,rgba(5,8,25,.72),rgba(5,8,25,.08)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
-#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,50% 0}
-#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0}
-#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,0 50%}
-#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,50% 50%}
-#creatorDashboardPanel .cs2-metric.gold:after{content:"10s+";position:absolute;right:9px;top:9px;z-index:2;padding:3px 7px;border:1px solid #ffdc3c;border-radius:8px;background:rgba(5,12,32,.78);color:#fff28a;font-size:12px;font-weight:1000;text-shadow:0 0 9px #ffcf39;box-shadow:0 0 10px #ffdc3c66}
+#creatorDashboardPanel .cs2-profile:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.05),rgba(7,10,27,.44))}
+/* Chaque statistique utilise une case différente du sprite 3x3. */
+#creatorDashboardPanel .cs2-metric{position:relative;isolation:isolate;overflow:hidden;background:#0b1023!important}
+#creatorDashboardPanel .cs2-metric:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.90;
+ background-image:linear-gradient(0deg,rgba(5,8,25,.66),rgba(5,8,25,.08)),url('/assets/creator-studio-cinematic.svg?v=3');
+ background-size:100% 100%,300% 300%;background-repeat:no-repeat;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,50% 0} /* caméra */
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0} /* skyline */
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,0 50%} /* graphiques */
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,50% 50%} /* horloge */
 #creatorDashboardPanel .cs2-metric>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
-#creatorDashboardPanel .cs2-revenue{background:#071b20}
-#creatorDashboardPanel .cs2-revenue article{position:relative;isolation:isolate;overflow:hidden;background:rgba(4,27,25,.34)}
-#creatorDashboardPanel .cs2-revenue article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.78;background-image:linear-gradient(90deg,rgba(3,28,25,.58),rgba(3,20,29,.10)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
+#creatorDashboardPanel .cs2-metric.gold:after{content:"10s+";position:absolute;right:9px;top:9px;z-index:2;padding:3px 7px;border:1px solid #ffdc3c;border-radius:8px;background:rgba(5,12,32,.78);color:#fff28a;font-size:12px;font-weight:1000;text-shadow:0 0 9px #ffcf39;box-shadow:0 0 10px #ffdc3c66}
+/* Gains : pièces dorées à gauche, portefeuille distinct à droite. */
+#creatorDashboardPanel .cs2-revenue{background:#071b20!important}
+#creatorDashboardPanel .cs2-revenue article{position:relative;isolation:isolate;overflow:hidden;background:rgba(4,27,25,.30)}
+#creatorDashboardPanel .cs2-revenue article:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.88;background-image:linear-gradient(90deg,rgba(3,28,25,.58),rgba(3,20,29,.10)),url('/assets/creator-studio-cinematic.svg?v=3');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
 #creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,100% 50%}
 #creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,0 100%}
 #creatorDashboardPanel .cs2-revenue article>*{position:relative;z-index:1}
+/* Six raccourcis : six décors, pas six copies du même fond. */
 #creatorDashboardPanel .cs2-shortcuts button{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(12,17,39,.32),rgba(8,12,29,.54))}
-#creatorDashboardPanel .cs2-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.82;background-image:linear-gradient(0deg,rgba(6,9,27,.72),rgba(6,9,27,.02)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat;transition:opacity .2s ease}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,0 50%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,50% 100%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,100% 50%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,0 100%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{background-position:center,100% 100%}
+#creatorDashboardPanel .cs2-shortcuts button:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.88;background-image:linear-gradient(0deg,rgba(6,9,27,.70),rgba(6,9,27,.04)),url('/assets/creator-studio-cinematic.svg?v=3');background-size:100% 100%,300% 300%;background-repeat:no-repeat;transition:opacity .2s ease}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,0 50%} /* analytics */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,50% 100%} /* clap cinéma */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,100% 50%} /* pièces */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,0 100%} /* portefeuille */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%} /* trophée */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{background-image:linear-gradient(0deg,rgba(6,9,27,.64),rgba(6,9,27,.06)),url('/assets/creator-studio-gift.svg?v=3');background-size:100% 100%,cover;background-position:center}
 #creatorDashboardPanel .cs2-shortcuts button>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
-#creatorDashboardPanel .cs2-shortcuts button:active:before{opacity:.94}
-#creatorDashboardPanel .cs2-boost{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(13,9,35,.28),rgba(19,8,40,.42)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,0 0}
+#creatorDashboardPanel .cs2-shortcuts button:active:before{opacity:.96}
+/* Bannière fusée et progression trophée. */
+#creatorDashboardPanel .cs2-boost{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(13,9,35,.18),rgba(19,8,40,.52)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important}
 #creatorDashboardPanel .cs2-boost>*{position:relative;z-index:1}
 #creatorDashboardPanel .cs2-boost:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,45,199,.16),transparent)}
-#creatorDashboardPanel .cs2-rocket{filter:drop-shadow(0 0 12px #ff4cdd);animation:cs2RocketFloat 3.8s ease-in-out infinite}
-#creatorDashboardPanel .cs2-progress{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(8,13,34,.60),rgba(8,13,34,.50)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 100%}
+#creatorDashboardPanel .cs2-rocket{display:block!important;flex:0 0 86px!important;width:86px!important;height:86px!important;font-size:0!important;line-height:0!important;background:url('/assets/creator-studio-rocket.svg?v=3') center/contain no-repeat!important;filter:drop-shadow(0 0 12px #ff4cdd)!important;animation:cs2RocketFloat 3.8s ease-in-out infinite}
+#creatorDashboardPanel .cs2-progress{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(8,13,34,.70),rgba(8,13,34,.48)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 100%!important}
 #creatorDashboardPanel .cs2-progress>*{position:relative;z-index:1}
 #creatorDashboardPanel .cs2-progress:after{content:"✦  ♛  ✧  ♜  ✦";position:absolute;right:12px;top:9px;z-index:0;color:#ffdd75;opacity:.62;font-size:22px;letter-spacing:9px;text-shadow:0 0 12px #ffb82d;pointer-events:none}
-#creatorDashboardPanel .cs2-tab-panel{background-image:linear-gradient(145deg,rgba(13,20,43,.76),rgba(7,12,29,.82)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
+#creatorDashboardPanel .cs2-tab-panel{background-image:linear-gradient(145deg,rgba(13,20,43,.84),rgba(7,12,29,.88)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important}
 @keyframes cs2RocketFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @media(max-width:650px){
  body.creator-studio-mode{background-attachment:scroll!important}
- #creatorDashboardPanel .cs2-hero{background-position:center,center,0 0}
- #creatorDashboardPanel .cs2-metric:before,#creatorDashboardPanel .cs2-revenue article:before{opacity:.68}
- #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.72}
- #creatorDashboardPanel .cs2-boost{background-position:center,0 0}
-}
-@media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none}}
-
-/* Correctif V2.1 — les pseudo-éléments illustrés doivent rester AU-DESSUS du fond des cartes. */
-#creatorDashboardPanel .cs2-metric:before,
-#creatorDashboardPanel .cs2-revenue article:before,
-#creatorDashboardPanel .cs2-shortcuts button:before{
- z-index:0!important;
-}
-#creatorDashboardPanel .cs2-metric>*,
-#creatorDashboardPanel .cs2-revenue article>*,
-#creatorDashboardPanel .cs2-shortcuts button>*{
- position:relative;
- z-index:1!important;
-}
-#creatorDashboardPanel .cs2-metric:before{opacity:.94}
-#creatorDashboardPanel .cs2-revenue article:before{opacity:.92}
-#creatorDashboardPanel .cs2-shortcuts button:before{opacity:.9}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
- background-image:linear-gradient(0deg,rgba(6,9,27,.68),rgba(6,9,27,.08)),url('/assets/creator-studio-gift.svg');
- background-size:100% 100%,cover;
- background-position:center;
-}
-#creatorDashboardPanel .cs2-metric.gold:after{z-index:2}
-@media(max-width:650px){
- #creatorDashboardPanel .cs2-metric:before,
- #creatorDashboardPanel .cs2-revenue article:before,
- #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.82}
-}
-
-/* V2.2 — vraie affiche cinématographique Bazarama, dessin original intégré au site */
-#creatorDashboardPanel .cs2-hero{
- min-height:390px!important;
- padding:14px 18px 26px!important;
- background-color:#09091d!important;
- background-image:
-  linear-gradient(90deg,rgba(5,6,23,.68) 0%,rgba(5,6,23,.16) 58%,rgba(5,6,23,.02) 100%),
-  linear-gradient(0deg,rgba(4,6,20,.78) 0%,transparent 55%),
-  url('/assets/creator-studio-hero.svg')!important;
- background-size:100% 100%,100% 100%,cover!important;
- background-position:center,center,center 52%!important;
- background-repeat:no-repeat!important;
-}
-#creatorDashboardPanel .cs2-hero:before{
- inset:auto 0 0!important;height:130px!important;
- background:linear-gradient(180deg,transparent,rgba(5,7,22,.86))!important;
- opacity:1!important;
-}
-#creatorDashboardPanel .cs2-hero:after{
- width:320px!important;height:220px!important;right:-55px!important;top:10px!important;
- background:radial-gradient(ellipse,#ff36c944 0%,transparent 70%)!important;
-}
-#creatorDashboardPanel .cs2-brand{position:relative;z-index:2;margin:5px auto 16px!important}
-#creatorDashboardPanel .cs2-brand strong{
- font-size:clamp(38px,8.5vw,66px)!important;
- -webkit-text-stroke:1.5px #fff!important;
- text-shadow:2px 4px 0 #16001f,0 0 18px #ff31cb,0 0 32px #ff31cb!important;
-}
-#creatorDashboardPanel .cs2-hero-copy{
- position:relative;z-index:2;margin-top:clamp(38px,9vw,95px)!important;
- max-width:650px!important;padding:0 4px!important;
-}
-#creatorDashboardPanel .cs2-hero-copy h1{
- font-size:clamp(28px,6.4vw,48px)!important;
- text-shadow:0 2px 8px #080718,0 0 18px #ff28bf!important;
-}
-#creatorDashboardPanel .cs2-hero-copy p{
- max-width:530px!important;text-shadow:0 2px 7px #050616;
-}
-#creatorDashboardPanel .cs2-skyline{display:none!important}
-#creatorDashboardPanel .cs2-profile,
-#creatorDashboardPanel .cs2-progress{
- background-color:rgba(7,10,30,.76)!important;
- background-image:linear-gradient(90deg,rgba(7,10,30,.82),rgba(7,10,30,.28)),url('/assets/creator-studio-cinematic.svg')!important;
- background-size:100% 100%,300% 300%!important;
- background-position:center,100% 0!important;
-}
-#creatorDashboardPanel .cs2-metric:before{opacity:.94!important}
-#creatorDashboardPanel .cs2-revenue article:before{opacity:.94!important}
-#creatorDashboardPanel .cs2-shortcuts button:before{opacity:.92!important}
-#creatorDashboardPanel .cs2-boost{
- background-image:linear-gradient(90deg,rgba(16,7,37,.20),rgba(8,9,30,.62)),url('/assets/creator-studio-cinematic.svg')!important;
- background-size:100% 100%,300% 300%!important;
- background-position:center,0 0!important;
-}
-#creatorDashboardPanel .cs2-tab-panel{
- background-image:linear-gradient(145deg,rgba(8,12,31,.70),rgba(7,10,27,.84)),url('/assets/creator-studio-cinematic.svg')!important;
- background-size:100% 100%,300% 300%!important;
- background-position:center,100% 0!important;
-}
-@media(max-width:650px){
- #creatorDashboardPanel .cs2-hero{
-  min-height:380px!important;
-  background-position:center,center,61% center!important;
-  padding:12px 14px 24px!important;
- }
+ #creatorDashboardPanel .cs2-hero{min-height:380px!important;background-position:center,center,61% center!important;padding:12px 14px 24px!important}
  #creatorDashboardPanel .cs2-brand{margin:8px auto 10px!important}
  #creatorDashboardPanel .cs2-hero-copy{margin-top:clamp(62px,17vw,118px)!important}
  #creatorDashboardPanel .cs2-hero-copy p{max-width:92%!important}
  #creatorDashboardPanel .cs2-profile{background-position:center,100% 0!important}
-}
-
-/* Fusée illustrée dédiée au bandeau de visibilité */
-#creatorDashboardPanel .cs2-rocket{
- display:block!important;flex:0 0 86px!important;width:86px!important;height:86px!important;
- font-size:0!important;line-height:0!important;
- background:url('/assets/creator-studio-rocket.svg') center/contain no-repeat!important;
- filter:drop-shadow(0 0 12px #ff4cdd)!important;
-}
-@media(max-width:650px){
+ #creatorDashboardPanel .cs2-metric:before{opacity:.82}
+ #creatorDashboardPanel .cs2-revenue article:before{opacity:.84}
+ #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.82}
  #creatorDashboardPanel .cs2-rocket{flex-basis:68px!important;width:68px!important;height:68px!important}
 }
+@media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none}}
 </style>
 <style id="creator-studio-gift-art">
 /* Illustration dédiée au raccourci Bonus : reste dans le même domaine et le même bundle local. */
