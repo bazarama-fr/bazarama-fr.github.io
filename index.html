@@ -2515,6 +2515,18 @@ body.creator-studio-mode{background:#050714!important;color:#fff!important}
 @media(min-width:651px){.cs2-hero{min-height:340px;padding:18px 28px 25px}.cs2-profile,.cs2-metrics,.cs2-revenue,.cs2-shortcuts,.cs2-boost,.cs2-progress{margin-left:24px;margin-right:24px}}
 @media(prefers-reduced-motion:reduce){.cs2-metric{animation:none}}
 </style>
+
+<style id="creator-studio-exclusive-page-fix">
+/* Le Creator Studio est une page autonome : aucun élément de l'accueil ne doit rester visible. */
+body.creator-studio-mode>header.miami-header,
+body.creator-studio-mode>.mobile-bottom-nav,
+body.creator-studio-mode>.ai-launch,
+body.creator-studio-mode>.ai-panel{display:none!important}
+body.creator-studio-mode #mainContent{display:block!important;min-height:100vh!important;padding:0!important;margin:0!important}
+body.creator-studio-mode #mainContent>*:not(#creatorDashboardPanel){display:none!important}
+body.creator-studio-mode #creatorDashboardPanel{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;min-height:100vh!important;border-radius:0!important}
+body.creator-studio-mode{padding-bottom:0!important;background:#050714!important;overflow-x:hidden!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -5565,6 +5577,8 @@ async function showCreatorDashboard(){
   }
   closeMemberMenu();
   document.body.classList.add("app-page-mode","creator-studio-mode");
+  document.querySelector("header.miami-header")?.setAttribute("aria-hidden","true");
+  document.querySelector(".mobile-bottom-nav")?.setAttribute("aria-hidden","true");
   showHomeSections(false);
   ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
   $("growthHub")?.classList.add("hidden");
@@ -5592,6 +5606,8 @@ async function showCreatorDashboard(){
 }
 function closeCreatorDashboard(){
  $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
+ document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");
+ document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");
  $("featureDirectory")?.classList.remove("hidden");goHome();
 }
 function openCreatorTab(tab,scrollToPanel=true){
