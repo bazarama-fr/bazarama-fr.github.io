@@ -2634,6 +2634,79 @@ body.creator-studio-mode main{padding-bottom:105px!important}
  #creatorDashboardPanel .creator-monetization>.creator-neon-button{grid-column:1/-1;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.creator-studio-panel *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Creator Studio — composition compacte calibrée sur la maquette mobile */
+@media(max-width:520px) and (min-height:680px){
+ body.creator-studio-mode{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ body.creator-studio-mode main{height:calc(100dvh - 64px)!important;max-height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important;padding:0!important}
+ #creatorDashboardPanel.creator-studio-panel{height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:4px 6px 5px!important}
+ #creatorDashboardPanel .creator-hero{height:clamp(92px,14dvh,122px)!important;min-height:0!important;flex:0 0 clamp(92px,14dvh,122px)!important;padding:5px 8px 7px!important}
+ #creatorDashboardPanel .creator-hero-avatar{width:clamp(30px,4.2dvh,42px)!important;height:clamp(30px,4.2dvh,42px)!important}
+ #creatorDashboardPanel .creator-hero-logo{font-size:clamp(14px,2.1dvh,20px)!important}
+ #creatorDashboardPanel .creator-hero-actions button{width:clamp(27px,4dvh,34px)!important;height:clamp(27px,4dvh,34px)!important}
+ #creatorDashboardPanel .creator-hero-title{margin:1px 0 0!important}
+ #creatorDashboardPanel .creator-hero-title .crown{font-size:clamp(14px,2.4dvh,21px)!important}
+ #creatorDashboardPanel .creator-hero-title h1{font-size:clamp(24px,6.2vw,36px)!important}
+ #creatorDashboardPanel .creator-hero-title p{font-size:clamp(9px,1.45dvh,12px)!important;margin:2px 0 0!important}
+ #creatorDashboardPanel .creator-level{margin:4px 0!important;padding:5px 6px!important;gap:4px!important;flex:0 0 auto!important;min-height:0!important}
+ #creatorDashboardPanel .creator-tabs{margin:3px 0 4px!important;padding:2px!important;flex:0 0 auto!important}
+ #creatorDashboardPanel .creator-tabs button{font-size:clamp(7px,1.15dvh,9px)!important;padding:6px 2px!important}
+ #creatorDashboardStatus{display:none!important}
+ #creatorDashboardPanel #creatorTabStudio{flex:1 1 0!important;min-height:0!important;height:0!important;display:grid!important;grid-template-rows:minmax(0,1.02fr) minmax(0,.76fr) minmax(0,1.12fr) minmax(0,.72fr) minmax(0,.62fr)!important;gap:4px!important;overflow:hidden!important}
+ #creatorDashboardPanel #creatorTabStudio>.creator-studio-section,
+ #creatorDashboardPanel #creatorTabStudio>.creator-two-col{min-height:0!important;height:100%!important;max-height:100%!important;margin:0!important;overflow:hidden!important;padding:5px!important;border-radius:11px!important}
+ #creatorDashboardPanel .creator-section-title{margin:0 0 3px!important;min-height:14px!important}
+ #creatorDashboardPanel .creator-section-title h2{font-size:clamp(10px,1.55dvh,13px)!important}
+ #creatorDashboardPanel .creator-section-title h2 small{font-size:7px!important}
+ #creatorDashboardPanel .creator-period{font-size:7px!important;padding:3px 5px!important}
+ #creatorDashboardPanel .creator-performance-grid{gap:4px!important}
+ #creatorDashboardPanel .creator-metric{padding:3px 2px!important;border-radius:8px!important}
+ #creatorDashboardPanel .creator-metric-icon{font-size:10px!important}
+ #creatorDashboardPanel .creator-metric small{font-size:clamp(6px,.9dvh,8px)!important}
+ #creatorDashboardPanel .creator-metric strong{font-size:clamp(11px,1.7dvh,14px)!important;margin:1px 0!important}
+ #creatorDashboardPanel .creator-metric em{font-size:6px!important}
+ #creatorDashboardPanel .creator-chart{height:clamp(23px,4.5dvh,38px)!important;min-height:0!important;margin-top:3px!important;padding:2px!important}
+ #creatorDashboardPanel .creator-chart-item small{font-size:6px!important}
+ #creatorDashboardPanel .creator-create-grid{gap:4px!important}
+ #creatorDashboardPanel .creator-action-card{height:100%!important;min-height:0!important;padding:3px 2px!important;gap:2px!important;border-radius:9px!important}
+ #creatorDashboardPanel .creator-action-card .action-icon{font-size:clamp(14px,2.1dvh,19px)!important}
+ #creatorDashboardPanel .creator-action-card strong{font-size:clamp(7px,1.05dvh,9px)!important}
+ #creatorDashboardPanel .creator-action-card small{font-size:6px!important;line-height:1.05!important}
+ #creatorDashboardPanel #creatorTabStudio>.creator-studio-section:nth-child(2)>.creator-neon-button{margin-top:4px!important;padding:5px 7px!important;font-size:7px!important}
+ #creatorDashboardPanel .creator-data-note{display:none!important}
+ #creatorDashboardPanel .creator-two-col{grid-template-columns:1.65fr 1fr!important;gap:4px!important}
+ #creatorDashboardPanel .creator-two-col>.creator-studio-section{height:100%!important;min-height:0!important;margin:0!important;padding:5px!important}
+ #creatorDashboardPanel .creator-content-list{gap:2px!important;min-height:0!important;overflow:hidden!important}
+ #creatorDashboardPanel .creator-content-row{grid-template-columns:clamp(30px,4.8dvh,42px) minmax(0,1fr) auto!important;gap:3px!important;padding:2px 0!important}
+ #creatorDashboardPanel .creator-content-thumb{width:clamp(30px,4.8dvh,42px)!important;height:clamp(27px,4.2dvh,36px)!important}
+ #creatorDashboardPanel .creator-content-info strong{font-size:7px!important}
+ #creatorDashboardPanel .creator-content-info small,#creatorDashboardPanel .creator-content-stats{font-size:6px!important}
+ #creatorDashboardPanel .creator-assistant-card{height:100%!important;min-height:0!important;padding:5px!important;justify-content:space-evenly!important}
+ #creatorDashboardPanel .creator-robot{font-size:clamp(18px,3dvh,25px)!important}
+ #creatorDashboardPanel .creator-assistant-card h3{font-size:clamp(9px,1.4dvh,12px)!important}
+ #creatorDashboardPanel .creator-assistant-card ul{margin:2px 0!important}
+ #creatorDashboardPanel .creator-assistant-card li{font-size:6px!important;line-height:1.15!important;margin:2px 0!important}
+ #creatorDashboardPanel .creator-assistant-card .creator-neon-button{font-size:7px!important;padding:5px 4px!important}
+ #creatorDashboardPanel .creator-monetization{height:calc(100% - 17px)!important;grid-template-columns:clamp(34px,5dvh,44px) minmax(0,1fr) auto!important;gap:4px!important;padding:5px!important}
+ #creatorDashboardPanel .creator-progress-ring{width:clamp(32px,5dvh,43px)!important;height:clamp(32px,5dvh,43px)!important}
+ #creatorDashboardPanel .creator-progress-ring:before{inset:4px!important}
+ #creatorDashboardPanel .creator-progress-ring strong{font-size:9px!important}
+ #creatorDashboardPanel .creator-monetization-copy strong{font-size:8px!important}
+ #creatorDashboardPanel .creator-monetization-copy p{font-size:6px!important;margin:2px 0!important}
+ #creatorDashboardPanel .creator-progress-track{height:4px!important;margin:2px 0!important}
+ #creatorDashboardPanel .creator-monetization>.creator-neon-button{max-width:65px!important;padding:4px!important;font-size:6px!important;white-space:normal!important}
+ #creatorDashboardPanel .creator-feature-grid{gap:4px!important;height:100%!important}
+ #creatorDashboardPanel .creator-feature-card{height:100%!important;min-height:0!important;padding:3px 2px!important;border-radius:8px!important}
+ #creatorDashboardPanel .creator-feature-card .action-icon{font-size:clamp(12px,1.9dvh,17px)!important}
+ #creatorDashboardPanel .creator-feature-card strong{font-size:6px!important;margin:2px 0!important}
+ #creatorDashboardPanel .creator-feature-card small{font-size:5px!important;line-height:1.05!important}
+}
+@media(max-width:380px) and (min-height:680px){
+ #creatorDashboardPanel .creator-level{grid-template-columns:1fr 1fr!important}
+ #creatorDashboardPanel .creator-rewards-btn{grid-column:1/-1!important}
+ #creatorDashboardPanel #creatorTabStudio{grid-template-rows:minmax(0,1fr) minmax(0,.76fr) minmax(0,1.05fr) minmax(0,.72fr) minmax(0,.6fr)!important}
+}
+
 </style>
 </head>
 <body>
