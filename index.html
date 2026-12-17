@@ -5049,7 +5049,7 @@ async function setBvLiveRawDiagnostic(enabled){
   // Aperçu local miroir pour le créateur. drawImage(video) lit les pixels source sans appliquer ce transform CSS ; la sortie Canvas diffusée reste donc non miroir.
   video.style.setProperty("transform",bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
-  if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
+  if(startButton){startButton.disabled=false;startButton.title="L’aperçu de diffusion sera préparé automatiquement au démarrage."}
   const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),settings=track?.getSettings?.()||{};
   const safeAudit={...(window.__BAZA_LIVE_CAMERA_AUDIT__||{}),mode:"RAW_HTML_VIDEO_NO_CANVAS",videoWidth:video.videoWidth,videoHeight:video.videoHeight,trackSettings:bvLiveSafeTrackSettings(settings),videoRect:{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)},computed:{objectFit:getComputedStyle(video).objectFit,objectPosition:getComputedStyle(video).objectPosition,transform:getComputedStyle(video).transform,filter:getComputedStyle(video).filter},canvasCreated:!!bvLiveCanvas,canvasOutputActive:!!bvLiveCanvasStream};
   window.__BAZA_LIVE_CAMERA_AUDIT__=safeAudit;
@@ -5099,6 +5099,11 @@ let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent)return;
+ const dataEvent=window.BazaLiveKit.RoomEvent.DataReceived;
+ if(dataEvent)room.on(dataEvent,(payload,participant)=>handleBvLiveData(payload,participant));
+}
 function handleBvLiveData(payload,participant){
   try{
    const msg=JSON.parse(new TextDecoder().decode(payload));
@@ -5139,7 +5144,7 @@ async function startBazaVibeLive(){
   if(bvLiveRoom){await endBazaVibeLive();return}
   const title=$("bvLiveTitle").value.trim(),goal=$("bvLiveGoal").value.trim();
   if(!bvLiveStream){status.textContent="La caméra doit être autorisée avant de démarrer.";return}
-  if(bvLiveRawMode||!bvLiveOutputStream){status.textContent="Diagnostic brut en cours : vérifie le flux, puis ouvre Paramètres et sélectionne « Revenir à l’aperçu LIVE » avant de démarrer.";return}
+  if(bvLiveRawMode||!bvLiveOutputStream){status.textContent="Préparation de l’aperçu de diffusion…";const ready=await setBvLiveRawDiagnostic(false);if(!ready||!bvLiveOutputStream){status.textContent="Impossible de préparer le flux de diffusion. Vérifie la caméra et réessaie.";return}}
   if(!title){$("bvLiveTitle").focus();status.textContent="Ajoute un titre à ton direct avant de continuer.";return}
   if(!window.BazaLiveKit){status.textContent="Le module vidéo ne s'est pas chargé. Recharge la page et réessaie.";return}
   button.disabled=true;status.textContent="Création du direct sécurisé…";
