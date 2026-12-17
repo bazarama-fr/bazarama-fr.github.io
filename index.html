@@ -5146,7 +5146,8 @@ function openBvLiveHostStage(){
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
   $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,false);updateBvHostViewerCount();
 }
-function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}\nfunction updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
+function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
+function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 async function toggleBvLivePiP(){
  const video=$("bvLiveHostVideo"),stage=$("bvLiveHostStage");
  if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){
