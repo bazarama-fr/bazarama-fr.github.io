@@ -2508,7 +2508,7 @@ body.creator-studio-mode main{padding-bottom:105px!important}
 #creatorDashboardPanel.creator-studio-panel{display:block!important;max-width:920px;margin:0 auto;padding:10px 9px 110px!important;background:radial-gradient(ellipse at 50% 0%,#241044 0,#10152b 42%,#070b19 100%)!important;color:#f8f6ff!important;border:0!important;box-shadow:none!important;min-height:100dvh}
 .creator-studio-panel .creator-hero{position:relative;overflow:hidden;min-height:180px;padding:12px 13px 18px;border:1px solid #ff3acb;border-radius:20px;background:linear-gradient(90deg,#090b20e8 0%,#0b0c2499 55%,#090b2015 100%),linear-gradient(0deg,#090b20d9,transparent 72%),url('assets/bazarama-miami-hero.jpg') center 43%/cover no-repeat;box-shadow:0 8px 26px #ff24c544}
 .creator-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
-.creator-hero-avatar{width:48px;height:48px;border-radius:50%;border:3px solid #b5ff23;box-shadow:0 0 15px #a6ff00;object-fit:cover;background:#17152b}
+.creator-avatar-button{border:0;background:transparent;padding:0;display:block;cursor:pointer}.creator-hero-avatar{width:48px;height:48px;border-radius:50%;border:3px solid #b5ff23;box-shadow:0 0 15px #a6ff00;object-fit:cover;background:#17152b}
 .creator-hero-logo{font-size:clamp(17px,4vw,25px);font-weight:1000;font-style:italic;letter-spacing:-1px;text-shadow:0 2px 8px #000}.creator-hero-logo span{color:#a6ff00}
 .creator-hero-actions{display:flex;gap:7px}.creator-hero-actions button{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff70;background:#070b1dbd;color:white;font-size:19px}
 .creator-hero-title{text-align:center;position:relative;z-index:2;margin:6px 0 0}.creator-hero-title .crown{font-size:26px;color:#c7ff39;text-shadow:0 0 15px #a6ff00;line-height:1}.creator-hero-title h1{font-size:clamp(31px,8vw,52px);font-weight:1000;font-style:italic;line-height:.98;letter-spacing:-2px;margin:0;text-shadow:0 3px 0 #111,0 0 17px #e82cb8}.creator-hero-title h1 span{color:#a6ff00;text-shadow:0 0 15px #a6ff00}.creator-hero-title p{margin:8px 0 0;font-size:13px;font-weight:800;text-shadow:0 2px 5px #000}
@@ -5653,7 +5653,7 @@ function openCreatorTab(tab){
  if(!allowed.includes(tab))return;
  document.querySelectorAll("[data-creator-tab]").forEach(b=>b.classList.toggle("active",b.dataset.creatorTab===tab));
  document.querySelectorAll("#creatorDashboardPanel .creator-tab-panel").forEach(p=>p.classList.toggle("active",p.id==="creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1)));
- if(tab==="library")openCreatorLibrary();
+ 
  if(tab==="community")loadCreatorCommunity();
 }
 async function showCreatorDashboard(){
