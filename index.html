@@ -2460,6 +2460,20 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </style>
 
 <style id="home-baza-live-cta-style">
+.home-baza-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-baza-actions .home-baza-live{min-width:0;min-height:88px;padding:12px 13px;gap:9px}
+.home-baza-actions .home-baza-live-icon{width:42px;height:42px;flex-basis:42px;font-size:23px}
+.home-baza-actions .home-baza-live-copy strong{font-size:clamp(12px,1.7vw,18px);letter-spacing:1px;line-height:1.15}
+.home-baza-actions .home-baza-live-copy small{font-size:10px}
+.home-creator-space{border-color:#69f7ff;background:radial-gradient(ellipse at 8% 50%,#21eaff44,transparent 42%),linear-gradient(112deg,#062f45 0%,#101936 52%,#171044 100%);box-shadow:0 0 10px #22eaff55,0 0 24px #754cff44,inset 0 0 20px #22eaff1c;animation:homeCreatorGlow 2.8s ease-in-out infinite}
+.home-creator-space:before{background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%)}
+.home-creator-space-icon{border-color:#8cfaff;background:linear-gradient(145deg,#16cde5,#6542ff);box-shadow:0 0 16px #22eaff}
+.home-creator-space .home-baza-live-copy strong{color:#fff;text-shadow:0 0 10px #22eaff,0 0 18px #6542ff}
+.home-creator-space .home-baza-live-arrow{color:#ff83dc;text-shadow:0 0 12px #ff39c9}
+.home-creator-space-pulse{position:absolute;right:53px;top:13px;width:8px;height:8px;border-radius:50%;background:#48f5ff;box-shadow:0 0 10px #48f5ff}
+@keyframes homeCreatorGlow{0%,100%{box-shadow:0 0 10px #22eaff55,0 0 24px #754cff44,inset 0 0 20px #22eaff1c}50%{box-shadow:0 0 16px #22eaff88,0 0 30px #754cff66,inset 0 0 24px #22eaff2a}}
+@media(max-width:420px){.home-baza-actions{gap:7px}.home-baza-actions .home-baza-live{padding:10px 8px;gap:7px;min-height:82px}.home-baza-actions .home-baza-live-icon{width:34px;height:34px;flex-basis:34px;font-size:20px}.home-baza-actions .home-baza-live-copy strong{font-size:11px;letter-spacing:.5px}.home-baza-actions .home-baza-live-copy small{font-size:9px}.home-baza-actions .home-baza-live-arrow{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.home-creator-space{animation:none}}
 .home-baza-live-wrap{margin:14px 12px 16px;position:relative;z-index:2}
 .home-baza-live{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:13px 16px;border:1.5px solid #ff63d4;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;cursor:pointer;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
 .home-baza-live:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
@@ -2580,11 +2594,17 @@ body.baza-live-studio-open{overflow:hidden!important}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
-<section class="home-baza-live-wrap" aria-label="Baza Live">
- <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
-  <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
-  <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
- </button>
+<section class="home-baza-live-wrap" aria-label="Accès rapides Bazarama">
+ <div class="home-baza-actions">
+  <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
+   <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
+   <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
+  </button>
+  <button id="homeCreatorSpaceButton" class="home-baza-live home-creator-space" type="button" onclick="showCreatorDashboard()">
+   <span class="home-creator-space-pulse" aria-hidden="true"></span><span class="home-baza-live-icon home-creator-space-icon" aria-hidden="true">✦</span>
+   <span class="home-baza-live-copy"><strong>ESPACE CRÉATEUR</strong><small>Ton studio · Tes statistiques et outils</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
+  </button>
+ </div>
 </section>
 
 
