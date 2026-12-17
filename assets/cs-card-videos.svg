@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Studio vidéo néon Miami">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#120b35"/><stop offset=".52" stop-color="#251044"/><stop offset="1" stop-color="#07172c"/></linearGradient>
+ <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#ff2bc4"/><stop offset="1" stop-color="#8d2cff"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#29efff"/><stop offset="1" stop-color="#2862ff"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff18b"/><stop offset=".5" stop-color="#ffba35"/><stop offset="1" stop-color="#ff5c9d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ff39ce" stop-opacity=".7"/><stop offset="1" stop-color="#ff39ce" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="neon"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/>
+<circle cx="500" cy="90" r="180" fill="url(#glow)"/>
+<path d="M0 315 L110 270 180 294 260 230 340 278 420 205 510 248 640 190 V420 H0Z" fill="#090d28" opacity=".8"/>
+<path d="M0 348 L640 348" stroke="#27eaff" stroke-width="2" opacity=".65"/>
+
+<g opacity=".65" fill="#101c3b" stroke="#25eaff" stroke-width="4">
+ <path d="M70 235V115h210v120M280 150l100-55v210l-100-55z"/>
+ <path d="M100 145h145v70H100z" fill="#0b1830"/>
+</g>
+<g filter="url(#neon)">
+ <rect x="120" y="145" width="190" height="122" rx="14" fill="#0a1128" stroke="#ff36c8" stroke-width="7"/>
+ <path d="M195 170l65 36-65 36z" fill="url(#pink)"/>
+ <path d="M95 105l50-35h70l50 35" fill="none" stroke="#27eaff" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g fill="#ffcf4d" opacity=".9"><circle cx="500" cy="80" r="35"/><path d="M465 82h70M500 45v70" stroke="#ffcf4d" stroke-width="3"/></g>
+<path d="M30 360h580" stroke="#ff36c8" stroke-width="5" opacity=".8"/>
+
+<rect x="10" y="10" width="620" height="400" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+</svg>

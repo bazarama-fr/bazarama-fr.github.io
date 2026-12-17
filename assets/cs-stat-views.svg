@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Carte vues uniques">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#120b35"/><stop offset=".52" stop-color="#251044"/><stop offset="1" stop-color="#07172c"/></linearGradient>
+ <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#ff2bc4"/><stop offset="1" stop-color="#8d2cff"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#29efff"/><stop offset="1" stop-color="#2862ff"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff18b"/><stop offset=".5" stop-color="#ffba35"/><stop offset="1" stop-color="#ff5c9d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ff39ce" stop-opacity=".7"/><stop offset="1" stop-color="#ff39ce" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="neon"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/>
+<circle cx="500" cy="90" r="180" fill="url(#glow)"/>
+<path d="M0 315 L110 270 180 294 260 230 340 278 420 205 510 248 640 190 V420 H0Z" fill="#090d28" opacity=".8"/>
+<path d="M0 348 L640 348" stroke="#27eaff" stroke-width="2" opacity=".65"/>
+
+<g fill="#102348" stroke="#28eaff" stroke-width="5"><path d="M90 315V190h60v125M180 315V120h60v195M270 315V170h60v145M360 315V85h60v230M450 315V145h60v170"/></g>
+<path d="M55 335h530" stroke="#ff38c8" stroke-width="5"/>
+
+<rect x="10" y="10" width="620" height="400" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+</svg>
