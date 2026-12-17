@@ -89,3 +89,14 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Tests navigateur/mobile et comparaison pixel à pixel non effectués : aucun résultat de rendu réel ne doit être considéré comme validé à ce stade.
 - Production non modifiée. Aucun déploiement effectué.
 - Prochaine étape : ouvrir la branche sur un vrai navigateur mobile, comparer à la capture de référence, corriger les écarts mesurés (espacements, cadrage de la photo, dimensions et typographie), puis vérifier chaque interaction.
+
+ 
+### Correction d'architecture Creator Studio — 17 décembre 2026
+- Trois captures mobiles de référence sont interprétées comme trois portions verticales successives d'une seule page, et non comme trois pages/routes.
+- Modification de travail : commit `deec96b81ce3ccf44b92c57c8479c7c601537ed9` sur `feature/creator-studio-susmabit3`, fichier `index.html`.
+- Ajout d'une navigation secondaire en haut de la zone de contenu (« Vue d’ensemble », « Mes vidéos », « Statistiques »), distincte de l'unique barre fixe inférieure à cinq entrées.
+- Correction mobile : le panneau Creator Studio laisse défiler naturellement son contenu ; la carte profil réaffiche le bloc de progression déjà alimenté par les données existantes ; les panneaux de contenu conservent leurs gestionnaires.
+- L'ordre du document reste : bandeau/hero, profil et statut, métriques, revenus, raccourcis, conseils, progression, navigation secondaire, contenu des onglets.
+- Les données XP et niveaux restent non activées tant que les règles officielles ne sont pas configurées : aucune progression fictive n'est ajoutée.
+- Contrôles effectués après écriture : à compléter après relecture du fichier et vérification des IDs/handlers. Aucun test navigateur Android, comparaison pixel à pixel ni déploiement n'est revendiqué.
+- Le bandeau supérieur n'est présent qu'une fois dans le markup du Creator Studio. La barre inférieure fixe est l'unique navigation persistante.
