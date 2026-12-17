@@ -12,11 +12,11 @@
 |---|---:|---|
 | Pages HTML du dépôt inspectées | 5 | Inspectées statiquement |
 | Scripts/service worker et manifeste | 2 | Inspectés statiquement |
-| Boutons HTML dans index.html | 352 | Inventoriés, pas tous cliqués |
-| Gestionnaires inline onclick | 327 | Références de fonctions contrôlées |
+| Boutons HTML dans index.html | 345 | Inventoriés ; tri/catégorie corrigés, icônes de profil non implémentées converties en indicateurs visuels |
+| Gestionnaires inline onclick | 329 | Références de fonctions contrôlées |
 | Formulaires | 15 | Inventoriés, pas tous soumis |
-| Champs input/select/textarea | 96 | Inventoriés, pas tous soumis |
-| Fonctions déclarées dans index.html | 337 | Comptage statique |
+| Champs input/select/textarea | 97 | Inventoriés, pas tous soumis |
+| Fonctions déclarées dans index.html | 340 | Comptage statique |
 | Identifiants HTML | 400 | Aucun doublon détecté dans le fichier analysé |
 | Références de fonctions des onclick sans déclaration détectée | 0 après correction | Contrôle statique seulement |
 
@@ -25,6 +25,16 @@
 |---|---|---|---|---|---|
 | Baza Vibe / LIVE | `bindBvLiveRoom` | Attacher les événements de données LiveKit à une room hôte ou spectateur | DÉFAILLANT : fonction appelée mais absente de la version de référence | Ajout de `bindBvLiveRoom(room)`, branchement de `RoomEvent.DataReceived` vers `handleBvLiveData` | CORRIGÉ au niveau statique : définition présente et appels conservés |
 | Baza Vibe / LIVE | Démarrage depuis le diagnostic brut | Préparer automatiquement l'aperçu de diffusion avant connexion au direct | DÉFAILLANT : démarrage bloqué tant que le mode brut était actif | Préparation de l'aperçu via `setBvLiveRawDiagnostic(false)` au démarrage, avec contrôle du résultat | CORRIGÉ au niveau statique : garde et préparation présentes |
+| Favoris | Tri des annonces favorites | Trier les annonces par date récente ou ancienne | DÉFAILLANT : bouton « Trier » sans action | Ajout du tri chronologique basculable et mise à jour du libellé | CORRIGÉ au niveau statique : fonctions et bouton reliés, script analysé sans erreur de syntaxe |
+| Favoris | Filtre par catégorie | Filtrer les annonces favorites par catégorie | DÉFAILLANT : bouton de catégorie sans action | Remplacement par un sélecteur alimenté par les catégories existantes | CORRIGÉ au niveau statique : changement de catégorie filtre les résultats en mémoire |
+| Profil Baza Vibe | Vignettes des publications | Ouvrir la publication sélectionnée dans le fil social | DÉFAILLANT : vignettes sans action | Ajout de l'ouverture du fil sur la publication sélectionnée | CORRIGÉ au niveau statique : gestionnaire relié à `bvOpenSocialPost` |
+| Profil Baza Vibe | Icônes de navigation non implémentées | Ne pas présenter des commandes inactives | DÉFAILLANT : six boutons sans action ni fonctionnalité associée | Conversion en indicateurs visuels non interactifs, sans changer leur présentation générale | CORRIGÉ côté interface : aucune commande fictive n'est exposée |
+
+## Contrôles de syntaxe après corrections
+- Les 4 blocs JavaScript inline non-module ont été analysés par le parseur JavaScript V8 : 4/4 `PARSE_OK`.
+- Aucun identifiant HTML dupliqué détecté.
+- Aucune référence de fonction appelée par les gestionnaires inline sans déclaration détectée.
+- Ces contrôles statiques ne remplacent pas les tests d’exécution dans un navigateur.
 
 ## Tests fonctionnels nécessitant un vrai navigateur, un compte ou un service
 | Page / domaine | Élément | Statut | Motif |
@@ -36,9 +46,9 @@
 | Stripe et paiements | Parcours de paiement | BLOQUÉ / NON TESTÉ | Hors périmètre de modification ; aucun paiement de test exécuté |
 
 ## Prévisualisation
-- La limite Vercel de déploiements gratuits a refusé la création d'un nouveau déploiement Preview (quota API journalier atteint).
+- La limite Vercel de déploiements gratuits a refusé la création d'un nouveau déploiement Preview (quota API journalier atteint). La prévisualisation existante ne contient pas les derniers correctifs de tri/filtres et de profil Baza Vibe.
 - Un déploiement Preview READY antérieur existe pour la branche `fix/baza-live-start-flow-20261217` et le commit `f7be298dada9bf002baf54918bff59e049859e38`, qui contient le même correctif LIVE appliqué ici.
 - URL : https://bazarama-frgithub-9bhho83av-projets-commerciaux.vercel.app/
 
 ## Conclusion provisoire
-Cet audit n'est PAS déclaré terminé. L'inspection statique a identifié et corrigé le défaut de liaison LiveKit ainsi que le blocage de préparation du flux. Les tests de clics, d'authentification, de persistance, de caméra Android et de diffusion réelle restent à effectuer dans un navigateur connecté. Aucun élément non testé n'est déclaré fonctionnel.
+Cet audit n'est PAS déclaré terminé. L'inspection statique a identifié et corrigé le défaut de liaison LiveKit, le blocage de préparation du flux, les commandes inertes de tri/filtrage des favoris et l'ouverture des publications depuis le profil Baza Vibe. Les tests de clics, d'authentification, de persistance, de caméra Android et de diffusion réelle restent à effectuer dans un navigateur connecté. Aucun élément non testé n'est déclaré fonctionnel.
