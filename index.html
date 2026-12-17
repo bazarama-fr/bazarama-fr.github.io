@@ -3217,7 +3217,8 @@ function initBzTurnstile(){
  const container=$("bzTurnstileAuth");
  if(!container||!$("accountPanel")||$("accountPanel").classList.contains("hidden"))return;
  if(bzTurnstileWidgetId!==null&&window.turnstile)return;
- if(!window.turnstile){setTimeout(initBzTurnstile,250);return}
+ if(!window.turnstile){container.dataset.turnstileTries=String(Number(container.dataset.turnstileTries||0)+1);if(Number(container.dataset.turnstileTries)<40){setTimeout(initBzTurnstile,250)}else{const s=$("accountStatus");if(s)s.textContent="Le contrôle anti-robot ne se charge pas. Vérifie ta connexion puis actualise la page."}return}
+ container.dataset.turnstileTries="0";
  try{bzTurnstileWidgetId=window.turnstile.render(container,{sitekey:BZ_TURNSTILE_SITEKEY,theme:"auto",size:"flexible",callback:function(token){bzTurnstileToken=token},"expired-callback":function(){bzTurnstileToken=""},"error-callback":function(){bzTurnstileToken="";const s=$("accountStatus");if(s)s.textContent="La vérification de sécurité a échoué. Recharge la page et réessaie."}})}catch(e){console.error("BAZARAMA Turnstile:",e)}
 }
 function getBzCaptchaToken(){if(!bzTurnstileToken){const s=$("accountStatus");if(s)s.textContent="Valide d'abord la vérification de sécurité avant de continuer.";return ""}return bzTurnstileToken}
