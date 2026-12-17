@@ -2592,6 +2592,18 @@ body.creator-studio-mode{
 }
 @media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none}}
 </style>
+<style id="creator-studio-gift-art">
+/* Illustration dédiée au raccourci Bonus : reste dans le même domaine et le même bundle local. */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+ background-image:linear-gradient(0deg,rgba(6,9,27,.70),rgba(6,9,27,.06)),url('/assets/creator-studio-gift.svg')!important;
+ background-size:100% 100%,cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ opacity:.88!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6){border-color:rgba(255,67,211,.88);box-shadow:0 0 15px rgba(255,54,205,.24),inset 0 0 18px rgba(255,54,205,.08)}
+@media(max-width:650px){#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{opacity:.78!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
