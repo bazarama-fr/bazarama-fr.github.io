@@ -5313,7 +5313,7 @@ async function openBazaVibeProfile(){
  if(postIds.length){const likes=await db.from("social_likes").select("post_id",{count:"exact",head:true}).in("post_id",postIds);likesCount=likes.count||0}
  $("bvLikeCount").textContent=likesCount;
  renderBazaVibeBadges(postsCount||0,followersCount||0,likesCount||0);
- $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<button type="button" class="bv-post-thumb" aria-label="Ouvrir la publication" onclick="bvOpenSocialPost(\\\''+esc(x.id)+'\\\')"><span>'+(x.media_type==="video"?"▶":"")+'</span>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</button>').join(""):'<p>Ton univers commence ici. Publie ta première vidéo !</p>';
+ $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<button type="button" class="bv-post-thumb" aria-label="Ouvrir la publication" onclick="bvOpenSocialPost(\''+esc(x.id)+'\')"><span>'+(x.media_type==="video"?"▶":"")+'</span>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</button>').join(""):'<p>Ton univers commence ici. Publie ta première vidéo !</p>';
  $("bvProfileStatus").textContent="";
  }catch(error){$("bvProfileStatus").textContent="Impossible de charger le profil : "+(error.message||error)}
 }
