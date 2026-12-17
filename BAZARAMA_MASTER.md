@@ -110,3 +110,15 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Les assets de fond `creator-studio-cinematic.svg` et `bazarama-miami-hero.jpg` ont été vérifiés dans la branche.
 - Contrôles statiques après écriture : aucun ID dupliqué ; un seul topbar, un seul hero, une seule barre fixe inférieure ; navigation secondaire et blocs vidéo/dépôt présents ; gestionnaires Publier et Live présents.
 - Contrôle visuel réel non validé : la prévisualisation Vercel `bazarama-frgithub-3oy8it89x-projets-commerciaux.vercel.app` répond avec redirection vers `/login` (protection de déploiement). Aucun contournement de sécurité effectué. Pas de capture Android ni de comparaison pixel à pixel réalisée.
+
+
+### Ajustement des visuels Creator Studio — 17 décembre 2026
+- Commit : `feabf93c4c0f31761d18bcf80af662a3693afb1f` sur `feature/creator-studio-susmabit3`.
+- Fichier modifié : `index.html` uniquement.
+- Ajout du bloc CSS `creator-studio-miami-scene-mapping-v4` en fin de head.
+- Les quatre cartes statistiques et les six raccourcis utilisent désormais des cadrages distincts de la planche visuelle `assets/creator-studio-cinematic.svg` ; le raccourci Bonus utilise l'illustration `assets/creator-studio-rocket.svg`.
+- Les blocs de revenus, de boost et de progression reçoivent des cadrages/visuels dédiés avec un voile de contraste pour préserver la lisibilité.
+- Les gestionnaires HTML/JavaScript, les IDs, les données Supabase, la navigation et les autres pages ne sont pas modifiés.
+- Contrôle effectué : assets référencés présents dans la branche ; les sélecteurs ciblent les classes Creator Studio existantes ; modification limitée à CSS.
+- Limite : pas de navigateur Android disponible dans l'environnement de travail ; le rendu réel et la comparaison pixel à pixel restent à valider sur le domaine Vercel habituel.
+- Production non fusionnée et domaine permanent non réassigné.
