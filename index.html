@@ -1390,8 +1390,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-live-start button{width:100%;border:0;border-radius:999px;padding:17px 12px;background:linear-gradient(100deg,#ff287b,#e51aa7 55%,#8847ff);color:white;font-size:16px;font-weight:1000;box-shadow:0 7px 28px #ec299b66}
 .bv-live-status{min-height:17px;margin:6px 6px 0;text-align:center;color:#ffd2ec;font-size:10px;line-height:1.35}
 .bv-live-modebar{display:flex;justify-content:center;gap:32px;padding:9px 12px 4px;background:#05040ae8}
-.bv-live-modebar button{border:0;background:none;color:#b9b0c5;font-size:12px;font-weight:900;letter-spacing:.5px;padding:8px 4px}
-.bv-live-modebar button.active{color:#fff;border-bottom:2px solid #ff4cc2}
+.bv-live-modebar button,.bv-live-modebar span{border:0;background:none;color:#b9b0c5;font-size:12px;font-weight:900;letter-spacing:.5px;padding:8px 4px}
+.bv-live-modebar button.active,.bv-live-modebar span.active{color:#fff;border-bottom:2px solid #ff4cc2}
 .bv-live-settings{position:absolute;z-index:5;left:16px;right:16px;bottom:220px;padding:14px;border:1px solid #ffffff35;border-radius:16px;background:#171322f2;box-shadow:0 12px 40px #0009}
 .bv-live-settings label{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px}.bv-live-mirror-setting{gap:14px;border:1px solid #ffffff20;border-radius:12px;padding:12px!important;background:#ffffff08}.bv-live-mirror-setting span{display:grid;gap:4px}.bv-live-mirror-setting strong{color:#fff;font-size:13px}.bv-live-mirror-setting small{max-width:250px;color:#c9bfd5;font-size:10px;line-height:1.4;font-weight:500}.bv-live-mirror-setting input{width:20px;height:20px;flex:0 0 20px;accent-color:#ed2da5}
 .bv-live-settings button{border:0;background:transparent;color:#ff9bdc;font-weight:900}
@@ -2839,7 +2839,7 @@ body.baza-live-studio-open{overflow:hidden!important}
   <div class="bv-live-mission"><span>⚡ <strong>Mission collective Baza</strong><br>Les spectateurs votent et font progresser ton objectif.</span><span id="bvLiveMissionCount">0 / 100</span></div>
  </div>
  <div class="bv-live-start"><button type="button" onclick="startBazaVibeLive()">Démarrer le LIVE</button><p id="bvLiveStatus" class="bv-live-status" role="status">Caméra en attente d'autorisation.</p></div>
- <nav class="bv-live-modebar"><button class="active" type="button">LIVE</button><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
+ <nav class="bv-live-modebar"><span class="active" aria-current="page">LIVE</span><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
 </section>
 <section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours">
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
