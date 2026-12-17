@@ -61,3 +61,15 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Commit historique de restauration connu : `433883305dd5488c8c85eef94c54970acdd8012d`.
 - Branche de sauvegarde actuellement observée : `backup/Susmabit-3` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`.
 - Toute restauration ou intervention sur la production exige une validation explicite et une vérification post-opération.
+
+
+### Mise à jour Creator Studio mobile — 17 décembre 2026
+- Référence fournie : capture mobile verticale de 864 × 1536 px.
+- Commit de travail : `3028d3a4758f99d2ad1643afeb9b04b859354ed8` sur `feature/creator-studio-susmabit3`.
+- Fichier modifié : `index.html` uniquement.
+- Ajout d'un bloc CSS mobile ciblé `creator-studio-mobile-reference-v1` : profil superposé au bas du hero, cartes statistiques en 2 colonnes, revenus empilés, raccourcis en 3 colonnes, espace inférieur tenant compte de la barre système.
+- Navigation Creator Studio adaptée en barre fixe mobile à 5 entrées, avec bouton central Publier relié à `openVibeCamera()`. Les quatre onglets gardent leurs gestionnaires `openCreatorTab()`.
+- Les identifiants de données et gestionnaires existants n'ont pas été remplacés. Les valeurs de statistiques restent celles fournies par les fonctions existantes ; aucune donnée fictive ajoutée.
+- Contrôles effectués : récupération du fichier après commit, présence du bloc CSS, de la cinquième entrée de navigation et de la barre fixe confirmées.
+- Limite : aucun test visuel dans un navigateur Android réel ou émulateur, aucun test des interactions sur appareil, aucun déploiement. La conformité pixel-perfect à la capture n'est donc pas encore validée.
+- Prochaine étape : ouvrir la branche dans un environnement de prévisualisation mobile, comparer la capture et le rendu réel, puis ajuster les espacements, la composition du hero et les images de chaque carte sans toucher aux services.
