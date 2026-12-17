@@ -5869,8 +5869,33 @@ function openCreatorAssistant(){
  if(typeof toggleAssistant==="function"){toggleAssistant(true);const input=$("aiInput");if(input){input.placeholder="Demande à BAZA d'analyser tes idées de contenu…";input.focus()}}
 }
 function openCreatorCommunity(){document.body.classList.remove("creator-studio-mode");openBazaramaSocial();}
+function showBazaramaFeaturePage(title,description,statusText){
+ const existing=document.getElementById("bazaramaFeatureDetailPage");if(existing)existing.remove();
+ const page=document.createElement("section");page.id="bazaramaFeatureDetailPage";page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.setAttribute("aria-labelledby","bazaramaFeatureDetailTitle");
+ page.style.cssText="position:fixed;inset:0;z-index:2147483000;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#3b145d 0%,#0b1022 52%,#050817 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));";
+ page.innerHTML='<div style="max-width:760px;margin:0 auto;min-height:80vh;display:flex;flex-direction:column"><button type="button" id="bazaramaFeatureBack" style="align-self:flex-start;border:1px solid #a34ce8;border-radius:12px;background:#17112c;color:#fff;padding:12px 16px;font-weight:700;min-height:44px">← Retour</button><div style="margin:auto 0;padding:36px 0"><div style="font-size:12px;letter-spacing:3px;color:#36eaff;font-weight:800">BAZARAMA · ESPACE FONCTIONNALITÉ</div><h1 id="bazaramaFeatureDetailTitle" style="font-size:clamp(30px,8vw,48px);line-height:1.05;margin:14px 0;text-shadow:0 0 20px #c34dff88"></h1><p id="bazaramaFeatureDetailDescription" style="font-size:16px;line-height:1.6;color:#d8d8ec;max-width:600px"></p><div style="margin-top:24px;padding:18px;border:1px solid #7651a5;border-radius:18px;background:#11182bcc"><strong style="display:block;margin-bottom:8px;color:#b9ff39">ÉTAT DE LA FONCTION</strong><span id="bazaramaFeatureDetailStatus" style="color:#e7e5f4"></span></div></div><div style="color:#9ba4c3;font-size:12px">BAZARAMA · Toutes les fonctionnalités évoluent depuis cet espace.</div></div>';
+ page.querySelector("#bazaramaFeatureDetailTitle").textContent=title;
+ page.querySelector("#bazaramaFeatureDetailDescription").textContent=description;
+ page.querySelector("#bazaramaFeatureDetailStatus").textContent=statusText;
+ document.body.appendChild(page);
+ page.querySelector("#bazaramaFeatureBack").addEventListener("click",()=>page.remove());
+ page.querySelector("#bazaramaFeatureBack").focus();
+}
 function openCreatorFeature(name){
- alert(name+" : cette fonctionnalité n'est pas encore connectée. Elle ne simule aucune récompense ni collaboration.");
+ const details={
+  "Montage vidéo":["Monte et prépare tes vidéos dans BAZA Studio.","L'espace de montage est identifié, mais son éditeur vidéo complet n'est pas encore raccordé."],
+  "Baza Collabor":["Trouve des créateurs et prépare des collaborations.","L'espace de collaboration doit encore être connecté aux profils, invitations et projets."],
+  "Niveaux & Badges":["Suis ta progression et tes récompenses de créateur.","Le tableau XP est visible ; l'attribution complète des niveaux et badges reste à connecter."]
+ };
+ const item=details[name]||["Découvre cette fonctionnalité BAZARAMA.","Cette fonctionnalité est identifiée dans le Creator Studio. Son fonctionnement complet reste à finaliser."];
+ showBazaramaFeaturePage(name,item[0],item[1]);
+}
+function bazaramaComingSoon(feature){
+ const details={
+  "Cadeaux, challenges et récompenses":["Découvre les cadeaux, défis et récompenses communautaires.","La page dédiée est disponible ; les mécanismes de récompenses seront activés lorsqu'ils seront raccordés."]
+ };
+ const item=details[feature]||["Retrouve cette fonctionnalité dans BAZARAMA.","Cette section est prévue dans le produit et son contenu sera activé progressivement."];
+ showBazaramaFeaturePage(feature,item[0],item[1]);
 }
 function requestCreatorPayout(){return requestCreatorPayoutExisting()}
 async function requestCreatorPayoutExisting(){
@@ -5882,7 +5907,7 @@ async function requestCreatorPayoutExisting(){
  if(error){status.textContent="Demande impossible : "+error.message;button.disabled=false;return}
  status.textContent=data?.message||"Demande enregistrée.";await loadCreatorDashboard();
 }
-function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
+
 async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}start();
 </script>
 <script type="module">
