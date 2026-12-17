@@ -126,3 +126,39 @@ Ne pas démarrer le moteur de montage avant d'avoir validé le flux d'enregistre
 - [ ] Vérification LiveKit Egress et contraintes de coût.
 - [ ] Conception détaillée des schémas Replay et des politiques d'accès.
 - [ ] Début du développement après validation de l'audit.
+
+
+## Phase UI — BAZA CREATOR STUDIO (17 décembre 2026)
+
+### Livraison interface
+- Remplacement de l'ancien tableau de bord blanc simplifié par une interface mobile-first Miami / néon inspirée de la référence Creator Studio fournie.
+- Bandeau Creator Studio utilisant l'image Miami existante du projet, identité et avatar du profil, raccourcis notifications et paramètres.
+- Navigation interne : Studio, Contenus, Statistiques, Monétisation, Communauté.
+- Cartes de performance alimentées par les statistiques existantes, les abonnés réels, les interactions calculées depuis les likes/commentaires et les gains validés.
+- Graphique alimenté par les périodes réelles de `creator_earnings`, sans séries inventées.
+- Raccourcis connectés à la caméra de création Baza Vibe, au studio Live Baza Live, à la publication marketplace et à l'assistant IA existant.
+- Publications récentes et liste complète alimentées par `social_posts`, avec compteurs de likes/commentaires.
+- Monétisation réutilisant `creator_earnings`, `creator_payout_requests` et le RPC `request_creator_payout`.
+- Bibliothèque connectée aux métadonnées privées `creator_replays` et `creator_video_projects`.
+- Création d'un projet brouillon persisté dans `creator_video_projects`.
+- Navigation inférieure globale conservée.
+
+### Fonctions réellement raccordées
+- Profil/avatar, publications, likes, commentaires, abonnés/abonnements.
+- Statistiques de vues et temps de visionnage via `get_creator_stats`.
+- Revenus validés/en attente et historique des demandes de retrait.
+- Caméra de création Baza Vibe, lancement Baza Live, assistant IA existant, publication d'annonce.
+- Lecture des métadonnées de replays et projets ; création d'un projet de montage vide.
+
+### Fonctions explicitement non activées
+- Enregistrement automatique des lives : LiveKit Egress non raccordé et stockage privé vidéo non créé.
+- Montage multipiste, effets, musique, sous-titres et export vidéo : moteur d'édition à développer.
+- Niveaux XP, badges et récompenses Creator : aucun système XP fiable confirmé ; aucun faux niveau ou seuil n'est affiché.
+- Baza Collabor : aucun moteur de collaboration dédié confirmé.
+- Les replays existants sont des métadonnées uniquement tant que l'enregistrement n'est pas branché.
+
+### Validation et protection
+- Dernière livraison sur `feature/bazarama-creator-foundation`, PR #47 maintenue en brouillon.
+- Vercel Preview uniquement. Aucun merge et aucun déploiement production.
+- Aucun changement des fonctions de capture caméra, de publication live, d'authentification, de CAPTCHA, Stripe ou webhooks.
+- Tests automatiques de build Vercel à vérifier ; le rendu et les interactions Android nécessitent encore validation réelle sur le téléphone.
