@@ -3037,6 +3037,44 @@ body.creator-studio-mode{
 }
 @media(min-width:651px){#creatorDashboardPanel .cs2-mobile-topbar{display:none!important}}
 </style>
+
+<style id="creator-studio-miami-scene-mapping-v4">
+/* Scènes Miami distinctes découpées depuis la planche SVG 3x3. */
+#creatorDashboardPanel .cs2-metric:before,
+#creatorDashboardPanel .cs2-shortcuts button:before,
+#creatorDashboardPanel .cs2-revenue article:before{
+  background-image:linear-gradient(0deg,rgba(4,6,22,.72),rgba(4,6,22,.24)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,0% 0%!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,50% 0%!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,100% 0%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,0% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,50% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,0% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,50% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+  background-image:linear-gradient(0deg,rgba(4,6,22,.64),rgba(4,6,22,.18)),url('/assets/creator-studio-rocket.svg?v=4')!important;
+  background-size:100% 100%,auto 115%!important;background-position:center,right 10% center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,50% 0%!important}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-boost{
+  background-image:linear-gradient(90deg,rgba(9,7,30,.76),rgba(9,7,30,.38)),url('/assets/creator-studio-rocket.svg?v=4')!important;
+  background-size:100% 100%,auto 125%!important;background-position:center,right -8px center!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-progress{
+  background-image:linear-gradient(90deg,rgba(7,8,28,.76),rgba(7,8,28,.48)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-position:center,100% 100%!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-metric>*,
+#creatorDashboardPanel .cs2-shortcuts button>*,
+#creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
