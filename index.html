@@ -2816,8 +2816,6 @@ body.baza-live-studio-open{overflow:hidden!important}
     <button class="creator-action-card" style="--action:#ff42c7" type="button" onclick="openVibeLiveSetup()"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-live"></use></svg></span><strong>Lancer un LIVE</strong><small>Direct avec ta communauté</small></button>
     <button class="creator-action-card" style="--action:#25eaff" type="button" onclick="openCreatorLibrary()"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-folder"></use></svg></span><strong>Bibliothèque</strong><small>Replays · Projets</small></button>
    </div>
-   <button class="creator-neon-button" type="button" style="margin-top:9px" onclick="showPublish()">＋ Déposer une annonce sur la marketplace</button>
-   <p class="creator-data-note">La publication et le direct réutilisent les outils BAZA VIBE / BAZA LIVE existants. Le montage multipiste et l'enregistrement automatique des lives ne sont pas encore raccordés.</p>
   </section>
   <div class="creator-two-col" data-creator-component="content-assistant">
    <section class="creator-studio-section">
@@ -2842,7 +2840,6 @@ body.baza-live-studio-open{overflow:hidden!important}
     <div class="creator-monetization-copy"><strong>Ton parcours créateur</strong><p id="creatorMonetizationNext">Progression calculée à partir des vues éligibles.</p><div class="creator-progress-track"><span id="creatorMonetizationBar"></span></div><p id="creatorMonetizationViews">0 vue éligible mesurée</p></div>
     <button class="creator-neon-button" type="button" onclick="openCreatorTab('monetization')">Voir mes revenus ›</button>
    </div>
-   <p class="creator-data-note">Aucun revenu estimé ou fictif : seuls les gains validés depuis des recettes réellement encaissées sont affichés comme revenus.</p>
   </section>
   <section class="creator-feature-grid" data-creator-component="features">
    <button class="creator-feature-card" style="--feature:#ffe34d" type="button" onclick="openCreatorTab('community')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-trophy"></use></svg></span><strong>Baza Challenges</strong><small>Défis créateurs et classement existant</small></button>
@@ -5624,8 +5621,9 @@ async function showCreatorDashboard(){
  ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
  $("growthHub")?.classList.add("hidden");$("featureDirectory")?.classList.add("hidden");
  $("creatorDashboardPanel")?.classList.remove("hidden");
- $("creatorDashboardPanel")?.scrollIntoView({behavior:"smooth",block:"start"});
+ window.scrollTo(0,0);
  openCreatorTab("studio");await loadCreatorDashboard();
+ requestAnimationFrame(function(){window.scrollTo(0,0)});
 }
 function closeCreatorDashboard(){
  $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
