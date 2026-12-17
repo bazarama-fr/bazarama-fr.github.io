@@ -78,7 +78,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer onload="window.bzTurnstileScriptLoaded=true" onerror="window.bzTurnstileScriptLoadFailed=true"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 /* BAZARAMA GAMES ENGINE */
 var bzGameState={plays:0,best:0,points:0,empireCash:0,empireLevel:1};
@@ -1281,15 +1281,6 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .feature-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .feature-tile{min-height:116px;border:1px solid #cfe7c2;border-radius:16px;background:#fff;color:#173b10;text-align:left;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 4px 12px #163a1010}
 .feature-tile>span{font-size:24px;color:#4b9700}.feature-tile strong{font-size:15px}.feature-tile small{font-size:12px;line-height:1.35;color:#62735c}.feature-tile:active{transform:scale(.98)}.feature-market{background:#102d0d;color:#c5ff76;border-color:#102d0d}.feature-market small{color:#e4ffd1}
-.creator-workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
-.creator-workspace-card{position:relative;overflow:hidden;min-width:0;padding:17px;border-radius:18px;border:1px solid #d5e9c9;background:linear-gradient(145deg,#fff 0%,#f0ffe6 100%);box-shadow:0 8px 22px #143d0d12}
-.creator-workspace-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#c6ff6a,#42a900)}
-.creator-workspace-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#173d0d;color:#c9ff73;font-size:21px;font-weight:900;margin-bottom:12px}
-.creator-workspace-kicker{font-size:10px;font-weight:1000;letter-spacing:1.2px;color:#5a8b32}
-.creator-workspace-card h3{margin:5px 0 7px;color:#173b10;font-size:19px}
-.creator-workspace-card p{margin:0 0 13px;color:#586b51;font-size:13px;line-height:1.5}
-.creator-workspace-state{display:inline-block;padding:7px 9px;border-radius:9px;background:#e2f5d6;color:#315d20;font-size:11px;font-weight:800;line-height:1.35}
-@media(max-width:700px){.creator-workspace-grid{grid-template-columns:1fr;gap:10px}.creator-workspace-card{padding:15px}.creator-workspace-card p{max-width:48ch}}
 .creator-head{background:linear-gradient(130deg,#0b290b,#275d0d);color:white;padding:22px;border-radius:18px;margin-bottom:16px}.creator-head h2{color:#c6ff6a;margin:12px 0 6px;font-size:30px}.creator-head p{margin:0;color:#e5f8dc}.creator-head .plain{background:#eaffdf;color:#173b10}
 .creator-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.creator-stats-grid article{background:#f1ffe9;border:1px solid #d7edcc;border-radius:15px;padding:15px}.creator-stats-grid small{display:block;color:#63765c;font-size:11px;font-weight:900}.creator-stats-grid strong{display:block;color:#183d0e;font-size:25px;margin-top:8px}.creator-card{background:white;border:1px solid #d9e8d2;border-radius:16px;padding:17px;margin:12px 0}.creator-card h3{margin:0 0 8px;color:#173b10}.creator-card p,.creator-card li{color:#52634c;line-height:1.5}.creator-history{color:#63735d;font-size:14px}.creator-history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6efe1}
 @media(max-width:650px){.feature-directory{margin:16px 10px;padding:15px}.feature-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-tile{min-height:122px;padding:12px}.creator-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2469,40 +2460,21 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </style>
 
 <style id="home-baza-live-cta-style">
-.home-feature-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 12px 16px;position:relative;z-index:2;max-width:760px;margin-left:auto;margin-right:auto}
-.home-baza-live-wrap,.home-creator-wrap{margin:0;position:relative;z-index:2;min-width:0}
-.home-baza-live,.home-creator-cta{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:88px;padding:12px 11px;border-radius:20px;overflow:hidden;text-align:left;color:#fff;cursor:pointer}
-.home-baza-live{border:1.5px solid #ff63d4;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
-.home-creator-cta{border:1.5px solid #a6ff45;background:radial-gradient(ellipse at 8% 50%,#8dff3e42,transparent 44%),linear-gradient(112deg,#102d20 0%,#102b30 52%,#101d35 100%);box-shadow:0 0 10px #8cff4b66,0 0 24px #21e5c044,inset 0 0 20px #8dff3e1c;animation:homeCreatorGlow 2.8s ease-in-out infinite}
-.home-baza-live:before,.home-creator-cta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
-.home-baza-live-icon,.home-creator-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;font-size:23px;color:#fff}
-.home-baza-live-icon{border:2px solid #ff8be3;background:linear-gradient(145deg,#ff249e,#8b35ff);box-shadow:0 0 16px #ff28c9}
-.home-creator-icon{border:2px solid #caff8f;background:linear-gradient(145deg,#a4ff35,#00bfa5);box-shadow:0 0 16px #8cff4b}
-.home-baza-live-copy,.home-creator-copy{display:grid;gap:4px;min-width:0;flex:1}
-.home-baza-live-copy strong,.home-creator-copy strong{font-size:16px;font-weight:1000;letter-spacing:1px;color:#fff;line-height:1.1}
-.home-baza-live-copy strong{text-shadow:0 0 10px #ff38ce,0 0 18px #9a48ff}
-.home-creator-copy strong{text-shadow:0 0 10px #9cff45,0 0 18px #00d9ba}
-.home-baza-live-copy small,.home-creator-copy small{font-size:10px;font-weight:750;color:#e0e6ee;line-height:1.3}
-.home-baza-live-arrow,.home-creator-arrow{font-size:21px;font-weight:1000}
-.home-baza-live-arrow{color:#78f5ff;text-shadow:0 0 12px #22eaff}
-.home-creator-arrow{color:#baff6f;text-shadow:0 0 12px #8cff4b}
-.home-baza-live-pulse,.home-creator-pulse{position:absolute;right:12px;top:10px;width:7px;height:7px;border-radius:50%}
-.home-baza-live-pulse{background:#ff4d9d;box-shadow:0 0 10px #ff4d9d}
-.home-creator-pulse{background:#a6ff45;box-shadow:0 0 10px #a6ff45}
-.home-baza-live:focus-visible,.home-creator-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.home-baza-live-wrap{margin:14px 12px 16px;position:relative;z-index:2}
+.home-baza-live{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:13px 16px;border:1.5px solid #ff63d4;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;cursor:pointer;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
+.home-baza-live:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
+.home-baza-live-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #ff8be3;border-radius:50%;font-size:27px;color:#fff;background:linear-gradient(145deg,#ff249e,#8b35ff);box-shadow:0 0 16px #ff28c9}
+.home-baza-live-copy{display:grid;gap:4px;min-width:0;flex:1}.home-baza-live-copy strong{font-size:19px;font-weight:1000;letter-spacing:1.8px;color:#fff;text-shadow:0 0 10px #ff38ce,0 0 18px #9a48ff}.home-baza-live-copy small{font-size:11px;font-weight:750;color:#d9d5ee;line-height:1.3}.home-baza-live-arrow{font-size:25px;font-weight:1000;color:#78f5ff;text-shadow:0 0 12px #22eaff}.home-baza-live-pulse{position:absolute;right:53px;top:13px;width:8px;height:8px;border-radius:50%;background:#ff4d9d;box-shadow:0 0 10px #ff4d9d}
 @keyframes homeBazaLiveGlow{0%,100%{box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c}50%{box-shadow:0 0 17px #ff25c9aa,0 0 32px #22dfff55,inset 0 0 25px #ff36c52b}}
-@keyframes homeCreatorGlow{0%,100%{box-shadow:0 0 10px #8cff4b66,0 0 24px #21e5c044,inset 0 0 20px #8dff3e1c}50%{box-shadow:0 0 17px #a6ff45aa,0 0 32px #21e5c055,inset 0 0 25px #8dff3e2b}}
 @keyframes homeBazaLiveShine{0%,55%,100%{transform:translateX(-120%)}75%{transform:translateX(120%)}}
-@media(max-width:420px){.home-feature-actions{gap:8px}.home-baza-live,.home-creator-cta{gap:6px;min-height:84px;padding:10px 8px;border-radius:17px}.home-baza-live-icon,.home-creator-icon{width:35px;height:35px;flex-basis:35px;font-size:20px}.home-baza-live-copy strong,.home-creator-copy strong{font-size:13px;letter-spacing:.5px}.home-baza-live-copy small,.home-creator-copy small{font-size:9px}.home-baza-live-arrow,.home-creator-arrow{font-size:17px}}
-@media(min-width:700px){.home-feature-actions{gap:14px;margin-top:18px;margin-bottom:18px}.home-baza-live,.home-creator-cta{min-height:96px;padding:16px 18px}.home-baza-live-icon,.home-creator-icon{width:46px;height:46px;flex-basis:46px}.home-baza-live-copy strong,.home-creator-copy strong{font-size:20px}.home-baza-live-copy small,.home-creator-copy small{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.home-baza-live,.home-creator-cta,.home-baza-live:before,.home-creator-cta:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.home-baza-live,.home-baza-live:before{animation:none}}
+@media(min-width:700px){.home-baza-live-wrap{max-width:760px;margin:18px auto}.home-baza-live{min-height:92px;padding:16px 22px}.home-baza-live-copy strong{font-size:22px}}
 </style>
 
 <style id="home-baza-live-studio-open-fix">
 body.baza-live-studio-open{overflow:hidden!important}
 #vibeLiveSetupModal[aria-hidden="false"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style>
-
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2608,19 +2580,11 @@ body.baza-live-studio-open{overflow:hidden!important}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
-<section class="home-feature-actions" aria-label="Les espaces phares de Bazarama">
- <div class="home-baza-live-wrap" aria-label="Baza Live">
-  <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
-   <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
-   <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
-  </button>
- </div>
- <div class="home-creator-wrap">
-  <button id="homeCreatorButton" class="home-creator-cta" type="button" onclick="showCreatorDashboard()">
-   <span class="home-creator-pulse" aria-hidden="true"></span><span class="home-creator-icon" aria-hidden="true">✦</span>
-   <span class="home-creator-copy"><strong>ESPACE CRÉATEUR</strong><small>Stats et outils pour développer ton univers</small></span><span class="home-creator-arrow" aria-hidden="true">↗</span>
-  </button>
- </div>
+<section class="home-baza-live-wrap" aria-label="Baza Live">
+ <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
+  <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
+  <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
+ </button>
 </section>
 
 
@@ -2666,7 +2630,6 @@ body.baza-live-studio-open{overflow:hidden!important}
       <div id="bzTurnstileAuth" class="bz-turnstile-auth" aria-label="Vérification de sécurité"></div>
       <button class="dark" type="submit">Créer mon compte</button>
       <button class="neon" type="button" onclick="signIn()">Me connecter</button>
-      <p id="authLoginFeedback" role="status" aria-live="polite" style="display:none;margin:10px 4px 0;padding:12px 14px;border:1px solid rgba(255,77,145,.55);border-radius:12px;background:rgba(255,40,130,.10);color:#fff;font-size:14px;line-height:1.45"></p>
       <button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
     </form>
   </div>
@@ -2775,106 +2738,22 @@ body.baza-live-studio-open{overflow:hidden!important}
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section>
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 
-<section class="panel hidden creator-panel creator-studio-panel" id="creatorDashboardPanel" aria-label="BAZARAMA Creator Studio">
- <svg class="creator-icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="cs-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="cs-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/></symbol><symbol id="cs-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></symbol><symbol id="cs-coins" viewBox="0 0 24 24"><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6M3 11v5c0 1.7 3.1 3 7 3 1 0 2-.1 2.8-.3M17 13c2.2.4 4 1.3 4 2.5S18.8 18 16 18s-5-1.1-5-2.5 2.2-2.5 5-2.5Z"/></symbol><symbol id="cs-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3zM8 3l2 3M14 3l-2 3"/></symbol><symbol id="cs-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12M8.5 15.5l12-12M13 11l-2 2"/></symbol><symbol id="cs-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></symbol><symbol id="cs-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3zM3 9h18"/></symbol><symbol id="cs-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/></symbol><symbol id="cs-insights" viewBox="0 0 24 24"><path d="M4 20V12h4v8M10 20V7h4v13M17 20V3h4v17"/></symbol><symbol id="cs-badge" viewBox="0 0 24 24"><path d="m12 2 3 2 4-.2.8 3.8 2.2 3-2.2 3-.8 3.8-4-.2-3 2-3-2-4 .2-.8-3.8-2.2-3 2.2-3L5 3.8l4 .2z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="cs-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></symbol><symbol id="cs-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="cs-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="cs-message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 10h8M8 13h5"/></symbol><symbol id="cs-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></symbol><symbol id="cs-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="cs-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1V11l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1z"/></symbol><symbol id="cs-chart" viewBox="0 0 24 24"><path d="M3 20V12h4v8M10 20V7h4v13M17 20V3h4v17"/></symbol></svg>
- <header class="creator-hero" data-creator-component="header">
-  <div class="creator-hero-top">
-   <button type="button" class="creator-avatar-button" onclick="openBazaVibeProfile()" aria-label="Ouvrir mon profil"><img id="creatorHeroAvatar" class="creator-hero-avatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil créateur"></button>
-   <div class="creator-hero-logo">BAZARA<span>MA</span> ✦</div>
-   <div class="creator-hero-actions"><button type="button" onclick="openMemberSection('alerts')" aria-label="Notifications"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-bell"></use></svg></button><button type="button" onclick="showAccount()" aria-label="Paramètres du compte"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-settings"></use></svg></button></div>
-  </div>
-  <div class="creator-hero-title"><div class="crown">♛</div><h1>CREATOR <span>STUDIO</span></h1><p>Ton espace créateur BAZARAMA</p></div>
- </header>
- <section class="creator-level" data-creator-component="level">
-  <div class="creator-level-name"><span class="creator-level-badge">♛</span><span><strong id="creatorLevelName">Niveau Créateur</strong><small id="creatorLevelCaption">Progression et récompenses créateur</small></span></div>
-  <div class="creator-xp"><strong id="creatorXpLabel">Progression XP non activée</strong><div class="creator-xp-track"><div class="creator-xp-fill" id="creatorXpFill"></div></div></div>
-  <button class="creator-rewards-btn" type="button" onclick="openCreatorTab('community')">🏆 Voir mes récompenses ›</button>
- </section>
- <div id="creatorDashboardStatus" class="notice" role="status">Chargement de ton espace créateur…</div>
- <nav class="creator-tabs" data-creator-component="tabs" aria-label="Navigation Creator Studio">
-  <button type="button" class="active" data-creator-tab="studio" onclick="openCreatorTab('studio')">▦ Studio</button>
-  <button type="button" data-creator-tab="content" onclick="openCreatorTab('content')">▣ Contenus</button>
-  <button type="button" data-creator-tab="stats" onclick="openCreatorTab('stats')">▥ Statistiques</button>
-  <button type="button" data-creator-tab="monetization" onclick="openCreatorTab('monetization')">◉ Monétisation</button>
-  <button type="button" data-creator-tab="community" onclick="openCreatorTab('community')">♧ Communauté</button>
- </nav>
- <div class="creator-tab-panel active" id="creatorTabStudio">
-  <section class="creator-studio-section" data-creator-component="performance">
-   <div class="creator-section-title"><h2><span><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-chart"></use></svg></span> Mes performances <small>(données du compte)</small></h2><span class="creator-period">Depuis le début</span></div>
-   <div class="creator-performance-grid">
-    <article class="creator-metric" style="--metric:#a6ff00"><span class="creator-metric-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-eye"></use></svg></span><small>Vues mesurées</small><strong id="creatorMetricViews">0</strong><em id="creatorMetricViewsNote">Données disponibles</em></article>
-    <article class="creator-metric" style="--metric:#c34dff"><span class="creator-metric-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-users"></use></svg></span><small>Abonnés</small><strong id="creatorMetricFollowers">0</strong><em>Abonnés réels</em></article>
-    <article class="creator-metric" style="--metric:#ff42c7"><span class="creator-metric-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-heart"></use></svg></span><small>Interactions</small><strong id="creatorMetricInteractions">0</strong><em>Likes + commentaires</em></article>
-    <article class="creator-metric" style="--metric:#ffe44d"><span class="creator-metric-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-coins"></use></svg></span><small>Revenus validés</small><strong id="creatorMetricRevenue">0 €</strong><em>Recettes confirmées</em></article>
-   </div>
-   <div class="creator-chart" id="creatorPerformanceChart" aria-label="Évolution des vues éligibles"><div class="creator-empty">Le graphique apparaîtra avec les périodes de statistiques disponibles.</div></div>
-  </section>
-  <section class="creator-studio-section">
-   <div class="creator-section-title"><h2><span><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-video"></use></svg></span> Créer et publier</h2></div>
-   <div class="creator-create-grid" data-creator-component="create">
-    <button class="creator-action-card" style="--action:#a6ff00" type="button" onclick="openVibeCamera()"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-video"></use></svg></span><strong>Publier</strong><small>Vidéo · Photo</small></button>
-    <button class="creator-action-card" style="--action:#c34dff" type="button" onclick="openCreatorFeature('Montage vidéo')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-scissors"></use></svg></span><strong>Monter une vidéo</strong><small>BAZA Studio · En préparation</small></button>
-    <button class="creator-action-card" style="--action:#ff42c7" type="button" onclick="openVibeLiveSetup()"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-live"></use></svg></span><strong>Lancer un LIVE</strong><small>Direct avec ta communauté</small></button>
-    <button class="creator-action-card" style="--action:#25eaff" type="button" onclick="openCreatorLibrary()"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-folder"></use></svg></span><strong>Bibliothèque</strong><small>Replays · Projets</small></button>
-   </div>
-  </section>
-  <div class="creator-two-col" data-creator-component="content-assistant">
-   <section class="creator-studio-section">
-    <div class="creator-section-title"><h2><span><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-video"></use></svg></span> Mes derniers contenus</h2><button class="creator-period" type="button" onclick="openCreatorTab('content')">Voir tout ›</button></div>
-    <div class="creator-content-list" id="creatorRecentContent"><div class="creator-empty">Chargement de tes publications…</div></div>
-   </section>
-   <aside class="creator-assistant-card">
-    <div class="creator-robot creator-robot-3d" aria-hidden="true">
- <span class="robot-aura"></span><span class="robot-antenna"></span>
- <span class="robot-ear robot-ear-left"></span><span class="robot-ear robot-ear-right"></span>
- <span class="robot-head"><span class="robot-brow"></span><span class="robot-eyes"><i></i><i></i></span><span class="robot-mouth"></span><span class="robot-cheek robot-cheek-left"></span><span class="robot-cheek robot-cheek-right"></span></span>
- <span class="robot-neck"></span><span class="robot-body"><i></i><i></i><b>BAZA</b></span>
-</div><h3>Assistant IA <span>BAZA</span></h3>
-    <ul><li>Analyse tes performances</li><li>Propose des idées de vidéos</li><li>Aide à préparer tes publications</li><li>Répond à tes questions</li></ul>
-    <button class="creator-neon-button" type="button" onclick="openCreatorAssistant()">▣ Discuter avec l'IA</button>
-   </aside>
-  </div>
-  <section class="creator-studio-section">
-   <div class="creator-section-title"><h2><span><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-coins"></use></svg></span> Monétisation BAZA</h2></div>
-   <div class="creator-monetization" data-creator-component="monetization">
-    <div class="creator-progress-ring" id="creatorMonetizationRing" style="--progress:0%"><strong id="creatorMonetizationPercent">0%</strong></div>
-    <div class="creator-monetization-copy"><strong>Ton parcours créateur</strong><p id="creatorMonetizationNext">Progression calculée à partir des vues éligibles.</p><div class="creator-progress-track"><span id="creatorMonetizationBar"></span></div><p id="creatorMonetizationViews">0 vue éligible mesurée</p></div>
-    <button class="creator-neon-button" type="button" onclick="openCreatorTab('monetization')">Voir mes revenus ›</button>
-   </div>
-  </section>
-  <section class="creator-feature-grid" data-creator-component="features">
-   <button class="creator-feature-card" style="--feature:#ffe34d" type="button" onclick="openCreatorTab('community')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-trophy"></use></svg></span><strong>Baza Challenges</strong><small>Défis créateurs et classement existant</small></button>
-   <button class="creator-feature-card" style="--feature:#ce55ff" type="button" onclick="openCreatorFeature('Baza Collabor')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-users"></use></svg></span><strong>Baza Collabor</strong><small>Collaboration entre créateurs · à développer</small></button>
-   <button class="creator-feature-card" style="--feature:#25eaff" type="button" onclick="openCreatorTab('stats')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-insights"></use></svg></span><strong>Baza Insights</strong><small>Statistiques issues de tes données</small></button>
-   <button class="creator-feature-card" style="--feature:#ffe34d" type="button" onclick="openCreatorFeature('Niveaux & Badges')"><span class="action-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-badge"></use></svg></span><strong>Niveaux & Badges</strong><small>Système XP à connecter</small></button>
-  </section>
+<section class="panel hidden creator-panel" id="creatorDashboardPanel">
+ <div class="creator-head"><button type="button" class="plain" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><span class="creator-kicker">BAZARAMA · CREATOR</span><h2>Ton espace créateur</h2><p>Comprends tes performances et suis la préparation du programme de rémunération.</p></div>
+ <div id="creatorDashboardStatus" class="notice">Chargement de ton espace…</div>
+ <div class="creator-stats-grid">
+  <article><small>TES VIDÉOS</small><strong id="creatorPostCount">0</strong></article>
+  <article><small>VUES UNIQUES MESURÉES</small><strong id="creatorUniqueViews">0</strong></article>
+  <article><small>VUES ÉLIGIBLES (10 S)</small><strong id="creatorEligibleViews">0</strong></article>
+  <article><small>TEMPS DE VISIONNAGE</small><strong id="creatorWatchTime">0 min</strong></article>
+  <article><small>GAINS VALIDÉS</small><strong id="creatorValidatedEarnings">0,00 €</strong></article>
+  <article><small>EN ATTENTE</small><strong id="creatorPendingEarnings">0,00 €</strong></article>
  </div>
- <section class="creator-tab-panel" id="creatorTabContent">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>▣ Mes contenus publiés</h2><button class="creator-period" type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="creator-content-list"><div class="creator-empty">Chargement…</div></div></section>
- </section>
- <section class="creator-tab-panel" id="creatorTabStats">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>▥ Baza Insights</h2><span class="creator-period">Données réelles</span></div><div class="creator-performance-grid">
-   <article class="creator-metric" style="--metric:#a6ff00"><small>Vues uniques</small><strong id="creatorStatsViews">0</strong></article>
-   <article class="creator-metric" style="--metric:#c34dff"><small>Vues éligibles</small><strong id="creatorStatsEligible">0</strong></article>
-   <article class="creator-metric" style="--metric:#ff42c7"><small>Temps regardé</small><strong id="creatorStatsWatch">0 min</strong></article>
-   <article class="creator-metric" style="--metric:#25eaff"><small>Publications</small><strong id="creatorStatsPosts">0</strong></article>
-  </div><div class="creator-chart" id="creatorStatsChart"><div class="creator-empty">Aucune série statistique disponible.</div></div></section>
- </section>
- <section class="creator-tab-panel" id="creatorTabMonetization">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>◉ Revenus et monétisation</h2></div>
-   <div class="creator-performance-grid"><article class="creator-metric" style="--metric:#ffe44d"><small>Gains validés</small><strong id="creatorValidatedEarnings">0,00 €</strong></article><article class="creator-metric" style="--metric:#c34dff"><small>En attente</small><strong id="creatorPendingEarnings">0,00 €</strong></article><article class="creator-metric" style="--metric:#a6ff00"><small>Solde retirable</small><strong id="creatorAvailableEarnings">0,00 €</strong></article><article class="creator-metric" style="--metric:#25eaff"><small>Seuil retrait</small><strong>20 €</strong></article></div>
-   <div class="creator-card"><h3>Programme de rémunération</h3><p id="creatorProgramStatus">Chargement des conditions…</p><ul><li>Les vues sont mesurées et dédupliquées.</li><li>Les gains ne sont validés qu'à partir des recettes publicitaires réellement encaissées.</li><li>Les demandes de retrait sont contrôlées avant paiement.</li></ul></div>
-   <div class="creator-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Chargement…</div></div>
-   <div class="creator-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains validés sont retirable. Seuil minimum : 20 €.</p><button class="creator-neon-button" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div>
-   <div class="creator-card"><h3>Historique des demandes</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande.</div></div>
-  </section>
- </section>
- <section class="creator-tab-panel" id="creatorTabCommunity">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>♧ Communauté des créateurs</h2></div><div class="creator-performance-grid"><article class="creator-metric" style="--metric:#c34dff"><small>Abonnés</small><strong id="creatorCommunityFollowers">0</strong></article><article class="creator-metric" style="--metric:#25eaff"><small>Abonnements</small><strong id="creatorCommunityFollowing">0</strong></article></div><button class="creator-neon-button" type="button" onclick="openCreatorCommunity()">Ouvrir Baza Vibe</button><div class="creator-card"><h3>Défi et classement créateur</h3><div id="creatorCommunityLeaderboard" class="creator-empty">Le classement existant sera chargé ici.</div><button class="creator-neon-button" type="button" onclick="openCreatorCommunity()">Voir la communauté</button></div><div class="creator-settings-note">Baza Collabor et les niveaux XP ne disposent pas encore d'un moteur de collaboration et d'un registre d'expérience dédiés. Ils restent identifiés comme fonctionnalités à construire.</div></section>
- </section>
- <section class="creator-tab-panel" id="creatorTabLibrary">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>▣ Ma bibliothèque privée</h2><button class="creator-period" type="button" onclick="openCreatorTab('studio')">Retour Studio</button></div><div id="creatorLibraryContent" class="creator-empty">Chargement des replays et projets…</div><button class="creator-neon-button" type="button" onclick="createCreatorProject()">＋ Nouveau projet</button></section>
- </section>
+ <div class="creator-card"><h3>Programme de rémunération</h3><p id="creatorProgramStatus">Le programme est en préparation. Aucun paiement par vue n’est activé pour le moment.</p><ul><li>Les vues devront être vérifiées contre les robots et les répétitions abusives.</li><li>Les gains ne seront calculés qu’à partir des recettes publicitaires réellement encaissées.</li><li>Le retrait sera soumis à validation et à un seuil minimum.</li></ul></div>
+ <div class="creator-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Aucun revenu validé pour le moment.</div></div>
+ <div class="creator-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains issus de recettes publicitaires réellement encaissées peuvent être retirés. Seuil minimum : 20 €.</p><button class="neon" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div>
+ <div class="creator-card"><h3>Historique des demandes de paiement</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande de paiement.</div></div>
+ <button class="neon" type="button" onclick="openBazaramaSocial()">Ouvrir Baza Vibe</button>
 </section>
 <section class="panel hidden admin-dashboard" id="adminDashboardPanel">
 <header class="admin-head"><div><div class="admin-eyebrow">BAZARAMA · ADMINISTRATION</div><h2>Centre de pilotage</h2><p class="admin-muted">Vue d’ensemble et gestion de la marketplace.</p></div><div class="admin-head-actions"><button class="admin-refresh" onclick="loadAdminDashboard()">↻ Actualiser</button><button class="plain" onclick="closeAdminDashboard()">← Retour au site</button></div></header>
@@ -2989,12 +2868,12 @@ body.baza-live-studio-open{overflow:hidden!important}
 </section>
 <div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
-<nav class="mobile-bottom-nav" data-creator-component="bottom-navigation" aria-label="Navigation principale mobile">
-<button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-home"></use></svg></span><span>Accueil</span></button>
-<button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-search"></use></svg></span><span>Rechercher</span></button>
-<button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-plus"></use></svg></span><span>Publier</span></button>
-<button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-message"></use></svg></span><span>Messages</span></button>
-<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon"><svg class="creator-svg-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#cs-user"></use></svg></span><span>Profil</span></button>
+<nav class="mobile-bottom-nav" aria-label="Navigation principale mobile">
+<button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+<button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
+<button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon">＋</span><span>Publier</span></button>
+<button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">☏</span><span>Messages</span></button>
+<button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Profil</span></button>
 </nav>
 
 <section class="community-modal" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle" onclick="if(event.target===this)closeCommunity()">
@@ -3333,125 +3212,17 @@ async function updateAccount(){
  }
 }
 const BZ_TURNSTILE_SITEKEY="0x4AAAAAAG0L5_BJVQW_1u4h";
-let bzTurnstileWidgetId=null,bzTurnstileToken="",bzTurnstileInitAttempts=0,bzTurnstileRetryInjected=false;
-function bzTurnstileStatus(message){
- const status=$("accountStatus");
- if(status)status.textContent=message;
-}
-function bzTurnstileOptions(){
- return {
-  sitekey:BZ_TURNSTILE_SITEKEY,
-  theme:"dark",
-  size:"flexible",
-  language:"fr",
-  appearance:"always",
-  callback:function(token){
-   bzTurnstileToken=token||"";
-   if(bzTurnstileToken)bzTurnstileStatus("Vérification de sécurité réussie. Tu peux te connecter.");
-  },
-  "expired-callback":function(){
-   bzTurnstileToken="";
-   bzTurnstileStatus("La vérification a expiré. Recommence le contrôle de sécurité.");
-  },
-  "timeout-callback":function(){
-   bzTurnstileToken="";
-   bzTurnstileStatus("Le contrôle prend trop de temps. Recommence la vérification.");
-  },
-  "error-callback":function(errorCode){
-   bzTurnstileToken="";
-   console.error("BAZARAMA Turnstile error:",errorCode);
-   bzTurnstileStatus("Échec Cloudflare ("+String(errorCode||"code inconnu")+"). Le domaine de prévisualisation doit être autorisé dans le widget Turnstile.");
-  }
- };
-}
-function bzRenderTurnstileNow(container,panel){
- if(!window.turnstile||typeof window.turnstile.render!=="function"){
-  throw new Error("L'API Cloudflare est présente mais sa méthode render() est indisponible.");
- }
- if(!panel||panel.classList.contains("hidden"))return;
- container.textContent="";
- bzTurnstileWidgetId=window.turnstile.render(container,bzTurnstileOptions());
- if(bzTurnstileWidgetId===null||bzTurnstileWidgetId===undefined){
-  throw new Error("Cloudflare n'a retourné aucun identifiant de widget.");
- }
-}
+let bzTurnstileWidgetId=null,bzTurnstileToken="";
 function initBzTurnstile(){
  const container=$("bzTurnstileAuth");
- const panel=$("accountPanel");
- if(!container||!panel||panel.classList.contains("hidden"))return;
- if(!window.turnstile||typeof window.turnstile.render!=="function"){
-  bzTurnstileInitAttempts++;
-  container.setAttribute("aria-busy","true");
-  container.textContent="Chargement de la vérification de sécurité…";
-  if(bzTurnstileInitAttempts===12&&!bzTurnstileRetryInjected){
-   bzTurnstileRetryInjected=true;
-   const retry=document.createElement("script");
-   retry.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-   retry.async=true;
-   retry.onload=function(){window.bzTurnstileScriptLoaded=true;bzTurnstileInitAttempts=0;initBzTurnstile()};
-   retry.onerror=function(){window.bzTurnstileScriptLoadFailed=true};
-   document.head.appendChild(retry);
-  }
-  if(bzTurnstileInitAttempts<=60){
-   setTimeout(initBzTurnstile,250);
-  }else{
-   container.removeAttribute("aria-busy");
-   container.textContent="Cloudflare ne répond pas. L'API challenges.cloudflare.com n'a pas pu être chargée par ce navigateur.";
-   bzTurnstileStatus("Échec du chargement Cloudflare. Aucun appel de connexion n'a été envoyé à Supabase.");
-  }
-  return;
- }
- if(bzTurnstileWidgetId!==null){
-  try{
-   const response=window.turnstile.getResponse(bzTurnstileWidgetId);
-   if(response){bzTurnstileToken=response;return}
-   if(container.querySelector("iframe"))return;
-   if(typeof window.turnstile.remove==="function")window.turnstile.remove(bzTurnstileWidgetId);
-  }catch(e){console.warn("BAZARAMA: nettoyage Turnstile:",e)}
-  bzTurnstileWidgetId=null;
- }
- bzTurnstileInitAttempts=0;
- bzTurnstileToken="";
- container.removeAttribute("aria-busy");
- try{
-  const render=function(){bzRenderTurnstileNow(container,panel)};
-  if(typeof window.turnstile.ready==="function"){
-   try{window.turnstile.ready(render)}
-   catch(readyError){
-    console.warn("BAZARAMA Turnstile ready() failed; fallback to render():",readyError);
-    render();
-   }
-  }else{
-   render();
-  }
- }catch(e){
-  console.error("BAZARAMA Turnstile initialization failed:",e);
-  container.textContent="Le contrôle Cloudflare n'a pas pu être initialisé.";
-  bzTurnstileStatus("Erreur technique Turnstile : "+String(e&&e.message||e)+". Vérifie l'autorisation du domaine dans Cloudflare.");
- }
+ if(!container||!$("accountPanel")||$("accountPanel").classList.contains("hidden"))return;
+ if(bzTurnstileWidgetId!==null&&window.turnstile)return;
+ if(!window.turnstile){container.dataset.turnstileTries=String(Number(container.dataset.turnstileTries||0)+1);if(Number(container.dataset.turnstileTries)<40){setTimeout(initBzTurnstile,250)}else{const s=$("accountStatus");if(s)s.textContent="Le contrôle anti-robot ne se charge pas. Vérifie ta connexion puis actualise la page."}return}
+ container.dataset.turnstileTries="0";
+ try{bzTurnstileWidgetId=window.turnstile.render(container,{sitekey:BZ_TURNSTILE_SITEKEY,theme:"auto",size:"flexible",callback:function(token){bzTurnstileToken=token},"expired-callback":function(){bzTurnstileToken=""},"error-callback":function(){bzTurnstileToken="";const s=$("accountStatus");if(s)s.textContent="La vérification de sécurité a échoué. Recharge la page et réessaie."}})}catch(e){console.error("BAZARAMA Turnstile:",e)}
 }
-function getBzCaptchaToken(){
- let token=bzTurnstileToken;
- if(!token&&window.turnstile&&bzTurnstileWidgetId!==null){
-  try{token=window.turnstile.getResponse(bzTurnstileWidgetId)||""}
-  catch(e){console.warn("BAZARAMA: lecture du jeton Turnstile impossible:",e)}
- }
- if(!token){
-  bzTurnstileStatus("Le contrôle de sécurité n'est pas validé. Termine la vérification Cloudflare avant de te connecter.");
-  const container=$("bzTurnstileAuth");
-  if(container)container.scrollIntoView({behavior:"smooth",block:"center"});
-  return "";
- }
- bzTurnstileToken=token;
- return token;
-}
-function resetBzTurnstile(){
- bzTurnstileToken="";
- if(window.turnstile&&bzTurnstileWidgetId!==null&&typeof window.turnstile.reset==="function"){
-  try{window.turnstile.reset(bzTurnstileWidgetId)}
-  catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}
- }
-}
+function getBzCaptchaToken(){if(!bzTurnstileToken){const s=$("accountStatus");if(s)s.textContent="Valide d'abord la vérification de sécurité avant de continuer.";return ""}return bzTurnstileToken}
+function resetBzTurnstile(){bzTurnstileToken="";if(window.turnstile&&bzTurnstileWidgetId!==null){try{window.turnstile.reset(bzTurnstileWidgetId)}catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}}}
 function validBzPassword(password){return password.length>=8&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)}
 $("authForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!db)return;
@@ -3547,47 +3318,24 @@ async function sendPasswordReset(){
 async function signIn(){
  const button=document.querySelector('#authForm button[onclick="signIn()"]');
  const status=$("accountStatus");
- const feedback=$("authLoginFeedback");
- const showLoginFeedback=(message,isError=true)=>{
-  if(feedback){
-   feedback.textContent=message;
-   feedback.style.display="block";
-   feedback.style.borderColor=isError?"rgba(255,77,145,.65)":"rgba(91,255,150,.55)";
-   feedback.style.background=isError?"rgba(255,40,130,.10)":"rgba(91,255,150,.10)";
-  }
-  if(status)status.textContent=message;
- };
  const email=$("email").value.trim(),password=$("password").value;
- if(feedback){feedback.textContent="";feedback.style.display="none"}
- if(!email||!password){showLoginFeedback("Saisis ton adresse e-mail et ton mot de passe.");return}
- if(!db){showLoginFeedback("Le service de connexion n'est pas disponible. Actualise la page et réessaie.");console.error("Bazarama: client Supabase indisponible");return}
+ if(!email||!password){if(status)status.textContent="Saisis ton adresse e-mail et ton mot de passe.";return}
+ if(!db){if(status)status.textContent="Le service de connexion n'est pas encore prêt. Actualise la page et réessaie.";console.error("Bazarama: client Supabase indisponible");return}
  if(button){button.disabled=true;button.textContent="Connexion…"}
  if(status)status.textContent="Connexion en cours…";
- let authenticated=false;
  try{
-  const captchaToken=getBzCaptchaToken();
-  if(!captchaToken)throw new Error("Valide d'abord la vérification de sécurité.");
+  const captchaToken=getBzCaptchaToken();if(!captchaToken)throw new Error("Valide d'abord la vérification de sécurité.");
   const {data,error}=await db.auth.signInWithPassword({email,password,options:{captchaToken}});
   resetBzTurnstile();
   if(error)throw error;
-  if(!data||!data.session)throw new Error("Supabase n'a pas retourné de session. Réessaie.");
-  authenticated=true;
   await updateAccount();
-  showLoginFeedback("Connexion réussie !",false);
+  if(status)status.textContent="Connexion réussie !";
+  if(button)button.textContent="Connecté";
  }catch(error){
   console.error("Erreur de connexion Bazarama:",error);
-  const code=error&&error.code||"";
-  const message=code==="invalid_credentials"||/invalid login credentials/i.test(error&&error.message||"")
-   ?"Identifiants incorrects : vérifie ton adresse e-mail et ton mot de passe."
-   :(error&&error.message||"Erreur inconnue pendant la connexion.");
-  showLoginFeedback("Connexion impossible : "+message);
-  resetBzTurnstile();
- }finally{
-  if(button){
-   button.disabled=authenticated;
-   button.textContent=authenticated?"Connecté":"Me connecter";
-  }
- }
+  if(status)status.textContent="Connexion impossible : "+(error.message||"Erreur inconnue");
+  if(button)button.textContent="Me connecter";
+ }finally{if(button&&button.textContent==="Connexion…"){button.disabled=false;button.textContent="Me connecter"}}
 }
 async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}await updateAccount()}
 // Stockage temporaire des photos supplémentaires dans IndexedDB pour les conserver pendant l'aller-retour Stripe.
@@ -5732,182 +5480,63 @@ $("bvAvatarFile").addEventListener("change",async e=>{
 });
 
 
-/* BAZARAMA CREATOR STUDIO — interface et connexions réelles */
-let creatorDashboardCache={posts:[],earnings:[],payouts:[],stats:{},followers:0,following:0,likes:0,comments:0,profile:null};
-function creatorSetText(id,value){const el=$(id);if(el)el.textContent=String(value??"")}
-function creatorNumber(value){return Number(value||0).toLocaleString("fr-FR")}
-function creatorEuro(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
-function openCreatorTab(tab){
- const allowed=["studio","content","stats","monetization","community","library"];
- if(!allowed.includes(tab))return;
- document.querySelectorAll("[data-creator-tab]").forEach(b=>b.classList.toggle("active",b.dataset.creatorTab===tab));
- document.querySelectorAll("#creatorDashboardPanel .creator-tab-panel").forEach(p=>p.classList.toggle("active",p.id==="creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1)));
- 
- if(tab==="community")loadCreatorCommunity();
-}
+/* BAZARAMA CREATOR DASHBOARD */
 async function showCreatorDashboard(){
- if(!currentUser){showAccount();return}
  closeMemberMenu();
- document.body.classList.add("app-page-mode","creator-studio-mode");
+ document.body.classList.add("app-page-mode");
  showHomeSections(false);
  ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
- $("growthHub")?.classList.add("hidden");$("featureDirectory")?.classList.add("hidden");
- $("creatorDashboardPanel")?.classList.remove("hidden");
- window.scrollTo(0,0);
- openCreatorTab("studio");await loadCreatorDashboard();
- requestAnimationFrame(function(){window.scrollTo(0,0)});
+ $("growthHub")?.classList.add("hidden");
+ $("featureDirectory")?.classList.add("hidden");
+ $("creatorDashboardPanel").classList.remove("hidden");
+ $("creatorDashboardPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ await loadCreatorDashboard();
 }
 function closeCreatorDashboard(){
- $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
- $("featureDirectory")?.classList.remove("hidden");goHome();
+ $("creatorDashboardPanel")?.classList.add("hidden");
+ $("featureDirectory")?.classList.remove("hidden");
+ goHome();
 }
-function renderCreatorPostRows(posts,likesByPost,commentsByPost){
- if(!posts?.length)return '<div class="creator-empty">Tu n’as pas encore publié de contenu sur Baza Vibe.</div>';
- return posts.map(p=>{
-  const title=(p.caption||"Publication sans légende").trim();
-  const media=p.media_type==="video"?'<video class="creator-content-thumb" src="'+esc(p.media_url||"")+'" muted playsinline preload="metadata"></video>':'<img class="creator-content-thumb" src="'+esc(p.media_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy">';
-  const engagement=(likesByPost?.[p.id]||0)+(commentsByPost?.[p.id]||0);
-  return '<article class="creator-content-row">'+media+'<div class="creator-content-info"><strong>'+esc(title)+'</strong><small>'+new Date(p.created_at).toLocaleDateString("fr-FR")+' · '+(p.media_type==="video"?"Vidéo":"Photo")+'</small></div><span class="creator-content-stats">♡ '+creatorNumber(likesByPost?.[p.id]||0)+'<br>▤ '+creatorNumber(commentsByPost?.[p.id]||0)+'</span></article>';
- }).join("");
-}
-function renderCreatorChart(rows,targetId){
- const target=$(targetId);if(!target)return;
- const valid=(rows||[]).filter(x=>Number(x.eligible_views||0)>=0).slice(0,7).reverse();
- if(!valid.length){target.innerHTML='<div class="creator-empty">Aucune donnée par période disponible pour le graphique.</div>';return}
- const max=Math.max(1,...valid.map(x=>Number(x.eligible_views||0)));
- target.innerHTML=valid.map(x=>'<div class="creator-chart-item"><span class="creator-chart-bar" style="height:'+Math.max(3,Number(x.eligible_views||0)/max*100)+'%"></span><small>'+esc(String(x.period_start||"").slice(5,10))+'</small></div>').join("");
-}
+function creatorEuro(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
 async function loadCreatorDashboard(){
- const status=$("creatorDashboardStatus");if(!status||!currentUser)return;
- status.textContent="Chargement des données réelles de ton compte…";
- try{
-  const [profile,posts,followers,following,earnings,payouts,statsResult]=await Promise.all([
-   db.from("profiles").select("id,display_name,avatar_url,username").eq("id",currentUser.id).maybeSingle(),
-   db.from("social_posts").select("id,media_url,media_type,caption,created_at").eq("author_id",currentUser.id).order("created_at",{ascending:false}).limit(30),
-   db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
-   db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
-   db.from("creator_earnings").select("id,period_start,period_end,eligible_views,net_ad_revenue,creator_share,status").eq("creator_id",currentUser.id).order("period_start",{ascending:false}).limit(12),
-   db.from("creator_payout_requests").select("id,amount,status,requested_at,processed_at").eq("creator_id",currentUser.id).order("requested_at",{ascending:false}).limit(12),
-   db.rpc("get_creator_stats")
-  ]);
-  const errors=[profile.error,posts.error,followers.error,following.error,earnings.error,payouts.error,statsResult.error].filter(Boolean);
-  if(errors.length)throw new Error(errors.map(e=>e.message).join(" · "));
-  const postRows=posts.data||[],postIds=postRows.map(p=>p.id);
-  let likesRows=[],commentsRows=[];
-  if(postIds.length){
-   const [likes,comments]=await Promise.all([
-    db.from("social_likes").select("post_id").in("post_id",postIds),
-    db.from("social_comments").select("post_id").in("post_id",postIds)
-   ]);
-   if(likes.error)throw likes.error;if(comments.error)throw comments.error;
-   likesRows=likes.data||[];commentsRows=comments.data||[];
-  }
-  const likesByPost={},commentsByPost={};
-  likesRows.forEach(x=>likesByPost[x.post_id]=(likesByPost[x.post_id]||0)+1);
-  commentsRows.forEach(x=>commentsByPost[x.post_id]=(commentsByPost[x.post_id]||0)+1);
-  const rows=earnings.data||[],payoutRows=payouts.data||[],st=statsResult.data||{};
-  const paid=rows.filter(x=>["validated","paid"].includes(x.status)).reduce((n,x)=>n+Number(x.creator_share||0),0);
-  const pending=rows.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.creator_share||0),0);
-  const reserved=payoutRows.filter(x=>["requested","under_review","approved","paid"].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0);
-  const available=Math.max(0,paid-reserved),views=Number(st.unique_views||0),eligible=Number(st.eligible_views||0),watch=Number(st.watch_seconds||0);
-  creatorDashboardCache={posts:postRows,earnings:rows,payouts:payoutRows,stats:st,followers:followers.count||0,following:following.count||0,likes:likesRows.length,comments:commentsRows.length,profile:profile.data};
-  const avatar=$("creatorHeroAvatar");if(avatar&&profile.data?.avatar_url)avatar.src=profile.data.avatar_url;
-  creatorSetText("creatorMetricViews",creatorNumber(views));creatorSetText("creatorMetricFollowers",creatorNumber(followers.count||0));creatorSetText("creatorMetricInteractions",creatorNumber(likesRows.length+commentsRows.length));creatorSetText("creatorMetricRevenue",creatorEuro(paid));
-  creatorSetText("creatorStatsViews",creatorNumber(views));creatorSetText("creatorStatsEligible",creatorNumber(eligible));creatorSetText("creatorStatsWatch",Math.floor(watch/60).toLocaleString("fr-FR")+" min");creatorSetText("creatorStatsPosts",creatorNumber(posts.count??postRows.length));
-  creatorSetText("creatorValidatedEarnings",creatorEuro(paid));creatorSetText("creatorPendingEarnings",creatorEuro(pending));creatorSetText("creatorAvailableEarnings",creatorEuro(available));
-  creatorSetText("creatorPostCount",posts.count||postRows.length);
-  creatorSetText("creatorPayoutInfo","Solde retirable estimé : "+creatorEuro(available)+". Seuil minimum : 20 €. Les demandes sont vérifiées avant paiement.");
-  const payoutButton=$("creatorPayoutButton");if(payoutButton){payoutButton.disabled=available<20;payoutButton.textContent=available>=20?"Demander un retrait de "+creatorEuro(available):"Retrait disponible à partir de 20 €";}
-  creatorSetText("creatorProgramStatus","Les vues sont mesurées après 10 secondes de visionnage et dédupliquées. Elles ne déclenchent pas de rémunération automatique. Seules les recettes publicitaires réellement encaissées et validées peuvent devenir des gains.");
-  const next=0,progress=0;
-  creatorSetText("creatorMonetizationPercent",progress+"%");creatorSetText("creatorMonetizationNext","Prochain palier officiel non configuré.");
-  creatorSetText("creatorMonetizationViews",creatorNumber(eligible)+" vues éligibles mesurées");
-  const ring=$("creatorMonetizationRing"),bar=$("creatorMonetizationBar");if(ring)ring.style.setProperty("--progress",progress+"%");if(bar)bar.style.width=progress+"%";
-  renderCreatorChart(rows,"creatorPerformanceChart");renderCreatorChart(rows,"creatorStatsChart");
-  const preview=renderCreatorPostRows(postRows.slice(0,3),likesByPost,commentsByPost);
-  if($("creatorRecentContent"))$("creatorRecentContent").innerHTML=preview;
-  if($("creatorAllContent"))$("creatorAllContent").innerHTML=renderCreatorPostRows(postRows,likesByPost,commentsByPost);
-  $("creatorEarningsHistory").innerHTML=rows.length?rows.map(x=>'<div class="creator-history-row"><span>'+esc(x.period_start)+' → '+esc(x.period_end)+'<br><small>'+creatorNumber(x.eligible_views)+' vues éligibles · '+esc(x.status)+'</small></span><strong>'+creatorEuro(x.creator_share)+'</strong></div>').join(""):"Aucun revenu validé pour le moment.";
-  $("creatorPayoutHistory").innerHTML=payoutRows.length?payoutRows.map(x=>'<div class="creator-history-row"><span>'+new Date(x.requested_at).toLocaleDateString("fr-FR")+'<br><small>'+esc(x.status)+'</small></span><strong>'+creatorEuro(x.amount)+'</strong></div>').join(""):"Aucune demande de paiement.";
-  creatorSetText("creatorCommunityFollowers",creatorNumber(followers.count||0));creatorSetText("creatorCommunityFollowing",creatorNumber(following.count||0));
-  creatorSetText("creatorXpLabel","Système XP non activé");creatorSetText("creatorLevelCaption","Les niveaux seront calculés quand le système XP sera disponible.");
-  status.textContent="Données du compte chargées : publications, abonnés, interactions, vues mesurées et revenus validés.";
- }catch(error){console.error("BAZARAMA Creator:",error);status.textContent="Certaines données ne sont pas disponibles : "+(error.message||"erreur inconnue");}
+ const status=$("creatorDashboardStatus");
+ if(!currentUser){status.textContent="Connecte-toi à ton compte Bazarama pour consulter ton espace créateur.";return}
+ status.textContent="Chargement de tes statistiques…";
+ const [posts,earnings,payouts,statsResult]=await Promise.all([
+  db.from("social_posts").select("id",{count:"exact",head:true}).eq("author_id",currentUser.id),
+  db.from("creator_earnings").select("id,period_start,period_end,eligible_views,net_ad_revenue,creator_share,status").eq("creator_id",currentUser.id).order("period_start",{ascending:false}).limit(12),
+  db.from("creator_payout_requests").select("id,amount,status,requested_at,processed_at").eq("creator_id",currentUser.id).order("requested_at",{ascending:false}).limit(12),
+  db.rpc("get_creator_stats")
+ ]);
+ if(posts.error||earnings.error||payouts.error||statsResult.error){status.textContent="Statistiques indisponibles : "+(posts.error?.message||earnings.error?.message||payouts.error?.message||statsResult.error?.message);return}
+ const rows=earnings.data||[],paid=rows.filter(x=>x.status==="validated"||x.status==="paid").reduce((n,x)=>n+Number(x.creator_share||0),0),pending=rows.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.creator_share||0),0),st=statsResult.data||{};
+ $("creatorPostCount").textContent=posts.count||0;
+ $("creatorUniqueViews").textContent=Number(st.unique_views||0).toLocaleString("fr-FR");
+ $("creatorEligibleViews").textContent=Number(st.eligible_views||0).toLocaleString("fr-FR");
+ $("creatorWatchTime").textContent=Math.floor(Number(st.watch_seconds||0)/60).toLocaleString("fr-FR")+" min";
+ $("creatorValidatedEarnings").textContent=creatorEuro(paid);
+ $("creatorPendingEarnings").textContent=creatorEuro(pending);
+ $("creatorEarningsHistory").innerHTML=rows.length?rows.map(x=>'<div class="creator-history-row"><span>'+esc(x.period_start)+' → '+esc(x.period_end)+'<br><small>'+Number(x.eligible_views||0).toLocaleString("fr-FR")+' vues éligibles · '+esc(x.status)+'</small></span><strong>'+creatorEuro(x.creator_share)+'</strong></div>').join(""):"Aucun revenu validé pour le moment.";
+ $("creatorPayoutHistory").innerHTML=(payouts.data||[]).length?payouts.data.map(x=>'<div class="creator-history-row"><span>'+new Date(x.requested_at).toLocaleDateString("fr-FR")+'<br><small>'+esc(x.status)+'</small></span><strong>'+creatorEuro(x.amount)+'</strong></div>').join(""):"Aucune demande de paiement.";
+ const reserved=(payouts.data||[]).filter(x=>["requested","under_review","approved","paid"].includes(x.status)).reduce((n,x)=>n+Number(x.amount||0),0),available=Math.max(0,paid-reserved);
+ $("creatorPayoutInfo").textContent="Solde retirable estimé : "+creatorEuro(available)+". Seuil minimum : 20 €. Les demandes sont vérifiées manuellement avant tout paiement.";
+ $("creatorPayoutButton").disabled=available<20;
+ $("creatorPayoutButton").textContent=available>=20?"Demander un retrait de "+creatorEuro(available):"Retrait disponible à partir de 20 €";
+ $("creatorProgramStatus").textContent="Les vues sont mesurées après 10 secondes de visionnage et dédupliquées par publication et navigateur. Elles ne déclenchent pas de rémunération automatique. Les gains ne seront crédités qu'à partir de recettes publicitaires encaissées et validées.";
+ status.textContent="Statistiques chargées. Les vues uniques et le temps de visionnage sont mesurés. Les gains restent à zéro tant qu'aucune recette publicitaire n'est encaissée et validée.";
 }
-async function loadCreatorCommunity(){
- const box=$("creatorCommunityLeaderboard");if(!box)return;
- box.innerHTML='<div class="creator-empty">Chargement du classement créateur…</div>';
- try{await loadCreatorLeaderboard();const source=$("bvLeaderboardList");box.innerHTML=source?.innerHTML||'<div class="creator-empty">Le classement n’est pas disponible pour le moment.</div>'}
- catch(error){box.innerHTML='<div class="creator-empty">Classement indisponible : '+esc(error.message||"erreur")+'</div>'}
-}
-async function openCreatorLibrary(){
- openCreatorTab("library");const box=$("creatorLibraryContent");if(!box||!currentUser)return;
- box.innerHTML='<div class="creator-empty">Chargement de ta bibliothèque…</div>';
- try{
-  const [replays,projects]=await Promise.all([
-   db.from("creator_replays").select("id,title,status,visibility,created_at,duration_seconds").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(50),
-   db.from("creator_video_projects").select("id,title,status,updated_at").eq("owner_id",currentUser.id).order("updated_at",{ascending:false}).limit(50)
-  ]);
-  if(replays.error)throw replays.error;if(projects.error)throw projects.error;
-  const replayRows=replays.data||[],projectRows=projects.data||[];
-  let out='<h3>Mes Replays</h3>';
-  out+=replayRows.length?replayRows.map(x=>'<div class="creator-library-row"><span>▶ '+esc(x.title||"Replay sans titre")+'<small>'+esc(x.status)+' · '+esc(x.visibility)+' · '+(x.duration_seconds?Math.round(x.duration_seconds/60)+" min":"Durée inconnue")+'</small></span><strong>'+new Date(x.created_at).toLocaleDateString("fr-FR")+'</strong></div>').join(""):'<div class="creator-empty">Aucun replay enregistré. L’enregistrement automatique des lives n’est pas encore raccordé.</div>';
-  out+='<h3 style="margin-top:18px">Mes projets BAZA Studio</h3>';
-  out+=projectRows.length?projectRows.map(x=>'<div class="creator-library-row"><span>✂ '+esc(x.title)+'<small>'+esc(x.status)+'</small></span><strong>'+new Date(x.updated_at).toLocaleDateString("fr-FR")+'</strong></div>').join(""):'<div class="creator-empty">Aucun projet sauvegardé.</div>';
-  box.innerHTML=out;
- }catch(error){box.innerHTML='<div class="creator-empty">Bibliothèque indisponible : '+esc(error.message||"erreur")+'</div>'}
-}
-async function createCreatorProject(){
- if(!currentUser){showAccount();return}
- const title=prompt("Nom de ton nouveau projet BAZA Studio :");if(!title||!title.trim())return;
- const box=$("creatorLibraryContent");if(box)box.textContent="Création du projet…";
- const {error}=await db.from("creator_video_projects").insert({owner_id:currentUser.id,title:title.trim().slice(0,100),description:"",project_data:{tracks:[],clips:[],settings:{aspectRatio:"9:16"}},status:"draft"});
- if(error){if(box)box.textContent="Création impossible : "+error.message;return}
- await openCreatorLibrary();
-}
-function openCreatorAssistant(){
- if(typeof toggleAssistant==="function"){toggleAssistant(true);const input=$("aiInput");if(input){input.placeholder="Demande à BAZA d'analyser tes idées de contenu…";input.focus()}}
-}
-function openCreatorCommunity(){document.body.classList.remove("creator-studio-mode");openBazaramaSocial();}
-function showBazaramaFeaturePage(title,description,statusText){
- const existing=document.getElementById("bazaramaFeatureDetailPage");if(existing)existing.remove();
- const page=document.createElement("section");page.id="bazaramaFeatureDetailPage";page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.setAttribute("aria-labelledby","bazaramaFeatureDetailTitle");
- page.style.cssText="position:fixed;inset:0;z-index:2147483000;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#3b145d 0%,#0b1022 52%,#050817 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));";
- page.innerHTML='<div style="max-width:760px;margin:0 auto;min-height:80vh;display:flex;flex-direction:column"><button type="button" id="bazaramaFeatureBack" style="align-self:flex-start;border:1px solid #a34ce8;border-radius:12px;background:#17112c;color:#fff;padding:12px 16px;font-weight:700;min-height:44px">← Retour</button><div style="margin:auto 0;padding:36px 0"><div style="font-size:12px;letter-spacing:3px;color:#36eaff;font-weight:800">BAZARAMA · ESPACE FONCTIONNALITÉ</div><h1 id="bazaramaFeatureDetailTitle" style="font-size:clamp(30px,8vw,48px);line-height:1.05;margin:14px 0;text-shadow:0 0 20px #c34dff88"></h1><p id="bazaramaFeatureDetailDescription" style="font-size:16px;line-height:1.6;color:#d8d8ec;max-width:600px"></p><div style="margin-top:24px;padding:18px;border:1px solid #7651a5;border-radius:18px;background:#11182bcc"><strong style="display:block;margin-bottom:8px;color:#b9ff39">ÉTAT DE LA FONCTION</strong><span id="bazaramaFeatureDetailStatus" style="color:#e7e5f4"></span></div></div><div style="color:#9ba4c3;font-size:12px">BAZARAMA · Toutes les fonctionnalités évoluent depuis cet espace.</div></div>';
- page.querySelector("#bazaramaFeatureDetailTitle").textContent=title;
- page.querySelector("#bazaramaFeatureDetailDescription").textContent=description;
- page.querySelector("#bazaramaFeatureDetailStatus").textContent=statusText;
- document.body.appendChild(page);
- page.querySelector("#bazaramaFeatureBack").addEventListener("click",()=>page.remove());
- page.querySelector("#bazaramaFeatureBack").focus();
-}
-function openCreatorFeature(name){
- const details={
-  "Montage vidéo":["Monte et prépare tes vidéos dans BAZA Studio.","L'espace de montage est identifié, mais son éditeur vidéo complet n'est pas encore raccordé."],
-  "Baza Collabor":["Trouve des créateurs et prépare des collaborations.","L'espace de collaboration doit encore être connecté aux profils, invitations et projets."],
-  "Niveaux & Badges":["Suis ta progression et tes récompenses de créateur.","Le tableau XP est visible ; l'attribution complète des niveaux et badges reste à connecter."]
- };
- const item=details[name]||["Découvre cette fonctionnalité BAZARAMA.","Cette fonctionnalité est identifiée dans le Creator Studio. Son fonctionnement complet reste à finaliser."];
- showBazaramaFeaturePage(name,item[0],item[1]);
-}
-function bazaramaComingSoon(feature){
- const details={
-  "Cadeaux, challenges et récompenses":["Découvre les cadeaux, défis et récompenses communautaires.","La page dédiée est disponible ; les mécanismes de récompenses seront activés lorsqu'ils seront raccordés."]
- };
- const item=details[feature]||["Retrouve cette fonctionnalité dans BAZARAMA.","Cette section est prévue dans le produit et son contenu sera activé progressivement."];
- showBazaramaFeaturePage(feature,item[0],item[1]);
-}
-function requestCreatorPayout(){return requestCreatorPayoutExisting()}
-async function requestCreatorPayoutExisting(){
+async function requestCreatorPayout(){
  const button=$("creatorPayoutButton"),status=$("creatorPayoutStatus");
  if(!currentUser){showAccount();return}
  if(!button||button.disabled)return;
  button.disabled=true;status.textContent="Enregistrement de ta demande…";
  const {data,error}=await db.rpc("request_creator_payout");
  if(error){status.textContent="Demande impossible : "+error.message;button.disabled=false;return}
- status.textContent=data?.message||"Demande enregistrée.";await loadCreatorDashboard();
+ status.textContent=data?.message||"Demande enregistrée.";
+ await loadCreatorDashboard();
 }
 
+function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
 async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}start();
 </script>
 <script type="module">
@@ -6706,16 +6335,4 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 #bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap video{cursor:pointer}
 </style>
-
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="assets/creator-studio.css?v=9">
 </body></html>
-
-
