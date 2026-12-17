@@ -122,3 +122,9 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Contrôle effectué : assets référencés présents dans la branche ; les sélecteurs ciblent les classes Creator Studio existantes ; modification limitée à CSS.
 - Limite : pas de navigateur Android disponible dans l'environnement de travail ; le rendu réel et la comparaison pixel à pixel restent à valider sur le domaine Vercel habituel.
 - Production non fusionnée et domaine permanent non réassigné.
+
+
+## 2026-12-18 — Fond Miami dans la carte profil Creator Studio
+- Ajout du visuel `assets/1797550872249.jpg` (image fournie par l'utilisateur) comme arrière-plan de `.cs2-profile` dans `index.html`.
+- Conservation du HTML du profil, de l'avatar, du bouton Profil Bazarama, de la progression XP et des données dynamiques. Le visuel n'est qu'un décor CSS avec superposition sombre pour la lisibilité.
+- Déploiement GitHub Pages et vérification visuelle sur mobile à confirmer après publication.
