@@ -5153,29 +5153,61 @@ function shareBvHostLive(){
   else showBvHostToast(url);
 }
 async function startBazaVibeLive(){
-  const status=$("bvLiveStatus"),button=document.querySelector(".bv-live-start button");
-  if(bvLiveRoom){await endBazaVibeLive();return}
-  const title=$("bvLiveTitle").value.trim(),goal=$("bvLiveGoal").value.trim();
-  if(!bvLiveStream){status.textContent="La caméra doit être autorisée avant de démarrer.";return}
-  if(bvLiveRawMode||!bvLiveOutputStream){status.textContent="Préparation de l’aperçu de diffusion…";const ready=await setBvLiveRawDiagnostic(false);if(!ready||!bvLiveOutputStream){status.textContent="Impossible de préparer le flux de diffusion. Vérifie la caméra et réessaie.";return}}
-  if(!title){$("bvLiveTitle").focus();status.textContent="Ajoute un titre à ton direct avant de continuer.";return}
-  if(!window.BazaLiveKit){status.textContent="Le module vidéo ne s'est pas chargé. Recharge la page et réessaie.";return}
-  button.disabled=true;status.textContent="Création du direct sécurisé…";
-  try{
-   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"start",title,goal}});
-   if(error||!data?.token)throw new Error(data?.error||error?.message||"Impossible d'obtenir le jeton du direct.");
-   bvLiveSession=data.live;bvLiveRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
-   bindBvLiveRoom(bvLiveRoom);
-   await bvLiveRoom.connect(data.serverUrl,data.token);
-   for(const track of (bvLiveOutputStream||bvLiveStream).getTracks())await bvLiveRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
-   button.disabled=false;button.textContent="Terminer le LIVE";status.textContent="🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.";
-   $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
-   openBvLiveHostStage();
-   bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
-   bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
-   loadBvLiveRooms();
-  }catch(e){console.error("Baza Vibe live start:",e);status.textContent=e.message||"Impossible de démarrer le direct.";if(bvLiveRoom){await bvLiveRoom.disconnect();bvLiveRoom=null}bvLiveSession=null;button.disabled=false}
+ const status=$("bvLiveStatus"),button=document.querySelector(".bv-live-start button");
+ if(!status||!button){console.error("BAZA LIVE: interface de démarrage introuvable.");return}
+ if(bvLiveRoom){await endBazaVibeLive();return}
+ button.disabled=true;
+ const originalLabel=button.textContent;
+ const setStatus=(message)=>{status.textContent=message;console.info("BAZA LIVE:",message)};
+ let createdRoom=null;
+ try{
+  setStatus("Démarrage demandé · vérification de la caméra…");
+  const title=$("bvLiveTitle")?.value?.trim()||"",goal=$("bvLiveGoal")?.value?.trim()||"";
+  if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live"))throw new Error("La caméra n’est pas active. Ferme puis rouvre le studio pour réautoriser la caméra.");
+  if(!title){$("bvLiveTitle")?.focus();throw new Error("Ajoute un titre à ton direct avant de continuer.")}
+  if(!db?.functions)throw new Error("La connexion à Supabase n’est pas disponible. Vérifie ta connexion et reconnecte-toi.");
+  if(bvLiveRawMode||!bvLiveOutputStream){
+   setStatus("Préparation du flux vidéo…");
+   const ready=await setBvLiveRawDiagnostic(false);
+   if(!ready||!bvLiveOutputStream)throw new Error("La préparation du flux vidéo a échoué. Vérifie l’aperçu LIVE dans les paramètres.");
+  }
+  if(!window.BazaLiveKit?.Room)throw new Error("Le module vidéo LiveKit n’est pas chargé. Recharge la page puis réessaie.");
+  const tracks=(bvLiveOutputStream||bvLiveStream).getTracks().filter(t=>t.readyState==="live");
+  if(!tracks.some(t=>t.kind==="video"))throw new Error("Aucune piste vidéo active à diffuser.");
+  setStatus("Demande de création du direct sécurisé…");
+  const result=await db.functions.invoke("vibe-live-token",{body:{action:"start",title,goal}});
+  if(result.error)throw new Error(result.error.message||"Supabase a refusé la création du direct.");
+  const data=result.data;
+  if(!data?.token||!data?.serverUrl)throw new Error(data?.error||"Supabase n’a pas fourni les informations de connexion LiveKit.");
+  bvLiveSession=data.live||null;
+  setStatus("Connexion au serveur vidéo…");
+  createdRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
+  bvLiveRoom=createdRoom;
+  bindBvLiveRoom(createdRoom);
+  await createdRoom.connect(data.serverUrl,data.token);
+  setStatus("Publication de la caméra et du microphone…");
+  for(const track of tracks){
+   await createdRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
+  }
+  button.disabled=false;button.textContent="Terminer le LIVE";
+  setStatus("🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.");
+  $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
+  openBvLiveHostStage();
+  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
+  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
+  updateBvHostViewerCount();
+  loadBvLiveRooms();
+ }catch(e){
+  console.error("BAZA LIVE · échec du démarrage:",e);
+  if(createdRoom){try{await createdRoom.disconnect()}catch(disconnectError){console.warn("BAZA LIVE · déconnexion de secours:",disconnectError)}}
+  bvLiveRoom=null;
+  if(bvLiveSession?.id&&db?.functions){try{await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(cleanupError){console.warn("BAZA LIVE · nettoyage de session:",cleanupError)}}
+  bvLiveSession=null;
+  button.disabled=false;button.textContent=originalLabel;
+  setStatus("Échec du démarrage : "+(e?.message||"erreur inconnue. Consulte la console pour le détail."));
+ }
 }
+window.startBazaVibeLive=startBazaVibeLive;
 async function endBazaVibeLive(){
  const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
  button.disabled=true;status.textContent="Fermeture du direct…";
