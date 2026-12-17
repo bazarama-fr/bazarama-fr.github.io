@@ -248,3 +248,34 @@ body.creator-studio-mode .mobile-bottom-nav #navPublish{color:#fff!important}
 #creatorDashboardPanel .creator-section-title h2>span .creator-svg-icon{width:1.05em!important;height:1.05em!important}
 #creatorDashboardPanel .creator-hero-actions .creator-svg-icon{width:18px!important;height:18px!important}
 body.creator-studio-mode .mobile-bottom-nav .creator-svg-icon{width:1em!important;height:1em!important}
+
+
+/* FINAL MOBILE STUDIO FIX — keep marketplace chrome outside the creator dashboard. */
+body.creator-studio-mode{
+ height:100dvh!important;
+ min-height:100dvh!important;
+ padding-bottom:0!important;
+ overflow:hidden!important;
+}
+body.creator-studio-mode .miami-deposit-wrap,
+body.creator-studio-mode>footer{
+ display:none!important;
+}
+body.creator-studio-mode main#mainContent{
+ position:relative!important;
+ top:auto!important;
+ height:calc(100dvh - 72px - env(safe-area-inset-bottom))!important;
+ max-height:calc(100dvh - 72px - env(safe-area-inset-bottom))!important;
+}
+body.creator-studio-mode #creatorDashboardPanel.creator-studio-panel{
+ margin-top:0!important;
+}
+body.creator-studio-mode #creatorDashboardPanel #creatorTabStudio{
+ grid-template-rows:minmax(0,1.12fr) minmax(0,.88fr) minmax(0,1.12fr) minmax(0,.76fr) minmax(0,.72fr)!important;
+}
+body.creator-studio-mode #creatorDashboardPanel #creatorTabStudio>.creator-studio-section:nth-child(2){
+ min-height:0!important;
+}
+body.creator-studio-mode #creatorDashboardPanel .creator-create-grid{
+ min-height:0!important;
+}
