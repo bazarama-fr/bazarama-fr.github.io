@@ -12,7 +12,7 @@
 |---|---:|---|
 | Pages HTML du dépôt inspectées | 5 | Inspectées statiquement |
 | Scripts/service worker et manifeste | 2 | Inspectés statiquement |
-| Boutons HTML dans index.html | 345 | Inventoriés ; tri/catégorie corrigés, icônes de profil non implémentées converties en indicateurs visuels |
+| Boutons HTML dans index.html | 344 | Inventoriés ; tri/catégorie corrigés, icônes de profil non implémentées converties en indicateurs visuels |
 | Gestionnaires inline onclick | 329 | Références de fonctions contrôlées |
 | Formulaires | 15 | Inventoriés, pas tous soumis |
 | Champs input/select/textarea | 97 | Inventoriés, pas tous soumis |
@@ -28,12 +28,14 @@
 | Favoris | Tri des annonces favorites | Trier les annonces par date récente ou ancienne | DÉFAILLANT : bouton « Trier » sans action | Ajout du tri chronologique basculable et mise à jour du libellé | CORRIGÉ au niveau statique : fonctions et bouton reliés, script analysé sans erreur de syntaxe |
 | Favoris | Filtre par catégorie | Filtrer les annonces favorites par catégorie | DÉFAILLANT : bouton de catégorie sans action | Remplacement par un sélecteur alimenté par les catégories existantes | CORRIGÉ au niveau statique : changement de catégorie filtre les résultats en mémoire |
 | Profil Baza Vibe | Vignettes des publications | Ouvrir la publication sélectionnée dans le fil social | DÉFAILLANT : vignettes sans action | Ajout de l'ouverture du fil sur la publication sélectionnée | CORRIGÉ au niveau statique : gestionnaire relié à `bvOpenSocialPost` |
-| Profil Baza Vibe | Icônes de navigation non implémentées | Ne pas présenter des commandes inactives | DÉFAILLANT : six boutons sans action ni fonctionnalité associée | Conversion en indicateurs visuels non interactifs, sans changer leur présentation générale | CORRIGÉ côté interface : aucune commande fictive n'est exposée |
+| Profil Baza Vibe | Icônes de navigation non implémentées | Ne pas présenter des commandes inactives | DÉFAILLANT : six boutons sans action ni fonctionnalité associée | Conversion en indicateurs visuels non interactifs, sans changer leur présentation générale ; même traitement du mode LIVE déjà sélectionné | CORRIGÉ côté interface : aucune commande fictive n'est exposée |
 
 ## Contrôles de syntaxe après corrections
 - Les 4 blocs JavaScript inline non-module ont été analysés par le parseur JavaScript V8 : 4/4 `PARSE_OK`.
 - Aucun identifiant HTML dupliqué détecté.
 - Aucune référence de fonction appelée par les gestionnaires inline sans déclaration détectée.
+- Les commandes de tri/filtrage des favoris et l'ouverture des vignettes du profil sont présentes dans le code corrigé.
+- Les éléments qui ne sont que des indicateurs de mode ont été convertis en éléments non interactifs, sans supprimer une action existante.
 - Ces contrôles statiques ne remplacent pas les tests d’exécution dans un navigateur.
 
 ## Tests fonctionnels nécessitant un vrai navigateur, un compte ou un service
