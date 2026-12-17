@@ -78,7 +78,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer onload="window.bzTurnstileScriptLoaded=true" onerror="window.bzTurnstileScriptLoadFailed=true"></script>
 <script>
 /* BAZARAMA GAMES ENGINE */
 var bzGameState={plays:0,best:0,points:0,empireCash:0,empireLevel:1};
@@ -3332,21 +3332,72 @@ async function updateAccount(){
  }
 }
 const BZ_TURNSTILE_SITEKEY="0x4AAAAAAG0L5_BJVQW_1u4h";
-let bzTurnstileWidgetId=null,bzTurnstileToken="",bzTurnstileInitAttempts=0;
+let bzTurnstileWidgetId=null,bzTurnstileToken="",bzTurnstileInitAttempts=0,bzTurnstileRetryInjected=false;
 function bzTurnstileStatus(message){
  const status=$("accountStatus");
  if(status)status.textContent=message;
+}
+function bzTurnstileOptions(){
+ return {
+  sitekey:BZ_TURNSTILE_SITEKEY,
+  theme:"dark",
+  size:"flexible",
+  language:"fr",
+  appearance:"always",
+  callback:function(token){
+   bzTurnstileToken=token||"";
+   if(bzTurnstileToken)bzTurnstileStatus("Vérification de sécurité réussie. Tu peux te connecter.");
+  },
+  "expired-callback":function(){
+   bzTurnstileToken="";
+   bzTurnstileStatus("La vérification a expiré. Recommence le contrôle de sécurité.");
+  },
+  "timeout-callback":function(){
+   bzTurnstileToken="";
+   bzTurnstileStatus("Le contrôle prend trop de temps. Recommence la vérification.");
+  },
+  "error-callback":function(errorCode){
+   bzTurnstileToken="";
+   console.error("BAZARAMA Turnstile error:",errorCode);
+   bzTurnstileStatus("Échec Cloudflare ("+String(errorCode||"code inconnu")+"). Le domaine de prévisualisation doit être autorisé dans le widget Turnstile.");
+  }
+ };
+}
+function bzRenderTurnstileNow(container,panel){
+ if(!window.turnstile||typeof window.turnstile.render!=="function"){
+  throw new Error("L'API Cloudflare est présente mais sa méthode render() est indisponible.");
+ }
+ if(!panel||panel.classList.contains("hidden"))return;
+ container.textContent="";
+ bzTurnstileWidgetId=window.turnstile.render(container,bzTurnstileOptions());
+ if(bzTurnstileWidgetId===null||bzTurnstileWidgetId===undefined){
+  throw new Error("Cloudflare n'a retourné aucun identifiant de widget.");
+ }
 }
 function initBzTurnstile(){
  const container=$("bzTurnstileAuth");
  const panel=$("accountPanel");
  if(!container||!panel||panel.classList.contains("hidden"))return;
- if(!window.turnstile){
+ if(!window.turnstile||typeof window.turnstile.render!=="function"){
   bzTurnstileInitAttempts++;
   container.setAttribute("aria-busy","true");
   container.textContent="Chargement de la vérification de sécurité…";
-  if(bzTurnstileInitAttempts<=60){setTimeout(initBzTurnstile,250)}
-  else{container.removeAttribute("aria-busy");container.textContent="La vérification Cloudflare ne se charge pas. Vérifie que challenges.cloudflare.com n'est pas bloqué, puis actualise la page.";bzTurnstileStatus("Vérification de sécurité indisponible.")}
+  if(bzTurnstileInitAttempts===12&&!bzTurnstileRetryInjected){
+   bzTurnstileRetryInjected=true;
+   const retry=document.createElement("script");
+   retry.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+   retry.async=true;
+   retry.onload=function(){window.bzTurnstileScriptLoaded=true;bzTurnstileInitAttempts=0;initBzTurnstile()};
+   retry.onerror=function(){window.bzTurnstileScriptLoadFailed=true};
+   document.head.appendChild(retry);
+  }
+  if(bzTurnstileInitAttempts<=60){
+   setTimeout(initBzTurnstile,250);
+  }else{
+   container.removeAttribute("aria-busy");
+   container.textContent="Cloudflare ne répond pas. L'API challenges.cloudflare.com n'a pas pu être chargée par ce navigateur.";
+   bzTurnstileStatus("Échec du chargement Cloudflare. Aucun appel de connexion n'a été envoyé à Supabase.");
+  }
   return;
  }
  if(bzTurnstileWidgetId!==null){
@@ -3354,63 +3405,35 @@ function initBzTurnstile(){
    const response=window.turnstile.getResponse(bzTurnstileWidgetId);
    if(response){bzTurnstileToken=response;return}
    if(container.querySelector("iframe"))return;
-   window.turnstile.remove(bzTurnstileWidgetId);
-  }catch(e){console.warn("BAZARAMA: réinitialisation du widget Turnstile:",e)}
+   if(typeof window.turnstile.remove==="function")window.turnstile.remove(bzTurnstileWidgetId);
+  }catch(e){console.warn("BAZARAMA: nettoyage Turnstile:",e)}
   bzTurnstileWidgetId=null;
  }
  bzTurnstileInitAttempts=0;
  bzTurnstileToken="";
  container.removeAttribute("aria-busy");
- container.textContent="";
  try{
-  window.turnstile.ready(function(){
-   if(!panel||panel.classList.contains("hidden"))return;
-   try{
-    bzTurnstileWidgetId=window.turnstile.render(container,{
-     sitekey:BZ_TURNSTILE_SITEKEY,
-     theme:"dark",
-     size:"flexible",
-     language:"fr",
-     appearance:"always",
-     callback:function(token){
-      bzTurnstileToken=token||"";
-      if(bzTurnstileToken)bzTurnstileStatus("Vérification de sécurité réussie. Tu peux te connecter.");
-     },
-     "expired-callback":function(){
-      bzTurnstileToken="";
-      bzTurnstileStatus("La vérification a expiré. Recommence le contrôle de sécurité.");
-     },
-     "timeout-callback":function(){
-      bzTurnstileToken="";
-      bzTurnstileStatus("Le contrôle prend trop de temps. Recommence la vérification.");
-     },
-     "error-callback":function(errorCode){
-      bzTurnstileToken="";
-      console.error("BAZARAMA Turnstile error:",errorCode);
-      bzTurnstileStatus("Échec du contrôle Cloudflare ("+String(errorCode||"erreur inconnue")+"). Vérifie le domaine autorisé dans Turnstile et réessaie.");
-      return true;
-     }
-    });
-    if(!bzTurnstileWidgetId){
-     container.textContent="Impossible d'afficher le contrôle de sécurité. Actualise la page.";
-     bzTurnstileStatus("Le widget de sécurité n'a pas pu être initialisé.");
-    }
-   }catch(e){
-    console.error("BAZARAMA Turnstile render:",e);
-    container.textContent="Impossible d'afficher le contrôle de sécurité. Actualise la page.";
-    bzTurnstileStatus("Erreur d'initialisation du contrôle de sécurité.");
+  const render=function(){bzRenderTurnstileNow(container,panel)};
+  if(typeof window.turnstile.ready==="function"){
+   try{window.turnstile.ready(render)}
+   catch(readyError){
+    console.warn("BAZARAMA Turnstile ready() failed; fallback to render():",readyError);
+    render();
    }
-  });
+  }else{
+   render();
+  }
  }catch(e){
-  console.error("BAZARAMA Turnstile ready:",e);
-  container.textContent="Impossible de charger le contrôle de sécurité.";
-  bzTurnstileStatus("Le service de vérification est indisponible.");
+  console.error("BAZARAMA Turnstile initialization failed:",e);
+  container.textContent="Le contrôle Cloudflare n'a pas pu être initialisé.";
+  bzTurnstileStatus("Erreur technique Turnstile : "+String(e&&e.message||e)+". Vérifie l'autorisation du domaine dans Cloudflare.");
  }
 }
 function getBzCaptchaToken(){
  let token=bzTurnstileToken;
  if(!token&&window.turnstile&&bzTurnstileWidgetId!==null){
-  try{token=window.turnstile.getResponse(bzTurnstileWidgetId)||""}catch(e){console.warn("BAZARAMA: lecture du jeton Turnstile impossible:",e)}
+  try{token=window.turnstile.getResponse(bzTurnstileWidgetId)||""}
+  catch(e){console.warn("BAZARAMA: lecture du jeton Turnstile impossible:",e)}
  }
  if(!token){
   bzTurnstileStatus("Le contrôle de sécurité n'est pas validé. Termine la vérification Cloudflare avant de te connecter.");
@@ -3423,8 +3446,9 @@ function getBzCaptchaToken(){
 }
 function resetBzTurnstile(){
  bzTurnstileToken="";
- if(window.turnstile&&bzTurnstileWidgetId!==null){
-  try{window.turnstile.reset(bzTurnstileWidgetId)}catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}
+ if(window.turnstile&&bzTurnstileWidgetId!==null&&typeof window.turnstile.reset==="function"){
+  try{window.turnstile.reset(bzTurnstileWidgetId)}
+  catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}
  }
 }
 function validBzPassword(password){return password.length>=8&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)}
