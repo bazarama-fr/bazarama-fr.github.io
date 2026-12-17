@@ -1281,6 +1281,15 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .feature-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .feature-tile{min-height:116px;border:1px solid #cfe7c2;border-radius:16px;background:#fff;color:#173b10;text-align:left;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 4px 12px #163a1010}
 .feature-tile>span{font-size:24px;color:#4b9700}.feature-tile strong{font-size:15px}.feature-tile small{font-size:12px;line-height:1.35;color:#62735c}.feature-tile:active{transform:scale(.98)}.feature-market{background:#102d0d;color:#c5ff76;border-color:#102d0d}.feature-market small{color:#e4ffd1}
+.creator-workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.creator-workspace-card{position:relative;overflow:hidden;min-width:0;padding:17px;border-radius:18px;border:1px solid #d5e9c9;background:linear-gradient(145deg,#fff 0%,#f0ffe6 100%);box-shadow:0 8px 22px #143d0d12}
+.creator-workspace-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#c6ff6a,#42a900)}
+.creator-workspace-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#173d0d;color:#c9ff73;font-size:21px;font-weight:900;margin-bottom:12px}
+.creator-workspace-kicker{font-size:10px;font-weight:1000;letter-spacing:1.2px;color:#5a8b32}
+.creator-workspace-card h3{margin:5px 0 7px;color:#173b10;font-size:19px}
+.creator-workspace-card p{margin:0 0 13px;color:#586b51;font-size:13px;line-height:1.5}
+.creator-workspace-state{display:inline-block;padding:7px 9px;border-radius:9px;background:#e2f5d6;color:#315d20;font-size:11px;font-weight:800;line-height:1.35}
+@media(max-width:700px){.creator-workspace-grid{grid-template-columns:1fr;gap:10px}.creator-workspace-card{padding:15px}.creator-workspace-card p{max-width:48ch}}
 .creator-head{background:linear-gradient(130deg,#0b290b,#275d0d);color:white;padding:22px;border-radius:18px;margin-bottom:16px}.creator-head h2{color:#c6ff6a;margin:12px 0 6px;font-size:30px}.creator-head p{margin:0;color:#e5f8dc}.creator-head .plain{background:#eaffdf;color:#173b10}
 .creator-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.creator-stats-grid article{background:#f1ffe9;border:1px solid #d7edcc;border-radius:15px;padding:15px}.creator-stats-grid small{display:block;color:#63765c;font-size:11px;font-weight:900}.creator-stats-grid strong{display:block;color:#183d0e;font-size:25px;margin-top:8px}.creator-card{background:white;border:1px solid #d9e8d2;border-radius:16px;padding:17px;margin:12px 0}.creator-card h3{margin:0 0 8px;color:#173b10}.creator-card p,.creator-card li{color:#52634c;line-height:1.5}.creator-history{color:#63735d;font-size:14px}.creator-history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6efe1}
 @media(max-width:650px){.feature-directory{margin:16px 10px;padding:15px}.feature-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-tile{min-height:122px;padding:12px}.creator-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -2740,6 +2749,20 @@ body.baza-live-studio-open{overflow:hidden!important}
 
 <section class="panel hidden creator-panel" id="creatorDashboardPanel">
  <div class="creator-head"><button type="button" class="plain" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><span class="creator-kicker">BAZARAMA · CREATOR</span><h2>Ton espace créateur</h2><p>Comprends tes performances et suis la préparation du programme de rémunération.</p></div>
+ <div class="creator-workspace-grid" aria-label="Outils Bazarama Creator">
+  <article class="creator-workspace-card creator-workspace-replays">
+   <div class="creator-workspace-icon" aria-hidden="true">▶</div><div class="creator-workspace-kicker">BIBLIOTHÈQUE PRIVÉE</div><h3>Mes Replays</h3>
+   <p>Retrouve tes directs enregistrés, leur traitement et leur statut de disponibilité.</p><span class="creator-workspace-state">Fondation technique activée · enregistrement à raccorder</span>
+  </article>
+  <article class="creator-workspace-card creator-workspace-studio">
+   <div class="creator-workspace-icon" aria-hidden="true">✂</div><div class="creator-workspace-kicker">MONTAGE VIDÉO</div><h3>BAZA Studio</h3>
+   <p>Prépare tes montages verticaux, organise tes pistes et prépare tes exports.</p><span class="creator-workspace-state">Espace de montage en construction</span>
+  </article>
+  <article class="creator-workspace-card creator-workspace-projects">
+   <div class="creator-workspace-icon" aria-hidden="true">▤</div><div class="creator-workspace-kicker">SAUVEGARDE</div><h3>Mes Projets</h3>
+   <p>Les projets de montage seront sauvegardés dans ton compte et repris plus tard.</p><span class="creator-workspace-state">Sauvegarde des projets prête côté base</span>
+  </article>
+ </div>
  <div id="creatorDashboardStatus" class="notice">Chargement de ton espace…</div>
  <div class="creator-stats-grid">
   <article><small>TES VIDÉOS</small><strong id="creatorPostCount">0</strong></article>
