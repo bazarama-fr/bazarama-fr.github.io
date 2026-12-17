@@ -279,3 +279,13 @@ body.creator-studio-mode #creatorDashboardPanel #creatorTabStudio>.creator-studi
 body.creator-studio-mode #creatorDashboardPanel .creator-create-grid{
  min-height:0!important;
 }
+
+/* FIX CREATOR STUDIO : page indépendante */
+body.creator-studio-mode main#mainContent > :not(#creatorDashboardPanel) {
+  display: none !important;
+}
+
+body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
+  display: flex !important;
+  visibility: visible !important;
+}
