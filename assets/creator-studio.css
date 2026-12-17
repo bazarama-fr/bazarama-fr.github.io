@@ -33,7 +33,7 @@ body.creator-studio-mode #creatorDashboardPanel.creator-studio-panel{
  background:
  linear-gradient(90deg,#05091c66 0%,#080b1b16 55%,#05091c44 100%),
  linear-gradient(0deg,#06091dcc 0%,transparent 65%),
- url("creator-studio-miami-bg.svg") center/cover no-repeat!important;
+ url("creator-studio-miami-bg.svg?v=2") center/cover no-repeat!important;
  box-shadow:var(--cs-glow-pink),0 0 34px #8c35ff66,inset 0 0 20px #ff45d933!important;
 }
 #creatorDashboardPanel .creator-hero-top{position:relative;z-index:2;display:grid!important;grid-template-columns:42px minmax(0,1fr) 70px!important;align-items:center!important;gap:5px!important}
@@ -317,7 +317,7 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
   background:
    linear-gradient(90deg,#050817b8 0%,#08091c40 58%,#05081755 100%),
    linear-gradient(0deg,#050817ee 0%,transparent 72%),
-   url("creator-studio-miami-bg.svg") center 48%/cover no-repeat!important;
+   url("creator-studio-miami-bg.svg?v=2") center 48%/cover no-repeat!important;
   box-shadow:0 0 0 1px #ff54d855,0 0 18px #ff32c977,0 0 38px #812cff55,inset 0 0 28px #ff35c522!important;
  }
  #creatorDashboardPanel .creator-hero-logo{font-size:clamp(19px,5.6vw,27px)!important;letter-spacing:-.7px!important;text-shadow:0 3px 0 #12051d,0 0 16px #ff45d9!important}
@@ -428,7 +428,7 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
  background:
   linear-gradient(90deg,#05081725 0%,#09091b08 42%,#05081735 100%),
   linear-gradient(0deg,#07091ce8 0%,transparent 55%),
-  url("creator-studio-miami-bg.svg") center 48%/cover no-repeat!important;
+  url("creator-studio-miami-bg.svg?v=2") center 48%/cover no-repeat!important;
  box-shadow:0 0 0 1px #ff56d7,0 0 14px #ff35d4aa,0 0 32px #883dff77,inset 0 0 30px #ff45d933!important;
 }
 #creatorDashboardPanel .creator-hero-top{grid-template-columns:46px minmax(0,1fr) 76px!important}
@@ -458,7 +458,7 @@ body.creator-studio-mode main#mainContent > #creatorDashboardPanel {
  border-width:1.6px!important;border-radius:14px!important;
  background:
   linear-gradient(145deg,color-mix(in srgb,var(--metric) 22%,#17182d),#0b1125 76%),
-  url("creator-studio-miami-bg.svg") center/cover no-repeat!important;
+  url("creator-studio-miami-bg.svg?v=2") center/cover no-repeat!important;
  box-shadow:0 0 7px var(--metric),0 0 18px color-mix(in srgb,var(--metric) 48%,transparent),inset 0 0 18px color-mix(in srgb,var(--metric) 18%,transparent)!important;
 }
 #creatorDashboardPanel .creator-action-card{
