@@ -5548,11 +5548,47 @@ $("bvAvatarFile").addEventListener("change",async e=>{
 
 /* BAZARAMA CREATOR DASHBOARD */
 async function showCreatorDashboard(){
- if(!currentUser){showAccount();return}
- closeMemberMenu();document.body.classList.add("app-page-mode","creator-studio-mode");showHomeSections(false);
- ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
- $("growthHub")?.classList.add("hidden");$("featureDirectory")?.classList.add("hidden");
- $("creatorDashboardPanel")?.classList.remove("hidden");window.scrollTo({top:0,left:0,behavior:"instant"});openCreatorTab("overview",false);await loadCreatorDashboard();window.scrollTo({top:0,left:0,behavior:"instant"});
+ const button=$("homeCreatorSpaceButton");
+ const panel=$("creatorDashboardPanel");
+ const status=$("creatorDashboardStatus");
+ if(button){button.disabled=true;button.setAttribute("aria-busy","true")}
+ try{
+  if(!db)throw new Error("Le service de connexion Bazarama n'est pas initialisé. Recharge la page.");
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  currentUser=sessionData?.session?.user||currentUser||null;
+  if(!currentUser){
+   showAccount();
+   const accountStatus=$("accountStatus");
+   if(accountStatus)accountStatus.textContent="Connecte-toi à ton compte Bazarama pour ouvrir ton espace créateur.";
+   return;
+  }
+  closeMemberMenu();
+  document.body.classList.add("app-page-mode","creator-studio-mode");
+  showHomeSections(false);
+  ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
+  $("growthHub")?.classList.add("hidden");
+  $("featureDirectory")?.classList.add("hidden");
+  if(!panel)throw new Error("La page Creator Studio est absente de cette version du site.");
+  panel.classList.remove("hidden");
+  panel.style.display="block";
+  panel.setAttribute("aria-hidden","false");
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  openCreatorTab("overview",false);
+  if(status)status.textContent="Chargement des données de ton compte…";
+  try{await loadCreatorDashboard()}
+  catch(loadError){
+   console.error("BAZARAMA Creator Studio load:",loadError);
+   if(status)status.textContent="Le Creator Studio est ouvert, mais certaines statistiques n'ont pas pu être chargées : "+(loadError?.message||"erreur inconnue");
+  }
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+ }catch(error){
+  console.error("BAZARAMA Creator Studio open:",error);
+  if(status)status.textContent="Impossible d'ouvrir l'espace créateur : "+(error?.message||"erreur inconnue");
+  else alert("Impossible d'ouvrir l'espace créateur : "+(error?.message||"erreur inconnue"));
+ }finally{
+  if(button){button.disabled=false;button.removeAttribute("aria-busy")}
+ }
 }
 function closeCreatorDashboard(){
  $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
