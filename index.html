@@ -2707,6 +2707,54 @@ body.creator-studio-mode main{padding-bottom:105px!important}
  #creatorDashboardPanel #creatorTabStudio{grid-template-rows:minmax(0,1fr) minmax(0,.76fr) minmax(0,1.05fr) minmax(0,.72fr) minmax(0,.6fr)!important}
 }
 
+
+/* Creator Studio — finition néon haute intensité et mascotte 3D CSS */
+#creatorDashboardPanel.creator-studio-panel{background:radial-gradient(ellipse at 50% 0%,#38136b 0,#171b3b 38%,#070b1b 78%,#030611 100%)!important}
+#creatorDashboardPanel .creator-hero{filter:saturate(1.3) brightness(1.12);border:1.5px solid #ff54dd!important;box-shadow:0 0 7px #ff39d9,0 0 20px #ed20d877,0 0 42px #7c2dff55,inset 0 0 22px #ff45d933!important}
+#creatorDashboardPanel .creator-hero-title h1{ text-shadow:0 2px 0 #090b18,0 0 8px #fff,0 0 18px #ff28d9,0 0 32px #ff28d9!important}
+#creatorDashboardPanel .creator-hero-title h1 span{color:#b5ff19!important;text-shadow:0 0 7px #fff,0 0 15px #a6ff00,0 0 30px #8cff00!important}
+#creatorDashboardPanel .creator-level{border-color:#baff35!important;box-shadow:0 0 7px #a6ff00,0 0 19px #8cff0066,inset 0 0 20px #a6ff0026!important}
+#creatorDashboardPanel .creator-xp-track{height:11px!important;border:1px solid #d5ff78!important;background:linear-gradient(90deg,#20351b,#29213e)!important;box-shadow:0 0 5px #a6ff00,0 0 12px #a6ff0099,inset 0 0 7px #a6ff0055!important;position:relative}
+#creatorDashboardPanel .creator-xp-fill{background:linear-gradient(90deg,#a6ff00 0%,#d7ff4b 48%,#20f2b4 100%)!important;box-shadow:0 0 5px #fff,0 0 11px #a6ff00,0 0 22px #a6ff00!important}
+#creatorDashboardPanel .creator-tabs{border-color:#9c80ff!important;box-shadow:0 0 8px #8c38ff88,0 0 20px #7d31ff44,inset 0 0 12px #743aff22!important}
+#creatorDashboardPanel .creator-tabs button.active{background:linear-gradient(100deg,#c1ff24,#8dff00)!important;box-shadow:0 0 7px #fff,0 0 16px #a6ff00,0 0 28px #8cff00aa!important}
+#creatorDashboardPanel .creator-studio-section{border-color:#6577a7!important;box-shadow:0 0 6px #26dfff55,0 0 17px #5c43ff44,inset 0 0 22px #4e6dff12!important;background:linear-gradient(145deg,#17223b 0%,#0d1429 70%,#090f20 100%)!important}
+#creatorDashboardPanel .creator-metric{box-shadow:0 0 6px var(--metric),0 0 15px color-mix(in srgb,var(--metric) 72%,transparent),inset 0 0 16px color-mix(in srgb,var(--metric) 23%,transparent)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--metric) 28%,#17182d),#0d1327 82%)!important}
+#creatorDashboardPanel .creator-action-card{box-shadow:0 0 7px var(--action),0 0 18px color-mix(in srgb,var(--action) 72%,transparent),inset 0 0 20px color-mix(in srgb,var(--action) 20%,transparent)!important;background:linear-gradient(150deg,color-mix(in srgb,var(--action) 32%,#171426),#0a1020 76%)!important}
+#creatorDashboardPanel .creator-feature-card{box-shadow:0 0 7px var(--feature),0 0 17px color-mix(in srgb,var(--feature) 72%,transparent),inset 0 0 18px color-mix(in srgb,var(--feature) 19%,transparent)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--feature) 27%,#19162c),#0a1020)!important}
+#creatorDashboardPanel .creator-assistant-card{border:1.5px solid #df55ff!important;box-shadow:0 0 8px #d13dff,0 0 22px #b72bff99,0 0 38px #7a20ff55,inset 0 0 28px #b72bff35!important;background:radial-gradient(ellipse at 50% 0%,#873ac5 0,#3b1765 38%,#14132e 78%)!important}
+#creatorDashboardPanel .creator-neon-button{box-shadow:0 0 7px #fff,0 0 15px #ec28e6,0 0 30px #b72bffcc!important}
+#creatorDashboardPanel .creator-monetization{border-color:#d15aff!important;box-shadow:0 0 8px #bd3cff,0 0 20px #bd3cff77,inset 0 0 22px #bd3cff2b!important}
+#creatorDashboardPanel .creator-progress-ring{filter:drop-shadow(0 0 8px #a6ff00)}
+#creatorDashboardPanel .creator-progress-track{background:#332b4b!important;box-shadow:0 0 7px #a6ff0066,inset 0 0 7px #a6ff0033!important}
+#creatorDashboardPanel .creator-progress-track span{box-shadow:0 0 5px #fff,0 0 12px #a6ff00,0 0 24px #a6ff00!important}
+.creator-robot-3d{position:relative!important;width:76px;height:76px;margin:0 auto 2px;display:grid;place-items:center;filter:none!important;perspective:220px}
+.creator-robot-3d .robot-aura{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#b8fffa66 0,#a52dff55 42%,transparent 72%);filter:blur(7px);animation:robotAuraPulse 2.4s ease-in-out infinite}
+.creator-robot-3d .robot-antenna{position:absolute;top:0;width:4px;height:15px;border-radius:4px;background:linear-gradient(90deg,#6d6b8d,#fff,#7e79aa);box-shadow:0 0 8px #45faff}
+.creator-robot-3d .robot-antenna:before{content:"";position:absolute;top:-4px;left:-3px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#64faff 38%,#8d35ff 78%);box-shadow:0 0 8px #50efff,0 0 17px #a52dff}
+.creator-robot-3d .robot-head{position:absolute;top:13px;width:57px;height:43px;border-radius:15px 15px 17px 17px;background:linear-gradient(145deg,#ffffff 0%,#b8c5dc 17%,#f4f7ff 35%,#737e9d 58%,#e9f1ff 78%,#69738f 100%);border:2px solid #e8f7ff;box-shadow:inset 0 3px 6px #fff, inset 0 -7px 10px #303854,0 5px 12px #000b,0 0 12px #4df5ff99;transform:rotateX(-7deg)}
+.creator-robot-3d .robot-head:before{content:"";position:absolute;inset:5px 7px 7px;border-radius:10px;background:linear-gradient(145deg,#14203b,#080d20 65%,#26395c);box-shadow:inset 0 0 9px #000,0 0 6px #42efff55}
+.creator-robot-3d .robot-ear{position:absolute;top:26px;width:9px;height:20px;border-radius:5px;background:linear-gradient(90deg,#e9f8ff,#69758f,#fff);box-shadow:0 0 8px #40edff}
+.creator-robot-3d .robot-ear-left{left:5px}.creator-robot-3d .robot-ear-right{right:5px}
+.creator-robot-3d .robot-eyes{position:absolute;z-index:2;top:15px;left:13px;right:13px;display:flex;justify-content:space-between}
+.creator-robot-3d .robot-eyes i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#d8ff75 25%,#7cff00 55%,#00cda5 100%);box-shadow:0 0 5px #eaffbd,0 0 11px #8cff00,0 0 17px #00f5c8}
+.creator-robot-3d .robot-mouth{position:absolute;z-index:2;left:19px;bottom:7px;width:19px;height:5px;border-radius:4px;background:repeating-linear-gradient(90deg,#dffaff 0 2px,#4c5d76 2px 4px);box-shadow:0 0 5px #55eaff}
+.creator-robot-3d .robot-brow{position:absolute;z-index:2;top:9px;left:12px;width:32px;height:2px;border-radius:4px;background:#a6ff00;box-shadow:0 0 7px #a6ff00}
+.creator-robot-3d .robot-cheek{position:absolute;z-index:2;top:28px;width:5px;height:4px;border-radius:50%;background:#ff48d8;box-shadow:0 0 7px #ff48d8}
+.creator-robot-3d .robot-cheek-left{left:7px}.creator-robot-3d .robot-cheek-right{right:7px}
+.creator-robot-3d .robot-neck{position:absolute;top:54px;width:15px;height:7px;background:linear-gradient(90deg,#65718f,#f4fbff,#5a6380);border-radius:3px;box-shadow:0 2px 4px #000}
+.creator-robot-3d .robot-body{position:absolute;bottom:0;width:39px;height:17px;border-radius:10px 10px 6px 6px;background:linear-gradient(110deg,#5b6685,#f4fbff 35%,#8794b5 65%,#303b5a);border:1px solid #d7f7ff;box-shadow:inset 0 2px 4px #fff,0 0 9px #9c3dff}
+.creator-robot-3d .robot-body i{position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#a6ff00;box-shadow:0 0 7px #a6ff00}.creator-robot-3d .robot-body i:first-child{left:7px}.creator-robot-3d .robot-body i:nth-child(2){right:7px}
+.creator-robot-3d .robot-body b{position:absolute;top:4px;left:12px;font-size:5px;color:#19233b;letter-spacing:.3px}
+@keyframes robotAuraPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes creatorNeonPulse{0%,100%{filter:brightness(1); }50%{filter:brightness(1.22)}}
+@media(max-width:520px){
+ #creatorDashboardPanel .creator-xp-track{height:9px!important;border-width:1px!important}
+ #creatorDashboardPanel .creator-robot-3d{width:clamp(43px,7dvh,60px);height:clamp(43px,7dvh,60px);transform:scale(.78);transform-origin:center}
+ #creatorDashboardPanel .creator-assistant-card{box-shadow:0 0 7px #d13dff,0 0 18px #b72bff99,0 0 30px #7a20ff66,inset 0 0 24px #b72bff44!important}
+ #creatorDashboardPanel .creator-metric,#creatorDashboardPanel .creator-action-card,#creatorDashboardPanel .creator-feature-card{animation:creatorNeonPulse 3.2s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.creator-robot-3d .robot-aura,#creatorDashboardPanel .creator-metric,#creatorDashboardPanel .creator-action-card,#creatorDashboardPanel .creator-feature-card{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3029,7 +3077,12 @@ body.creator-studio-mode main{padding-bottom:105px!important}
     <div class="creator-content-list" id="creatorRecentContent"><div class="creator-empty">Chargement de tes publications…</div></div>
    </section>
    <aside class="creator-assistant-card">
-    <div class="creator-robot" aria-hidden="true">🤖</div><h3>Assistant IA <span>BAZA</span></h3>
+    <div class="creator-robot creator-robot-3d" aria-hidden="true">
+ <span class="robot-aura"></span><span class="robot-antenna"></span>
+ <span class="robot-ear robot-ear-left"></span><span class="robot-ear robot-ear-right"></span>
+ <span class="robot-head"><span class="robot-brow"></span><span class="robot-eyes"><i></i><i></i></span><span class="robot-mouth"></span><span class="robot-cheek robot-cheek-left"></span><span class="robot-cheek robot-cheek-right"></span></span>
+ <span class="robot-neck"></span><span class="robot-body"><i></i><i></i><b>BAZA</b></span>
+</div><h3>Assistant IA <span>BAZA</span></h3>
     <ul><li>Analyse tes performances</li><li>Propose des idées de vidéos</li><li>Aide à préparer tes publications</li><li>Répond à tes questions</li></ul>
     <button class="creator-neon-button" type="button" onclick="openCreatorAssistant()">▣ Discuter avec l'IA</button>
    </aside>
