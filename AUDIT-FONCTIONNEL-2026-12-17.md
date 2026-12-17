@@ -54,3 +54,23 @@
 
 ## Conclusion provisoire
 Cet audit n'est PAS déclaré terminé. L'inspection statique a identifié et corrigé le défaut de liaison LiveKit, le blocage de préparation du flux, les commandes inertes de tri/filtrage des favoris et l'ouverture des publications depuis le profil Baza Vibe. Les tests de clics, d'authentification, de persistance, de caméra Android et de diffusion réelle restent à effectuer dans un navigateur connecté. Aucun élément non testé n'est déclaré fonctionnel.
+
+
+## Complément d'audit — navigation mobile et formulaires (17/12/2026)
+
+### Navigation et bouton Retour Android
+- Présence confirmée d'un observateur `MutationObserver` qui mémorise les changements de visibilité (`hidden`), d'ouverture (`open`), de classe du corps et d'onglet actif, puis ajoute un état d'historique.
+- Présence d'un gestionnaire `popstate` qui restaure les écrans et la position de défilement, avec retour de secours vers l'accueil si l'état précédent n'est pas un état Bazarama.
+- Les changements d'écrans de la navigation mobile sont pilotés par `mobileNavigate()`; l'ouverture des sections Baza Vibe crée également un état d'historique.
+- **Point à vérifier/corriger dans un vrai navigateur :** `openListingDetail()` pousse d'abord un état générique `{listingId}` après avoir affiché le détail, puis l'observateur peut pousser un second état Bazarama environ 180 ms plus tard. Le premier Retour devrait fermer le détail via le chemin de secours, mais cette double entrée peut laisser une étape Retour supplémentaire sur l'accueil. Ce comportement est identifié dans le code, mais n'a pas été reproduit sur Android. Aucun changement risqué n'a été appliqué sans test de navigation réel.
+- Le retour navigateur ne garantit pas la restauration des valeurs saisies dans les formulaires ou du contenu asynchrone déjà chargé : le snapshot actuel mémorise surtout les classes d'affichage, quelques fenêtres ouvertes, l'onglet et le scroll.
+
+### Formulaires
+- Les 15 balises `form` de `index.html` ont été recensées.
+- Dix formulaires ont un gestionnaire `onsubmit` inline (LIVE spectateur/hôte, communauté, création de groupe, messagerie de groupe, conversation, recherche favorite, recherche Baza Vibe, commentaires du fil et formulaire de commentaire modal).
+- Cinq formulaires sans `onsubmit` inline sont reliés par des écouteurs JavaScript explicites : `authForm`, `listingForm`, `socialPostForm`, `bvProfileForm` et `aiForm`.
+- Aucun formulaire n'a été classé comme inactif sur la seule absence d'un attribut HTML. Les soumissions réelles, validations serveur, permissions et écritures Supabase restent à tester avec des comptes de test.
+- Un seul lien avec une ancre interne `#mainContent` a été trouvé : le lien d'accessibilité « skip link », attendu et non assimilé à un bouton inactif.
+
+### Limites de validation
+- Ces constats proviennent de l'inspection du code de la branche d'audit. Ils ne constituent pas une validation des clics, de l'historique Android, du clavier mobile, des permissions caméra/micro ou des services distants.
