@@ -21,6 +21,7 @@ Base : `main` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`
 - Dépôt : `bazarama-fr/bazarama-fr.github.io`.
 - Application web principale : `index.html` (fichier volumineux, environ 737 460 caractères au moment de l'audit).
 - L'application possède déjà les espaces BAZA LIVE, BAZA VIBE, profils, publications et notifications.
+- Un tableau de bord `Ton espace créateur` existe déjà : statistiques, revenus, demandes de retrait. Il sera étendu plutôt que dupliqué.
 - Un audit fonctionnel antérieur a recensé les limites des tests navigateur réels : la présence du code ne prouve pas le fonctionnement sur Android.
 
 ### Supabase et BAZA LIVE
@@ -29,6 +30,8 @@ Base : `main` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`
 - Cette fonction crée les sessions LiveKit, autorise les hôtes/spectateurs/invités et termine une session.
 - Table `public.vibe_live_sessions` existante : identifiant, hôte, room LiveKit, titre, objectif, statut, dates de début/fin.
 - Cette fonction ne réalise pas actuellement l'enregistrement vidéo du direct.
+- La fonction utilise `livekit-server-sdk@2.20.2` et `AccessToken` uniquement. Elle lit déjà `LIVEKIT_URL`, `LIVEKIT_API_KEY` et `LIVEKIT_API_SECRET` côté serveur.
+- Aucun appel Egress n'est présent dans le code de cette fonction : l'enregistrement automatique n'est donc pas encore branché.
 - Tables existantes repérées : `baza_live_chat_messages`, `baza_live_gifts`, `baza_live_guest_requests`, `social_posts`, `social_comments`, `social_likes`, `social_follows`, `user_notifications`.
 
 ### Stockage actuel
@@ -43,6 +46,7 @@ Base : `main` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`
 - Pipeline de transcodage, génération de miniatures, sous-titrage et extraction IA : non confirmés.
 - Aucune table dédiée aux replays ou aux projets de montage n'a été confirmée à ce stade.
 - Aucun éditeur multipiste n'a été confirmé dans l'application existante.
+- Le bucket `social-media` est public et ne doit pas recevoir les replays privés.
 
 ## Architecture cible
 
@@ -58,6 +62,10 @@ Base : `main` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`
 ## Phases de réalisation
 
 ### Phase 1 — Audit approfondi (en cours)
+- [x] Confirmer l'existence de l'espace Creator actuel et identifier les fonctions de statistiques/revenus.
+- [x] Confirmer le flux LiveKit actuel : émission du token, création/fin de session, sans appel Egress dans le code inspecté.
+- [x] Vérifier les buckets actuels : aucun bucket privé de replay n'existe.
+- [x] Vérifier les règles RLS des tables Creator nouvellement créées.
 - Cartographier les composants UI, fonctions JS, appels Supabase et flux LiveKit.
 - Lire les schémas RLS et politiques Storage pertinentes.
 - Vérifier l'offre et les capacités LiveKit Egress disponibles.
@@ -99,6 +107,15 @@ Base : `main` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`
 ## Première décision technique
 
 Ne pas démarrer le moteur de montage avant d'avoir validé le flux d'enregistrement, les coûts de stockage et la sécurité des médias. Le premier incrément de code devra être une fondation isolée et réversible pour les métadonnées et le stockage privé des replays, après confirmation des capacités d'enregistrement LiveKit.
+
+## Première livraison technique réalisée
+
+- Tables `public.creator_replays` et `public.creator_video_projects` créées avec colonnes de métadonnées, index et RLS.
+- Les règles RLS limitent lecture, création, modification et suppression au propriétaire authentifié (`owner_id = auth.uid()`). Vérification des huit politiques effectuée.
+- Ces tables ne stockent aucun fichier vidéo et ne rendent aucun média public.
+- Trois cartes d'entrée Creator ajoutées au tableau de bord existant : Mes Replays, BAZA Studio et Mes Projets. Les fonctions non construites sont explicitement signalées comme en préparation.
+- La migration SQL est versionnée dans `supabase/migrations/20261217143000_create_creator_replays_and_video_projects.sql`.
+- Attention : la migration additive a été appliquée au projet Supabase existant pour établir la fondation de données. Aucune table existante n'a été modifiée ni supprimée ; aucun bucket, webhook ou flux LiveKit n'a été touché.
 
 ## Statut
 
