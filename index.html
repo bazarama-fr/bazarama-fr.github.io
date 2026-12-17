@@ -3528,6 +3528,14 @@ const bazaramaHistoryObserver=new MutationObserver(records=>{
 bazaramaHistoryObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
 history.replaceState(bazaramaCaptureView(),"",location.href);
 window.addEventListener("popstate",event=>{
+ const liveStudio=$("vibeLiveSetupModal");
+ if(liveStudio&&!liveStudio.classList.contains("hidden")){
+  closeVibeLiveSetup();
+  if(bazaramaRestoreView(event.state))return;
+  goHome();
+  history.replaceState(bazaramaCaptureView(),"",location.href);
+  return;
+ }
  if(bazaramaRestoreView(event.state))return;
  // Protection de secours si l'historique précédent ne contient pas encore d'état Bazarama.
  goHome();
@@ -5122,7 +5130,19 @@ async function setBvLiveRawDiagnostic(enabled){
  }
 }
 async function switchBvLiveCamera(){if(bvLiveCameraBusy)return;const next=bvLiveFacing==="user"?"environment":"user";await startBvLiveCamera(next,"native")}
-async function closeVibeLiveSetup(){bvLiveCameraGeneration++;if(bvLiveRoom){await endBazaVibeLive()}else{await bvLiveReleaseCurrentCamera()}$("vibeLiveSetupModal").classList.add("hidden")}
+async function closeVibeLiveSetup(){
+ const modal=$("vibeLiveSetupModal");
+ if(!modal)return;
+ modal.setAttribute("aria-hidden","true");
+ modal.classList.add("hidden");
+ document.body.classList.remove("baza-live-studio-open");
+ $("bvLiveSettings")?.classList.add("hidden");
+ bvLiveCameraGeneration++;
+ try{
+  if(bvLiveRoom)await endBazaVibeLive();
+  else await bvLiveReleaseCurrentCamera();
+ }catch(error){console.warn("BAZA LIVE : fermeture/nettoyage caméra",error)}
+}
 function setBvLiveMirrorPreview(enabled){
  bvLiveMirrorPreview=!!enabled;
  const transform=bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none";
