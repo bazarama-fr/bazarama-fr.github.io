@@ -2505,7 +2505,7 @@ body.baza-live-studio-open{overflow:hidden!important}
 <style id="baza-creator-studio-v1">
 body.creator-studio-mode{background:#070b1c!important}
 body.creator-studio-mode main{padding-bottom:105px!important}
-#creatorDashboardPanel.creator-studio-panel{display:block!important;max-width:920px;margin:0 auto;padding:10px 9px 110px!important;background:radial-gradient(ellipse at 50% 0%,#241044 0,#10152b 42%,#070b19 100%)!important;color:#f8f6ff!important;border:0!important;box-shadow:none!important;min-height:100dvh}
+#creatorDashboardStatus{margin:8px 0;padding:9px 11px;border:1px solid #6b5887;border-radius:11px;background:#17162a;color:#eee;font-size:11px}#creatorDashboardPanel.creator-studio-panel{display:block!important;max-width:920px;margin:0 auto;padding:10px 9px 110px!important;background:radial-gradient(ellipse at 50% 0%,#241044 0,#10152b 42%,#070b19 100%)!important;color:#f8f6ff!important;border:0!important;box-shadow:none!important;min-height:100dvh}
 .creator-studio-panel .creator-hero{position:relative;overflow:hidden;min-height:180px;padding:12px 13px 18px;border:1px solid #ff3acb;border-radius:20px;background:linear-gradient(90deg,#090b20e8 0%,#0b0c2499 55%,#090b2015 100%),linear-gradient(0deg,#090b20d9,transparent 72%),url('assets/bazarama-miami-hero.jpg') center 43%/cover no-repeat;box-shadow:0 8px 26px #ff24c544}
 .creator-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
 .creator-avatar-button{border:0;background:transparent;padding:0;display:block;cursor:pointer}.creator-hero-avatar{width:48px;height:48px;border-radius:50%;border:3px solid #b5ff23;box-shadow:0 0 15px #a6ff00;object-fit:cover;background:#17152b}
@@ -2862,6 +2862,7 @@ body.creator-studio-mode main{padding-bottom:105px!important}
     <button class="creator-action-card" style="--action:#ff42c7" type="button" onclick="openVibeLiveSetup()"><span class="action-icon">◉</span><strong>Lancer un LIVE</strong><small>Direct avec ta communauté</small></button>
     <button class="creator-action-card" style="--action:#25eaff" type="button" onclick="openCreatorLibrary()"><span class="action-icon">▣</span><strong>Bibliothèque</strong><small>Replays · Projets</small></button>
    </div>
+   <button class="creator-neon-button" type="button" style="margin-top:9px" onclick="showPublish()">＋ Déposer une annonce sur la marketplace</button>
    <p class="creator-data-note">La publication et le direct réutilisent les outils BAZA VIBE / BAZA LIVE existants. Le montage multipiste et l'enregistrement automatique des lives ne sont pas encore raccordés.</p>
   </section>
   <div class="creator-two-col">
@@ -5729,9 +5730,9 @@ async function loadCreatorDashboard(){
   creatorSetText("creatorPayoutInfo","Solde retirable estimé : "+creatorEuro(available)+". Seuil minimum : 20 €. Les demandes sont vérifiées avant paiement.");
   const payoutButton=$("creatorPayoutButton");if(payoutButton){payoutButton.disabled=available<20;payoutButton.textContent=available>=20?"Demander un retrait de "+creatorEuro(available):"Retrait disponible à partir de 20 €";}
   creatorSetText("creatorProgramStatus","Les vues sont mesurées après 10 secondes de visionnage et dédupliquées. Elles ne déclenchent pas de rémunération automatique. Seules les recettes publicitaires réellement encaissées et validées peuvent devenir des gains.");
-  const next=5000,progress=Math.min(100,Math.round(eligible/next*100));
-  creatorSetText("creatorMonetizationPercent",progress+"%");creatorSetText("creatorMonetizationNext",eligible>=next?"Palier de "+creatorNumber(next)+" vues éligibles atteint.":"Prochain palier indicatif : "+creatorNumber(next)+" vues éligibles.");
-  creatorSetText("creatorMonetizationViews",creatorNumber(eligible)+" / "+creatorNumber(next)+" vues éligibles mesurées");
+  const next=0,progress=0;
+  creatorSetText("creatorMonetizationPercent",progress+"%");creatorSetText("creatorMonetizationNext","Prochain palier officiel non configuré.");
+  creatorSetText("creatorMonetizationViews",creatorNumber(eligible)+" vues éligibles mesurées");
   const ring=$("creatorMonetizationRing"),bar=$("creatorMonetizationBar");if(ring)ring.style.setProperty("--progress",progress+"%");if(bar)bar.style.width=progress+"%";
   renderCreatorChart(rows,"creatorPerformanceChart");renderCreatorChart(rows,"creatorStatsChart");
   const preview=renderCreatorPostRows(postRows.slice(0,3),likesByPost,commentsByPost);
@@ -5771,7 +5772,7 @@ async function createCreatorProject(){
  if(!currentUser){showAccount();return}
  const title=prompt("Nom de ton nouveau projet BAZA Studio :");if(!title||!title.trim())return;
  const box=$("creatorLibraryContent");if(box)box.textContent="Création du projet…";
- const {error}=await db.from("creator_video_projects").insert({owner_id:currentUser.id,title:title.trim().slice(0,100),description:null,project_data:{tracks:[],clips:[],settings:{aspectRatio:"9:16"}},status:"draft"});
+ const {error}=await db.from("creator_video_projects").insert({owner_id:currentUser.id,title:title.trim().slice(0,100),description:"",project_data:{tracks:[],clips:[],settings:{aspectRatio:"9:16"}},status:"draft"});
  if(error){if(box)box.textContent="Création impossible : "+error.message;return}
  await openCreatorLibrary();
 }
