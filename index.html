@@ -3039,10 +3039,7 @@ body.creator-studio-mode{
 }
 @media(min-width:651px){#creatorDashboardPanel .cs2-mobile-topbar{display:none!important}}
 
-/* Le visuel de bannière contient déjà le logo BAZARAMA : supprimer le doublon superposé. */
-<style id="creator-studio-hide-duplicate-hero-brand">
-#creatorDashboardPanel .cs2-brand{display:none!important}
-</style>
+/* Fin des règles mobile du Creator Studio. */
 </style>
 
 <style id="creator-studio-miami-scene-mapping-v4">
@@ -3081,6 +3078,15 @@ body.creator-studio-mode{
 #creatorDashboardPanel .cs2-metric>*,
 #creatorDashboardPanel .cs2-shortcuts button>*,
 #creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+</style>
+
+<style id="creator-studio-banner-spacing-fix">
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-brand{display:none!important;visibility:hidden!important;height:0!important;margin:0!important;padding:0!important;}
+ #creatorDashboardPanel .cs2-hero{box-sizing:border-box!important;height:500px!important;min-height:500px!important;max-height:500px!important;padding:0 14px 0!important;}
+ #creatorDashboardPanel .cs2-hero-copy{position:absolute!important;left:17px!important;right:17px!important;bottom:8px!important;margin:0!important;max-width:92%!important;}
+ #creatorDashboardPanel .cs2-hero-copy h1{margin:0 0 6px!important;}
+}
 </style>
 </head>
 <body>
