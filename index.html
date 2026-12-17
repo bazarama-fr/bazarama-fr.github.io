@@ -1298,7 +1298,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-profile-form{display:grid;gap:12px;background:linear-gradient(145deg,#171426,#11101b);border:1px solid #ffffff20;border-radius:17px;padding:15px;margin-bottom:18px}
 .bv-profile-form label{display:grid;gap:6px;color:#e8e2f1;font-size:13px;font-weight:800}.bv-profile-form input,.bv-profile-form textarea{width:100%;background:#090814;color:#fff;border:1px solid #4d3b62;border-radius:11px;padding:12px;min-width:0}.bv-profile-form input:focus,.bv-profile-form textarea:focus{outline:2px solid #ed36ad;border-color:#ed36ad}
 .bv-profile-form small,#bvProfileStatus{color:#b9afc9;font-size:11px}.bv-profile-save,.bv-profile-posts-head button{border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(100deg,#12d8e7,#ee2da5 52%,#754cff);color:#fff;font-weight:900}
-.bv-profile-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #ffffff26;margin-top:20px}.bv-profile-tabs button{height:48px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9e97ac;font-size:22px}.bv-profile-tabs button.active{color:#f34aa9;border-bottom-color:#f34aa9}
+.bv-profile-tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #ffffff26;margin-top:20px}.bv-profile-tabs button,.bv-profile-tabs span{height:48px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9e97ac;font-size:22px;display:grid;place-items:center}.bv-profile-tabs button.active,.bv-profile-tabs span.active{color:#f34aa9;border-bottom-color:#f34aa9}
 .bv-profile-posts-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}.bv-profile-posts-head h3{margin:0;font-size:16px}
 .bv-my-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.bv-my-posts .bv-post-thumb{position:relative;aspect-ratio:3/4;border:0;overflow:hidden;background:#171525;padding:0;border-radius:2px}.bv-my-posts .bv-post-thumb img,.bv-my-posts .bv-post-thumb video{width:100%;height:100%;object-fit:cover}.bv-my-posts .bv-post-thumb span{position:absolute;z-index:2;left:8px;top:8px;color:#fff;text-shadow:0 1px 5px #000}.bv-my-posts>p{grid-column:1/-1;color:#b9afc9;text-align:center;padding:35px 20px}
 
@@ -1390,8 +1390,8 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-live-start button{width:100%;border:0;border-radius:999px;padding:17px 12px;background:linear-gradient(100deg,#ff287b,#e51aa7 55%,#8847ff);color:white;font-size:16px;font-weight:1000;box-shadow:0 7px 28px #ec299b66}
 .bv-live-status{min-height:17px;margin:6px 6px 0;text-align:center;color:#ffd2ec;font-size:10px;line-height:1.35}
 .bv-live-modebar{display:flex;justify-content:center;gap:32px;padding:9px 12px 4px;background:#05040ae8}
-.bv-live-modebar button{border:0;background:none;color:#b9b0c5;font-size:12px;font-weight:900;letter-spacing:.5px;padding:8px 4px}
-.bv-live-modebar button.active{color:#fff;border-bottom:2px solid #ff4cc2}
+.bv-live-modebar button,.bv-live-modebar span{border:0;background:none;color:#b9b0c5;font-size:12px;font-weight:900;letter-spacing:.5px;padding:8px 4px}
+.bv-live-modebar button.active,.bv-live-modebar span.active{color:#fff;border-bottom:2px solid #ff4cc2}
 .bv-live-settings{position:absolute;z-index:5;left:16px;right:16px;bottom:220px;padding:14px;border:1px solid #ffffff35;border-radius:16px;background:#171322f2;box-shadow:0 12px 40px #0009}
 .bv-live-settings label{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px}.bv-live-mirror-setting{gap:14px;border:1px solid #ffffff20;border-radius:12px;padding:12px!important;background:#ffffff08}.bv-live-mirror-setting span{display:grid;gap:4px}.bv-live-mirror-setting strong{color:#fff;font-size:13px}.bv-live-mirror-setting small{max-width:250px;color:#c9bfd5;font-size:10px;line-height:1.4;font-weight:500}.bv-live-mirror-setting input{width:20px;height:20px;flex:0 0 20px;accent-color:#ed2da5}
 .bv-live-settings button{border:0;background:transparent;color:#ff9bdc;font-weight:900}
@@ -2839,7 +2839,7 @@ body.baza-live-studio-open{overflow:hidden!important}
   <div class="bv-live-mission"><span>⚡ <strong>Mission collective Baza</strong><br>Les spectateurs votent et font progresser ton objectif.</span><span id="bvLiveMissionCount">0 / 100</span></div>
  </div>
  <div class="bv-live-start"><button type="button" onclick="startBazaVibeLive()">Démarrer le LIVE</button><p id="bvLiveStatus" class="bv-live-status" role="status">Caméra en attente d'autorisation.</p></div>
- <nav class="bv-live-modebar"><button class="active" type="button">LIVE</button><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
+ <nav class="bv-live-modebar"><span class="active" aria-current="page">LIVE</span><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
 </section>
 <section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours">
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
@@ -2861,7 +2861,7 @@ body.baza-live-studio-open{overflow:hidden!important}
 <div class="bv-profile-stats"><div><strong id="bvFollowingCount">0</strong><small>Suivis</small></div><div><strong id="bvFollowerCount">0</strong><small>Followers</small></div><div><strong id="bvLikeCount">0</strong><small>J’aime</small></div></div>
 <div class="bv-achievements"><div class="bv-achievements-head"><strong>🏅 Mes accomplissements</strong><small>Badges automatiques · seuils publics</small></div><div id="bvProfileBadges" class="bv-achievements-grid"><p>Calcul des accomplissements…</p></div></div><div class="bv-profile-bio"><strong id="bvBioDisplay"></strong><small id="bvCityDisplay"></small></div>
 <form id="bvProfileForm" class="bv-profile-form"><label>Mon pseudo<input id="bvUsername" maxlength="24" minlength="3" pattern="[A-Za-z0-9._-]+" placeholder="ex : alex.bazar" required></label><label>Nom affiché<input id="bvDisplayName" maxlength="40" placeholder="Comment on t'appelle ?"></label><label>Ma présentation<textarea id="bvBio" maxlength="160" rows="3" placeholder="Présente-toi en quelques mots…"></textarea><small>160 caractères maximum.</small></label><label>Ma ville<input id="bvCity" maxlength="60" placeholder="Ta ville (facultatif)"></label><button class="bv-profile-save" type="submit" id="bvProfileSave">Enregistrer mon profil</button><p id="bvProfileStatus" role="status"></p></form>
-<div class="bv-profile-tabs"><button class="active" type="button">▦</button><button type="button">✧</button><button type="button">▣</button><button type="button">↻</button><button type="button">▱</button><button type="button">♡</button></div><div class="bv-profile-posts-head"><h3>Publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div><button type="button" class="bv-profile-save" style="width:100%;margin:18px 0" onclick="closeBazaVibeProfile();showCreatorDashboard()">✦ Ouvrir mon espace créateur</button></div></div>
+<div class="bv-profile-tabs" aria-label="Publications"><span class="active" aria-hidden="true">▦</span><span aria-hidden="true">✧</span><span aria-hidden="true">▣</span><span aria-hidden="true">↻</span><span aria-hidden="true">▱</span><span aria-hidden="true">♡</span></div><div class="bv-profile-posts-head"><h3>Publications</h3><button type="button" onclick="closeBazaVibeProfile();openVibeCamera()">＋ Créer</button></div><div id="bvMyPosts" class="bv-my-posts"><p>Chargement…</p></div><button type="button" class="bv-profile-save" style="width:100%;margin:18px 0" onclick="closeBazaVibeProfile();showCreatorDashboard()">✦ Ouvrir mon espace créateur</button></div></div>
 </section>
 <div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
@@ -2973,7 +2973,7 @@ const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
 const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
 let db=null,currentUser=null,categories=[],selectedCategory=null,categoryPageActive=false,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
 let activeConversationId=null,messagePollTimer=null;
-let filtersPageActive=false,geoPageActive=false,conversationRows=[],conversationFilter="all",favoritesTab="annonces";
+let filtersPageActive=false,geoPageActive=false,conversationRows=[],conversationFilter="all",favoritesTab="annonces",favoriteSortNewestFirst=true,favoriteCategoryFilter="all",favoriteListingsCache=[];
 const $=id=>document.getElementById(id);
 const visuals={
 "automobile":["🚘","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80"],"motos-scooters":["🏍️","https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"],"immobilier":["⌂","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80"],"maison-jardin":["🌿","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],"informatique":["💻","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"],"telephones":["📱","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"],"mode-vetements":["👕","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"],"loisirs-sports":["🚴","https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"],"emploi":["🏭","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80"],"services":["🛠️","https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80"],"animaux":["🐾","https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"],"autres":["📦","https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=80"]};
@@ -3643,7 +3643,7 @@ function saveCurrentSearch(){if(!requireMember())return;const x={id:Date.now(),t
 function renderSavedSearches(){renderFavoritesHub("recherches")}
 function renderFavoritesHub(tab="annonces"){
  favoritesTab=tab;const box=$("memberAreaContent"),saved=getSavedSearches();
- box.innerHTML='<div class="fav-shell"><div class="fav-tabs"><button class="fav-tab '+(tab==="annonces"?"active":"")+'" onclick="renderFavoritesHub(\'annonces\')">Annonces</button><button class="fav-tab '+(tab==="recherches"?"active":"")+'" onclick="renderFavoritesHub(\'recherches\')">Recherches <span class="fav-count">'+saved.length+'</span></button><button class="fav-tab '+(tab==="vendeurs"?"active":"")+'" onclick="renderFavoritesHub(\'vendeurs\')">Vendeurs</button></div><div class="fav-filterbar"><button class="fav-chip">↕ Trier</button><button class="fav-chip">'+(tab==="annonces"?"Toutes les catégories":tab==="recherches"?"Toutes les recherches":"Tous les vendeurs")+'</button></div><div class="fav-content" id="favoritesTabContent"></div></div>';
+ box.innerHTML='<div class="fav-shell"><div class="fav-tabs"><button class="fav-tab '+(tab==="annonces"?"active":"")+'" onclick="renderFavoritesHub(\'annonces\')">Annonces</button><button class="fav-tab '+(tab==="recherches"?"active":"")+'" onclick="renderFavoritesHub(\'recherches\')">Recherches <span class="fav-count">'+saved.length+'</span></button><button class="fav-tab '+(tab==="vendeurs"?"active":"")+'" onclick="renderFavoritesHub(\'vendeurs\')">Vendeurs</button></div><div class="fav-filterbar">'+(tab==="annonces"?'<button class="fav-chip" type="button" onclick="toggleFavoriteSort()">↕ '+(favoriteSortNewestFirst?"Plus récentes":"Plus anciennes")+'</button><select class="fav-chip" aria-label="Filtrer les favoris par catégorie" onchange="setFavoriteCategory(this.value)"><option value="all">Toutes les catégories</option>'+categories.map(c=>'<option value="'+c.id+'" '+(favoriteCategoryFilter===String(c.id)?"selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select>':'<span class="fav-chip">'+(tab==="recherches"?"Toutes les recherches":"Tous les vendeurs")+'</span>')+'</div><div class="fav-content" id="favoritesTabContent"></div></div>';
  if(tab==="annonces"){loadFavoriteCards();return}
  if(tab==="recherches"){renderFavoriteSearchCards();return}
  $("favoritesTabContent").innerHTML='<div class="fav-empty"><div style="font-size:38px">♙</div><h3>Vos vendeurs suivis</h3><p>Les vendeurs que vous suivrez apparaîtront ici.</p></div>';
@@ -3652,11 +3652,24 @@ async function loadFavoriteCards(){
  const target=$("favoritesTabContent");if(!target)return;target.innerHTML='<div class="fav-empty">Chargement de vos annonces favorites…</div>';
  const {data:fv,error:fe}=await db.from("favorites").select("listing_id").eq("user_id",currentUser.id);
  if(fe){target.textContent="Erreur : "+fe.message;return}
- const ids=(fv||[]).map(x=>x.listing_id);if(!ids.length){target.innerHTML='<div class="fav-empty"><div style="font-size:40px">♡</div><h3>Aucune annonce favorite</h3><p>Ajoutez des annonces avec le cœur pour les retrouver ici.</p></div>';return}
- const {data,error}=await db.from("listings").select("id,title,price,city,status,created_at,category_id,listing_images(image_url)").in("id",ids).order("created_at",{ascending:false});
+ const ids=(fv||[]).map(x=>x.listing_id);if(!ids.length){favoriteListingsCache=[];renderFavoriteListingCards();return}
+ const {data,error}=await db.from("listings").select("id,title,price,city,status,created_at,category_id,listing_images(image_url)").in("id",ids);
  if(error){target.textContent="Erreur : "+error.message;return}
- target.innerHTML=(data||[]).map(x=>{const cat=categories.find(c=>Number(c.id)===Number(x.category_id));return '<article class="fav-card"><div class="fav-card-main"><span class="fav-cat">'+esc(cat?.name||"Annonce")+'</span><button class="fav-more" onclick="removeFavoriteListing(\''+x.id+'\')">⋮</button><h3>'+esc(x.title)+'</h3><p><strong>'+Number(x.price||0).toLocaleString("fr-FR")+' €</strong></p><p class="fav-meta">'+esc(x.city||"France")+'<br>'+new Date(x.created_at).toLocaleDateString("fr-FR")+'</p></div><div class="fav-card-actions"><span>Retrouver cette annonce</span><button class="fav-action" onclick="openListingDetail(\''+x.id+'\')">⌕</button></div></article>'}).join("");
+ favoriteListingsCache=data||[];
+ renderFavoriteListingCards();
 }
+function renderFavoriteListingCards(){
+ const target=$("favoritesTabContent");if(!target)return;
+ const rows=favoriteListingsCache.filter(x=>favoriteCategoryFilter==="all"||String(x.category_id)===favoriteCategoryFilter).slice().sort((a,b)=>{
+  const delta=new Date(a.created_at).getTime()-new Date(b.created_at).getTime();
+  return favoriteSortNewestFirst?-delta:delta;
+ });
+ if(!favoriteListingsCache.length){target.innerHTML='<div class="fav-empty"><div style="font-size:40px">♡</div><h3>Aucune annonce favorite</h3><p>Ajoutez des annonces avec le cœur pour les retrouver ici.</p></div>';return}
+ if(!rows.length){target.innerHTML='<div class="fav-empty"><h3>Aucune annonce dans cette catégorie</h3><p>Choisissez une autre catégorie pour retrouver vos favoris.</p></div>';return}
+ target.innerHTML=rows.map(x=>{const cat=categories.find(c=>Number(c.id)===Number(x.category_id));return '<article class="fav-card"><div class="fav-card-main"><span class="fav-cat">'+esc(cat?.name||"Annonce")+'</span><button class="fav-more" onclick="removeFavoriteListing(\''+x.id+'\')">⋮</button><h3>'+esc(x.title)+'</h3><p><strong>'+Number(x.price||0).toLocaleString("fr-FR")+' €</strong></p><p class="fav-meta">'+esc(x.city||"France")+'<br>'+new Date(x.created_at).toLocaleDateString("fr-FR")+'</p></div><div class="fav-card-actions"><span>Retrouver cette annonce</span><button class="fav-action" onclick="openListingDetail(\''+x.id+'\')">⌕</button></div></article>'}).join("");
+}
+function toggleFavoriteSort(){favoriteSortNewestFirst=!favoriteSortNewestFirst;renderFavoritesHub("annonces")}
+function setFavoriteCategory(value){favoriteCategoryFilter=value||"all";renderFavoriteListingCards()}
 async function removeFavoriteListing(id){const {error}=await db.from("favorites").delete().eq("user_id",currentUser.id).eq("listing_id",id);if(error)alert(error.message);else loadFavoriteCards()}
 function renderFavoriteSearchCards(){
  const target=$("favoritesTabContent");if(!target)return;const a=getSavedSearches();
@@ -5049,7 +5062,7 @@ async function setBvLiveRawDiagnostic(enabled){
   // Aperçu local miroir pour le créateur. drawImage(video) lit les pixels source sans appliquer ce transform CSS ; la sortie Canvas diffusée reste donc non miroir.
   video.style.setProperty("transform",bvLiveFacing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none","important");video.style.setProperty("transform-origin","center center","important");video.style.setProperty("filter","none","important");
   if(shade)shade.style.setProperty("display","none","important");
-  if(startButton){startButton.disabled=true;startButton.title="Valide le flux brut puis active l’aperçu LIVE avant de démarrer."}
+  if(startButton){startButton.disabled=false;startButton.title="L’aperçu de diffusion sera préparé automatiquement au démarrage."}
   const track=bvLiveStream.getVideoTracks()[0],r=video.getBoundingClientRect(),settings=track?.getSettings?.()||{};
   const safeAudit={...(window.__BAZA_LIVE_CAMERA_AUDIT__||{}),mode:"RAW_HTML_VIDEO_NO_CANVAS",videoWidth:video.videoWidth,videoHeight:video.videoHeight,trackSettings:bvLiveSafeTrackSettings(settings),videoRect:{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)},computed:{objectFit:getComputedStyle(video).objectFit,objectPosition:getComputedStyle(video).objectPosition,transform:getComputedStyle(video).transform,filter:getComputedStyle(video).filter},canvasCreated:!!bvLiveCanvas,canvasOutputActive:!!bvLiveCanvasStream};
   window.__BAZA_LIVE_CAMERA_AUDIT__=safeAudit;
@@ -5099,6 +5112,11 @@ let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent)return;
+ const dataEvent=window.BazaLiveKit.RoomEvent.DataReceived;
+ if(dataEvent)room.on(dataEvent,(payload,participant)=>handleBvLiveData(payload,participant));
+}
 function handleBvLiveData(payload,participant){
   try{
    const msg=JSON.parse(new TextDecoder().decode(payload));
@@ -5135,29 +5153,61 @@ function shareBvHostLive(){
   else showBvHostToast(url);
 }
 async function startBazaVibeLive(){
-  const status=$("bvLiveStatus"),button=document.querySelector(".bv-live-start button");
-  if(bvLiveRoom){await endBazaVibeLive();return}
-  const title=$("bvLiveTitle").value.trim(),goal=$("bvLiveGoal").value.trim();
-  if(!bvLiveStream){status.textContent="La caméra doit être autorisée avant de démarrer.";return}
-  if(bvLiveRawMode||!bvLiveOutputStream){status.textContent="Diagnostic brut en cours : vérifie le flux, puis ouvre Paramètres et sélectionne « Revenir à l’aperçu LIVE » avant de démarrer.";return}
-  if(!title){$("bvLiveTitle").focus();status.textContent="Ajoute un titre à ton direct avant de continuer.";return}
-  if(!window.BazaLiveKit){status.textContent="Le module vidéo ne s'est pas chargé. Recharge la page et réessaie.";return}
-  button.disabled=true;status.textContent="Création du direct sécurisé…";
-  try{
-   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"start",title,goal}});
-   if(error||!data?.token)throw new Error(data?.error||error?.message||"Impossible d'obtenir le jeton du direct.");
-   bvLiveSession=data.live;bvLiveRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
-   bindBvLiveRoom(bvLiveRoom);
-   await bvLiveRoom.connect(data.serverUrl,data.token);
-   for(const track of (bvLiveOutputStream||bvLiveStream).getTracks())await bvLiveRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
-   button.disabled=false;button.textContent="Terminer le LIVE";status.textContent="🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.";
-   $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
-   openBvLiveHostStage();
-   bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
-   bvLiveRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
-   loadBvLiveRooms();
-  }catch(e){console.error("Baza Vibe live start:",e);status.textContent=e.message||"Impossible de démarrer le direct.";if(bvLiveRoom){await bvLiveRoom.disconnect();bvLiveRoom=null}bvLiveSession=null;button.disabled=false}
+ const status=$("bvLiveStatus"),button=document.querySelector(".bv-live-start button");
+ if(!status||!button){console.error("BAZA LIVE: interface de démarrage introuvable.");return}
+ if(bvLiveRoom){await endBazaVibeLive();return}
+ button.disabled=true;
+ const originalLabel=button.textContent;
+ const setStatus=(message)=>{status.textContent=message;console.info("BAZA LIVE:",message)};
+ let createdRoom=null;
+ try{
+  setStatus("Démarrage demandé · vérification de la caméra…");
+  const title=$("bvLiveTitle")?.value?.trim()||"",goal=$("bvLiveGoal")?.value?.trim()||"";
+  if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live"))throw new Error("La caméra n’est pas active. Ferme puis rouvre le studio pour réautoriser la caméra.");
+  if(!title){$("bvLiveTitle")?.focus();throw new Error("Ajoute un titre à ton direct avant de continuer.")}
+  if(!db?.functions)throw new Error("La connexion à Supabase n’est pas disponible. Vérifie ta connexion et reconnecte-toi.");
+  if(bvLiveRawMode||!bvLiveOutputStream){
+   setStatus("Préparation du flux vidéo…");
+   const ready=await setBvLiveRawDiagnostic(false);
+   if(!ready||!bvLiveOutputStream)throw new Error("La préparation du flux vidéo a échoué. Vérifie l’aperçu LIVE dans les paramètres.");
+  }
+  if(!window.BazaLiveKit?.Room)throw new Error("Le module vidéo LiveKit n’est pas chargé. Recharge la page puis réessaie.");
+  const tracks=(bvLiveOutputStream||bvLiveStream).getTracks().filter(t=>t.readyState==="live");
+  if(!tracks.some(t=>t.kind==="video"))throw new Error("Aucune piste vidéo active à diffuser.");
+  setStatus("Demande de création du direct sécurisé…");
+  const result=await db.functions.invoke("vibe-live-token",{body:{action:"start",title,goal}});
+  if(result.error)throw new Error(result.error.message||"Supabase a refusé la création du direct.");
+  const data=result.data;
+  if(!data?.token||!data?.serverUrl)throw new Error(data?.error||"Supabase n’a pas fourni les informations de connexion LiveKit.");
+  bvLiveSession=data.live||null;
+  setStatus("Connexion au serveur vidéo…");
+  createdRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
+  bvLiveRoom=createdRoom;
+  bindBvLiveRoom(createdRoom);
+  await createdRoom.connect(data.serverUrl,data.token);
+  setStatus("Publication de la caméra et du microphone…");
+  for(const track of tracks){
+   await createdRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
+  }
+  button.disabled=false;button.textContent="Terminer le LIVE";
+  setStatus("🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.");
+  $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
+  openBvLiveHostStage();
+  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
+  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
+  updateBvHostViewerCount();
+  loadBvLiveRooms();
+ }catch(e){
+  console.error("BAZA LIVE · échec du démarrage:",e);
+  if(createdRoom){try{await createdRoom.disconnect()}catch(disconnectError){console.warn("BAZA LIVE · déconnexion de secours:",disconnectError)}}
+  bvLiveRoom=null;
+  if(bvLiveSession?.id&&db?.functions){try{await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(cleanupError){console.warn("BAZA LIVE · nettoyage de session:",cleanupError)}}
+  bvLiveSession=null;
+  button.disabled=false;button.textContent=originalLabel;
+  setStatus("Échec du démarrage : "+(e?.message||"erreur inconnue. Consulte la console pour le détail."));
+ }
 }
+window.startBazaVibeLive=startBazaVibeLive;
 async function endBazaVibeLive(){
  const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
  button.disabled=true;status.textContent="Fermeture du direct…";
@@ -5295,7 +5345,7 @@ async function openBazaVibeProfile(){
  if(postIds.length){const likes=await db.from("social_likes").select("post_id",{count:"exact",head:true}).in("post_id",postIds);likesCount=likes.count||0}
  $("bvLikeCount").textContent=likesCount;
  renderBazaVibeBadges(postsCount||0,followersCount||0,likesCount||0);
- $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<button type="button" class="bv-post-thumb" aria-label="Publication"><span>'+(x.media_type==="video"?"▶":"")+'</span>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</button>').join(""):'<p>Ton univers commence ici. Publie ta première vidéo !</p>';
+ $("bvMyPosts").innerHTML=posts?.length?posts.map(x=>'<button type="button" class="bv-post-thumb" aria-label="Ouvrir la publication" onclick="bvOpenSocialPost(\''+esc(x.id)+'\')"><span>'+(x.media_type==="video"?"▶":"")+'</span>'+(x.media_type==="video"?'<video src="'+esc(x.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(x.media_url)+'" alt="Publication">')+'</button>').join(""):'<p>Ton univers commence ici. Publie ta première vidéo !</p>';
  $("bvProfileStatus").textContent="";
  }catch(error){$("bvProfileStatus").textContent="Impossible de charger le profil : "+(error.message||error)}
 }
