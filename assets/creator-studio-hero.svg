@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="640" viewBox="0 0 1536 640">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#16082f"/><stop offset=".34" stop-color="#a51a87"/><stop offset=".66" stop-color="#ff694f"/><stop offset="1" stop-color="#17133d"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#43205d"/><stop offset="1" stop-color="#050d25"/></linearGradient>
+ <linearGradient id="car" x2=".2" y2="1"><stop stop-color="#58618d"/><stop offset=".22" stop-color="#151a38"/><stop offset=".72" stop-color="#080b1b"/><stop offset="1" stop-color="#02040c"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#65efff" stop-opacity=".85"/><stop offset="1" stop-color="#25224e" stop-opacity=".7"/></linearGradient>
+ <linearGradient id="neon" x2="1"><stop stop-color="#ff2fc8"/><stop offset=".5" stop-color="#a42aff"/><stop offset="1" stop-color="#39eaff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+ <pattern id="windows" width="22" height="28" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="7" height="12" fill="#54eaff" opacity=".8"/><rect x="14" y="5" width="5" height="12" fill="#ff53d2" opacity=".65"/></pattern>
+</defs>
+<rect width="1536" height="640" fill="url(#sky)"/>
+<circle cx="280" cy="360" r="120" fill="#ffb05f" opacity=".8" filter="url(#soft)"/><circle cx="280" cy="360" r="58" fill="#ffe4a0"/>
+<path d="M0 400L0 290 65 290 65 220 130 220 130 300 190 300 190 180 260 180 260 280 320 280 320 210 390 210 390 310 450 310 450 245 520 245 520 300 580 300 580 205 645 205 645 310 710 310 710 165 790 165 790 310 850 310 850 230 915 230 915 310 980 310 980 185 1040 185 1040 310 1100 310 1100 245 1170 245 1170 310 1235 310 1235 205 1305 205 1305 310 1370 310 1370 240 1440 240 1440 310 1536 310 1536 450 0 450Z" fill="#111631"/>
+<path d="M0 400L0 290 65 290 65 220 130 220 130 300 190 300 190 180 260 180 260 280 320 280 320 210 390 210 390 310 450 310 450 245 520 245 520 300 580 300 580 205 645 205 645 310 710 310 710 165 790 165 790 310 850 310 850 230 915 230 915 310 980 310 980 185 1040 185 1040 310 1100 310 1100 245 1170 245 1170 310 1235 310 1235 205 1305 205 1305 310 1370 310 1370 240 1440 240 1440 310 1536 310 1536 450 0 450Z" fill="url(#windows)" opacity=".55"/>
+<g fill="none" stroke="#44eaff" opacity=".55"><path d="M190 180v120M710 165v145M980 185v125M1235 205v105" stroke-width="4"/><path d="M0 400H1536" stroke="#ff43d1" stroke-width="5"/></g>
+<rect y="420" width="1536" height="220" fill="url(#sea)"/>
+<path d="M0 452Q420 420 770 452T1536 442" fill="none" stroke="#ff4bcf" stroke-width="5" opacity=".8" filter="url(#glow)"/>
+<g opacity=".65" stroke-linecap="round"><path d="M50 490l250 0M120 520l390 -5M700 485l280 8M1040 520l430 -12" stroke="#ff43d0" stroke-width="4"/><path d="M30 550l420 -12M560 580l300 -10M970 560l480 -15" stroke="#40eaff" stroke-width="3"/></g>
+<!-- palms -->
+<g fill="none" stroke="#09091d" stroke-linecap="round"><path d="M95 450Q130 210 175 70" stroke-width="23"/><path d="M175 70Q40 5 5 80Q80 48 175 70Q75 -20 55 -8Q125 22 175 70Q165 -35 215 -55Q220 12 175 70Q290 12 330 75Q245 50 175 70Q300 115 320 170Q235 110 175 70" stroke-width="13"/><path d="M1400 445Q1365 200 1320 40" stroke-width="20"/><path d="M1320 40Q1190 -20 1150 55Q1230 20 1320 40Q1220 -55 1200 -35Q1270 -10 1320 40Q1310 -60 1360 -80Q1365 -15 1320 40Q1435 -18 1475 45Q1390 20 1320 40Q1445 85 1460 140Q1380 80 1320 40" stroke-width="12"/></g>
+<!-- helicopter -->
+<g transform="translate(1010 85)" fill="#11162d" stroke="#9bf6ff" stroke-width="4" filter="url(#glow)"><path d="M10 60Q50 20 130 30L185 52 230 55 215 75 140 85 60 82 20 76Z"/><path d="M80 35L100 5 150 8 175 42Z" fill="#26345a"/><path d="M220 58L275 45 280 54 230 72M125 85l-20 30m60 -28 30 28" fill="none"/><path d="M145 4V-15M-10 5H270" stroke="#ff5ad8" stroke-width="5"/></g>
+<!-- car shadow and luxury supercar -->
+<ellipse cx="1110" cy="565" rx="390" ry="55" fill="#02040c" opacity=".8" filter="url(#soft)"/>
+<g filter="url(#glow)">
+ <path d="M740 510Q790 450 900 410L1010 345Q1090 310 1215 330L1320 385Q1390 400 1450 450L1515 480 1510 535 1440 560 805 570 730 540Z" fill="url(#car)" stroke="#ff36c8" stroke-width="7"/>
+ <path d="M920 410L1025 350Q1090 330 1195 345L1285 397Z" fill="url(#glass)" stroke="#51eaff" stroke-width="5"/>
+ <path d="M1040 350L1060 410M1198 346L1228 415" stroke="#ff43ce" stroke-width="5"/>
+ <path d="M770 500Q920 465 1040 470L1430 455" fill="none" stroke="#ff4ad2" stroke-width="9"/>
+ <path d="M1380 452L1480 475 1455 495 1350 480Z" fill="#ff1d78"/>
+ <path d="M760 518L870 532 850 547 760 538Z" fill="#39eaff"/>
+ <path d="M880 565Q900 500 965 505Q1035 510 1040 565M1260 560Q1280 495 1350 500Q1420 505 1435 560" fill="#02040b" stroke="#171b33" stroke-width="14"/>
+ <circle cx="965" cy="552" r="39" fill="#080b17" stroke="#a3eaff" stroke-width="7"/><circle cx="965" cy="552" r="15" fill="#ff45c9"/>
+ <circle cx="1350" cy="550" r="39" fill="#080b17" stroke="#a3eaff" stroke-width="7"/><circle cx="1350" cy="550" r="15" fill="#ff45c9"/>
+ <path d="M1040 468L1230 468" stroke="#40eaff" stroke-width="5" opacity=".9"/>
+</g>
+<rect width="1536" height="640" fill="url(#neon)" opacity=".05"/>
+<path d="M0 620Q500 580 800 615T1536 600" stroke="#ff3ecb" stroke-width="6" fill="none" opacity=".7" filter="url(#glow)"/>
+</svg>

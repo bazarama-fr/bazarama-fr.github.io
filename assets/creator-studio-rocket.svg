@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="body" x2="1" y2="1"><stop stop-color="#fff5ff"/><stop offset=".35" stop-color="#ff4dd8"/><stop offset=".72" stop-color="#7b35ff"/><stop offset="1" stop-color="#1b2c70"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#a8ffff"/><stop offset="1" stop-color="#1775bb"/></linearGradient>
+ <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff79b"/><stop offset=".35" stop-color="#ffb22f"/><stop offset=".7" stop-color="#ff3d8d"/><stop offset="1" stop-color="#9b2bff" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="rotate(38 256 256)" filter="url(#glow)">
+ <path d="M256 40Q360 135 350 310L256 390 162 310Q152 135 256 40Z" fill="url(#body)" stroke="#fff1ff" stroke-width="9"/>
+ <path d="M256 50Q306 135 305 240L256 275 207 240Q206 135 256 50Z" fill="#fff" opacity=".16"/>
+ <path d="M256 120Q305 153 300 205Q256 245 212 205Q207 153 256 120Z" fill="url(#glass)" stroke="#d4ffff" stroke-width="8"/>
+ <path d="M165 265L90 350 178 338 222 295M347 265L422 350 334 338 290 295" fill="#ff43ca" stroke="#ffd9ff" stroke-width="8"/>
+ <path d="M220 355L256 490 292 355Q256 380 220 355Z" fill="url(#fire)"/>
+ <path d="M242 360L256 450 270 360" fill="#fff5a4" opacity=".9"/>
+ <path d="M220 315H292" stroke="#fff" stroke-width="7" opacity=".8"/>
+</g>
+<path d="M72 390l-32 58 72-20M392 90l64-42-20 75" stroke="#42f5ff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/>
+</svg>

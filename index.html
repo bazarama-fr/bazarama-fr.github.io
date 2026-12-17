@@ -2489,6 +2489,592 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 body.baza-live-studio-open{overflow:hidden!important}
 #vibeLiveSetupModal[aria-hidden="false"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style>
+<style id="creator-studio-miami-neon-v2">
+body.creator-studio-mode{background:#050714!important;color:#fff!important}
+#creatorDashboardPanel.creator-studio-v2{display:block;width:min(100%,1040px);margin:0 auto;padding:0 0 calc(28px + env(safe-area-inset-bottom));background:#070b1b;color:#f8f6ff;overflow:hidden;border:1px solid #38205a;border-radius:22px;box-shadow:0 0 34px #a92cff22}
+#creatorDashboardPanel.creator-studio-v2.hidden{display:none!important}
+.cs2-hero{position:relative;isolation:isolate;min-height:290px;padding:14px 18px 22px;overflow:hidden;background:radial-gradient(ellipse at 70% 15%,#f629a866,transparent 35%),radial-gradient(ellipse at 15% 75%,#6c2aff77,transparent 48%),linear-gradient(120deg,#090b27 0%,#271044 48%,#071c3c 100%);border-bottom:1px solid #f333c8;box-shadow:inset 0 -18px 40px #ec20b522}
+.cs2-hero:before{content:"";position:absolute;z-index:-1;inset:auto -10% -55px;height:170px;background:linear-gradient(180deg,transparent,#080b1b 88%),repeating-linear-gradient(90deg,transparent 0 5%,#1a2250 5.2% 6.3%,transparent 6.5% 10%);opacity:.85}
+.cs2-hero:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-40px;top:15px;border-radius:50%;background:radial-gradient(circle,#ff2c9c44 0 22%,transparent 65%);filter:blur(8px)}
+.cs2-topline{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}.cs2-back,.cs2-top-actions button{border:1px solid #ffffff3b;background:#090c20d9;color:#fff;border-radius:999px;min-height:42px;padding:0 15px;font-weight:850;box-shadow:0 4px 18px #0006}.cs2-top-actions{display:flex;gap:8px}.cs2-top-actions button{width:42px;padding:0;font-size:19px}
+.cs2-brand{display:grid;justify-items:center;gap:0;margin:6px auto 12px;max-width:380px;text-align:center;transform:rotate(-2deg);text-shadow:0 3px 0 #14001f,0 0 14px #f62acb}.cs2-brand strong{font-size:clamp(35px,8vw,60px);font-weight:1000;letter-spacing:-3px;font-style:italic;-webkit-text-stroke:1px #fff}.cs2-brand small{display:inline-block;margin-top:-3px;padding:5px 16px;border:2px solid #ff31cb;border-radius:999px;color:#4ff7ff;font-size:13px;font-weight:1000;letter-spacing:2px;background:#090c20e8;box-shadow:0 0 15px #ff31cb}.cs2-crown{color:#ffe45b;font-size:34px;line-height:1;text-shadow:0 0 12px #ffdd42}
+.cs2-hero-copy{position:relative;z-index:2;max-width:620px;margin-top:12px}.cs2-hero-copy h1{margin:0 0 7px;font-size:clamp(27px,6vw,43px);font-weight:1000;font-style:italic;line-height:1.04;text-shadow:0 0 15px #ff2bbd}.cs2-hero-copy p{max-width:560px;margin:0;color:#f0eafa;font-size:clamp(13px,2.4vw,17px);line-height:1.4}.cs2-skyline{position:absolute;z-index:1;right:8px;bottom:2px;display:flex;align-items:end;gap:7px;opacity:.76;font-size:clamp(26px,5vw,45px);filter:drop-shadow(0 0 8px #f72bc4)}.cs2-skyline .cs2-car{font-size:clamp(45px,9vw,76px);margin-left:4px}
+.cs2-profile{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(170px,.9fr);align-items:center;gap:13px;margin:14px 16px;padding:13px;border:1px solid #bd39ff;border-radius:22px;background:linear-gradient(115deg,#18132e,#0c1830 70%,#1d1030);box-shadow:0 0 16px #b22cff55,inset 0 0 18px #ff2ec51a}.cs2-profile>img{width:82px;height:82px;object-fit:cover;border-radius:50%;border:3px solid #5defff;box-shadow:0 0 15px #3defff88;cursor:pointer}.cs2-profile-info{display:grid;gap:5px;min-width:0}.cs2-profile-info strong{font-size:clamp(16px,3vw,21px);overflow-wrap:anywhere}.cs2-profile-info small,.cs2-level small{font-size:11px;color:#c5c1d9}.cs2-verified{justify-self:start;padding:5px 9px;border:1px solid #ec38ce;border-radius:999px;color:#ff8ce5;font-size:11px;font-weight:900}.cs2-level{display:grid;gap:7px;min-width:0}.cs2-level strong{font-size:14px}.cs2-level-track{height:12px;border:1px solid #5d527d;border-radius:99px;background:#080b1a;overflow:hidden}.cs2-level-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff35c8,#27eaff);box-shadow:0 0 12px #ff35c8}
+.cs2-status{margin:8px 16px!important;background:#10162b!important;border:1px solid #32446b!important;color:#d7e8ff!important;border-radius:12px!important;font-size:12px}
+.cs2-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 16px}.cs2-metric{--glow:#ff36c8;min-width:0;min-height:132px;padding:13px 10px;border:1.5px solid var(--glow);border-radius:18px;background:radial-gradient(circle at 50% 110%,#ff36c833,transparent 65%),#0c1023;box-shadow:0 0 12px #ff36c855,inset 0 0 14px #ff36c822;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;animation:cs2Rise .55s both}.cs2-metric.pink{--glow:#ff35c8}.cs2-metric.cyan{--glow:#35eaff}.cs2-metric.gold{--glow:#ffdc3c}.cs2-metric.violet{--glow:#c65cff}.cs2-metric>span{font-size:24px;color:var(--glow);text-shadow:0 0 12px var(--glow)}.cs2-metric small{font-size:clamp(10px,1.8vw,13px);font-weight:850;color:#eee}.cs2-metric strong{font-size:clamp(23px,4.2vw,34px);line-height:1.1}.cs2-metric em{font-size:10px;font-style:normal;color:#a8ff75}
+.cs2-revenue{display:grid;grid-template-columns:1fr 1fr;margin:12px 16px;border:1.5px solid #3bff9a;border-radius:19px;background:linear-gradient(100deg,#052b25,#0a1a2a);box-shadow:0 0 16px #28ff9a66;overflow:hidden}.cs2-revenue article{display:flex;align-items:center;gap:13px;padding:14px 18px;min-width:0}.cs2-revenue article+article{border-left:1px solid #36ff9a66}.cs2-revenue article>span{font-size:36px;color:#51ffc0;text-shadow:0 0 13px #28ff9a}.cs2-revenue small{display:block;color:#d8fff0;font-weight:800;font-size:12px}.cs2-revenue strong{display:block;font-size:clamp(21px,4vw,32px);color:#64ffae;text-shadow:0 0 13px #1cff91;overflow-wrap:anywhere}
+.cs2-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 16px}.cs2-shortcuts button{min-width:0;min-height:105px;padding:10px 5px;border:1px solid #3e4c72;border-radius:16px;background:linear-gradient(145deg,#11172b,#0b1020);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 0 12px #ffffff08;transition:transform .18s,border-color .18s,box-shadow .18s}.cs2-shortcuts button:active{transform:scale(.97);border-color:#ff48ce;box-shadow:0 0 14px #ff37c766}.cs2-shortcuts button span{font-size:29px;color:#ff5ed3;text-shadow:0 0 12px currentColor}.cs2-shortcuts button:nth-child(2n) span{color:#4cecff}.cs2-shortcuts button strong{font-size:clamp(10px,1.5vw,12px);line-height:1.2;text-align:center}
+.cs2-boost{display:flex;align-items:center;gap:13px;margin:14px 16px;padding:14px;border:1px solid #ff42d3;border-radius:19px;background:radial-gradient(ellipse at 0 50%,#ff29ba55,transparent 45%),linear-gradient(110deg,#261046,#11152d 70%,#32104c);box-shadow:0 0 15px #ff25c755}.cs2-rocket{font-size:48px;filter:drop-shadow(0 0 10px #ff4cdd)}.cs2-boost h2{margin:0 0 4px;font-size:clamp(17px,3vw,24px)}.cs2-boost p{margin:0;color:#e3d9f0;font-size:12px;line-height:1.35}.cs2-boost button{flex:none;border:1px solid #ff89df;border-radius:999px;padding:11px 14px;background:linear-gradient(100deg,#ed17b6,#a12cff);color:#fff;font-weight:900;box-shadow:0 0 14px #ff2bca}
+.cs2-progress{margin:14px 16px;padding:15px;border:1px solid #4d4772;border-radius:18px;background:#0b1022}.cs2-progress h2{margin:0 0 15px;font-size:17px}.cs2-progress-track{height:7px;border-radius:99px;background:#35364e;overflow:hidden}.cs2-progress-track span{display:block;width:0;height:100%;background:#a6ff00}.cs2-progress-note{display:grid;gap:5px;margin-top:10px}.cs2-progress-note strong{color:#ffb5eb;font-size:13px}.cs2-progress-note small{color:#bcb8ce;font-size:11px;line-height:1.45}
+.cs2-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 16px 12px;scrollbar-width:none}.cs2-tabs button{flex:none;border:1px solid #464365;border-radius:999px;background:#12162a;color:#c9c5dc;padding:10px 14px;font-weight:850}.cs2-tabs button.active{border-color:#ff45d1;color:#fff;box-shadow:0 0 12px #ff3cc966}.cs2-tab-panel{display:none;margin:0 16px;padding:17px;border:1px solid #3a4165;border-radius:18px;background:linear-gradient(145deg,#10162b,#0a1020)}.cs2-tab-panel.active{display:block}.cs2-tab-panel h2{margin:0 0 12px;font-size:20px}.cs2-tab-panel p{color:#c4c4d6;line-height:1.5;font-size:13px}
+.cs2-content-list{display:grid;gap:9px;margin:12px 0}.cs2-content-row{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #353d5d;border-radius:13px;background:#0a0f1f}.cs2-content-thumb{width:54px;height:66px;object-fit:cover;border-radius:8px;background:#24233a}.cs2-content-info{min-width:0;flex:1}.cs2-content-info strong,.cs2-content-info small{display:block;overflow-wrap:anywhere}.cs2-content-info strong{font-size:12px}.cs2-content-info small{font-size:10px;color:#aaa8c2;margin-top:5px}.cs2-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.cs2-panel-head button{border:1px solid #4d5072;border-radius:999px;background:#171c32;color:#fff;padding:8px 12px}
+.cs2-detail-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.cs2-detail-stats article,.cs2-card{padding:13px;border:1px solid #354264;border-radius:13px;background:#0b1123}.cs2-detail-stats small{display:block;color:#b8b5cd;font-size:11px}.cs2-detail-stats strong{display:block;margin-top:5px;font-size:22px}.cs2-card{margin:12px 0}.cs2-card h3{margin:0 0 9px;font-size:15px}.cs2-card ol{padding-left:20px;color:#e2dced;font-size:13px;line-height:1.65}
+.cs2-primary,.cs2-secondary{border:1px solid #ff58d5;border-radius:999px;padding:11px 16px;background:linear-gradient(100deg,#ec1ab3,#7e35ed);color:#fff;font-weight:900;margin:5px 6px 5px 0;box-shadow:0 0 12px #ff29c855}.cs2-secondary{border-color:#39dff0;background:linear-gradient(100deg,#103e56,#3b2880)}.cs2-muted{color:#aaa7bd!important;font-size:11px!important}
+@keyframes cs2Rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){#creatorDashboardPanel.creator-studio-v2{border-radius:0;border-left:0;border-right:0;margin:0;width:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.cs2-hero{min-height:285px;padding:12px 13px 20px}.cs2-brand strong{font-size:42px}.cs2-hero-copy{max-width:78%}.cs2-hero-copy h1{font-size:29px}.cs2-hero-copy p{font-size:12px}.cs2-skyline{right:0;font-size:28px;opacity:.65}.cs2-skyline .cs2-car{font-size:48px}.cs2-profile{grid-template-columns:66px minmax(0,1fr);gap:10px;margin:12px 10px;padding:10px}.cs2-profile>img{width:64px;height:64px}.cs2-profile-info strong{font-size:15px}.cs2-level{grid-column:1/-1;padding:7px 2px 0}.cs2-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px}.cs2-metric{min-height:112px;padding:10px 7px}.cs2-revenue{margin:10px;grid-template-columns:1fr 1fr}.cs2-revenue article{padding:11px 9px;gap:8px}.cs2-revenue article>span{font-size:28px}.cs2-revenue small{font-size:10px}.cs2-revenue strong{font-size:21px}.cs2-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 10px}.cs2-shortcuts button{min-height:96px;padding:9px 4px}.cs2-shortcuts button span{font-size:25px}.cs2-shortcuts button strong{font-size:10px}.cs2-boost{margin:12px 10px;padding:11px;gap:8px;flex-wrap:wrap}.cs2-rocket{font-size:36px}.cs2-boost>div:nth-child(2){flex:1;min-width:140px}.cs2-boost button{width:100%;padding:10px}.cs2-progress{margin:12px 10px}.cs2-tabs{padding-left:10px;padding-right:10px}.cs2-tab-panel{margin:0 10px;padding:13px}.cs2-status{margin:8px 10px!important}}
+@media(min-width:651px){.cs2-hero{min-height:340px;padding:18px 28px 25px}.cs2-profile,.cs2-metrics,.cs2-revenue,.cs2-shortcuts,.cs2-boost,.cs2-progress{margin-left:24px;margin-right:24px}}
+@media(prefers-reduced-motion:reduce){.cs2-metric{animation:none}}
+</style>
+
+<style id="creator-studio-exclusive-page-fix">
+/* Le Creator Studio est une page autonome : aucun élément de l'accueil ne doit rester visible. */
+body.creator-studio-mode>header.miami-header,
+body.creator-studio-mode>.mobile-bottom-nav,
+body.creator-studio-mode>.ai-launch,
+body.creator-studio-mode>.ai-panel{display:none!important}
+body.creator-studio-mode #mainContent{display:block!important;min-height:100vh!important;padding:0!important;margin:0!important}
+body.creator-studio-mode #mainContent>*:not(#creatorDashboardPanel){display:none!important}
+body.creator-studio-mode #creatorDashboardPanel{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;max-width:none!important;margin:0!important;min-height:100vh!important;border-radius:0!important}
+body.creator-studio-mode{padding-bottom:0!important;background:#050714!important;overflow-x:hidden!important}
+</style>
+<style id="creator-studio-cinematic-v2">
+/* BAZARAMA Creator Studio — compositions distinctes depuis la planche 3x3 */
+body.creator-studio-mode{
+ background:#050714!important;
+ background-image:linear-gradient(180deg,rgba(5,7,20,.50),rgba(5,7,20,.84)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
+ background-size:100% 100%,300% 300%!important;
+ background-position:center,100% 0!important;
+ background-attachment:fixed!important;
+}
+#creatorDashboardPanel.creator-studio-v2{
+ background-color:#070b1b!important;
+ background-image:linear-gradient(180deg,rgba(5,8,24,.55),rgba(5,8,24,.82)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
+ background-size:100% 100%,300% 300%!important;
+ background-position:center,100% 0!important;
+ background-repeat:no-repeat!important;
+}
+/* Affiche principale : voiture, hélicoptère, palmiers et skyline. */
+#creatorDashboardPanel .cs2-hero{
+ min-height:390px!important;padding:14px 18px 26px!important;
+ background-color:#09091d!important;
+ background-image:linear-gradient(90deg,rgba(5,6,23,.66),rgba(5,6,23,.12) 65%,rgba(5,6,23,.02)),
+ linear-gradient(0deg,rgba(4,6,20,.76),transparent 58%),url('/assets/creator-studio-hero.svg?v=3')!important;
+ background-size:100% 100%,100% 100%,cover!important;
+ background-position:center,center,center 52%!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-hero:before{inset:auto 0 0!important;height:130px!important;background:linear-gradient(180deg,transparent,rgba(5,7,22,.86))!important;opacity:1!important}
+#creatorDashboardPanel .cs2-hero:after{width:320px!important;height:220px!important;right:-55px!important;top:10px!important;background:radial-gradient(ellipse,#ff36c944 0%,transparent 70%)!important}
+#creatorDashboardPanel .cs2-brand{position:relative;z-index:2;margin:5px auto 16px!important}
+#creatorDashboardPanel .cs2-brand strong{font-size:clamp(38px,8.5vw,66px)!important;-webkit-text-stroke:1.5px #fff!important;text-shadow:2px 4px 0 #16001f,0 0 18px #ff31cb,0 0 32px #ff31cb!important}
+#creatorDashboardPanel .cs2-hero-copy{position:relative;z-index:2;margin-top:clamp(38px,9vw,95px)!important;max-width:650px!important;padding:0 4px!important}
+#creatorDashboardPanel .cs2-hero-copy h1{font-size:clamp(28px,6.4vw,48px)!important;text-shadow:0 2px 8px #080718,0 0 18px #ff28bf!important}
+#creatorDashboardPanel .cs2-hero-copy p{max-width:530px!important;text-shadow:0 2px 7px #050616}
+#creatorDashboardPanel .cs2-skyline{display:none!important}
+/* Profil : skyline nocturne (case 3 du sprite), pas la bannière du héros. */
+#creatorDashboardPanel .cs2-profile{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:#0b1028!important;
+ background-image:linear-gradient(100deg,rgba(7,10,30,.82),rgba(8,22,44,.34)),url('/assets/creator-studio-cinematic.svg?v=3')!important;
+ background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important;
+}
+#creatorDashboardPanel .cs2-profile>*{position:relative;z-index:1}
+#creatorDashboardPanel .cs2-profile:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.05),rgba(7,10,27,.44))}
+/* Chaque statistique utilise une case différente du sprite 3x3. */
+#creatorDashboardPanel .cs2-metric{position:relative;isolation:isolate;overflow:hidden;background:#0b1023!important}
+#creatorDashboardPanel .cs2-metric:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.90;
+ background-image:linear-gradient(0deg,rgba(5,8,25,.66),rgba(5,8,25,.08)),url('/assets/creator-studio-cinematic.svg?v=3');
+ background-size:100% 100%,300% 300%;background-repeat:no-repeat;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,50% 0} /* caméra */
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0} /* skyline */
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,0 50%} /* graphiques */
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,50% 50%} /* horloge */
+#creatorDashboardPanel .cs2-metric>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
+#creatorDashboardPanel .cs2-metric.gold:after{content:"10s+";position:absolute;right:9px;top:9px;z-index:2;padding:3px 7px;border:1px solid #ffdc3c;border-radius:8px;background:rgba(5,12,32,.78);color:#fff28a;font-size:12px;font-weight:1000;text-shadow:0 0 9px #ffcf39;box-shadow:0 0 10px #ffdc3c66}
+/* Gains : pièces dorées à gauche, portefeuille distinct à droite. */
+#creatorDashboardPanel .cs2-revenue{background:#071b20!important}
+#creatorDashboardPanel .cs2-revenue article{position:relative;isolation:isolate;overflow:hidden;background:rgba(4,27,25,.30)}
+#creatorDashboardPanel .cs2-revenue article:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.88;background-image:linear-gradient(90deg,rgba(3,28,25,.58),rgba(3,20,29,.10)),url('/assets/creator-studio-cinematic.svg?v=3');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,100% 50%}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,0 100%}
+#creatorDashboardPanel .cs2-revenue article>*{position:relative;z-index:1}
+/* Six raccourcis : six décors, pas six copies du même fond. */
+#creatorDashboardPanel .cs2-shortcuts button{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(12,17,39,.32),rgba(8,12,29,.54))}
+#creatorDashboardPanel .cs2-shortcuts button:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.88;background-image:linear-gradient(0deg,rgba(6,9,27,.70),rgba(6,9,27,.04)),url('/assets/creator-studio-cinematic.svg?v=3');background-size:100% 100%,300% 300%;background-repeat:no-repeat;transition:opacity .2s ease}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,0 50%} /* analytics */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,50% 100%} /* clap cinéma */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,100% 50%} /* pièces */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,0 100%} /* portefeuille */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%} /* trophée */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{background-image:linear-gradient(0deg,rgba(6,9,27,.64),rgba(6,9,27,.06)),url('/assets/creator-studio-gift.svg?v=3');background-size:100% 100%,cover;background-position:center}
+#creatorDashboardPanel .cs2-shortcuts button>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
+#creatorDashboardPanel .cs2-shortcuts button:active:before{opacity:.96}
+/* Bannière fusée et progression trophée. */
+#creatorDashboardPanel .cs2-boost{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(13,9,35,.18),rgba(19,8,40,.52)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important}
+#creatorDashboardPanel .cs2-boost>*{position:relative;z-index:1}
+#creatorDashboardPanel .cs2-boost:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,45,199,.16),transparent)}
+#creatorDashboardPanel .cs2-rocket{display:block!important;flex:0 0 86px!important;width:86px!important;height:86px!important;font-size:0!important;line-height:0!important;background:url('/assets/creator-studio-rocket.svg?v=3') center/contain no-repeat!important;filter:drop-shadow(0 0 12px #ff4cdd)!important;animation:cs2RocketFloat 3.8s ease-in-out infinite}
+#creatorDashboardPanel .cs2-progress{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(8,13,34,.70),rgba(8,13,34,.48)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 100%!important}
+#creatorDashboardPanel .cs2-progress>*{position:relative;z-index:1}
+#creatorDashboardPanel .cs2-progress:after{content:"✦  ♛  ✧  ♜  ✦";position:absolute;right:12px;top:9px;z-index:0;color:#ffdd75;opacity:.62;font-size:22px;letter-spacing:9px;text-shadow:0 0 12px #ffb82d;pointer-events:none}
+#creatorDashboardPanel .cs2-tab-panel{background-image:linear-gradient(145deg,rgba(13,20,43,.84),rgba(7,12,29,.88)),url('/assets/creator-studio-cinematic.svg?v=3')!important;background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important}
+@keyframes cs2RocketFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:650px){
+ body.creator-studio-mode{background-attachment:scroll!important}
+ #creatorDashboardPanel .cs2-hero{min-height:380px!important;background-position:center,center,61% center!important;padding:12px 14px 24px!important}
+ #creatorDashboardPanel .cs2-brand{margin:8px auto 10px!important}
+ #creatorDashboardPanel .cs2-hero-copy{margin-top:clamp(62px,17vw,118px)!important}
+ #creatorDashboardPanel .cs2-hero-copy p{max-width:92%!important}
+ #creatorDashboardPanel .cs2-profile{background-position:center,100% 0!important}
+ #creatorDashboardPanel .cs2-metric:before{opacity:.82}
+ #creatorDashboardPanel .cs2-revenue article:before{opacity:.84}
+ #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.82}
+ #creatorDashboardPanel .cs2-rocket{flex-basis:68px!important;width:68px!important;height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none}}
+</style>
+<style id="creator-studio-gift-art">
+/* Illustration dédiée au raccourci Bonus : reste dans le même domaine et le même bundle local. */
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+ background-image:linear-gradient(0deg,rgba(6,9,27,.70),rgba(6,9,27,.06)),url('/assets/creator-studio-gift.svg')!important;
+ background-size:100% 100%,cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ opacity:.88!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6){border-color:rgba(255,67,211,.88);box-shadow:0 0 15px rgba(255,54,205,.24),inset 0 0 18px rgba(255,54,205,.08)}
+@media(max-width:650px){#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{opacity:.78!important}}
+</style>
+
+<style id="creator-studio-gta6-art-direction-20261217">
+/* Direction artistique GTA 6 / Miami : photo immersive en tête, illustrations distinctes dans chaque carte. */
+body.creator-studio-mode{
+  background-color:#070817!important;
+  background-image:linear-gradient(180deg,rgba(5,7,22,.58),rgba(5,7,22,.92)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-position:center,100% 0!important;
+  background-attachment:fixed!important;
+}
+#creatorDashboardPanel.creator-studio-v2{
+  background-color:#070817!important;
+  background-image:linear-gradient(180deg,rgba(5,7,22,.72),rgba(5,7,22,.90)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-position:center,100% 0!important;
+}
+#creatorDashboardPanel .cs2-hero{
+  min-height:390px!important;
+  background-color:#16082c!important;
+  background-image:
+    linear-gradient(90deg,rgba(5,6,23,.46),rgba(5,6,23,.05) 72%),
+    linear-gradient(0deg,rgba(4,6,20,.78),transparent 62%),
+    url('/assets/bazarama-miami-hero.jpg?v=4')!important;
+  background-size:100% 100%,100% 100%,cover!important;
+  background-position:center,center,center 48%!important;
+  background-repeat:no-repeat!important;
+  border-bottom:1px solid rgba(255,57,207,.7)!important;
+}
+#creatorDashboardPanel .cs2-hero:before{
+  background:linear-gradient(180deg,transparent 35%,rgba(6,5,24,.84))!important;
+  opacity:1!important;
+}
+#creatorDashboardPanel .cs2-hero-copy h1{
+  color:#fff!important;
+  text-shadow:0 2px 6px #080718,0 0 16px #ff28bf,0 0 26px #ff28bf!important;
+}
+#creatorDashboardPanel .cs2-brand strong{
+  text-shadow:2px 4px 0 #16001f,0 0 18px #ff31cb,0 0 34px #ff31cb!important;
+}
+#creatorDashboardPanel .cs2-profile{
+  background-color:#0a1028!important;
+  background-image:linear-gradient(100deg,rgba(7,10,30,.82),rgba(8,22,44,.30)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-position:center,100% 0!important;
+  border-color:#ff45d1!important;
+  box-shadow:0 0 18px rgba(255,48,207,.22),inset 0 0 22px rgba(38,214,255,.08)!important;
+}
+#creatorDashboardPanel .cs2-metric{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#0b1023!important;
+  box-shadow:0 0 16px color-mix(in srgb,var(--glow) 34%,transparent),inset 0 0 18px rgba(255,255,255,.035)!important;
+}
+#creatorDashboardPanel .cs2-metric:before{
+  opacity:.92!important;
+  background-image:linear-gradient(0deg,rgba(5,8,25,.64),rgba(5,8,25,.05)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,50% 0!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,50% 100%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,50% 50%!important}
+#creatorDashboardPanel .cs2-metric>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-revenue article{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#creatorDashboardPanel .cs2-revenue article:before{
+  opacity:.92!important;
+  background-image:linear-gradient(90deg,rgba(3,28,25,.48),rgba(3,20,29,.08)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,0 100%!important}
+#creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-shortcuts button{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:rgba(8,12,30,.55)!important;
+  border-color:rgba(112,126,180,.55)!important;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.035),0 0 14px rgba(0,0,0,.24)!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  opacity:.94!important;
+  background-image:linear-gradient(0deg,rgba(6,9,27,.72),rgba(6,9,27,.08)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,0 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,50% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,0 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+  background-image:linear-gradient(0deg,rgba(6,9,27,.60),rgba(6,9,27,.04)),url('/assets/creator-studio-gift.svg?v=4')!important;
+  background-size:100% 100%,cover!important;background-position:center!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:1!important;text-shadow:0 2px 9px #030510!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6){border-color:#ff49d1!important;box-shadow:0 0 16px rgba(255,54,205,.30),inset 0 0 18px rgba(255,54,205,.08)!important}
+#creatorDashboardPanel .cs2-boost{
+  background-image:linear-gradient(90deg,rgba(13,9,35,.18),rgba(19,8,40,.52)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important;
+  border-color:#ff42d3!important;box-shadow:0 0 18px rgba(255,37,199,.30)!important;
+}
+#creatorDashboardPanel .cs2-rocket{
+  display:block!important;flex:0 0 78px!important;width:78px!important;height:78px!important;
+  font-size:0!important;line-height:0!important;
+  background:url('/assets/creator-studio-rocket.svg?v=4') center/contain no-repeat!important;
+  filter:drop-shadow(0 0 12px #ff4cdd)!important;
+}
+#creatorDashboardPanel .cs2-progress{
+  background-image:linear-gradient(90deg,rgba(8,13,34,.74),rgba(8,13,34,.52)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-position:center,100% 100%!important;
+  border-color:rgba(198,92,255,.65)!important;
+}
+#creatorDashboardPanel .cs2-tab-panel{
+  background-image:linear-gradient(145deg,rgba(13,20,43,.86),rgba(7,12,29,.90)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-position:center,100% 0!important;
+}
+@media(max-width:650px){
+  body.creator-studio-mode{background-attachment:scroll!important}
+  #creatorDashboardPanel .cs2-hero{min-height:380px!important;background-position:center,center,58% center!important}
+  #creatorDashboardPanel .cs2-profile{background-position:center,100% 0!important}
+  #creatorDashboardPanel .cs2-metric:before{opacity:.88!important}
+  #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.88!important}
+  #creatorDashboardPanel .cs2-rocket{flex-basis:68px!important;width:68px!important;height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none!important}}
+</style>
+
+
+<style id="creator-studio-individual-artwork-and-mobile-tabs-20261217">
+/* Chaque carte dispose maintenant de son propre visuel dédié, sans découpe répétée du sprite commun. */
+#creatorDashboardPanel .cs2-shortcuts button:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;
+ opacity:.92!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.10)),url('/assets/cs-card-analytics.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.10)),url('/assets/cs-card-videos.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.72),rgba(5,7,23,.08)),url('/assets/cs-card-revenue.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.08)),url('/assets/cs-card-program.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.78),rgba(5,7,23,.08)),url('/assets/cs-card-challenges.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.68),rgba(5,7,23,.04)),url('/assets/cs-card-bonus.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;opacity:.82!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-videos.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.cyan:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-views.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.gold:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-eligible.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric.violet:before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.76),rgba(5,7,23,.08)),url('/assets/cs-stat-watchtime.svg?v=1')!important;
+}
+#creatorDashboardPanel .cs2-metric>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{
+ background-image:linear-gradient(90deg,rgba(3,28,25,.72),rgba(3,20,29,.22)),url('/assets/cs-card-revenue.svg?v=1')!important;
+ background-size:cover!important;background-position:center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{
+ background-image:linear-gradient(90deg,rgba(3,28,25,.72),rgba(3,20,29,.22)),url('/assets/cs-card-program.svg?v=1')!important;
+ background-size:cover!important;background-position:center!important;
+}
+/* Sur téléphone, les onglets restent tous accessibles sans être coupés sur le bord droit. */
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-tabs{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;overflow:visible!important;padding:8px 16px 12px!important;
+  scroll-snap-type:none!important;
+ }
+ #creatorDashboardPanel .cs2-tabs button{
+  width:100%!important;min-width:0!important;white-space:normal!important;
+  min-height:46px!important;padding:10px 8px!important;font-size:clamp(12px,3.5vw,15px)!important;
+  line-height:1.2!important;text-align:center!important;
+ }
+ #creatorDashboardPanel .cs2-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #creatorDashboardPanel .cs2-shortcuts button{min-height:118px!important}
+}
+</style>
+
+
+<style id="creator-studio-gta6-generated-photo-sprite-20261217">
+/* Remplacement des fonds abstraits par la véritable image Miami déjà présente dans les assets du site. */
+#creatorDashboardPanel .cs2-metric,
+#creatorDashboardPanel .cs2-shortcuts button,
+#creatorDashboardPanel .cs2-revenue article{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#creatorDashboardPanel .cs2-metric:before,
+#creatorDashboardPanel .cs2-shortcuts button:before,
+#creatorDashboardPanel .cs2-revenue article:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.16)),url('/assets/bazarama-miami-hero.jpg?v=6')!important;
+ background-size:100% 100%,cover!important;background-repeat:no-repeat!important;
+ opacity:1!important;pointer-events:none!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,12% 42%!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,78% 32%!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,36% 72%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,90% 68%!important}
+#creatorDashboardPanel .cs2-metric> *,
+#creatorDashboardPanel .cs2-shortcuts button>*,
+#creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,4% 48%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,42% 42%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,96% 48%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,22% 82%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,60% 76%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+ background-image:linear-gradient(0deg,rgba(5,7,23,.46),rgba(5,7,23,.12)),url('/assets/creator-studio-gift.svg?v=6')!important;
+ background-size:100% 100%,cover!important;background-position:center,center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,18% 52%!important}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,84% 50%!important}
+#creatorDashboardPanel .cs2-profile{
+ background-image:linear-gradient(90deg,rgba(5,7,23,.55),rgba(5,7,23,.25)),url('/assets/bazarama-miami-hero.jpg?v=6')!important;
+ background-size:cover!important;background-position:center 55%!important;
+}
+#creatorDashboardPanel .cs2-boost{
+ background-image:linear-gradient(90deg,rgba(7,7,25,.25),rgba(7,7,25,.36)),url('/assets/bazarama-miami-hero.jpg?v=6')!important;
+ background-size:cover!important;background-position:center 48%!important;
+}
+#creatorDashboardPanel .cs2-rocket{
+ width:88px!important;height:88px!important;min-width:88px!important;flex:none!important;
+ font-size:0!important;line-height:0!important;
+ background:url('/assets/creator-studio-rocket.svg?v=6') center/contain no-repeat!important;
+ filter:drop-shadow(0 0 12px #ff42d3)!important;
+}
+#creatorDashboardPanel .cs2-progress{
+ background-image:linear-gradient(90deg,rgba(7,7,25,.38),rgba(7,7,25,.24)),url('/assets/bazarama-miami-hero.jpg?v=6')!important;
+ background-size:cover!important;background-position:center 70%!important;
+}
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-metric:before,
+ #creatorDashboardPanel .cs2-shortcuts button:before,
+ #creatorDashboardPanel .cs2-revenue article:before{opacity:1!important}
+ #creatorDashboardPanel .cs2-metric> *,
+ #creatorDashboardPanel .cs2-shortcuts button>*{text-shadow:0 2px 9px #02030a!important}
+}
+</style>
+
+
+<style id="creator-studio-mobile-reference-v1">
+/* Composition mobile inspirée de la capture de référence BAZARAMA. */
+@media(max-width:650px){
+ body.creator-studio-mode{background:#080b1b!important}
+ #creatorDashboardPanel.creator-studio-v2{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+ #creatorDashboardPanel .cs2-hero{min-height:382px!important;padding:12px 13px 22px!important;background-position:center,center,60% center!important}
+ #creatorDashboardPanel .cs2-topline{min-height:42px}
+ #creatorDashboardPanel .cs2-back{min-height:38px;padding:0 11px;font-size:11px}
+ #creatorDashboardPanel .cs2-top-actions button{width:38px;height:38px;min-height:38px}
+ #creatorDashboardPanel .cs2-brand{margin:8px auto 10px!important;max-width:100%}
+ #creatorDashboardPanel .cs2-brand strong{font-size:clamp(34px,9vw,43px)!important;letter-spacing:-2px!important}
+ #creatorDashboardPanel .cs2-brand small{font-size:10px;padding:4px 12px}
+ #creatorDashboardPanel .cs2-hero-copy{margin-top:clamp(64px,18vw,112px)!important;max-width:76%!important}
+ #creatorDashboardPanel .cs2-hero-copy h1{font-size:clamp(25px,7vw,31px)!important}
+ #creatorDashboardPanel .cs2-hero-copy p{font-size:12px!important;line-height:1.35!important}
+ #creatorDashboardPanel .cs2-profile{
+   position:relative!important;z-index:5!important;grid-template-columns:66px minmax(0,1fr)!important;
+   gap:10px!important;margin:-84px 12px 12px!important;padding:9px!important;
+   border:0!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(8,10,27,.88),rgba(8,10,27,.40))!important;
+   box-shadow:none!important;backdrop-filter:blur(2px)
+ }
+ #creatorDashboardPanel .cs2-profile>img{width:64px!important;height:64px!important}
+ #creatorDashboardPanel .cs2-profile-info{gap:3px!important}
+ #creatorDashboardPanel .cs2-profile-info strong{font-size:15px!important}
+ #creatorDashboardPanel .cs2-profile-info small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-verified{font-size:9px!important;padding:3px 7px!important}
+ #creatorDashboardPanel .cs2-level{display:none!important}
+ #creatorDashboardPanel .cs2-status{margin:6px 12px!important;padding:7px 9px!important;font-size:10px!important}
+ #creatorDashboardPanel .cs2-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:10px 12px!important}
+ #creatorDashboardPanel .cs2-metric{min-height:112px!important;padding:10px 11px!important;align-items:flex-start!important;text-align:left!important;border-radius:16px!important;gap:3px!important}
+ #creatorDashboardPanel .cs2-metric>span{font-size:21px!important}
+ #creatorDashboardPanel .cs2-metric small{font-size:12px!important}
+ #creatorDashboardPanel .cs2-metric strong{font-size:28px!important}
+ #creatorDashboardPanel .cs2-metric em{font-size:9px!important}
+ #creatorDashboardPanel .cs2-revenue{grid-template-columns:1fr!important;margin:10px 12px!important;border-radius:17px!important}
+ #creatorDashboardPanel .cs2-revenue article{min-height:76px!important;padding:10px 15px!important;gap:12px!important}
+ #creatorDashboardPanel .cs2-revenue article+article{border-left:0!important;border-top:1px solid #36ff9a66!important}
+ #creatorDashboardPanel .cs2-revenue article>span{font-size:31px!important;min-width:34px;text-align:center}
+ #creatorDashboardPanel .cs2-revenue small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-revenue strong{font-size:24px!important}
+ #creatorDashboardPanel .cs2-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px!important}
+ #creatorDashboardPanel .cs2-shortcuts button{min-height:108px!important;padding:8px 5px!important;border-radius:15px!important}
+ #creatorDashboardPanel .cs2-shortcuts button span{font-size:26px!important}
+ #creatorDashboardPanel .cs2-shortcuts button strong{font-size:10px!important;line-height:1.2!important}
+ #creatorDashboardPanel .cs2-boost{display:none!important}
+ #creatorDashboardPanel .cs2-progress{margin:12px!important;padding:14px!important;border-radius:17px!important}
+ #creatorDashboardPanel .cs2-progress h2{font-size:17px!important;margin-bottom:12px!important}
+ #creatorDashboardPanel .cs2-progress-track{height:9px!important}
+ #creatorDashboardPanel .cs2-progress-note{gap:4px!important}
+ #creatorDashboardPanel .cs2-progress-note strong{font-size:12px!important}
+ #creatorDashboardPanel .cs2-progress-note small{font-size:10px!important}
+ #creatorDashboardPanel .cs2-tabs{
+   position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important;
+   display:flex!important;justify-content:space-around!important;align-items:center!important;gap:2px!important;
+   margin:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+   border-top:1px solid #9a45b9!important;background:rgba(8,10,28,.97)!important;
+   box-shadow:0 -8px 25px rgba(0,0,0,.42)!important;backdrop-filter:blur(14px)!important;
+   overflow:visible!important
+ }
+ #creatorDashboardPanel .cs2-tabs button{
+   flex:1 1 0!important;min-width:0!important;min-height:52px!important;padding:5px 2px!important;
+   display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+   gap:3px!important;border:0!important;border-radius:10px!important;background:transparent!important;
+   color:#eee!important;font-size:10px!important;white-space:nowrap!important
+ }
+ #creatorDashboardPanel .cs2-tabs button.active{color:#ff65dc!important;text-shadow:0 0 10px #ff35c8}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish{flex:1.1 1 0!important;color:#fff!important}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish span{
+   display:grid;place-items:center;width:43px;height:35px;border:2px solid #ff7bdf;border-radius:13px;
+   background:linear-gradient(120deg,#fa20b9,#a52cff);font-size:29px;line-height:1;
+   box-shadow:0 0 15px #f32bc8
+ }
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish small{font-size:10px}
+ #creatorDashboardPanel .cs2-tab-panel{margin:0 12px 12px!important}
+}
+</style>
+
+<style id="creator-studio-mobile-exact-layout-20261217">
+/* Reproduction mobile du mockup Creator Studio Miami : même hiérarchie, sans toucher au desktop. */
+@media(max-width:650px){
+ #creatorDashboardPanel.creator-studio-v2{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;overflow:hidden!important;background:#080817!important}
+ #creatorDashboardPanel .cs2-hero{height:390px!important;min-height:390px!important;position:relative!important;padding:0 14px 20px!important;overflow:hidden!important;background-image:linear-gradient(180deg,rgba(4,5,20,.14),rgba(4,5,20,.08) 48%,rgba(4,5,20,.82)),url("/assets/bazarama-miami-hero.jpg?v=7")!important;background-size:cover!important;background-position:center 42%!important;border:0!important}
+ #creatorDashboardPanel .cs2-mobile-topbar{height:60px!important;display:grid!important;grid-template-columns:40px 1fr 38px 40px!important;align-items:center!important;gap:7px!important;position:relative!important;z-index:5!important;margin:0 -14px!important;padding:0 14px!important;background:linear-gradient(180deg,rgba(5,6,20,.88),transparent)!important}
+ #creatorDashboardPanel .cs2-mobile-topbar button{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(7,9,25,.45)!important;color:#fff!important;font-size:23px!important}
+ #creatorDashboardPanel .cs2-mobile-topbar strong{text-align:center!important;font-size:clamp(17px,5vw,22px)!important;font-weight:1000!important;color:#fff!important;text-shadow:0 0 12px #f32bc8!important}
+ #creatorDashboardPanel .cs2-mobile-topbar button:last-child{overflow:hidden!important;border:2px solid #ff65db!important}
+ #creatorDashboardPanel .cs2-mobile-topbar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+ #creatorDashboardPanel .cs2-topline{display:none!important}
+ #creatorDashboardPanel .cs2-brand{position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;margin:2px auto 0!important;padding-top:8px!important}
+ #creatorDashboardPanel .cs2-brand .cs2-crown{font-size:29px!important;color:#ffd54b!important;line-height:1!important}
+ #creatorDashboardPanel .cs2-brand strong{font-size:clamp(38px,11vw,51px)!important;line-height:1!important;letter-spacing:-2.5px!important}
+ #creatorDashboardPanel .cs2-brand small{display:block!important;margin-top:5px!important;padding:6px 19px!important;border:2px solid #f12bc5!important;border-radius:24px!important;background:rgba(12,5,28,.76)!important;color:#55efff!important;font-size:11px!important;letter-spacing:2.5px!important;font-weight:1000!important;box-shadow:0 0 16px #fa25c9!important}
+ #creatorDashboardPanel .cs2-hero-copy{position:absolute!important;z-index:3!important;left:17px!important;right:17px!important;bottom:20px!important;margin:0!important;max-width:80%!important}
+ #creatorDashboardPanel .cs2-hero-copy h1{font-size:clamp(27px,7.5vw,33px)!important;line-height:1.04!important;font-style:italic!important;margin:0 0 8px!important}
+ #creatorDashboardPanel .cs2-hero-copy p{font-size:12px!important;line-height:1.35!important;max-width:100%!important}
+ #creatorDashboardPanel .cs2-skyline{display:none!important}
+ #creatorDashboardPanel .cs2-profile{position:relative!important;z-index:4!important;grid-template-columns:68px minmax(0,1fr)!important;gap:10px!important;margin:-66px 12px 10px!important;padding:8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ #creatorDashboardPanel .cs2-profile>img{width:66px!important;height:66px!important;border:3px solid #f5f5ff!important;box-shadow:0 0 13px #36eaff!important}
+ #creatorDashboardPanel .cs2-profile-info{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+ #creatorDashboardPanel .cs2-profile-info strong{font-size:15px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #creatorDashboardPanel .cs2-profile-info small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-verified{font-size:9px!important;padding:3px 6px!important}
+ #creatorDashboardPanel .cs2-level{display:none!important}
+ #creatorDashboardPanel .cs2-status{margin:5px 12px!important;padding:7px 9px!important;font-size:10px!important}
+ #creatorDashboardPanel .cs2-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:8px 12px 11px!important}
+ #creatorDashboardPanel .cs2-metric{height:106px!important;min-height:106px!important;padding:10px!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;gap:4px!important;border-width:2px!important;border-radius:16px!important}
+ #creatorDashboardPanel .cs2-metric>span{font-size:22px!important}
+ #creatorDashboardPanel .cs2-metric small{font-size:12px!important;line-height:1.15!important}
+ #creatorDashboardPanel .cs2-metric strong{font-size:28px!important;line-height:1!important}
+ #creatorDashboardPanel .cs2-metric em{font-size:9px!important}
+ #creatorDashboardPanel .cs2-revenue{display:grid!important;grid-template-columns:1fr!important;gap:9px!important;margin:10px 12px 13px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+ #creatorDashboardPanel .cs2-revenue article{height:78px!important;min-height:78px!important;display:flex!important;align-items:center!important;gap:13px!important;padding:10px 14px!important;border:2px solid #22d9ec!important;border-radius:16px!important;background:linear-gradient(90deg,rgba(0,91,105,.88),rgba(5,24,49,.55))!important;box-shadow:0 0 12px #16cce766!important}
+ #creatorDashboardPanel .cs2-revenue article+article{border:2px solid #e34ab9!important;background:linear-gradient(90deg,rgba(142,31,104,.82),rgba(22,12,43,.52))!important}
+ #creatorDashboardPanel .cs2-revenue article>span{font-size:32px!important;min-width:36px!important}
+ #creatorDashboardPanel .cs2-revenue small{font-size:12px!important}
+ #creatorDashboardPanel .cs2-revenue strong{font-size:25px!important}
+ #creatorDashboardPanel .cs2-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px!important}
+ #creatorDashboardPanel .cs2-shortcuts button{height:108px!important;min-height:108px!important;padding:8px 5px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important;text-align:left!important;border:2px solid #d34acb!important;border-radius:14px!important}
+ #creatorDashboardPanel .cs2-shortcuts button:before{opacity:1!important}
+ #creatorDashboardPanel .cs2-shortcuts button span{font-size:23px!important}
+ #creatorDashboardPanel .cs2-shortcuts button strong{font-size:11px!important;line-height:1.15!important;text-align:left!important}
+ #creatorDashboardPanel .cs2-boost{display:none!important}
+ #creatorDashboardPanel .cs2-progress{margin:12px!important;padding:14px!important;border:1px solid #684b91!important;border-radius:17px!important;background:linear-gradient(100deg,rgba(40,13,64,.92),rgba(18,16,48,.94))!important}
+ #creatorDashboardPanel .cs2-progress h2{font-size:17px!important;margin:0 0 12px!important}
+ #creatorDashboardPanel .cs2-progress-track{height:9px!important}
+ #creatorDashboardPanel .cs2-progress-note{gap:4px!important}
+ #creatorDashboardPanel .cs2-progress-note strong{font-size:12px!important}
+ #creatorDashboardPanel .cs2-progress-note small{font-size:10px!important}
+ #creatorDashboardPanel .cs2-tabs{position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:0!important;margin:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid #704080!important;background:rgba(7,8,24,.98)!important;box-shadow:0 -7px 22px rgba(0,0,0,.5)!important;backdrop-filter:blur(16px)!important;overflow:visible!important}
+ #creatorDashboardPanel .cs2-tabs button{flex:1 1 0!important;min-width:0!important;height:56px!important;min-height:56px!important;padding:3px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#f7f2ff!important;white-space:nowrap!important}
+ #creatorDashboardPanel .cs2-tabs button>span{font-size:24px!important;line-height:1!important}
+ #creatorDashboardPanel .cs2-tabs button>small{font-size:10px!important;line-height:1.1!important}
+ #creatorDashboardPanel .cs2-tabs button.active{color:#ff64d9!important;text-shadow:0 0 12px #ff32c5!important}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish{height:60px!important;min-height:60px!important;flex:1.12 1 0!important}
+ #creatorDashboardPanel .cs2-tabs .cs2-mobile-publish>span{display:grid!important;place-items:center!important;width:50px!important;height:40px!important;border:2px solid #ff86e3!important;border-radius:16px!important;background:linear-gradient(120deg,#f719a9,#a52bff)!important;color:#fff!important;font-size:34px!important;line-height:1!important;box-shadow:0 0 16px #ff37c8!important}
+ #creatorDashboardPanel .cs2-tab-panel{margin:0 12px 12px!important}
+}
+@media(min-width:651px){#creatorDashboardPanel .cs2-mobile-topbar{display:none!important}}
+</style>
+
+<style id="creator-studio-miami-scene-mapping-v4">
+/* Scènes Miami distinctes découpées depuis la planche SVG 3x3. */
+#creatorDashboardPanel .cs2-metric:before,
+#creatorDashboardPanel .cs2-shortcuts button:before,
+#creatorDashboardPanel .cs2-revenue article:before{
+  background-image:linear-gradient(0deg,rgba(4,6,22,.72),rgba(4,6,22,.24)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,0% 0%!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,50% 0%!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,100% 0%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,0% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,50% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,0% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,50% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%!important}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{
+  background-image:linear-gradient(0deg,rgba(4,6,22,.64),rgba(4,6,22,.18)),url('/assets/creator-studio-rocket.svg?v=4')!important;
+  background-size:100% 100%,auto 115%!important;background-position:center,right 10% center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,50% 0%!important}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,100% 50%!important}
+#creatorDashboardPanel .cs2-boost{
+  background-image:linear-gradient(90deg,rgba(9,7,30,.76),rgba(9,7,30,.38)),url('/assets/creator-studio-rocket.svg?v=4')!important;
+  background-size:100% 100%,auto 125%!important;background-position:center,right -8px center!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-progress{
+  background-image:linear-gradient(90deg,rgba(7,8,28,.76),rgba(7,8,28,.48)),url('/assets/creator-studio-cinematic.svg?v=4')!important;
+  background-size:100% 100%,300% 300%!important;background-position:center,100% 100%!important;background-repeat:no-repeat!important;
+}
+#creatorDashboardPanel .cs2-metric>*,
+#creatorDashboardPanel .cs2-shortcuts button>*,
+#creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -2758,22 +3344,34 @@ body.baza-live-studio-open{overflow:hidden!important}
 <section class="panel hidden" id="detailPanel"><button class="plain detail-back" type="button" onclick="closeListingDetail()">← Retour aux annonces</button><div id="detailContent"></div></section>
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 
-<section class="panel hidden creator-panel" id="creatorDashboardPanel">
- <div class="creator-head"><button type="button" class="plain" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><span class="creator-kicker">BAZARAMA · CREATOR</span><h2>Ton espace créateur</h2><p>Comprends tes performances et suis la préparation du programme de rémunération.</p></div>
- <div id="creatorDashboardStatus" class="notice">Chargement de ton espace…</div>
- <div class="creator-stats-grid">
-  <article><small>TES VIDÉOS</small><strong id="creatorPostCount">0</strong></article>
-  <article><small>VUES UNIQUES MESURÉES</small><strong id="creatorUniqueViews">0</strong></article>
-  <article><small>VUES ÉLIGIBLES (10 S)</small><strong id="creatorEligibleViews">0</strong></article>
-  <article><small>TEMPS DE VISIONNAGE</small><strong id="creatorWatchTime">0 min</strong></article>
-  <article><small>GAINS VALIDÉS</small><strong id="creatorValidatedEarnings">0,00 €</strong></article>
-  <article><small>EN ATTENTE</small><strong id="creatorPendingEarnings">0,00 €</strong></article>
- </div>
- <div class="creator-card"><h3>Programme de rémunération</h3><p id="creatorProgramStatus">Le programme est en préparation. Aucun paiement par vue n’est activé pour le moment.</p><ul><li>Les vues devront être vérifiées contre les robots et les répétitions abusives.</li><li>Les gains ne seront calculés qu’à partir des recettes publicitaires réellement encaissées.</li><li>Le retrait sera soumis à validation et à un seuil minimum.</li></ul></div>
- <div class="creator-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Aucun revenu validé pour le moment.</div></div>
- <div class="creator-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains issus de recettes publicitaires réellement encaissées peuvent être retirés. Seuil minimum : 20 €.</p><button class="neon" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div>
- <div class="creator-card"><h3>Historique des demandes de paiement</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande de paiement.</div></div>
- <button class="neon" type="button" onclick="openBazaramaSocial()">Ouvrir Baza Vibe</button>
+<section class="panel hidden creator-panel creator-studio-v2" id="creatorDashboardPanel" aria-label="BAZARAMA Creator Studio">
+<header class="cs2-hero"><div class="cs2-mobile-topbar"><button type="button" aria-label="Menu" onclick="toggleMemberMenu()">☰</button><strong>🌴 BAZARAMA</strong><button type="button" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" aria-label="Profil" onclick="openBazaVibeProfile()"><img id="creatorHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt=""></button></div><div class="cs2-topline"><button class="cs2-back" type="button" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><div class="cs2-top-actions"><button type="button" aria-label="Notifications" onclick="openMemberSection('alerts')">♧</button><button type="button" aria-label="Paramètres" onclick="showAccount()">⚙</button></div></div><div class="cs2-brand"><span class="cs2-crown">♛</span><strong>BAZARAMA</strong><small>▶ CREATOR STUDIO</small></div><div class="cs2-hero-copy"><h1>Ton espace créateur</h1><p>Analyse tes performances, développe ta communauté et gagne de l'argent avec ton contenu sur Bazarama.</p></div><div class="cs2-skyline" aria-hidden="true"><span>🌴</span><span>🏙️</span><span>🚁</span><span>🌴</span><span class="cs2-car">🏎️</span></div></header>
+<section class="cs2-profile"><img id="creatorHeroAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil" onclick="openBazaVibeProfile()"><div class="cs2-profile-info"><strong id="creatorWelcomeName">Ton espace créateur</strong><small id="creatorProfileHandle">Compte Bazarama connecté</small><span class="cs2-verified" id="creatorVerifiedBadge">✦ Profil Bazarama</span></div><div class="cs2-level"><strong id="creatorLevelName">Progression créateur</strong><small id="creatorXpLabel">Système XP non activé</small><div class="cs2-level-track"><span id="creatorXpFill"></span></div><small id="creatorLevelCaption">Aucun niveau officiel configuré</small></div></section>
+<div id="creatorDashboardStatus" class="notice cs2-status" role="status">Chargement des données de ton compte…</div>
+<section class="cs2-metrics" aria-label="Statistiques créateur"><article class="cs2-metric pink"><span>▷</span><small>Tes vidéos</small><strong id="creatorPostCount">0</strong><em>Publications du compte</em></article><article class="cs2-metric cyan"><span>♙</span><small>Vues uniques</small><strong id="creatorUniqueViews">0</strong><em>Mesures disponibles</em></article><article class="cs2-metric gold"><span>▤</span><small>Vues éligibles (≥ 10 s)</small><strong id="creatorEligibleViews">0</strong><em>Mesurées</em></article><article class="cs2-metric violet"><span>◷</span><small>Temps de visionnage</small><strong id="creatorWatchTime">0 min</strong><em>Durée cumulée</em></article></section>
+<section class="cs2-revenue"><article><span>€</span><div><small>Gains validés</small><strong id="creatorValidatedEarnings">0,00 €</strong></div></article><article><span>▱</span><div><small>En attente</small><strong id="creatorPendingEarnings">0,00 €</strong></div></article></section>
+<nav class="cs2-shortcuts" aria-label="Outils créateur"><button type="button" onclick="openCreatorTab('stats')"><span>▥</span><strong>Statistiques détaillées</strong></button><button type="button" onclick="openCreatorTab('videos')"><span>▷</span><strong>Mes vidéos</strong></button><button type="button" onclick="openCreatorTab('earnings')"><span>€</span><strong>Rémunération &amp; gains</strong></button><button type="button" onclick="openCreatorTab('program')"><span>▦</span><strong>Programme de rémunération</strong></button><button type="button" onclick="openCreatorTab('challenges')"><span>♜</span><strong>Défis créateurs</strong></button><button type="button" onclick="openCreatorTab('bonuses')"><span>✿</span><strong>Bonus &amp; avantages</strong></button></nav>
+<section class="cs2-boost"><div class="cs2-rocket">🚀</div><div><h2>Booste ta visibilité !</h2><p>Publie régulièrement, crée du contenu original et développe ta communauté.</p></div><button type="button" onclick="openCreatorTab('tips')">Voir les conseils 🚀</button></section>
+<section class="cs2-progress"><h2>Ta progression créateur</h2><div class="cs2-progress-track"><span></span></div><div class="cs2-progress-note"><strong>Progression non activée</strong><small>Le système officiel de niveaux et ses critères ne sont pas encore configurés. Aucun niveau fictif n'est affiché.</small></div></section>
+<nav class="cs2-tabs" aria-label="Navigation Creator Studio"><button class="active" type="button" data-creator-tab="overview" onclick="openCreatorTab('overview')"><span>⌂</span><small>Accueil</small></button><button type="button" data-creator-tab="videos" onclick="openCreatorTab('videos')"><span>▣</span><small>Vidéos</small></button><button type="button" class="cs2-mobile-publish" onclick="openVibeCamera()" aria-label="Publier"><span>＋</span><small>Publier</small></button><button type="button" data-creator-tab="stats" onclick="openCreatorTab('stats')"><span>▥</span><small>Stats</small></button><button type="button" data-creator-tab="earnings" onclick="openCreatorTab('earnings')"><span>€</span><small>Revenus</small></button></nav>
+<section class="cs2-tab-panel active" id="creatorTabOverview">
+<nav class="cs2-reference-subnav" id="cs2ReferenceSubnav" aria-label="Sections du Creator Studio">
+<button class="active" type="button" onclick="document.getElementById('creatorDashboardPanel').scrollIntoView({behavior:'smooth',block:'start'})">Vue d’ensemble</button>
+<button type="button" onclick="document.getElementById('creatorOverviewRecent').scrollIntoView({behavior:'smooth',block:'center'})">Mes vidéos</button>
+<button type="button" onclick="document.querySelector('#creatorDashboardPanel .cs2-metrics').scrollIntoView({behavior:'smooth',block:'center'})">Statistiques</button>
+</nav>
+<div class="cs2-videos-intro"><span class="cs2-videos-icon">▣</span><div><h2>Bienvenue dans ton Creator Studio</h2><p>Retrouve tes performances et les données réellement disponibles pour ton compte.</p></div><span class="cs2-camera-art" aria-hidden="true">🎥</span></div>
+<div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div>
+<div class="cs2-video-actions"><button class="cs2-primary" type="button" onclick="openVibeCamera()">▣ ＋ Publier une vidéo</button><button class="cs2-secondary" type="button" onclick="openVibeLiveSetup()">◉ Lancer un Baza Live</button></div>
+<section class="cs2-deposit-banner"><div class="cs2-deposit-copy"><button type="button" onclick="showPublish()">＋ Déposer une annonce</button><p>Vends, achète ou échange tes articles sur Bazarama !</p></div><span class="cs2-deposit-car" aria-hidden="true">🏎️</span></section>
+</section>
+<section class="cs2-tab-panel" id="creatorTabVideos"><div class="cs2-panel-head"><h2>Mes vidéos et publications</h2><button type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="cs2-content-list">Chargement…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier</button></section>
+<section class="cs2-tab-panel" id="creatorTabStats"><h2>Statistiques détaillées</h2><div class="cs2-detail-stats"><article><small>Vues uniques</small><strong id="creatorStatsViews">0</strong></article><article><small>Vues éligibles</small><strong id="creatorStatsEligible">0</strong></article><article><small>Temps regardé</small><strong id="creatorStatsWatch">0 min</strong></article><article><small>Publications</small><strong id="creatorStatsPosts">0</strong></article><article><small>Abonnés</small><strong id="creatorStatsFollowers">0</strong></article><article><small>Abonnements</small><strong id="creatorStatsFollowing">0</strong></article></div><p class="cs2-muted">Les indicateurs affichent uniquement les données renvoyées par les services Bazarama.</p></section>
+<section class="cs2-tab-panel" id="creatorTabEarnings"><h2>Rémunération et gains</h2><p id="creatorProgramStatus">Chargement des conditions…</p><div class="cs2-detail-stats"><article><small>Gains validés</small><strong id="creatorEarningsValidatedDetail">0,00 €</strong></article><article><small>En attente</small><strong id="creatorEarningsPendingDetail">0,00 €</strong></article></div><div class="cs2-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Chargement…</div></div><div class="cs2-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains validés peuvent être retirés. Seuil minimum : 20 €.</p><button class="cs2-primary" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div><div class="cs2-card"><h3>Historique des demandes</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande.</div></div></section>
+<section class="cs2-tab-panel" id="creatorTabProgram"><h2>Programme de rémunération</h2><div class="cs2-card"><h3>État du programme</h3><p id="creatorProgramDetails">Le programme n’active pas de paiement automatique par vue. Les gains sont basés sur les recettes publicitaires réellement encaissées et validées.</p></div></section>
+<section class="cs2-tab-panel" id="creatorTabChallenges"><h2>Défis créateurs</h2><p>Accède au défi hebdomadaire et au classement existant de Baza Vibe.</p><button class="cs2-primary" type="button" onclick="openBazaramaSocial()">Ouvrir les défis Baza Vibe</button></section>
+<section class="cs2-tab-panel" id="creatorTabBonuses"><h2>Bonus et avantages</h2><div class="cs2-card"><p>Les avantages et récompenses Creator Studio ne sont pas encore activés. Aucun bonus ni gain fictif n'est affiché.</p><button class="cs2-secondary" type="button" onclick="openBazaramaSocial()">Découvrir Baza Vibe</button></div></section>
+<section class="cs2-tab-panel" id="creatorTabTips"><h2>Conseils pour développer ta visibilité</h2><div class="cs2-card"><ol><li>Publie régulièrement avec une idée claire dès les premières secondes.</li><li>Privilégie une vidéo verticale bien cadrée et un son compréhensible.</li><li>Ajoute une légende qui donne envie de réagir.</li><li>Réponds aux commentaires et échange avec ta communauté.</li><li>Consulte tes statistiques pour repérer les contenus qui retiennent l’attention.</li></ol></div><button class="cs2-primary" type="button" onclick="openVibeCamera()">Créer une publication</button></section>
 </section>
 <section class="panel hidden admin-dashboard" id="adminDashboardPanel">
 <header class="admin-head"><div><div class="admin-eyebrow">BAZARAMA · ADMINISTRATION</div><h2>Centre de pilotage</h2><p class="admin-muted">Vue d’ensemble et gestion de la marketplace.</p></div><div class="admin-head-actions"><button class="admin-refresh" onclick="loadAdminDashboard()">↻ Actualiser</button><button class="plain" onclick="closeAdminDashboard()">← Retour au site</button></div></header>
@@ -3232,16 +3830,34 @@ async function updateAccount(){
  }
 }
 const BZ_TURNSTILE_SITEKEY="0x4AAAAAAG0L5_BJVQW_1u4h";
-let bzTurnstileWidgetId=null,bzTurnstileToken="";
+let bzTurnstileWidgetId=null,bzTurnstileToken="",bzTurnstileErrorCode="";
+function bzTurnstileStatus(message){const s=$("accountStatus");if(s)s.textContent=message}
+function bzTurnstileErrorMessage(code){
+ const c=String(code||"");
+ if(c==="110200")return "Cloudflare refuse ce domaine (110200). Vérifie le nom d'hôte autorisé pour cette clé Turnstile.";
+ if(c==="200500")return "Cloudflare ne parvient pas à charger son iframe (200500). Un filtre réseau peut bloquer challenges.cloudflare.com.";
+ if(c.startsWith("1101")||c.startsWith("4000"))return "La clé publique Turnstile est invalide, désactivée ou mal configurée ("+c+").";
+ if(c.startsWith("2001"))return "Le contrôle Cloudflare rencontre un problème d'horloge ou de cache ("+c+").";
+ if(c.startsWith("300")||c.startsWith("600"))return "Cloudflare n'a pas pu terminer le contrôle anti-robot ("+c+"). Réessaie sans VPN ni bloqueur.";
+ return "Le contrôle Cloudflare a échoué ("+(c||"code inconnu")+"). Réessaie ou change de réseau.";
+}
 function initBzTurnstile(){
  const container=$("bzTurnstileAuth");
  if(!container||!$("accountPanel")||$("accountPanel").classList.contains("hidden"))return;
  if(bzTurnstileWidgetId!==null&&window.turnstile)return;
- if(!window.turnstile){container.dataset.turnstileTries=String(Number(container.dataset.turnstileTries||0)+1);if(Number(container.dataset.turnstileTries)<40){setTimeout(initBzTurnstile,250)}else{const s=$("accountStatus");if(s)s.textContent="Le contrôle anti-robot ne se charge pas. Vérifie ta connexion puis actualise la page."}return}
+ if(!window.turnstile){container.dataset.turnstileTries=String(Number(container.dataset.turnstileTries||0)+1);if(Number(container.dataset.turnstileTries)<40){setTimeout(initBzTurnstile,250)}else{bzTurnstileStatus("Le contrôle anti-robot ne se charge pas. Vérifie ta connexion puis actualise la page.")}return}
  container.dataset.turnstileTries="0";
- try{bzTurnstileWidgetId=window.turnstile.render(container,{sitekey:BZ_TURNSTILE_SITEKEY,theme:"auto",size:"flexible",callback:function(token){bzTurnstileToken=token},"expired-callback":function(){bzTurnstileToken=""},"error-callback":function(){bzTurnstileToken="";const s=$("accountStatus");if(s)s.textContent="La vérification de sécurité a échoué. Recharge la page et réessaie."}})}catch(e){console.error("BAZARAMA Turnstile:",e)}
+ try{
+  bzTurnstileWidgetId=window.turnstile.render(container,{sitekey:BZ_TURNSTILE_SITEKEY,theme:"auto",size:"flexible",retry:"auto","refresh-expired":"auto","refresh-timeout":"auto",
+   callback:function(token){bzTurnstileToken=token;bzTurnstileErrorCode="";container.dataset.verified="true";bzTurnstileStatus("Vérification de sécurité validée.")},
+   "expired-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("La vérification a expiré. Recommence le contrôle.")},
+   "timeout-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("Le contrôle a pris trop de temps. Réessaie.")},
+   "unsupported-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("Ce navigateur ne prend pas en charge le contrôle Cloudflare. Mets Chrome à jour.")},
+   "error-callback":function(code){bzTurnstileToken="";bzTurnstileErrorCode=String(code||"");container.dataset.verified="false";container.dataset.errorCode=bzTurnstileErrorCode;console.error("BAZARAMA Turnstile error:",bzTurnstileErrorCode);bzTurnstileStatus(bzTurnstileErrorMessage(bzTurnstileErrorCode))}
+  });
+ }catch(e){bzTurnstileToken="";console.error("BAZARAMA Turnstile render:",e);bzTurnstileStatus("Impossible d'initialiser le contrôle de sécurité. Recharge la page.")}
 }
-function getBzCaptchaToken(){if(!bzTurnstileToken){const s=$("accountStatus");if(s)s.textContent="Valide d'abord la vérification de sécurité avant de continuer.";return ""}return bzTurnstileToken}
+function getBzCaptchaToken(){if(!bzTurnstileToken){bzTurnstileStatus(bzTurnstileErrorCode?bzTurnstileErrorMessage(bzTurnstileErrorCode):"Valide d'abord la vérification de sécurité avant de continuer.");return ""}return bzTurnstileToken}
 function resetBzTurnstile(){bzTurnstileToken="";if(window.turnstile&&bzTurnstileWidgetId!==null){try{window.turnstile.reset(bzTurnstileWidgetId)}catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}}}
 function validBzPassword(password){return password.length>=8&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)}
 $("authForm").addEventListener("submit",async e=>{
@@ -5502,23 +6118,65 @@ $("bvAvatarFile").addEventListener("change",async e=>{
 
 /* BAZARAMA CREATOR DASHBOARD */
 async function showCreatorDashboard(){
- closeMemberMenu();
- document.body.classList.add("app-page-mode");
- showHomeSections(false);
- ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
- $("growthHub")?.classList.add("hidden");
- $("featureDirectory")?.classList.add("hidden");
- $("creatorDashboardPanel").classList.remove("hidden");
- $("creatorDashboardPanel").scrollIntoView({behavior:"smooth",block:"start"});
- await loadCreatorDashboard();
+ const button=$("homeCreatorSpaceButton");
+ const panel=$("creatorDashboardPanel");
+ const status=$("creatorDashboardStatus");
+ if(button){button.disabled=true;button.setAttribute("aria-busy","true")}
+ try{
+  if(!db)throw new Error("Le service de connexion Bazarama n'est pas initialisé. Recharge la page.");
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  currentUser=sessionData?.session?.user||currentUser||null;
+  if(!currentUser){
+   showAccount();
+   const accountStatus=$("accountStatus");
+   if(accountStatus)accountStatus.textContent="Connecte-toi à ton compte Bazarama pour ouvrir ton espace créateur.";
+   return;
+  }
+  closeMemberMenu();
+  document.body.classList.add("app-page-mode","creator-studio-mode");
+  document.querySelector("header.miami-header")?.setAttribute("aria-hidden","true");
+  document.querySelector(".mobile-bottom-nav")?.setAttribute("aria-hidden","true");
+  showHomeSections(false);
+  ["accountPanel","publishPanel","detailPanel","sellerProfilePanel","memberArea","adminDashboardPanel","listingsPanel","filterPanel","geoPanel","bazaramaGamesPanel"].forEach(id=>$(id)?.classList.add("hidden"));
+  $("growthHub")?.classList.add("hidden");
+  $("featureDirectory")?.classList.add("hidden");
+  if(!panel)throw new Error("La page Creator Studio est absente de cette version du site.");
+  panel.classList.remove("hidden");
+  panel.style.display="block";
+  panel.setAttribute("aria-hidden","false");
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  openCreatorTab("overview",false);
+  if(status)status.textContent="Chargement des données de ton compte…";
+  try{await loadCreatorDashboard()}
+  catch(loadError){
+   console.error("BAZARAMA Creator Studio load:",loadError);
+   if(status)status.textContent="Le Creator Studio est ouvert, mais certaines statistiques n'ont pas pu être chargées : "+(loadError?.message||"erreur inconnue");
+  }
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+ }catch(error){
+  console.error("BAZARAMA Creator Studio open:",error);
+  if(status)status.textContent="Impossible d'ouvrir l'espace créateur : "+(error?.message||"erreur inconnue");
+  else alert("Impossible d'ouvrir l'espace créateur : "+(error?.message||"erreur inconnue"));
+ }finally{
+  if(button){button.disabled=false;button.removeAttribute("aria-busy")}
+ }
 }
 function closeCreatorDashboard(){
- $("creatorDashboardPanel")?.classList.add("hidden");
- $("featureDirectory")?.classList.remove("hidden");
- goHome();
+ $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
+ document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");
+ document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");
+ $("featureDirectory")?.classList.remove("hidden");goHome();
+}
+function openCreatorTab(tab,scrollToPanel=true){
+ const allowed=["overview","videos","stats","earnings","program","challenges","bonuses","tips"];
+ if(!allowed.includes(tab))return;
+ document.querySelectorAll("#creatorDashboardPanel .cs2-tabs [data-creator-tab]").forEach(b=>b.classList.toggle("active",b.dataset.creatorTab===tab));
+ document.querySelectorAll("#creatorDashboardPanel .cs2-tab-panel").forEach(p=>p.classList.toggle("active",p.id==="creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1)));
+ const target=$("creatorTab"+tab.charAt(0).toUpperCase()+tab.slice(1));if(target&&scrollToPanel)target.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function creatorEuro(value){return Number(value||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
-async function loadCreatorDashboard(){
+async function loadCreatorDashboardLegacy(){
  const status=$("creatorDashboardStatus");
  if(!currentUser){status.textContent="Connecte-toi à ton compte Bazarama pour consulter ton espace créateur.";return}
  status.textContent="Chargement de tes statistiques…";
@@ -5544,6 +6202,33 @@ async function loadCreatorDashboard(){
  $("creatorPayoutButton").textContent=available>=20?"Demander un retrait de "+creatorEuro(available):"Retrait disponible à partir de 20 €";
  $("creatorProgramStatus").textContent="Les vues sont mesurées après 10 secondes de visionnage et dédupliquées par publication et navigateur. Elles ne déclenchent pas de rémunération automatique. Les gains ne seront crédités qu'à partir de recettes publicitaires encaissées et validées.";
  status.textContent="Statistiques chargées. Les vues uniques et le temps de visionnage sont mesurés. Les gains restent à zéro tant qu'aucune recette publicitaire n'est encaissée et validée.";
+}
+async function loadCreatorDashboard(){
+ await loadCreatorDashboardLegacy();
+ if(!currentUser)return;
+ try{
+  const [profile,posts,followers,following]=await Promise.all([
+   db.from("profiles").select("display_name,avatar_url,username").eq("id",currentUser.id).maybeSingle(),
+   db.from("social_posts").select("id,media_url,media_type,caption,created_at").eq("author_id",currentUser.id).order("created_at",{ascending:false}).limit(30),
+   db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
+   db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id)
+  ]);
+  if(profile.error)throw profile.error;if(posts.error)throw posts.error;if(followers.error)throw followers.error;if(following.error)throw following.error;
+  const p=profile.data||{},avatar=$("creatorHeroAvatar"),headerAvatar=$("creatorHeaderAvatar");if(p.avatar_url){if(avatar)avatar.src=p.avatar_url;if(headerAvatar)headerAvatar.src=p.avatar_url;}
+  const display=p.display_name||currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Créateur Bazarama";
+  const name=$("creatorWelcomeName");if(name)name.textContent="Salut "+display+" 👋";
+  const handle=$("creatorProfileHandle");if(handle)handle.textContent=p.username?"@"+p.username:"Compte Bazarama connecté";
+  const rows=posts.data||[],fmt=n=>Number(n||0).toLocaleString("fr-FR");
+  const count=$("creatorPostCount");if(count)count.textContent=fmt(rows.length);
+  [["creatorStatsPosts",rows.length],["creatorStatsFollowers",followers.count||0],["creatorStatsFollowing",following.count||0]].forEach(([id,v])=>{const el=$(id);if(el)el.textContent=fmt(v)});
+  const render=arr=>arr.length?arr.map(x=>'<article class="cs2-content-row">'+(x.media_type==="video"?'<video class="cs2-content-thumb" src="'+esc(x.media_url||"")+'" muted playsinline preload="metadata"></video>':'<img class="cs2-content-thumb" src="'+esc(x.media_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy">')+'<div class="cs2-content-info"><strong>'+esc((x.caption||"Publication sans légende").trim())+'</strong><small>'+new Date(x.created_at).toLocaleDateString("fr-FR")+' · '+(x.media_type==="video"?"Vidéo":"Photo")+'</small></div></article>').join(""):'<p class="cs2-muted">Tu n’as pas encore publié de contenu sur Baza Vibe.</p>';
+  const all=$("creatorAllContent"),recent=$("creatorOverviewRecent");if(all)all.innerHTML=render(rows);if(recent)recent.innerHTML=render(rows.slice(0,3));
+  const statsText=$("creatorDashboardStatus");if(statsText&&!statsText.textContent.includes("indisponibles"))statsText.textContent+=" Profil et publications chargés.";
+  const detailPaid=$("creatorEarningsValidatedDetail"),detailPending=$("creatorEarningsPendingDetail");
+  if(detailPaid)detailPaid.textContent=$("creatorValidatedEarnings")?.textContent||"0,00 €";
+  if(detailPending)detailPending.textContent=$("creatorPendingEarnings")?.textContent||"0,00 €";
+  const xp=$("creatorXpLabel");if(xp)xp.textContent="Système XP non activé";
+ }catch(e){console.warn("Creator Studio profil/contenus:",e)}
 }
 async function requestCreatorPayout(){
  const button=$("creatorPayoutButton"),status=$("creatorPayoutStatus");
@@ -6354,5 +7039,75 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
  border:0;border-radius:9px;background:#080b20b8;color:#fff;font-size:22px;
 }
 #bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap video{cursor:pointer}
+</style>
+
+<style id="creator-studio-real-miami-photo-override-20261217">/* Supprimé : cet ancien override appliquait la même photo à toutes les cartes et écrasait les visuels dédiés. Les styles distincts sont définis dans creator-studio-cinematic-v2. */</style>
+
+
+<style id="creator-studio-single-scroll-reference-20261217">
+/* Une seule page verticale : haut, statistiques, outils, puis contenu vidéo. */
+@media(max-width:650px){
+ #creatorDashboardPanel.creator-studio-v2{overflow:visible!important;min-height:100vh!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ #creatorDashboardPanel .cs2-profile{
+  display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;
+  margin:-34px 12px 12px!important;padding:12px!important;gap:8px 11px!important;
+  border:1.5px solid #ff42d7!important;border-radius:22px!important;
+  background:linear-gradient(110deg,rgba(13,8,35,.96),rgba(25,10,49,.86)),url('/assets/creator-studio-cinematic.svg?v=4') 100% 0/300% 300%!important;
+  box-shadow:0 0 10px #ff28d5,0 0 22px #b72cff88,inset 0 0 18px #ff2bd522!important
+ }
+ #creatorDashboardPanel .cs2-profile>img{width:66px!important;height:66px!important}
+ #creatorDashboardPanel .cs2-level{
+  display:grid!important;grid-column:1/-1!important;gap:5px!important;
+  margin:2px 0 0!important;padding:9px 2px 0!important;border-top:1px solid #ffffff30!important
+ }
+ #creatorDashboardPanel .cs2-level strong{font-size:16px!important}
+ #creatorDashboardPanel .cs2-level small{font-size:12px!important}
+ #creatorDashboardPanel .cs2-level-track{height:8px!important;border-radius:99px!important;background:#333047!important}
+ #creatorDashboardPanel .cs2-level-track span{display:block!important}
+ #creatorDashboardPanel .cs2-status{margin:10px 12px 12px!important;padding:12px!important;border:1px solid #75618f!important;border-radius:18px!important;background:linear-gradient(110deg,#11142e,#20113b)!important;font-size:12px!important;line-height:1.35!important}
+ #creatorDashboardPanel .cs2-reference-subnav{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+  margin:18px 12px 12px!important;padding:0!important
+ }
+ #creatorDashboardPanel .cs2-reference-subnav button{
+  min-width:0!important;min-height:48px!important;padding:8px 5px!important;
+  border:1px solid #73518f!important;border-radius:999px!important;
+  background:linear-gradient(120deg,#10132e,#21103f)!important;color:#fff!important;
+  font-size:clamp(10px,3.2vw,13px)!important;font-weight:900!important;white-space:normal!important
+ }
+ #creatorDashboardPanel .cs2-reference-subnav button:focus,
+ #creatorDashboardPanel .cs2-reference-subnav button:active{
+  border-color:#ff45d1!important;background:linear-gradient(100deg,#fa20b9,#a52cff)!important;
+  box-shadow:0 0 14px #ff32c5!important
+ }
+ #creatorDashboardPanel .cs2-tab-panel{margin:0 12px 14px!important;padding:15px!important}
+ #creatorDashboardPanel .cs2-tab-panel.active{display:block!important}
+ #creatorDashboardPanel .cs2-tabs{position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important}
+}
+</style>
+<style id="creator-studio-reference-bottom-section-20261217">
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-reference-subnav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:14px 12px 12px!important;padding:0!important}
+ #creatorDashboardPanel .cs2-reference-subnav button{min-width:0!important;min-height:48px!important;padding:8px 5px!important;border:1px solid #73518f!important;border-radius:999px!important;background:linear-gradient(120deg,#10132e,#21103f)!important;color:#fff!important;font-size:clamp(10px,3.2vw,13px)!important;font-weight:900!important}
+ #creatorDashboardPanel .cs2-reference-subnav button:first-child{border-color:#ff45d1!important;background:linear-gradient(100deg,#fa20b9,#a52cff)!important;box-shadow:0 0 14px #ff32c5!important}
+ #creatorDashboardPanel .cs2-videos-intro{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-height:112px!important;margin:12px 12px 10px!important;padding:14px!important;overflow:hidden!important;border:1px solid #c23be9!important;border-radius:18px!important;background:linear-gradient(100deg,rgba(8,7,30,.97),rgba(22,8,47,.66)),url('/assets/creator-studio-cinematic.svg?v=5') center/cover!important;box-shadow:0 0 15px #b62cff66!important}
+ #creatorDashboardPanel .cs2-videos-intro h2{margin:0 0 5px!important;font-size:clamp(19px,5.5vw,25px)!important;line-height:1.05!important;font-style:italic!important}
+ #creatorDashboardPanel .cs2-videos-intro p{margin:0!important;font-size:12px!important;line-height:1.3!important}
+ #creatorDashboardPanel .cs2-videos-icon{font-size:38px!important;color:#ff56e0!important;text-shadow:0 0 14px #ff27c7!important}
+ #creatorDashboardPanel .cs2-camera-art{font-size:54px!important;filter:drop-shadow(0 0 10px #fa35d2)!important}
+ #creatorDashboardPanel #creatorTabOverview{display:block!important;margin:0!important;padding:0 0 16px!important;border:0!important;background:transparent!important}
+ #creatorDashboardPanel #creatorOverviewRecent{margin:10px 12px!important;padding:10px!important;border:1.5px solid #d62cf4!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(15,8,40,.98),rgba(25,10,49,.92))!important;box-shadow:0 0 13px #d42cf566!important}
+ #creatorDashboardPanel #creatorOverviewRecent .cs2-content-row{min-height:88px!important;padding:8px!important;border:1px solid #684080!important;border-radius:14px!important;background:rgba(12,9,35,.86)!important}
+ #creatorDashboardPanel #creatorOverviewRecent .cs2-content-thumb{width:78px!important;height:82px!important;flex:0 0 78px!important;border-radius:10px!important}
+ #creatorDashboardPanel #creatorOverviewRecent .cs2-content-info strong{font-size:14px!important}
+ #creatorDashboardPanel #creatorOverviewRecent .cs2-content-info small{font-size:11px!important}
+ #creatorDashboardPanel .cs2-video-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:12px!important}
+ #creatorDashboardPanel .cs2-video-actions button{min-width:0!important;min-height:52px!important;margin:0!important;padding:10px 7px!important;font-size:clamp(11px,3.3vw,14px)!important;white-space:normal!important}
+ #creatorDashboardPanel .cs2-deposit-banner{position:relative!important;display:flex!important;align-items:center!important;min-height:145px!important;margin:12px!important;padding:15px!important;overflow:hidden!important;border:2px solid #f347e5!important;border-radius:20px!important;background:linear-gradient(90deg,rgba(10,6,30,.96),rgba(38,7,53,.54)),url('/assets/bazarama-miami-hero.jpg?v=7') center 54%/cover!important;box-shadow:0 0 15px #f32bc8!important}
+ #creatorDashboardPanel .cs2-deposit-copy{position:relative!important;z-index:2!important;width:76%!important}
+ #creatorDashboardPanel .cs2-deposit-copy button{width:100%!important;padding:10px 8px!important;border:1px solid #ff65e7!important;border-radius:999px!important;background:linear-gradient(100deg,#f719b6,#a72be9)!important;color:#fff!important;font-weight:950!important;font-size:clamp(12px,3.6vw,16px)!important;box-shadow:0 0 13px #f72bc8!important}
+ #creatorDashboardPanel .cs2-deposit-copy p{margin:8px 0 0!important;color:#fff!important;font-size:12px!important;line-height:1.25!important}
+ #creatorDashboardPanel .cs2-deposit-car{position:absolute!important;right:4px!important;bottom:2px!important;font-size:55px!important;filter:drop-shadow(0 0 12px #f32bc8)!important}
+}
 </style>
 </body></html>
