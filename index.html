@@ -2469,15 +2469,33 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 </style>
 
 <style id="home-baza-live-cta-style">
-.home-baza-live-wrap{margin:14px 12px 16px;position:relative;z-index:2}
-.home-baza-live{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:13px 16px;border:1.5px solid #ff63d4;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;cursor:pointer;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
-.home-baza-live:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
-.home-baza-live-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #ff8be3;border-radius:50%;font-size:27px;color:#fff;background:linear-gradient(145deg,#ff249e,#8b35ff);box-shadow:0 0 16px #ff28c9}
-.home-baza-live-copy{display:grid;gap:4px;min-width:0;flex:1}.home-baza-live-copy strong{font-size:19px;font-weight:1000;letter-spacing:1.8px;color:#fff;text-shadow:0 0 10px #ff38ce,0 0 18px #9a48ff}.home-baza-live-copy small{font-size:11px;font-weight:750;color:#d9d5ee;line-height:1.3}.home-baza-live-arrow{font-size:25px;font-weight:1000;color:#78f5ff;text-shadow:0 0 12px #22eaff}.home-baza-live-pulse{position:absolute;right:53px;top:13px;width:8px;height:8px;border-radius:50%;background:#ff4d9d;box-shadow:0 0 10px #ff4d9d}
+.home-feature-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 12px 16px;position:relative;z-index:2;max-width:760px;margin-left:auto;margin-right:auto}
+.home-baza-live-wrap,.home-creator-wrap{margin:0;position:relative;z-index:2;min-width:0}
+.home-baza-live,.home-creator-cta{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:88px;padding:12px 11px;border-radius:20px;overflow:hidden;text-align:left;color:#fff;cursor:pointer}
+.home-baza-live{border:1.5px solid #ff63d4;background:radial-gradient(ellipse at 8% 50%,#ff25ba55,transparent 42%),linear-gradient(112deg,#260b45 0%,#111936 52%,#071d38 100%);box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c;animation:homeBazaLiveGlow 2.8s ease-in-out infinite}
+.home-creator-cta{border:1.5px solid #a6ff45;background:radial-gradient(ellipse at 8% 50%,#8dff3e42,transparent 44%),linear-gradient(112deg,#102d20 0%,#102b30 52%,#101d35 100%);box-shadow:0 0 10px #8cff4b66,0 0 24px #21e5c044,inset 0 0 20px #8dff3e1c;animation:homeCreatorGlow 2.8s ease-in-out infinite}
+.home-baza-live:before,.home-creator-cta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff18 48%,transparent 72%);transform:translateX(-120%);animation:homeBazaLiveShine 4s ease-in-out infinite}
+.home-baza-live-icon,.home-creator-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;font-size:23px;color:#fff}
+.home-baza-live-icon{border:2px solid #ff8be3;background:linear-gradient(145deg,#ff249e,#8b35ff);box-shadow:0 0 16px #ff28c9}
+.home-creator-icon{border:2px solid #caff8f;background:linear-gradient(145deg,#a4ff35,#00bfa5);box-shadow:0 0 16px #8cff4b}
+.home-baza-live-copy,.home-creator-copy{display:grid;gap:4px;min-width:0;flex:1}
+.home-baza-live-copy strong,.home-creator-copy strong{font-size:16px;font-weight:1000;letter-spacing:1px;color:#fff;line-height:1.1}
+.home-baza-live-copy strong{text-shadow:0 0 10px #ff38ce,0 0 18px #9a48ff}
+.home-creator-copy strong{text-shadow:0 0 10px #9cff45,0 0 18px #00d9ba}
+.home-baza-live-copy small,.home-creator-copy small{font-size:10px;font-weight:750;color:#e0e6ee;line-height:1.3}
+.home-baza-live-arrow,.home-creator-arrow{font-size:21px;font-weight:1000}
+.home-baza-live-arrow{color:#78f5ff;text-shadow:0 0 12px #22eaff}
+.home-creator-arrow{color:#baff6f;text-shadow:0 0 12px #8cff4b}
+.home-baza-live-pulse,.home-creator-pulse{position:absolute;right:12px;top:10px;width:7px;height:7px;border-radius:50%}
+.home-baza-live-pulse{background:#ff4d9d;box-shadow:0 0 10px #ff4d9d}
+.home-creator-pulse{background:#a6ff45;box-shadow:0 0 10px #a6ff45}
+.home-baza-live:focus-visible,.home-creator-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes homeBazaLiveGlow{0%,100%{box-shadow:0 0 10px #ff25c966,0 0 24px #a32cff44,inset 0 0 20px #ff36c51c}50%{box-shadow:0 0 17px #ff25c9aa,0 0 32px #22dfff55,inset 0 0 25px #ff36c52b}}
+@keyframes homeCreatorGlow{0%,100%{box-shadow:0 0 10px #8cff4b66,0 0 24px #21e5c044,inset 0 0 20px #8dff3e1c}50%{box-shadow:0 0 17px #a6ff45aa,0 0 32px #21e5c055,inset 0 0 25px #8dff3e2b}}
 @keyframes homeBazaLiveShine{0%,55%,100%{transform:translateX(-120%)}75%{transform:translateX(120%)}}
-@media(prefers-reduced-motion:reduce){.home-baza-live,.home-baza-live:before{animation:none}}
-@media(min-width:700px){.home-baza-live-wrap{max-width:760px;margin:18px auto}.home-baza-live{min-height:92px;padding:16px 22px}.home-baza-live-copy strong{font-size:22px}}
+@media(max-width:420px){.home-feature-actions{gap:8px}.home-baza-live,.home-creator-cta{gap:6px;min-height:84px;padding:10px 8px;border-radius:17px}.home-baza-live-icon,.home-creator-icon{width:35px;height:35px;flex-basis:35px;font-size:20px}.home-baza-live-copy strong,.home-creator-copy strong{font-size:13px;letter-spacing:.5px}.home-baza-live-copy small,.home-creator-copy small{font-size:9px}.home-baza-live-arrow,.home-creator-arrow{font-size:17px}}
+@media(min-width:700px){.home-feature-actions{gap:14px;margin-top:18px;margin-bottom:18px}.home-baza-live,.home-creator-cta{min-height:96px;padding:16px 18px}.home-baza-live-icon,.home-creator-icon{width:46px;height:46px;flex-basis:46px}.home-baza-live-copy strong,.home-creator-copy strong{font-size:20px}.home-baza-live-copy small,.home-creator-copy small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.home-baza-live,.home-creator-cta,.home-baza-live:before,.home-creator-cta:before{animation:none}}
 </style>
 
 <style id="home-baza-live-studio-open-fix">
@@ -2589,11 +2607,19 @@ body.baza-live-studio-open{overflow:hidden!important}
 <div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
-<section class="home-baza-live-wrap" aria-label="Baza Live">
- <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
-  <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
-  <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
- </button>
+<section class="home-feature-actions" aria-label="Les espaces phares de Bazarama">
+ <div class="home-baza-live-wrap" aria-label="Baza Live">
+  <button id="homeBazaLiveButton" class="home-baza-live" type="button" onclick="openVibeLiveSetup()">
+   <span class="home-baza-live-pulse" aria-hidden="true"></span><span class="home-baza-live-icon" aria-hidden="true">◉</span>
+   <span class="home-baza-live-copy"><strong>BAZA LIVE</strong><small>Rejoins le direct · Diffuse en un instant</small></span><span class="home-baza-live-arrow" aria-hidden="true">↗</span>
+  </button>
+ </div>
+ <div class="home-creator-wrap">
+  <button id="homeCreatorButton" class="home-creator-cta" type="button" onclick="showCreatorDashboard()">
+   <span class="home-creator-pulse" aria-hidden="true"></span><span class="home-creator-icon" aria-hidden="true">✦</span>
+   <span class="home-creator-copy"><strong>ESPACE CRÉATEUR</strong><small>Stats et outils pour développer ton univers</small></span><span class="home-creator-arrow" aria-hidden="true">↗</span>
+  </button>
+ </div>
 </section>
 
 
