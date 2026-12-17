@@ -8,6 +8,7 @@
  --cs-glow-pink:0 0 7px #ff3acb,0 0 19px #ff3acb88;
 }
 body.creator-studio-mode{background:var(--cs-bg)!important;color:var(--cs-text)!important;overflow:hidden!important}
+body.creator-studio-mode>header.miami-header{display:none!important}
 body.creator-studio-mode .miami-action-strip,
 body.creator-studio-mode .ai-launch,
 body.creator-studio-mode #creatorDashboardStatus{display:none!important}
@@ -24,6 +25,7 @@ body.creator-studio-mode main#mainContent{
  border:0!important;box-shadow:none!important;
 }
 /* 01 — Header artwork only. All branding and controls remain real HTML. */
+#creatorDashboardPanel .creator-hero::before{content:none!important}
 #creatorDashboardPanel .creator-hero{
  position:relative!important;isolation:isolate;box-sizing:border-box!important;flex:0 0 clamp(104px,15.2dvh,142px)!important;
  width:100%!important;height:clamp(104px,15.2dvh,142px)!important;min-height:0!important;margin:0 0 5px!important;
