@@ -2528,50 +2528,66 @@ body.creator-studio-mode #creatorDashboardPanel{display:block!important;visibili
 body.creator-studio-mode{padding-bottom:0!important;background:#050714!important;overflow-x:hidden!important}
 </style>
 <style id="creator-studio-cinematic-v2">
-/* BAZA CREATOR STUDIO — images cinématiques originales, couches décoratives non interactives */
+/* Direction artistique cinématique BAZARAMA — portée limitée au Creator Studio */
+body.creator-studio-mode{
+ background-color:#050714!important;
+ background-image:linear-gradient(180deg,rgba(5,7,20,.62),rgba(5,7,20,.9)),url('/assets/creator-studio-cinematic.svg')!important;
+ background-size:100% 100%,300% 300%!important;
+ background-position:center,100% 0!important;
+ background-attachment:fixed!important;
+}
+#creatorDashboardPanel.creator-studio-v2{
+ background-color:#070b1b;
+ background-image:linear-gradient(180deg,rgba(5,8,24,.76),rgba(5,8,24,.94)),url('/assets/creator-studio-cinematic.svg');
+ background-size:100% 100%,300% 300%;background-position:center,100% 0;background-repeat:no-repeat;
+}
 #creatorDashboardPanel .cs2-hero{
- background-image:linear-gradient(90deg,rgba(5,7,23,.82) 0%,rgba(8,7,27,.45) 52%,rgba(7,8,24,.12) 100%),linear-gradient(0deg,rgba(5,7,22,.86),transparent 62%),url('/assets/creator-studio-cinematic.svg');
+ background-image:linear-gradient(90deg,rgba(5,7,23,.66),rgba(8,7,27,.2) 60%,rgba(7,8,24,.05)),linear-gradient(0deg,rgba(5,7,22,.72),transparent 58%),url('/assets/creator-studio-cinematic.svg');
  background-size:100% 100%,100% 100%,300% 300%;background-position:center,center,0 0;background-repeat:no-repeat;
 }
-#creatorDashboardPanel .cs2-hero:before{background:linear-gradient(180deg,transparent 30%,rgba(6,8,24,.84) 100%);opacity:.9}
+#creatorDashboardPanel .cs2-hero:before{background:linear-gradient(180deg,transparent 25%,rgba(6,8,24,.78) 100%);opacity:.88}
 #creatorDashboardPanel .cs2-hero:after{background:radial-gradient(circle,#ff39c955 0 15%,transparent 68%);filter:blur(12px)}
-#creatorDashboardPanel .cs2-profile{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,rgba(13,15,37,.9),rgba(8,22,44,.78)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
+#creatorDashboardPanel .cs2-profile{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(100deg,rgba(13,15,37,.82),rgba(8,22,44,.68)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
 #creatorDashboardPanel .cs2-profile>*{position:relative;z-index:1}
-#creatorDashboardPanel .cs2-profile:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.08),rgba(7,10,27,.68))}
+#creatorDashboardPanel .cs2-profile:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.08),rgba(7,10,27,.56))}
 #creatorDashboardPanel .cs2-metric{position:relative;isolation:isolate;overflow:hidden;background:#0b1023}
-#creatorDashboardPanel .cs2-metric:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.48;background-image:linear-gradient(0deg,rgba(5,8,25,.94),rgba(5,8,25,.28)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
+#creatorDashboardPanel .cs2-metric:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.62;background-image:linear-gradient(0deg,rgba(5,8,25,.88),rgba(5,8,25,.12)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
 #creatorDashboardPanel .cs2-metric.pink:before{background-position:center,50% 0}
 #creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0}
-#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,0 50%}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,100% 0}
 #creatorDashboardPanel .cs2-metric.violet:before{background-position:center,50% 50%}
+#creatorDashboardPanel .cs2-metric.gold:after{content:"10s+";position:absolute;right:9px;top:9px;z-index:2;padding:3px 7px;border:1px solid #ffdc3c;border-radius:8px;background:rgba(5,12,32,.78);color:#fff28a;font-size:12px;font-weight:1000;text-shadow:0 0 9px #ffcf39;box-shadow:0 0 10px #ffdc3c66}
 #creatorDashboardPanel .cs2-metric>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
 #creatorDashboardPanel .cs2-revenue{background:#071b20}
-#creatorDashboardPanel .cs2-revenue article{position:relative;isolation:isolate;overflow:hidden;background:rgba(4,27,25,.56)}
-#creatorDashboardPanel .cs2-revenue article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.46;background-image:linear-gradient(90deg,rgba(3,28,25,.92),rgba(3,20,29,.28)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
+#creatorDashboardPanel .cs2-revenue article{position:relative;isolation:isolate;overflow:hidden;background:rgba(4,27,25,.42)}
+#creatorDashboardPanel .cs2-revenue article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.64;background-image:linear-gradient(90deg,rgba(3,28,25,.76),rgba(3,20,29,.18)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat}
 #creatorDashboardPanel .cs2-revenue article:first-child:before{background-position:center,100% 50%}
 #creatorDashboardPanel .cs2-revenue article:last-child:before{background-position:center,0 100%}
 #creatorDashboardPanel .cs2-revenue article>*{position:relative;z-index:1}
-#creatorDashboardPanel .cs2-shortcuts button{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(12,17,39,.84),rgba(8,12,29,.88))}
-#creatorDashboardPanel .cs2-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.48;background-image:linear-gradient(0deg,rgba(6,9,27,.96),rgba(6,9,27,.12)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat;transition:opacity .2s ease}
+#creatorDashboardPanel .cs2-shortcuts button{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(12,17,39,.48),rgba(8,12,29,.72))}
+#creatorDashboardPanel .cs2-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.68;background-image:linear-gradient(0deg,rgba(6,9,27,.84),rgba(6,9,27,.04)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-repeat:no-repeat;transition:opacity .2s ease}
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(1):before{background-position:center,0 50%}
-#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,100% 100%}
+#creatorDashboardPanel .cs2-shortcuts button:nth-child(2):before{background-position:center,50% 100%}
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(3):before{background-position:center,100% 50%}
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(4):before{background-position:center,0 100%}
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(5):before{background-position:center,100% 100%}
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{background-position:center,100% 100%}
 #creatorDashboardPanel .cs2-shortcuts button>*{position:relative;z-index:1;text-shadow:0 2px 8px #030510}
-#creatorDashboardPanel .cs2-shortcuts button:active:before{opacity:.68}
-#creatorDashboardPanel .cs2-boost{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(13,9,35,.58),rgba(19,8,40,.72)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,0 0}
+#creatorDashboardPanel .cs2-shortcuts button:active:before{opacity:.82}
+#creatorDashboardPanel .cs2-boost{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(13,9,35,.38),rgba(19,8,40,.58)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,0 0}
 #creatorDashboardPanel .cs2-boost>*{position:relative;z-index:1}
 #creatorDashboardPanel .cs2-boost:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,45,199,.16),transparent)}
 #creatorDashboardPanel .cs2-rocket{filter:drop-shadow(0 0 12px #ff4cdd);animation:cs2RocketFloat 3.8s ease-in-out infinite}
-#creatorDashboardPanel .cs2-progress{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(8,13,34,.91),rgba(8,13,34,.72)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 100%}
+#creatorDashboardPanel .cs2-progress{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,rgba(8,13,34,.76),rgba(8,13,34,.64)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
 #creatorDashboardPanel .cs2-progress>*{position:relative;z-index:1}
-#creatorDashboardPanel .cs2-tab-panel{background-image:linear-gradient(145deg,rgba(13,20,43,.94),rgba(7,12,29,.94)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
+#creatorDashboardPanel .cs2-progress:after{content:"✦  ♛  ✧  ♜  ✦";position:absolute;right:12px;top:9px;z-index:0;color:#ffdd75;opacity:.48;font-size:22px;letter-spacing:9px;text-shadow:0 0 12px #ffb82d;pointer-events:none}
+#creatorDashboardPanel .cs2-tab-panel{background-image:linear-gradient(145deg,rgba(13,20,43,.86),rgba(7,12,29,.88)),url('/assets/creator-studio-cinematic.svg');background-size:100% 100%,300% 300%;background-position:center,100% 0}
 @keyframes cs2RocketFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @media(max-width:650px){
+ body.creator-studio-mode{background-attachment:scroll!important}
  #creatorDashboardPanel .cs2-hero{background-position:center,center,0 0}
- #creatorDashboardPanel .cs2-metric:before,#creatorDashboardPanel .cs2-revenue article:before,#creatorDashboardPanel .cs2-shortcuts button:before{opacity:.38}
+ #creatorDashboardPanel .cs2-metric:before,#creatorDashboardPanel .cs2-revenue article:before{opacity:.52}
+ #creatorDashboardPanel .cs2-shortcuts button:before{opacity:.58}
  #creatorDashboardPanel .cs2-boost{background-position:center,0 0}
 }
 @media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-rocket{animation:none}}
