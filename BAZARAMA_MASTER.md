@@ -100,3 +100,13 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Les données XP et niveaux restent non activées tant que les règles officielles ne sont pas configurées : aucune progression fictive n'est ajoutée.
 - Contrôles effectués après écriture : à compléter après relecture du fichier et vérification des IDs/handlers. Aucun test navigateur Android, comparaison pixel à pixel ni déploiement n'est revendiqué.
 - Le bandeau supérieur n'est présent qu'une fois dans le markup du Creator Studio. La barre inférieure fixe est l'unique navigation persistante.
+
+ 
+### Ajustement de la section basse selon la 3e capture — 17 décembre 2026
+- Commit : `127a8398ba3a60141ac5100cb0c5d52032679ab2` sur `feature/creator-studio-susmabit3`.
+- La navigation secondaire est replacée dans le contenu inférieur, comme dans la capture 3, avec des actions de défilement vers le profil, la liste des vidéos et les statistiques.
+- La vue d'ensemble comprend désormais une introduction visuelle, la liste récente des publications existantes, les actions Publier une vidéo et Lancer un Baza Live, puis le bandeau Déposer une annonce.
+- Le bouton de dépôt réutilise le gestionnaire existant `showPublish()`; le bouton Live réutilise `openVibeLiveSetup()`. Pas de nouvelle route.
+- Les assets de fond `creator-studio-cinematic.svg` et `bazarama-miami-hero.jpg` ont été vérifiés dans la branche.
+- Contrôles statiques après écriture : aucun ID dupliqué ; un seul topbar, un seul hero, une seule barre fixe inférieure ; navigation secondaire et blocs vidéo/dépôt présents ; gestionnaires Publier et Live présents.
+- Contrôle visuel réel non validé : la prévisualisation Vercel `bazarama-frgithub-3oy8it89x-projets-commerciaux.vercel.app` répond avec redirection vers `/login` (protection de déploiement). Aucun contournement de sécurité effectué. Pas de capture Android ni de comparaison pixel à pixel réalisée.
