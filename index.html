@@ -2858,7 +2858,7 @@ body.creator-studio-mode main{padding-bottom:105px!important}
    <div class="creator-section-title"><h2><span>▣</span> Créer et publier</h2></div>
    <div class="creator-create-grid">
     <button class="creator-action-card" style="--action:#a6ff00" type="button" onclick="openVibeCamera()"><span class="action-icon">▣</span><strong>Publier</strong><small>Vidéo · Photo</small></button>
-    <button class="creator-action-card" style="--action:#c34dff" type="button" onclick="openCreatorTab('studio')"><span class="action-icon">✂</span><strong>Monter une vidéo</strong><small>BAZA Studio · En préparation</small></button>
+    <button class="creator-action-card" style="--action:#c34dff" type="button" onclick="openCreatorFeature('Montage vidéo')"><span class="action-icon">✂</span><strong>Monter une vidéo</strong><small>BAZA Studio · En préparation</small></button>
     <button class="creator-action-card" style="--action:#ff42c7" type="button" onclick="openVibeLiveSetup()"><span class="action-icon">◉</span><strong>Lancer un LIVE</strong><small>Direct avec ta communauté</small></button>
     <button class="creator-action-card" style="--action:#25eaff" type="button" onclick="openCreatorLibrary()"><span class="action-icon">▣</span><strong>Bibliothèque</strong><small>Replays · Projets</small></button>
    </div>
@@ -2913,7 +2913,7 @@ body.creator-studio-mode main{padding-bottom:105px!important}
   </section>
  </section>
  <section class="creator-tab-panel" id="creatorTabCommunity">
-  <section class="creator-studio-section"><div class="creator-section-title"><h2>♧ Communauté des créateurs</h2></div><div class="creator-performance-grid"><article class="creator-metric" style="--metric:#c34dff"><small>Abonnés</small><strong id="creatorCommunityFollowers">0</strong></article><article class="creator-metric" style="--metric:#25eaff"><small>Abonnements</small><strong id="creatorCommunityFollowing">0</strong></article></div><button class="creator-neon-button" type="button" onclick="openBazaramaSocial()">Ouvrir Baza Vibe</button><div class="creator-card"><h3>Défi et classement créateur</h3><div id="creatorCommunityLeaderboard" class="creator-empty">Le classement existant sera chargé ici.</div><button class="creator-neon-button" type="button" onclick="openBazaramaSocial()">Voir la communauté</button></div><div class="creator-settings-note">Baza Collabor et les niveaux XP ne disposent pas encore d'un moteur de collaboration et d'un registre d'expérience dédiés. Ils restent identifiés comme fonctionnalités à construire.</div></section>
+  <section class="creator-studio-section"><div class="creator-section-title"><h2>♧ Communauté des créateurs</h2></div><div class="creator-performance-grid"><article class="creator-metric" style="--metric:#c34dff"><small>Abonnés</small><strong id="creatorCommunityFollowers">0</strong></article><article class="creator-metric" style="--metric:#25eaff"><small>Abonnements</small><strong id="creatorCommunityFollowing">0</strong></article></div><button class="creator-neon-button" type="button" onclick="openCreatorCommunity()">Ouvrir Baza Vibe</button><div class="creator-card"><h3>Défi et classement créateur</h3><div id="creatorCommunityLeaderboard" class="creator-empty">Le classement existant sera chargé ici.</div><button class="creator-neon-button" type="button" onclick="openCreatorCommunity()">Voir la communauté</button></div><div class="creator-settings-note">Baza Collabor et les niveaux XP ne disposent pas encore d'un moteur de collaboration et d'un registre d'expérience dédiés. Ils restent identifiés comme fonctionnalités à construire.</div></section>
  </section>
  <section class="creator-tab-panel" id="creatorTabLibrary">
   <section class="creator-studio-section"><div class="creator-section-title"><h2>▣ Ma bibliothèque privée</h2><button class="creator-period" type="button" onclick="openCreatorTab('studio')">Retour Studio</button></div><div id="creatorLibraryContent" class="creator-empty">Chargement des replays et projets…</div><button class="creator-neon-button" type="button" onclick="createCreatorProject()">＋ Nouveau projet</button></section>
@@ -5779,6 +5779,7 @@ async function createCreatorProject(){
 function openCreatorAssistant(){
  if(typeof toggleAssistant==="function"){toggleAssistant(true);const input=$("aiInput");if(input){input.placeholder="Demande à BAZA d'analyser tes idées de contenu…";input.focus()}}
 }
+function openCreatorCommunity(){document.body.classList.remove("creator-studio-mode");openBazaramaSocial();}
 function openCreatorFeature(name){
  alert(name+" : cette fonctionnalité n'est pas encore connectée. Elle ne simule aucune récompense ni collaboration.");
 }
