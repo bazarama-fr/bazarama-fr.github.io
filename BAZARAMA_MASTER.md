@@ -1,0 +1,63 @@
+# BAZARAMA_MASTER.md
+## Carnet de bord central — 17 décembre 2026
+
+### Dépôt et environnement
+- Dépôt : https://github.com/bazarama-fr/bazarama-fr.github.io
+- Branche de travail Creator Studio : `feature/creator-studio-susmabit3`
+- Production : aucune modification effectuée pendant cette session.
+- Services connus : GitHub, Cloudflare Workers, Vercel, Supabase, Stripe et Brevo.
+- Ne jamais publier de secrets, clés API ou identifiants dans ce document.
+
+### État Git vérifié
+- HEAD de `feature/creator-studio-susmabit3` au début de cette session : `0e74368f4211697015803f83ea5962d716bdf27c`.
+- Message : `Use real Miami image backgrounds across all Creator Studio cards`.
+- Parent du commit : `dfcba71191425f4df1e1cae97c31d65f6f99e2f1`.
+- Fichier modifié par ce dernier commit : `index.html` (28 ajouts, 23 suppressions).
+- Branche de sauvegarde `backup/Susmabit-3` vérifiée : HEAD `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`.
+- Commit historique de restauration fourni et retrouvé dans l'historique de la branche de travail : `433883305dd5488c8c85eef94c54970acdd8012d`.
+- Référence visuelle historique fournie : `633f91a5c6e22030ed230bc7633b03f387744fbe`; son rôle exact doit être revalidé avant toute restauration.
+- Comparaison GitHub : la branche de travail est en avance de 86 commits sur la branche `backup/Susmabit-3`, et en avance de 36 commits sur le commit historique `4338833...`. Ne pas confondre ces références.
+- Ce fichier n'existait pas à la racine de la branche au moment de sa création. L'audit fonctionnel disponible est `AUDIT-FONCTIONNEL-2026-12-17.md`.
+
+### État du Creator Studio
+- Le Creator Studio v2 est intégré dans `index.html`, section `#creatorDashboardPanel`.
+- Les principales zones identifiées comprennent le bandeau, les métriques, les revenus, les raccourcis, la progression, les onglets, les vidéos, les gains, le programme et les bonus.
+- Assets visuels repérés : `assets/creator-studio-cinematic.svg`, `assets/creator-studio-gift.svg`, `assets/creator-studio-hero.svg`, `assets/creator-studio-rocket.svg`, `assets/cs-card-*.svg`, `assets/cs-stat-*.svg` et `assets/creator-studio-gta6-photo-sprite.jpg`.
+- Le dernier commit a remplacé un fond photo embarqué par une référence à l'asset Miami existant dans les règles du tableau de bord.
+- Plusieurs blocs CSS successifs ciblent les mêmes cartes. Avant la prochaine modification visuelle, analyser leur ordre de cascade et vérifier quelles règles gagnent réellement.
+- La direction artistique reste GTA 6 / Vice City / Miami : visuels distincts adaptés à chaque zone, lisibilité prioritaire, contrastes maîtrisés, responsive mobile/desktop.
+- Ne pas modifier arbitrairement les dimensions globales, ne pas remplacer les fonctions par des maquettes statiques et ne pas supprimer de fonctionnalité.
+
+### Fonctionnalités et intégrations à préserver
+Marketplace, annonces, comptes/profils, messagerie, Baza Vibe, réseau social, vidéos verticales, Baza Live, Creator Studio, revenus, notifications, annonces sponsorisées, Stripe, Supabase et Brevo.
+Aucune intégration ni aucun secret n'a été modifié pendant cette session.
+
+### Audit et tests connus
+- Le rapport `AUDIT-FONCTIONNEL-2026-12-17.md` décrit des contrôles statiques et leurs limites.
+- Il rapporte notamment des corrections statiques pour les liaisons LiveKit, le démarrage du direct, le tri/filtrage des favoris et l'ouverture des publications depuis le profil Baza Vibe.
+- Le rapport précise que les tests réels de navigateur, authentification, persistance Supabase, caméra/micro Android, diffusion LiveKit et paiements Stripe restent non réalisés ou bloqués.
+- Aucun test de navigateur ni déploiement n'a été exécuté pendant la présente session.
+- Ne jamais présenter les contrôles statiques comme une validation fonctionnelle complète.
+
+### Problèmes / points de vigilance
+1. Le fichier `BAZARAMA_MASTER.md` était absent de la racine de la branche ; ce carnet est créé pour assurer la continuité.
+2. Examiner les blocs CSS Creator Studio successifs et les éventuelles règles redondantes ou contradictoires.
+3. Vérifier visuellement chaque fond de carte sur mobile et ordinateur, sans se fier uniquement aux déclarations CSS.
+4. Le rapport d'audit identifie un risque de double entrée d'historique lors de l'ouverture d'un détail d'annonce ; à reproduire dans un vrai navigateur avant correction.
+5. Les tests nécessitant des comptes, appareils ou services distants restent à planifier dans un environnement contrôlé.
+
+### Prochaine mission exacte
+Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un audit ciblé du Creator Studio GTA 6 / Miami :
+- inventorier les blocs CSS et leurs priorités réelles ;
+- associer chaque carte et zone à son visuel dédié ;
+- identifier les fonds réutilisés, les règles écrasées et les éventuels assets inutilisés ;
+- vérifier les contrastes, la lisibilité et les dimensions sans refonte globale ;
+- préserver tous les gestionnaires JavaScript, identifiants, intégrations et parcours existants ;
+- ne modifier que les points confirmés, puis effectuer les contrôles statiques possibles et documenter leurs limites.
+
+### Procédure de restauration
+- Ne jamais restaurer automatiquement sur la seule base d'un ancien SHA.
+- Avant restauration : relever le HEAD actuel, créer/valider une sauvegarde de la branche de travail, comparer les commits et examiner les fichiers impactés.
+- Commit historique de restauration connu : `433883305dd5488c8c85eef94c54970acdd8012d`.
+- Branche de sauvegarde actuellement observée : `backup/Susmabit-3` au commit `0504c518eef5dadb37f4e7b4bf73d2165ffaf830`.
+- Toute restauration ou intervention sur la production exige une validation explicite et une vérification post-opération.
