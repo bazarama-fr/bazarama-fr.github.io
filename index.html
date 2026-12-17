@@ -5099,6 +5099,11 @@ let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent)return;
+ const dataEvent=window.BazaLiveKit.RoomEvent.DataReceived;
+ if(dataEvent)room.on(dataEvent,(payload,participant)=>handleBvLiveData(payload,participant));
+}
 function handleBvLiveData(payload,participant){
   try{
    const msg=JSON.parse(new TextDecoder().decode(payload));
