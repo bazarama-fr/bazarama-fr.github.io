@@ -162,3 +162,36 @@ Ne pas démarrer le moteur de montage avant d'avoir validé le flux d'enregistre
 - Vercel Preview uniquement. Aucun merge et aucun déploiement production.
 - Aucun changement des fonctions de capture caméra, de publication live, d'authentification, de CAPTCHA, Stripe ou webhooks.
 - Tests automatiques de build Vercel à vérifier ; le rendu et les interactions Android nécessitent encore validation réelle sur le téléphone.
+
+
+## Reconstruction technique de l'interface Studio — 17 décembre 2026
+
+La nouvelle référence mobile 864 × 1536 (9:16) remplace les interprétations précédentes comme modèle graphique.
+
+### Architecture livrée sur la branche
+- Suppression des cinq anciennes feuilles CSS Creator Studio contradictoires et des règles empilées qui se neutralisaient.
+- Création de assets/creator-studio.css comme feuille de style dédiée, chargée après les styles globaux.
+- Définition de variables de thème centralisées : fond bleu nuit, vert fluorescent, violet, rose, cyan et jaune.
+- Définition de modules de mise en page séparés : en-tête, niveau XP, onglets, performances, création, contenus/assistant, monétisation, cartes de fonctionnalités et navigation inférieure.
+- Grille CSS dédiée au Studio avec cinq rangées de tableau de bord et une grille à quatre colonnes pour les statistiques, les raccourcis et les fonctionnalités.
+- Icônes vectorielles SVG intégrées dans le HTML via un sprite SVG local ; aucun visuel de maquette complet n'est utilisé pour simuler l'interface.
+- Ajout de marqueurs data-creator-component pour identifier les blocs pendant les validations ciblées.
+- Masquage de l'en-tête marketplace uniquement pendant le mode Creator Studio ; navigation inférieure existante conservée et restylée.
+- Les handlers JavaScript et les connexions de données existants restent en place.
+
+### Validation effectuée
+- Fichier HTML livré sur la branche et feuille CSS dédiée servie par le déploiement Vercel Preview.
+- Vérification HTTP de la page et de la feuille CSS : réponses 200.
+- Vérification statique des modules, des cinq onglets, des identifiants de données et des handlers existants.
+- Le navigateur automatisé n'est pas disponible dans l'environnement de travail courant ; aucune capture Android réelle, superposition pixel à pixel ou carte thermique ne sera déclarée comme faite sans capture du rendu.
+- La validation finale de la hauteur sans défilement, de la lisibilité et des actions tactiles reste à réaliser sur le téléphone Android à la résolution de référence.
+
+### État
+- [x] Architecture CSS dédiée créée et ancienne pile contradictoire retirée.
+- [x] SVG inline ajoutés pour les icônes de l'interface.
+- [x] Modules Studio identifiables individuellement.
+- [x] Déploiement Preview Vercel READY sur la branche de travail.
+- [ ] Capture réelle sur Android.
+- [ ] Superposition 50 %, carte thermique et comparaison de contours.
+- [ ] Tests tactiles des destinations et vérification des fonctions encore en construction.
+- [ ] Validation visuelle finale avant toute demande de fusion.
