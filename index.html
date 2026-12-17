@@ -3316,6 +3316,7 @@ body.creator-studio-mode{
 <section class="cs2-boost"><div class="cs2-rocket">🚀</div><div><h2>Booste ta visibilité !</h2><p>Publie régulièrement, crée du contenu original et développe ta communauté.</p></div><button type="button" onclick="openCreatorTab('tips')">Voir les conseils 🚀</button></section>
 <section class="cs2-progress"><h2>Ta progression créateur</h2><div class="cs2-progress-track"><span></span></div><div class="cs2-progress-note"><strong>Progression non activée</strong><small>Le système officiel de niveaux et ses critères ne sont pas encore configurés. Aucun niveau fictif n'est affiché.</small></div></section>
 <nav class="cs2-tabs" aria-label="Navigation Creator Studio"><button class="active" type="button" data-creator-tab="overview" onclick="openCreatorTab('overview')"><span>⌂</span><small>Accueil</small></button><button type="button" data-creator-tab="videos" onclick="openCreatorTab('videos')"><span>▣</span><small>Vidéos</small></button><button type="button" class="cs2-mobile-publish" onclick="openVibeCamera()" aria-label="Publier"><span>＋</span><small>Publier</small></button><button type="button" data-creator-tab="stats" onclick="openCreatorTab('stats')"><span>▥</span><small>Stats</small></button><button type="button" data-creator-tab="earnings" onclick="openCreatorTab('earnings')"><span>€</span><small>Revenus</small></button></nav>
+<nav class="cs2-reference-subnav" id="cs2ReferenceSubnav" aria-label="Sections du Creator Studio"><button class="active" type="button" onclick="openCreatorTab('overview')">Vue d’ensemble</button><button type="button" onclick="openCreatorTab('videos')">Mes vidéos</button><button type="button" onclick="openCreatorTab('stats')">Statistiques</button></nav>
 <section class="cs2-tab-panel active" id="creatorTabOverview"><h2>Bienvenue dans ton Creator Studio</h2><p>Retrouve ici les performances et les données réellement disponibles pour ton compte.</p><div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier une vidéo</button><button class="cs2-secondary" type="button" onclick="openVibeLiveSetup()">◉ Lancer un Baza Live</button></section>
 <section class="cs2-tab-panel" id="creatorTabVideos"><div class="cs2-panel-head"><h2>Mes vidéos et publications</h2><button type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="cs2-content-list">Chargement…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier</button></section>
 <section class="cs2-tab-panel" id="creatorTabStats"><h2>Statistiques détaillées</h2><div class="cs2-detail-stats"><article><small>Vues uniques</small><strong id="creatorStatsViews">0</strong></article><article><small>Vues éligibles</small><strong id="creatorStatsEligible">0</strong></article><article><small>Temps regardé</small><strong id="creatorStatsWatch">0 min</strong></article><article><small>Publications</small><strong id="creatorStatsPosts">0</strong></article><article><small>Abonnés</small><strong id="creatorStatsFollowers">0</strong></article><article><small>Abonnements</small><strong id="creatorStatsFollowing">0</strong></article></div><p class="cs2-muted">Les indicateurs affichent uniquement les données renvoyées par les services Bazarama.</p></section>
@@ -6995,4 +6996,46 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 
 <style id="creator-studio-real-miami-photo-override-20261217">/* Supprimé : cet ancien override appliquait la même photo à toutes les cartes et écrasait les visuels dédiés. Les styles distincts sont définis dans creator-studio-cinematic-v2. */</style>
 
+
+<style id="creator-studio-single-scroll-reference-20261217">
+/* Une seule page verticale : haut, statistiques, outils, puis contenu vidéo. */
+@media(max-width:650px){
+ #creatorDashboardPanel.creator-studio-v2{overflow:visible!important;min-height:100vh!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ #creatorDashboardPanel .cs2-profile{
+  display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;
+  margin:-34px 12px 12px!important;padding:12px!important;gap:8px 11px!important;
+  border:1.5px solid #ff42d7!important;border-radius:22px!important;
+  background:linear-gradient(110deg,rgba(13,8,35,.96),rgba(25,10,49,.86)),url('/assets/creator-studio-cinematic.svg?v=4') 100% 0/300% 300%!important;
+  box-shadow:0 0 10px #ff28d5,0 0 22px #b72cff88,inset 0 0 18px #ff2bd522!important
+ }
+ #creatorDashboardPanel .cs2-profile>img{width:66px!important;height:66px!important}
+ #creatorDashboardPanel .cs2-level{
+  display:grid!important;grid-column:1/-1!important;gap:5px!important;
+  margin:2px 0 0!important;padding:9px 2px 0!important;border-top:1px solid #ffffff30!important
+ }
+ #creatorDashboardPanel .cs2-level strong{font-size:16px!important}
+ #creatorDashboardPanel .cs2-level small{font-size:12px!important}
+ #creatorDashboardPanel .cs2-level-track{height:8px!important;border-radius:99px!important;background:#333047!important}
+ #creatorDashboardPanel .cs2-level-track span{display:block!important}
+ #creatorDashboardPanel .cs2-status{margin:10px 12px 12px!important;padding:12px!important;border:1px solid #75618f!important;border-radius:18px!important;background:linear-gradient(110deg,#11142e,#20113b)!important;font-size:12px!important;line-height:1.35!important}
+ #creatorDashboardPanel .cs2-reference-subnav{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+  margin:18px 12px 12px!important;padding:0!important
+ }
+ #creatorDashboardPanel .cs2-reference-subnav button{
+  min-width:0!important;min-height:48px!important;padding:8px 5px!important;
+  border:1px solid #73518f!important;border-radius:999px!important;
+  background:linear-gradient(120deg,#10132e,#21103f)!important;color:#fff!important;
+  font-size:clamp(10px,3.2vw,13px)!important;font-weight:900!important;white-space:normal!important
+ }
+ #creatorDashboardPanel .cs2-reference-subnav button:focus,
+ #creatorDashboardPanel .cs2-reference-subnav button:active{
+  border-color:#ff45d1!important;background:linear-gradient(100deg,#fa20b9,#a52cff)!important;
+  box-shadow:0 0 14px #ff32c5!important
+ }
+ #creatorDashboardPanel .cs2-tab-panel{margin:0 12px 14px!important;padding:15px!important}
+ #creatorDashboardPanel .cs2-tab-panel.active{display:block!important}
+ #creatorDashboardPanel .cs2-tabs{position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important}
+}
+</style>
 </body></html>
