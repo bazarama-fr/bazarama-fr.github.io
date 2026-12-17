@@ -73,3 +73,19 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Contrôles effectués : récupération du fichier après commit, présence du bloc CSS, de la cinquième entrée de navigation et de la barre fixe confirmées.
 - Limite : aucun test visuel dans un navigateur Android réel ou émulateur, aucun test des interactions sur appareil, aucun déploiement. La conformité pixel-perfect à la capture n'est donc pas encore validée.
 - Prochaine étape : ouvrir la branche dans un environnement de prévisualisation mobile, comparer la capture et le rendu réel, puis ajuster les espacements, la composition du hero et les images de chaque carte sans toucher aux services.
+
+ 
+## Mise à jour Creator Studio mobile — 17 décembre 2026
+- Branche de travail : `feature/creator-studio-susmabit3`.
+- Dernière modification de `index.html` : commit `a2a0ee0880f074f3173ebdfd64d38d7a61cb361b`.
+- SHA du blob `index.html` après modification : `8d36ed4e69e795d5a1d11022c67dfe57fcb6dae7`.
+- Ajout d'une composition mobile dédiée dans `creator-studio-mobile-exact-layout-20261217`, sans modifier les règles desktop.
+- Ajout d'une barre supérieure mobile (menu, marque, notifications, avatar) et synchronisation de l'avatar avec le profil Supabase.
+- Réorganisation de la navigation mobile en cinq entrées : Accueil, Vidéos, Publier, Stats, Revenus. Le bouton Publier conserve le gestionnaire existant `openVibeCamera()`.
+- Composition mobile ajustée : bandeau Miami, identité Creator Studio, profil, quatre indicateurs réels, cartes de revenus, six raccourcis illustrés et progression.
+- Image de fond réutilisée : `/assets/bazarama-miami-hero.jpg`, déjà référencée dans les styles existants.
+- Préservation des fonctions existantes de chargement des statistiques, publications, onglets et retraits.
+- Vérification statique après commit : nouvel override présent, barre supérieure présente, cinq libellés de navigation présents, gestionnaire de publication présent, garde desktop présente, fonctions Creator Studio présentes.
+- Tests navigateur/mobile et comparaison pixel à pixel non effectués : aucun résultat de rendu réel ne doit être considéré comme validé à ce stade.
+- Production non modifiée. Aucun déploiement effectué.
+- Prochaine étape : ouvrir la branche sur un vrai navigateur mobile, comparer à la capture de référence, corriger les écarts mesurés (espacements, cadrage de la photo, dimensions et typographie), puis vérifier chaque interaction.
