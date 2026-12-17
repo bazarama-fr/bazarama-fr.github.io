@@ -3136,6 +3136,33 @@ body.creator-studio-mode{
   }
 }
 </style>
+
+<style id="creator-studio-profile-miami-bg-v1">
+/* Nouveau décor Miami dans la carte profil/progression. Les données restent en HTML. */
+#creatorDashboardPanel .cs2-profile{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background-color:#090b20!important;
+ background-image:
+  linear-gradient(90deg,rgba(5,7,22,.80) 0%,rgba(5,8,24,.66) 48%,rgba(5,8,24,.36) 100%),
+  url('/assets/1797550872249.jpg?v=1')!important;
+ background-size:cover!important;
+ background-position:center 52%!important;
+ background-repeat:no-repeat!important;
+ border:1px solid rgba(255,66,220,.9)!important;
+ box-shadow:0 0 18px rgba(238,39,222,.48),inset 0 0 22px rgba(255,52,216,.12)!important;
+}
+#creatorDashboardPanel .cs2-profile:after{
+ content:""!important;
+ position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(7,8,24,.30),rgba(7,8,24,.12) 58%,rgba(7,8,24,.18))!important;
+}
+#creatorDashboardPanel .cs2-profile>*{position:relative!important;z-index:1!important}
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-profile{background-position:center 50%!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
