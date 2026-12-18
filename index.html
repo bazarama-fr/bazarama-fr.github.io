@@ -3163,6 +3163,22 @@ body.creator-studio-mode{
  #creatorDashboardPanel .cs2-profile{background-position:center 50%!important}
 }
 </style>
+
+<style id="creator-studio-four-miami-stat-images-20261218">
+/* Les quatre visuels Miami sont placés uniquement dans les quatre cartes statistiques entourées. */
+#creatorDashboardPanel .cs2-metric{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#creatorDashboardPanel .cs2-metric:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-image:linear-gradient(0deg,rgba(5,7,23,.68),rgba(5,7,23,.12)),url('/assets/file_00000000123481f4aa773a7d12364502.png?v=2')!important;
+ background-repeat:no-repeat!important;background-size:200% 200%!important;opacity:1!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:0 0!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:100% 0!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:0 100%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:100% 100%!important}
+#creatorDashboardPanel .cs2-metric>*{position:relative!important;z-index:1!important}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
