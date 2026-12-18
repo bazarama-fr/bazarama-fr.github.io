@@ -5505,7 +5505,13 @@ async function openBazaramaSocial(){
   if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("social-shared-highlight");setTimeout(()=>target.classList.remove("social-shared-highlight"),2600)}
  }
 }
-function closeBazaramaSocial(){if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);$("bvSectionPage")?.classList.add("hidden");$("bazaramaSocialPanel")?.classList.remove("bv-landing-active");document.body.classList.remove("social-mode");$("bazaramaSocialPanel").classList.add("hidden");goHome()}
+function closeBazaramaSocial(){
+ if(bvLiveRoomsTimer){clearInterval(bvLiveRoomsTimer);bvLiveRoomsTimer=null}
+ if(socialFeedObserver){socialFeedObserver.disconnect();socialFeedObserver=null}
+ const feed=$("socialFeed");
+ feed?.querySelectorAll(".social-post").forEach(card=>{stopCreatorViewTimer(card);const video=card.querySelector("video");if(video){video.pause();video.muted=true}});
+ $("bvSectionPage")?.classList.add("hidden");$("bazaramaSocialPanel")?.classList.remove("bv-landing-active");document.body.classList.remove("social-mode");$("bazaramaSocialPanel")?.classList.add("hidden");goHome()
+}
 function dismissBazaVibeSignup(){try{sessionStorage.setItem("bazaVibeSignupDismissed","1")}catch(e){}loadSocialFeed()}
 function showBazaVibeSignup(){try{sessionStorage.removeItem("bazaVibeSignupDismissed")}catch(e){}loadSocialFeed()}
 function openBazaVibeSignup(){
@@ -5520,6 +5526,7 @@ function showSocialComposer(){if(!currentUser){closeBazaramaSocial();showAccount
 function hideSocialComposer(){$("socialComposer").classList.add("hidden")}
 async function loadSocialListings(){if(!db||!currentUser)return;const {data,error}=await db.from("listings").select("id,title,price").eq("seller_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(100);if(error)return;const sel=$("socialListingSelect");sel.innerHTML='<option value="">Aucune annonce liée</option>'+(data||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+Number(x.price).toLocaleString("fr-FR")+' €</option>').join("")}
 const creatorViewTimers=new WeakMap();
+let socialFeedObserver=null;
 async function creatorViewerHash(postId){
  let key;try{key=localStorage.getItem("baza_creator_viewer_key");if(!key){key=crypto.randomUUID();localStorage.setItem("baza_creator_viewer_key",key)}}catch(e){key=crypto.randomUUID()}
  const bytes=new TextEncoder().encode(key+"|"+postId),digest=await crypto.subtle.digest("SHA-256",bytes);
@@ -5581,7 +5588,10 @@ function playSocialFeedVideo(video){
  else video.play().catch(()=>{});
 }
 async function loadSocialFeed(){
- const feed=$("socialFeed");if(!feed)return;feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des vidéos…</div>';
+ const feed=$("socialFeed");if(!feed)return;
+ if(socialFeedObserver){socialFeedObserver.disconnect();socialFeedObserver=null}
+ feed.querySelectorAll(".social-post").forEach(card=>stopCreatorViewTimer(card));
+ feed.classList.remove("is-empty");feed.innerHTML='<div class="social-loading">Chargement des vidéos…</div>';
  let dbWait=0;while(!db&&dbWait<12){await new Promise(resolve=>setTimeout(resolve,250));dbWait++}
  if(!db){feed.innerHTML='<div class="social-empty">Connexion à Baza Vibe indisponible. <button type="button" onclick="loadSocialFeed()">Réessayer</button></div>';return}
  let followed=[];
@@ -5632,7 +5642,7 @@ async function loadSocialFeed(){
   video.addEventListener("play",()=>video.closest(".social-media-wrap")?.classList.add("is-playing"));
   video.addEventListener("pause",()=>video.closest(".social-media-wrap")?.classList.remove("is-playing"));
  });
- if(window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>observer.observe(card))}
+ if(window.IntersectionObserver){socialFeedObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target,v=card.querySelector("video");if(v){if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=false;v.volume=1;v.play().catch(()=>{})}else v.pause()}if(entry.isIntersecting&&entry.intersectionRatio>.65){startCreatorViewTimer(card)}else stopCreatorViewTimer(card)}),{threshold:[.25,.65,.9]});feed.querySelectorAll(".social-post").forEach(card=>socialFeedObserver.observe(card))}
 }
 async function toggleSocialFeedPlayback(event,postId){
  event?.preventDefault();event?.stopPropagation();
@@ -5787,9 +5797,11 @@ let bvLiveCameraBusy=false,bvLiveRawMode=true,bvLiveCameraGeneration=0,bvLivePen
 const bvLiveEffects=["none","warm","cool","dream"];
 let bvLiveZoomLevel=1;
 let bvLiveCanvas=null,bvLiveCanvasStream=null,bvLiveOutputStream=null,bvLiveRenderFrame=0,bvLiveCanvasContext=null;
+let bvLiveRenderTimer=null;
 function stopBvLiveCanvasOutput(){
  if(bvLiveRenderFrame)cancelAnimationFrame(bvLiveRenderFrame);
- bvLiveRenderFrame=0;
+ if(bvLiveRenderTimer)clearTimeout(bvLiveRenderTimer);
+ bvLiveRenderFrame=0;bvLiveRenderTimer=null;
  if(bvLiveCanvasStream)bvLiveCanvasStream.getTracks().forEach(t=>t.stop());
  bvLiveCanvasStream=null;bvLiveOutputStream=null;
 }
@@ -5817,7 +5829,7 @@ function resizeBvLiveCanvas(){
  if(!bvLiveCanvas)return;
  const modal=$("vibeLiveSetupModal");
  if(!modal)return;
- const rect=modal.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ const rect=modal.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);
  const width=Math.max(2,Math.round((modal.clientWidth||rect.width||window.innerWidth)*dpr));
  const height=Math.max(2,Math.round((modal.clientHeight||rect.height||window.innerHeight)*dpr));
  if(bvLiveCanvas.width!==width||bvLiveCanvas.height!==height){
@@ -5826,35 +5838,33 @@ function resizeBvLiveCanvas(){
 }
 function drawBvLivePortraitFrame(){
  const video=$("bvLivePreview"),canvas=ensureBvLiveCanvas(),ctx=bvLiveCanvasContext;
- if(!video||!canvas||!ctx){bvLiveRenderFrame=0;return}
- resizeBvLiveCanvas();
- if(video.readyState<2||!video.videoWidth||!video.videoHeight){
-  bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);return;
+ if(!video||!canvas||!ctx){bvLiveRenderFrame=0;bvLiveRenderTimer=null;return}
+ // Le flux caméra n'a pas besoin d'être redessiné à chaque rafraîchissement écran.
+ // Cadence plafonnée à 15 i/s pour réduire la charge CPU/GPU et la chauffe Android.
+ if(!document.hidden&&video.readyState>=2&&video.videoWidth&&video.videoHeight){
+  resizeBvLiveCanvas();
+  const w=canvas.width,h=canvas.height,sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter=getComputedStyle(video).filter||"none";
+  ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
+  if(landscape){
+   ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);
+   const rotatedW=sh,rotatedH=sw,scale=Math.max(h/rotatedW,w/rotatedH);
+   const drawW=rotatedW*scale,drawH=rotatedH*scale;
+   ctx.drawImage(video,-drawW/2,-drawH/2,drawW,drawH);
+  }else{
+   const scale=Math.max(w/sw,h/sh),drawW=sw*scale,drawH=sh*scale;
+   ctx.drawImage(video,(w-drawW)/2,(h-drawH)/2,drawW,drawH);
+  }
+  ctx.restore();
  }
- const w=canvas.width,h=canvas.height,sw=video.videoWidth,sh=video.videoHeight,landscape=sw>sh;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter=getComputedStyle(video).filter||"none";
- ctx.fillStyle="#080713";ctx.fillRect(0,0,w,h);
- if(landscape){
-  // Rotation dans un repère portrait : le rectangle final reste exactement dans le Canvas.
-  ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);
-  // Image non miroir : gauche à gauche et droite à droite, y compris en caméra frontale.
-  const rotatedW=sh,rotatedH=sw,scale=Math.max(h/rotatedW,w/rotatedH);
-  const drawW=rotatedW*scale,drawH=rotatedH*scale;
-  ctx.drawImage(video,-drawW/2,-drawH/2,drawW,drawH);
- }else{
-  // Ne pas inverser horizontalement le flux frontal.
-  const scale=Math.max(w/sw,h/sh),drawW=sw*scale,drawH=sh*scale;
-  ctx.drawImage(video,(w-drawW)/2,(h-drawH)/2,drawW,drawH);
- }
- ctx.restore();
- bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
+ bvLiveRenderTimer=setTimeout(()=>{bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame)},66);
 }
 function startBvLiveCanvasOutput(){
  stopBvLiveCanvasOutput();
  const canvas=ensureBvLiveCanvas();if(!canvas||!canvas.captureStream)return null;
  resizeBvLiveCanvas();
  bvLiveRenderFrame=requestAnimationFrame(drawBvLivePortraitFrame);
- bvLiveCanvasStream=canvas.captureStream(30);
+ bvLiveCanvasStream=canvas.captureStream(15);
  bvLiveOutputStream=new MediaStream([...bvLiveCanvasStream.getVideoTracks(),...(bvLiveStream?.getAudioTracks()||[])]);
  return bvLiveOutputStream;
 }
