@@ -6287,9 +6287,44 @@ async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.di
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
 async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
-async function startVibeCamera(facing){const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}try{if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeFacing=facing;vibeStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:facing},aspectRatio:{ideal:9/16},width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30,max:30}}});video.srcObject=vibeStream;await video.play();video.style.transform=facing==="user"?"scaleX(-1)":"none";status.textContent=facing==="user"?"Caméra frontale":"Caméra arrière";$("vibeUseVideo").classList.add("hidden")}catch(e){status.textContent="Autorise l’accès à la caméra et au micro, ou choisis un fichier.";console.warn("Vibe camera:",e)}}
+async function startVibeCamera(facing){
+ const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");
+ if(!video||!status||!navigator.mediaDevices?.getUserMedia){if(status)status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}
+ try{
+  if(vibeStream){vibeStream.getTracks().forEach(track=>{try{track.stop()}catch(e){}});vibeStream=null;video.pause();video.srcObject=null;await bvLiveWait(300)}
+  vibeFacing=facing;
+  // Même acquisition que Baza Live : contrainte facingMode exacte, reprise Android et profil natif.
+  const candidate=await bvLiveAcquireFacing(facing,"native",null);
+  const track=candidate.getVideoTracks()[0],settings=track?.getSettings?.()||{};
+  const devices=await navigator.mediaDevices.enumerateDevices().catch(()=>[]);
+  const activeDevice=devices.find(device=>device.kind==="videoinput"&&settings.deviceId&&device.deviceId===settings.deviceId);
+  const reported=String(settings.facingMode||"").toLowerCase();
+  if((reported&&reported!==facing)||(activeDevice?.label&&!bvLiveFacingLabelMatches(activeDevice.label,facing))){
+   candidate.getTracks().forEach(t=>t.stop());
+   throw new Error("Android a ouvert une caméra différente de celle demandée. Réessaie avec Retourner.");
+  }
+  track.contentHint="detail";
+  const caps=track.getCapabilities?.()||{};
+  if(caps.zoom&&Number.isFinite(caps.zoom.min)){try{await track.applyConstraints({advanced:[{zoom:caps.zoom.min}]})}catch(e){}}
+  video.srcObject=candidate;
+  for(const [name,value] of Object.entries({opacity:"1",pointerEvents:"auto",position:"absolute",inset:"0",width:"100%",height:"100%",maxWidth:"none",maxHeight:"none",objectFit:"contain",objectPosition:"center",transform:facing==="user"&&bvLiveMirrorPreview?"scaleX(-1)":"none",transformOrigin:"center center",filter:"none"})){
+   video.style.setProperty(name.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important");
+  }
+  await new Promise((resolve,reject)=>{
+   if(video.readyState>=1&&video.videoWidth&&video.videoHeight){resolve();return}
+   const timeout=setTimeout(()=>{cleanup();reject(new Error("Délai dépassé pendant le chargement de la caméra."))},9000);
+   const loaded=()=>{cleanup();resolve()},failed=()=>{cleanup();reject(new Error("Le navigateur n'a pas pu démarrer la caméra."))};
+   function cleanup(){clearTimeout(timeout);video.removeEventListener("loadedmetadata",loaded);video.removeEventListener("error",failed)}
+   video.addEventListener("loadedmetadata",loaded,{once:true});video.addEventListener("error",failed,{once:true});
+  });
+  await video.play();
+  vibeStream=candidate;
+  status.textContent=(facing==="user"?"Caméra frontale":"Caméra arrière")+" · "+video.videoWidth+"×"+video.videoHeight;
+  $("vibeUseVideo").classList.add("hidden");
+ }catch(e){status.textContent=e?.message||"Autorise l’accès à la caméra et au micro, ou choisis un fichier.";console.warn("Baza Vibe camera (moteur Baza Live):",e)}
+}
 async function switchVibeCamera(){await startVibeCamera(vibeFacing==="user"?"environment":"user")}
-function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>t.stop());vibeStream=null;$("vibeCameraPreview").srcObject=null;$("vibeCameraModal").classList.add("hidden")}
+function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});vibeStream=null;const video=$("vibeCameraPreview");if(video){video.pause();video.srcObject=null} $("vibeCameraModal").classList.add("hidden")}
 $("vibeCameraStage").addEventListener("pointerup",()=>{const now=Date.now();if(now-vibeLastTap<320)switchVibeCamera();vibeLastTap=now});
 async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("vibeCameraStatus");if(!vibeStream){status.textContent="Caméra non disponible.";return}if(vibeRecorder&&vibeRecorder.state==="recording"){vibeRecorder.stop();btn.classList.remove("recording");return}const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!window.MediaRecorder){status.textContent="Enregistrement non pris en charge. Utilise la galerie.";return}vibeChunks=[];try{vibeRecorder=new MediaRecorder(vibeStream,mime?{mimeType:mime}:{});vibeRecorder.ondataavailable=e=>{if(e.data.size)vibeChunks.push(e.data)};vibeRecorder.onstop=()=>{const blob=new Blob(vibeChunks,{type:vibeRecorder.mimeType||"video/webm"});vibeRecordedFile=new File([blob],"baza-vibe-"+Date.now()+".webm",{type:blob.type});const dt=new DataTransfer();dt.items.add(vibeRecordedFile);$("socialMediaFile").files=dt.files;$("vibeUseVideo").classList.remove("hidden");status.textContent="Vidéo enregistrée · prête à publier";};vibeRecorder.start(500);btn.classList.add("recording");status.textContent="Enregistrement en cours…"}catch(e){status.textContent="Impossible de démarrer l’enregistrement."}}
 function useRecordedVibeVideo(){if(!vibeRecordedFile)return;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ Vidéo enregistrée prête à publier";loadSocialListings()}
