@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Liasses de billets de cent dollars sur fond Miami néon">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff45c1"/><stop offset=".48" stop-color="#ff9a61"/><stop offset="1" stop-color="#101536"/></linearGradient>
+ <linearGradient id="bill" x2="1" y2="1"><stop stop-color="#eaffce"/><stop offset=".35" stop-color="#7fbd78"/><stop offset=".72" stop-color="#d5efb2"/><stop offset="1" stop-color="#4c9565"/></linearGradient>
+ <linearGradient id="band" x2="1"><stop stop-color="#ffe58b"/><stop offset=".5" stop-color="#fff6c8"/><stop offset="1" stop-color="#c88a25"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="300" fill="url(#sky)"/>
+<circle cx="690" cy="75" r="78" fill="#ffdf72" opacity=".8"/>
+<path d="M0 214h900v86H0z" fill="#090d28"/>
+<g fill="#12183c" stroke="#27eaff" stroke-opacity=".5" stroke-width="2">
+ <path d="M20 216V140h34v-34h35v110h20V125h42v91h22V88h42v128h22V145h38v71h20V110h44v106h24V150h36v66z"/>
+ <path d="M510 216V130h36V90h44v126h20V110h42v106h20V65h48v151h22V130h40v86h20V155h36v61z"/>
+</g>
+<g filter="url(#glow)" transform="translate(490 150) rotate(-8)">
+ <g transform="translate(-60 42)"><rect x="-220" y="-52" width="400" height="112" rx="12" fill="#254e39" stroke="#ffe59a" stroke-width="6"/><rect x="-210" y="-44" width="380" height="96" rx="8" fill="url(#bill)" stroke="#eaffc8" stroke-width="3"/><rect x="-48" y="-48" width="82" height="104" fill="url(#band)" opacity=".96"/><circle cx="110" cy="4" r="34" fill="none" stroke="#28744d" stroke-width="5"/><text x="-175" y="16" font-family="Arial,sans-serif" font-size="54" font-weight="900" fill="#174c36">$100</text></g>
+ <g transform="translate(20 -18) rotate(5)"><rect x="-200" y="-55" width="390" height="110" rx="12" fill="#254e39" stroke="#ffe59a" stroke-width="6"/><rect x="-190" y="-47" width="370" height="94" rx="8" fill="url(#bill)" stroke="#eaffc8" stroke-width="3"/><rect x="-28" y="-52" width="82" height="104" fill="url(#band)"/><circle cx="122" cy="0" r="32" fill="none" stroke="#28744d" stroke-width="5"/><text x="-160" y="17" font-family="Arial,sans-serif" font-size="52" font-weight="900" fill="#174c36">$100</text></g>
+ <g transform="translate(90 -88) rotate(9)"><rect x="-175" y="-52" width="350" height="104" rx="10" fill="#254e39" stroke="#ffe59a" stroke-width="6"/><rect x="-165" y="-44" width="330" height="88" rx="8" fill="url(#bill)" stroke="#eaffc8" stroke-width="3"/><rect x="-20" y="-49" width="75" height="98" fill="url(#band)"/><circle cx="112" cy="0" r="29" fill="none" stroke="#28744d" stroke-width="5"/><text x="-137" y="15" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#174c36">$100</text></g>
+</g>
+<g fill="none" stroke="#ff4ccf" stroke-width="3" opacity=".8"><path d="M0 264h900"/></g>
+<rect x="7" y="7" width="886" height="286" rx="28" fill="none" stroke="#fff0a0" stroke-opacity=".5" stroke-width="3"/>
+</svg>
