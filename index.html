@@ -7859,6 +7859,37 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 #creatorDashboardPanel #creatorDashboardStatus[hidden]{display:none!important}
 </style>
 
+<style id="creator-recent-publications-transparent-art-v1">
+
+/* Artwork transparent behind the real recent-publications content */
+#creatorDashboardPanel .cs2-recent-block{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:linear-gradient(135deg,rgba(13,8,34,.78),rgba(7,12,30,.82))!important;
+}
+#creatorDashboardPanel .cs2-recent-block::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:url("/assets/file_000000005e8c8210ac7f25e1f46a61bf.png?v=20261218-recent-art")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  opacity:.30!important;
+}
+#creatorDashboardPanel .cs2-recent-block>*{
+  position:relative!important;
+  z-index:1!important;
+}
+#creatorDashboardPanel .cs2-recent-block .cs2-content-row{
+  background:rgba(8,9,29,.82)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+</style>
 
 <style id="creator-bottom-nav-miami-art-v1">
 /* Miami neon art behind the five Creator Studio navigation actions.
