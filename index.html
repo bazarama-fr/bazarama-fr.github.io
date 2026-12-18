@@ -7685,6 +7685,54 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+
+<style id="creator-six-card-single-image-overlay-v1">
+/* Use the complete 3x2 artwork as one continuous transparent layer.
+   No per-card background positioning, no slicing, no cropping. */
+#creatorDashboardPanel nav.cs2-shortcuts{
+  position:relative!important;
+  isolation:isolate!important;
+  background:transparent!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-4")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  opacity:.78!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button::before{
+  content:none!important;
+  display:none!important;
+  background-image:none!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button>*{
+  position:relative!important;
+  z-index:2!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button strong{
+  text-shadow:0 2px 8px rgba(0,0,0,.92),0 0 12px rgba(0,0,0,.72)!important;
+}
+@media(hover:hover){
+  #creatorDashboardPanel nav.cs2-shortcuts button:hover{
+    border-color:rgba(255,255,255,.24)!important;
+    box-shadow:inset 0 0 18px rgba(255,70,220,.16)!important;
+  }
+}
+</style>
+
 </body></html>
 
 
