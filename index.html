@@ -6037,6 +6037,7 @@ function bindBvLiveRoom(room){
   const grid=hostMode?$("bvLiveHostVideoGrid"):null;
   if(hostMode&&grid){
    let tile=document.getElementById("bvGuestTile_"+participant.identity);
+   if(!tile&&grid.querySelectorAll(".bv-live-video-tile").length>=6){console.warn("BAZA LIVE: limite de six flux vidéo atteinte.");return;}
    if(!tile){
     tile=document.createElement("div");tile.className="bv-live-video-tile";tile.id="bvGuestTile_"+participant.identity;
     const label=document.createElement("span");label.textContent=participant.name||"Invité";tile.appendChild(label);grid.appendChild(tile);
@@ -6086,7 +6087,7 @@ function openBvLiveHostStage(){
 function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 function refreshBvGuestCount(){
- const count=1+(bvLiveRoom?.remoteParticipants?.size||0);
+ const count=Math.max(1,$("bvLiveHostVideoGrid")?.querySelectorAll(".bv-live-video-tile").length||1);
  if($("bvHostGuestCount"))$("bvHostGuestCount").textContent=Math.min(count,6)+"/6";
  if($("bvLiveHostVideoGrid"))$("bvLiveHostVideoGrid").classList.toggle("bv-live-grid-full",count>=6);
 }
