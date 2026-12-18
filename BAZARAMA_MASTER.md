@@ -137,3 +137,12 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Application limitée aux quatre cartes `.cs2-metric`. Les titres, icônes et valeurs restent des éléments HTML dynamiques, non intégrés dans l'image.
 - Contrôle statique après commit : bloc CSS présent en fin de document, quatre positions distinctes et chemin d'asset confirmé.
 - Limite : aucune capture navigateur réelle ni comparaison visuelle mobile n'a encore été effectuée. Publication Pages à vérifier après exécution du workflow.
+
+
+### Correctif final cadrage des quatre statistiques Miami — 18 décembre 2026
+- Commit `4a985c28ca9e03c4aa5467820d564226b0dc64a9` sur `main` : ajout d'un override CSS final et cache-busting pour le sprite source `assets/file_00000000123481f4aa773a7d12364502.png`.
+- Cadrage imposé séparément sur les quatre cartes `.cs2-metric` : Tes vidéos = haut gauche ; Vues uniques = haut droite ; Vues éligibles = bas gauche ; Temps de visionnage = bas droite.
+- Le pseudo-élément d'image est explicitement affiché et isolé derrière le contenu. Les libellés, nombres et fonctions restent dynamiques.
+- Aucune dimension de carte, donnée, intégration ou gestionnaire JavaScript n'a été modifié.
+- Contrôle statique : bloc final présent, quatre positions distinctes, chemin de l'image source confirmé dans `main`.
+- Contrôle navigateur visuel réel non effectué dans cette session. Le déploiement Vercel doit être vérifié après le commit ; ne pas annoncer une validation visuelle avant capture réelle.
