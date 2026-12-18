@@ -6152,6 +6152,7 @@ function openBvLiveHostStage(){
 }
 function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
+let bvLivePiPRestoreSource=null;
 async function toggleBvLivePiP(){
  const video=$("bvLiveHostVideo"),stage=$("bvLiveHostStage");
  if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){
@@ -6181,6 +6182,7 @@ async function toggleBvLivePiP(){
   // IMPORTANT : requestPictureInPicture doit partir directement dans le geste du clic.
   // Aucun await ni lecture asynchrone ne doit précéder cet appel, sinon Android/Chrome
   // peut perdre l'autorisation utilisateur temporaire et refuser l'ouverture.
+  bvLivePiPRestoreSource=video.srcObject||bvLiveOutputStream||bvLiveStream;
   const pipRequest=video.requestPictureInPicture();
   await pipRequest;
   showBvHostToast("Mini LIVE activé. Tu peux ouvrir une autre application. Android peut malgré tout suspendre la caméra en arrière-plan.");
@@ -6205,12 +6207,13 @@ document.addEventListener("leavepictureinpicture",async event=>{
  const video=event.target?.id==="bvLiveHostVideo"?event.target:$("bvLiveHostVideo");
  if(!bvLiveRoom||!video)return;
  try{
-  if(video.srcObject!==bvLiveStream)video.srcObject=bvLiveStream;
+  const restoreSource=bvLivePiPRestoreSource||bvLiveOutputStream||bvLiveStream;
+  if(restoreSource&&video.srcObject!==restoreSource)video.srcObject=restoreSource;
   video.muted=true;video.playsInline=true;await video.play();
   applyBvLivePortraitOrientation(video,false);
  }catch(error){console.warn("BAZA LIVE restore after PiP:",error);}
  showBvHostToast("Retour au LIVE. Réactivation de l'aperçu caméra…");
- setTimeout(async()=>{if(!bvLiveRoom||!video.isConnected)return;try{if(video.srcObject!==bvLiveStream)video.srcObject=bvLiveStream;await video.play();}catch(error){console.warn("BAZA LIVE second restore:",error);}},350);
+ setTimeout(async()=>{if(!bvLiveRoom||!video.isConnected)return;try{const restoreSource=bvLivePiPRestoreSource||bvLiveOutputStream||bvLiveStream;if(restoreSource&&video.srcObject!==restoreSource)video.srcObject=restoreSource;await video.play();}catch(error){console.warn("BAZA LIVE second restore:",error);}},350);
 });
 
 function shareBvHostLive(){
