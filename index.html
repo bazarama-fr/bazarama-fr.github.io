@@ -3650,7 +3650,7 @@ body.creator-studio-mode{
 <div class="bv-empty-create"><span>Les vidéos de la communauté arrivent ici</span></div>
 <nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="bvOpenSection('messages')"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
- <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><small id="bvLiveViewerCount">LIVE</small></header>
+ <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><button id="bvViewerFollowButton" class="bv-host-follow hidden" type="button">+ Suivre</button><small id="bvLiveViewerCount">LIVE</small></header>
  <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
  <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div><button id="bvRequestGuestButton" type="button" class="bv-request-guest" onclick="requestBvLiveGuest()">🎥 Demander à rejoindre le LIVE</button><p id="bvGuestRequestStatus" class="bv-guest-request-status" role="status"></p>
  <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
@@ -3689,7 +3689,7 @@ body.creator-studio-mode{
 <section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours">
 <div id="bvLiveHostVideoGrid" class="bv-live-host-video-grid"><div class="bv-live-video-tile bv-live-host-tile"><video id="bvLiveHostVideo" autoplay muted playsinline></video><span>Toi · Hôte</span></div></div><div class="bv-host-shade"></div>
 <div class="bv-host-top"><div class="bv-host-profile"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><small id="bvHostHandle">@bazarama</small></div></div>
-<button class="bv-host-follow" type="button" onclick="showBvHostToast('Tu es déjà le créateur de ce LIVE.')">+ Suivre</button><span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
+<span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
 <div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div><div id="bvGuestPanel" class="bv-guest-panel hidden"><div class="bv-guest-panel-head"><strong>Demandes pour rejoindre</strong><button type="button" onclick="toggleBvGuestPanel(false)">×</button></div><div id="bvGuestRequests"><small>Aucune demande pour le moment.</small></div></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="toggleBvGuestPanel()">👥<small>Invités <b id="bvHostGuestCount">1/6</b></small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
@@ -6278,6 +6278,25 @@ async function sendBvLiveGift(code){
     status.textContent="Cadeau envoyé !";await loadBvGiftCatalog();
   }catch(error){status.textContent=error.message||"Impossible d'envoyer ce cadeau.";if(button)button.disabled=false}
 }
+async function updateBvViewerFollowButton(hostId){
+ const button=$("bvViewerFollowButton");if(!button)return;
+ button.classList.add("hidden");button.onclick=null;
+ if(!currentUser||!hostId||currentUser.id===hostId)return;
+ try{
+  const {data,error}=await db.from("social_follows").select("followed_id").eq("follower_id",currentUser.id).eq("followed_id",hostId).maybeSingle();
+  if(error)throw error;
+  if(data)return;
+  button.textContent="+ Suivre";
+  button.onclick=async()=>{
+   button.disabled=true;
+   const result=await db.from("social_follows").insert({follower_id:currentUser.id,followed_id:hostId});
+   button.disabled=false;
+   if(result.error){alert("Impossible de suivre ce créateur : "+result.error.message);return}
+   button.classList.add("hidden");
+  };
+  button.classList.remove("hidden");
+ }catch(error){console.warn("BAZA LIVE follow state:",error)}
+}
 async function joinBazaVibeLive(liveId){
  if(!currentUser){closeBazaramaSocial();showAccount();return}
  const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");$("bvLiveViewer").classList.remove("hidden");stage.innerHTML="<p>Connexion au direct…</p>";
@@ -6286,6 +6305,7 @@ async function joinBazaVibeLive(liveId){
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
   bvLiveViewerSession=data.live;
   status.textContent="🔴 "+data.live.title;
+  await updateBvViewerFollowButton(data.live.host_id);
   $("bvGiftTray")?.classList.add("hidden");
   bvLiveViewerRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});bindBvLiveRoom(bvLiveViewerRoom);
   bvLiveViewerRoom.on(window.BazaLiveKit.RoomEvent.TrackSubscribed,(track,publication,participant)=>{
