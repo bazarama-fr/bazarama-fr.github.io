@@ -7606,6 +7606,85 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+
+<style id="creator-six-card-sprite-precise-v1">
+/* One uploaded Miami artwork, precisely cropped into the six existing shortcut cards.
+   The original canvas has empty top/bottom margins; the enlarged background offsets
+   align each 3x2 tile to the existing 3-column mobile grid without changing the markup. */
+#creatorDashboardPanel nav.cs2-shortcuts button{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,91,224,.78)!important;
+  background:#080b20!important;
+  box-shadow:0 0 10px rgba(238,37,206,.22),inset 0 0 12px rgba(255,255,255,.06)!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  opacity:.98!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%,309% 332.4%!important;
+  transition:filter .22s ease,opacity .22s ease!important;
+  filter:saturate(1.12) contrast(1.025)!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(1)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,0% 33.2%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(2)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,49.4% 33.2%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(3)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,98.5% 33.2%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(4)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,0% 76.7%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(5)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,49.4% 76.7%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(6)::before{
+  background-image:linear-gradient(0deg,rgba(5,7,23,.60),rgba(5,7,23,.03)),url("/assets/file_00000000ea848210a3241659a6d78c2b.png?v=20261218-3")!important;
+  background-position:center,98.5% 76.7%!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button>*{
+  position:relative!important;
+  z-index:1!important;
+}
+#creatorDashboardPanel nav.cs2-shortcuts button strong{
+  text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)!important;
+}
+@media(hover:hover){
+  #creatorDashboardPanel nav.cs2-shortcuts button:hover{
+    transform:translateY(-2px)!important;
+    border-color:#ff70df!important;
+    box-shadow:0 0 17px rgba(255,45,214,.42)!important;
+  }
+  #creatorDashboardPanel nav.cs2-shortcuts button:hover::before{
+    filter:saturate(1.2) brightness(1.08)!important;
+  }
+}
+@media(max-width:650px){
+  #creatorDashboardPanel nav.cs2-shortcuts{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  #creatorDashboardPanel nav.cs2-shortcuts button::before{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #creatorDashboardPanel nav.cs2-shortcuts button,
+  #creatorDashboardPanel nav.cs2-shortcuts button::before{transition:none!important}
+}
+</style>
+
 </body></html>
 
 
