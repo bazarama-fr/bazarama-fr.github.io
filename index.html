@@ -3319,6 +3319,41 @@ body.creator-studio-mode{
 #creatorDashboardPanel .cs2-shortcuts button:nth-child(6):before{background-image:linear-gradient(0deg,rgba(5,7,23,.55),rgba(5,7,23,.02)),url('/assets/cs-card-bonus.svg?v=2')!important}
 #creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:1!important;text-shadow:0 2px 8px #030510!important}
 </style>
+
+<style id="creator-videos-neon-artwork-20261218">
+@media(max-width:650px){
+ #creatorDashboardPanel #creatorTabVideos{
+   position:relative!important;display:none;margin:0 12px 14px!important;padding:0!important;
+   width:calc(100% - 24px)!important;height:calc((100vw - 24px)*1.094)!important;
+   min-height:370px!important;max-height:520px!important;box-sizing:border-box!important;
+   overflow:hidden!important;border:0!important;border-radius:0!important;
+   background:transparent url("/assets/file_000000005e8c8210ac7f25e1f46a61bf.png") center top/100% 100% no-repeat!important;
+   box-shadow:none!important;
+ }
+ #creatorDashboardPanel #creatorTabVideos.active{display:block!important}
+ #creatorDashboardPanel #creatorTabVideos .cs2-panel-head{display:none!important}
+ #creatorDashboardPanel #creatorTabVideos #creatorAllContent{
+   position:absolute!important;left:5.5%!important;right:5.5%!important;top:31%!important;bottom:22%!important;
+   display:grid!important;grid-auto-rows:minmax(0,1fr)!important;align-content:center!important;
+   gap:8px!important;margin:0!important;padding:0!important;overflow-y:auto!important;
+   scrollbar-width:thin!important;z-index:2!important;
+ }
+ #creatorDashboardPanel #creatorTabVideos .cs2-content-row{
+   min-height:0!important;box-sizing:border-box!important;padding:7px!important;gap:9px!important;
+   border:1px solid rgba(112,91,255,.82)!important;border-radius:14px!important;
+   background:rgba(8,9,29,.88)!important;box-shadow:0 0 10px rgba(205,37,255,.22),inset 0 0 12px rgba(62,95,255,.12)!important;
+ }
+ #creatorDashboardPanel #creatorTabVideos .cs2-content-thumb{width:48px!important;height:58px!important;flex:0 0 48px!important}
+ #creatorDashboardPanel #creatorTabVideos .cs2-content-info strong{font-size:12px!important;color:#fff!important}
+ #creatorDashboardPanel #creatorTabVideos .cs2-content-info small{font-size:10px!important;color:#c9c4df!important}
+ #creatorDashboardPanel #creatorTabVideos .cs2-videos-publish-hitarea{
+   position:absolute!important;left:6%!important;bottom:7%!important;width:41%!important;height:13%!important;
+   margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;
+   background:transparent!important;box-shadow:none!important;color:transparent!important;
+   font-size:0!important;z-index:4!important;cursor:pointer!important;
+ }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -3609,7 +3644,7 @@ body.creator-studio-mode{
 <div class="cs2-video-actions"><button class="cs2-primary" type="button" onclick="openVibeCamera()">▣ ＋ Publier une vidéo</button><button class="cs2-secondary" type="button" onclick="openVibeLiveSetup()">◉ Lancer un Baza Live</button></div>
 <section class="cs2-deposit-banner"><div class="cs2-deposit-copy"><button type="button" onclick="showPublish()">＋ Déposer une annonce</button><p>Vends, achète ou échange tes articles sur Bazarama !</p></div><span class="cs2-deposit-car" aria-hidden="true">🏎️</span></section>
 </section>
-<section class="cs2-tab-panel" id="creatorTabVideos"><div class="cs2-panel-head"><h2>Mes vidéos et publications</h2><button type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="cs2-content-list">Chargement…</div><button class="cs2-primary" type="button" onclick="openVibeCamera()">＋ Publier</button></section>
+<section class="cs2-tab-panel" id="creatorTabVideos" aria-label="Mes vidéos et publications"><div class="cs2-panel-head"><h2>Mes vidéos et publications</h2><button type="button" onclick="loadCreatorDashboard()">↻ Actualiser</button></div><div id="creatorAllContent" class="cs2-content-list">Chargement…</div><button class="cs2-videos-publish-hitarea" type="button" onclick="openVibeCamera()" aria-label="Publier une vidéo">Publier</button></section>
 <section class="cs2-tab-panel" id="creatorTabStats"><h2>Statistiques détaillées</h2><div class="cs2-detail-stats"><article><small>Vues uniques</small><strong id="creatorStatsViews">0</strong></article><article><small>Vues éligibles</small><strong id="creatorStatsEligible">0</strong></article><article><small>Temps regardé</small><strong id="creatorStatsWatch">0 min</strong></article><article><small>Publications</small><strong id="creatorStatsPosts">0</strong></article><article><small>Abonnés</small><strong id="creatorStatsFollowers">0</strong></article><article><small>Abonnements</small><strong id="creatorStatsFollowing">0</strong></article></div><p class="cs2-muted">Les indicateurs affichent uniquement les données renvoyées par les services Bazarama.</p></section>
 <section class="cs2-tab-panel" id="creatorTabEarnings"><h2>Rémunération et gains</h2><p id="creatorProgramStatus">Chargement des conditions…</p><div class="cs2-detail-stats"><article><small>Gains validés</small><strong id="creatorEarningsValidatedDetail">0,00 €</strong></article><article><small>En attente</small><strong id="creatorEarningsPendingDetail">0,00 €</strong></article></div><div class="cs2-card"><h3>Historique des gains</h3><div id="creatorEarningsHistory" class="creator-history">Chargement…</div></div><div class="cs2-card"><h3>Retrait des gains validés</h3><p id="creatorPayoutInfo">Seuls les gains validés peuvent être retirés. Seuil minimum : 20 €.</p><button class="cs2-primary" id="creatorPayoutButton" type="button" onclick="requestCreatorPayout()">Demander un retrait</button><p id="creatorPayoutStatus" role="status"></p></div><div class="cs2-card"><h3>Historique des demandes</h3><div id="creatorPayoutHistory" class="creator-history">Aucune demande.</div></div></section>
 <section class="cs2-tab-panel" id="creatorTabProgram"><h2>Programme de rémunération</h2><div class="cs2-card"><h3>État du programme</h3><p id="creatorProgramDetails">Le programme n’active pas de paiement automatique par vue. Les gains sont basés sur les recettes publicitaires réellement encaissées et validées.</p></div></section>
