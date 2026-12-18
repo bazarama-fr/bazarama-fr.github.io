@@ -6032,7 +6032,7 @@ function bindBvLiveRoom(room){
  if(!room||!window.BazaLiveKit?.RoomEvent)return;
  room.on(window.BazaLiveKit.RoomEvent.TrackSubscribed,(track,publication,participant)=>{
   const hostMode=room===bvLiveRoom;
-  if(track.kind==="audio"){const audio=track.attach();audio.autoplay=true;audio.playsInline=true;audio.dataset.bvLiveAudio="1";document.body.appendChild(audio);return;}
+  if(track.kind==="audio"){if(hostMode){const audio=track.attach();audio.autoplay=true;audio.playsInline=true;audio.dataset.bvLiveAudio="1";document.body.appendChild(audio);}return;}
   if(track.kind!=="video")return;
   const grid=hostMode?$("bvLiveHostVideoGrid"):null;
   if(hostMode&&grid){
