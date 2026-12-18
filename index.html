@@ -3690,7 +3690,7 @@ body.creator-studio-mode{
 <div id="bvLiveHostVideoGrid" class="bv-live-host-video-grid"><div class="bv-live-video-tile bv-live-host-tile"><video id="bvLiveHostVideo" autoplay muted playsinline></video><span>Toi · Hôte</span></div></div><div class="bv-host-shade"></div>
 <div class="bv-host-top"><div class="bv-host-profile"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><small id="bvHostHandle">@bazarama</small></div></div>
 <span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
-<div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
+<div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Activer le Mini LIVE automatique</b><small>Autoriser la fenêtre flottante quand tu quittes BAZARAMA</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div><div id="bvGuestPanel" class="bv-guest-panel hidden"><div class="bv-guest-panel-head"><strong>Demandes pour rejoindre</strong><button type="button" onclick="toggleBvGuestPanel(false)">×</button></div><div id="bvGuestRequests"><small>Aucune demande pour le moment.</small></div></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="toggleBvGuestPanel()">👥<small>Invités <b id="bvHostGuestCount">1/6</b></small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
 <form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')"><input id="bvLiveHostMessage" maxlength="240" placeholder="Saisis ton message…" autocomplete="off"><button type="submit">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="showBvHostToast('Les réactions seront bientôt disponibles.')">❤️</button></form></section>
@@ -6123,49 +6123,33 @@ async function checkBvGuestApproval(){
  }catch(e){if(bvGuestMediaStream)bvGuestMediaStream.getTracks().forEach(t=>t.stop());bvGuestMediaStream=null;$("bvGuestRequestStatus").textContent=e.message||"Impossible de rejoindre comme invité.";$("bvRequestGuestButton").disabled=false}
 }
 
+let bvLivePiPOptIn=false,bvLivePiPHandlerReady=false;
+function registerBvLiveAutoPiP(){
+ if(bvLivePiPHandlerReady||!navigator.mediaSession?.setActionHandler)return;
+ try{
+  navigator.mediaSession.setActionHandler("enterpictureinpicture",async(details)=>{
+   if(!bvLivePiPOptIn||!bvLiveRoom||!bvLiveStream)return;
+   const video=$("bvLiveHostVideo");
+   if(!video||video.readyState<2||document.pictureInPictureElement)return;
+   try{await video.requestPictureInPicture();}
+   catch(error){console.warn("BAZA LIVE auto PiP:",error);}
+  });
+  bvLivePiPHandlerReady=true;
+ }catch(error){console.warn("BAZA LIVE Media Session PiP:",error)}
+}
 async function toggleBvLivePiP(){
  const video=$("bvLiveHostVideo"),stage=$("bvLiveHostStage");
- if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){
-  showBvHostToast("Démarre d'abord ton LIVE et attends que l'image soit affichée.");
-  return;
- }
- if(document.pictureInPictureElement){
-  try{await document.exitPictureInPicture();showBvHostToast("Retour au LIVE en plein écran.");}
-  catch(error){console.warn("BAZA LIVE PiP fermeture:",error);showBvHostToast("Impossible de fermer la fenêtre flottante : "+(error?.name||error?.message||"erreur inconnue"));}
-  return;
- }
- if(!document.pictureInPictureEnabled||typeof video.requestPictureInPicture!=="function"){
-  showBvHostToast("Ce mode d'application ne donne pas accès au Picture-in-Picture Android. Le LIVE reste actif ici.");
-  return;
- }
- const source=video.srcObject;
- const videoTrack=source?.getVideoTracks?.().find(track=>track.readyState==="live");
- if(!videoTrack||video.readyState<2||!video.videoWidth||!video.videoHeight){
-  showBvHostToast("L'image LIVE n'est pas encore prête pour la fenêtre flottante. Attends une seconde puis réessaie.");
-  return;
- }
+ if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){showBvHostToast("Démarre d'abord ton LIVE et attends que l'image soit affichée.");return;}
+ if(document.pictureInPictureElement){try{await document.exitPictureInPicture();showBvHostToast("Retour au LIVE en plein écran.");}catch(error){console.warn("BAZA LIVE PiP fermeture:",error);showBvHostToast("Impossible de fermer la fenêtre flottante : "+(error?.name||error?.message||"erreur inconnue"));}return;}
+ if(!document.pictureInPictureEnabled||typeof video.requestPictureInPicture!=="function"){showBvHostToast("Le navigateur ne prend pas en charge le Mini LIVE. Le direct reste actif dans BAZARAMA tant que le système garde la page active.");return;}
+ const source=video.srcObject,videoTrack=source?.getVideoTracks?.().find(track=>track.readyState==="live");
+ if(!videoTrack||video.readyState<2||!video.videoWidth||!video.videoHeight){showBvHostToast("L'image LIVE n'est pas encore prête. Attends une seconde puis réessaie.");return;}
  try{
-  video.disablePictureInPicture=false;
-  video.playsInline=true;
-  video.setAttribute("playsinline","");
-  video.setAttribute("webkit-playsinline","");
-  // IMPORTANT : requestPictureInPicture doit partir directement dans le geste du clic.
-  // Aucun await ni lecture asynchrone ne doit précéder cet appel, sinon Android/Chrome
-  // peut perdre l'autorisation utilisateur temporaire et refuser l'ouverture.
-  const pipRequest=video.requestPictureInPicture();
-  await pipRequest;
-  showBvHostToast("Mini LIVE activé. Tu peux ouvrir une autre application. Android peut malgré tout suspendre la caméra en arrière-plan.");
- }catch(error){
-  console.warn("BAZA LIVE PiP indisponible:",error);
-  const name=error?.name||"Erreur";
-  const detail={
-   NotAllowedError:"Android a refusé la demande. Appuie directement sur Mini LIVE pendant que le direct est affiché.",
-   InvalidStateError:"La vidéo n'est pas considérée comme en lecture. Vérifie que l'image du direct est bien animée.",
-   SecurityError:"Le système bloque le Picture-in-Picture pour cette fenêtre d'application.",
-   AbortError:"Android a interrompu l'ouverture de la fenêtre flottante."
-  }[name]||"Le navigateur n'a pas pu ouvrir la fenêtre flottante.";
-  showBvHostToast(detail+" ("+name+")");
- }
+  video.disablePictureInPicture=false;video.playsInline=true;video.setAttribute("playsinline","");video.setAttribute("webkit-playsinline","");
+  bvLivePiPOptIn=true;registerBvLiveAutoPiP();
+  const pipRequest=video.requestPictureInPicture();await pipRequest;
+  showBvHostToast("Mini LIVE activé. Sur les navigateurs compatibles, il s'ouvrira automatiquement quand tu quittes BAZARAMA.");
+ }catch(error){bvLivePiPOptIn=false;console.warn("BAZA LIVE PiP indisponible:",error);const name=error?.name||"Erreur";const detail={NotAllowedError:"Android a refusé la demande. Appuie directement sur Mini LIVE pendant le direct.",InvalidStateError:"La vidéo n'est pas en lecture. Vérifie que l'image LIVE bouge.",SecurityError:"Le système bloque le Picture-in-Picture pour cette fenêtre.",AbortError:"Android a interrompu l'ouverture de la fenêtre flottante."}[name]||"Le navigateur n'a pas pu ouvrir la fenêtre flottante.";showBvHostToast(detail+" ("+name+")");}
 }
 window.toggleBvLivePiP=toggleBvLivePiP;
 document.addEventListener("enterpictureinpicture",event=>{
@@ -6173,6 +6157,7 @@ document.addEventListener("enterpictureinpicture",event=>{
  if(pipVideo?.id==="bvLiveHostVideo")showBvHostToast("Mini LIVE actif. Garde Bazarama ouvert en arrière-plan si Android le permet.");
 });
 document.addEventListener("leavepictureinpicture",()=>{if(bvLiveRoom)showBvHostToast("Fenêtre flottante fermée. Ton LIVE reste ouvert dans Bazarama.");});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&document.pictureInPictureElement&&bvLiveRoom){document.exitPictureInPicture().catch(()=>{});}});
 
 function shareBvHostLive(){
   const url=location.href.split("#")[0]+"#baza-vibe-live";
