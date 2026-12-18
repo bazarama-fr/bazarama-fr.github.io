@@ -4477,7 +4477,22 @@ const bazaramaHistoryObserver=new MutationObserver(records=>{
 });
 bazaramaHistoryObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
 history.replaceState(bazaramaCaptureView(),"",location.href);
-window.addEventListener("popstate",event=>{
+window.addEventListener("popstate",async event=>{
+ // Le LIVE créateur est une couche plein écran hors du routeur de pages.
+ // Le bouton Retour Android doit donc terminer le direct et retirer explicitement cette couche.
+ const liveHostStage=$("bvLiveHostStage");
+ if(liveHostStage&&!liveHostStage.hidden&&getComputedStyle(liveHostStage).display!=="none"){
+  await endBazaVibeLive();
+  if(bazaramaRestoreView(event.state))return;
+  history.replaceState(bazaramaCaptureView(),"",location.href);
+  return;
+ }
+ const rewardsModal=$("bvLiveRewardsModal");
+ if(rewardsModal&&getComputedStyle(rewardsModal).display!=="none"){
+  closeBvLiveRewards();
+  history.replaceState(bazaramaCaptureView(),"",location.href);
+  return;
+ }
  const liveStudio=$("vibeLiveSetupModal");
  if(liveStudio&&!liveStudio.classList.contains("hidden")){
   closeVibeLiveSetup();
@@ -6116,7 +6131,7 @@ function showBvLiveRewards(){
  let modal=$("bvLiveRewardsModal");
  if(!modal){
   modal=document.createElement("section");modal.id="bvLiveRewardsModal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
-  modal.style.cssText="position:fixed;z-index:2147483000;inset:0;background:#080612ed;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:18px";
+  modal.style.cssText="position:fixed;z-index:2147483647;inset:0;background:#080612ed;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:18px;pointer-events:auto;isolation:isolate";
   modal.innerHTML='<div style="width:min(100%,520px);background:#21133b;border:1px solid #ffffff35;border-radius:24px;padding:20px"><div style="display:flex;justify-content:space-between"><strong>🏆 RÉCOMPENSES BAZA VIBE</strong><button type="button" onclick="closeBvLiveRewards()">×</button></div><p>Participe au direct, envoie des cœurs et vote pour faire progresser la mission collective.</p><p><strong id="bvRewardsHearts">0</strong> cœurs reçus</p><p><strong id="bvRewardsVotes">0 / 100</strong> votes de la mission</p><button type="button" onclick="closeBvLiveRewards()">Continuer le LIVE</button></div>';
   document.body.appendChild(modal);
  }else modal.style.display="flex";
