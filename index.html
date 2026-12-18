@@ -6295,10 +6295,8 @@ function openBvLiveHostStage(){
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
-  let avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
-  try{const {data:profileAvatar}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();avatar=profileAvatar?.avatar_url||avatar||"";}catch(error){console.warn("BAZA LIVE: impossible de charger la photo du profil",error)}
-  const hostAvatar=$("bvHostAvatar");hostAvatar.textContent=name.slice(0,1).toUpperCase();
-  if(avatar){const img=document.createElement("img");img.alt="Photo de profil";img.src=avatar;img.onerror=()=>{hostAvatar.textContent=name.slice(0,1).toUpperCase()};hostAvatar.replaceChildren(img);}
+  const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
+  $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
   $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,bvLiveFacing==="user"&&bvLiveMirrorPreview);updateBvHostViewerCount();
 }
 function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
