@@ -78,7 +78,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
 <script>
 /* BAZARAMA GAMES ENGINE */
 var bzGameState={plays:0,best:0,points:0,empireCash:0,empireLevel:1};
@@ -659,7 +659,7 @@ footer{color:#e9ddff}
 }
 
 
-.bz-turnstile-auth{display:flex;justify-content:center;align-items:center;min-height:65px;width:100%;margin:8px auto 12px;overflow:visible}.bz-turnstile-auth iframe{max-width:100%}
+
 /* BAZARAMA MIAMI — reconstruction fidèle de la maquette mobile */
 :root{--miami-pink:#ff16a8;--miami-violet:#9b35ff;--miami-cyan:#26eaff;--miami-night:#100d29}
 html,body{background:#100d29;color:#fff}
@@ -3549,7 +3549,6 @@ body.creator-studio-mode{
       <input id="email" type="email" placeholder="Adresse e-mail" required>
       <input id="password" type="password" placeholder="Mot de passe (8 caractères, majuscule, minuscule, chiffre et symbole)" minlength="8" required>
       <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
-      <div id="bzTurnstileAuth" class="bz-turnstile-auth" aria-label="Vérification de sécurité"></div>
       <button class="dark" type="submit">Créer mon compte</button>
       <button class="neon" type="button" onclick="signIn()">Me connecter</button>
       <button class="plain" type="button" onclick="sendPasswordReset()">Mot de passe oublié ?</button>
@@ -3922,7 +3921,7 @@ function showAccount(){
  setMobileNav("account");
  if(typeof closeMemberMenu==="function")closeMemberMenu();
  showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.add("hidden");
- $("accountPanel").classList.remove("hidden");updateAccount();setTimeout(initBzTurnstile,120);
+ $("accountPanel").classList.remove("hidden");updateAccount();
  $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showPublish(){if(!currentUser){showAccount();return}setMobileNav("publish");$("publishPanel").classList.toggle("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth"})}
@@ -4145,49 +4144,17 @@ async function updateAccount(){
   const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
-const BZ_TURNSTILE_SITEKEY="0x4AAAAAAG0L5_BJVQW_1u4h";
-let bzTurnstileWidgetId=null,bzTurnstileToken="",bzTurnstileErrorCode="";
-function bzTurnstileStatus(message){const s=$("accountStatus");if(s)s.textContent=message}
-function bzTurnstileErrorMessage(code){
- const c=String(code||"");
- if(c==="110200")return "Cloudflare refuse ce domaine (110200). Vérifie le nom d'hôte autorisé pour cette clé Turnstile.";
- if(c==="200500")return "Cloudflare ne parvient pas à charger son iframe (200500). Un filtre réseau peut bloquer challenges.cloudflare.com.";
- if(c.startsWith("1101")||c.startsWith("4000"))return "La clé publique Turnstile est invalide, désactivée ou mal configurée ("+c+").";
- if(c.startsWith("2001"))return "Le contrôle Cloudflare rencontre un problème d'horloge ou de cache ("+c+").";
- if(c.startsWith("300")||c.startsWith("600"))return "Cloudflare n'a pas pu terminer le contrôle anti-robot ("+c+"). Réessaie sans VPN ni bloqueur.";
- return "Le contrôle Cloudflare a échoué ("+(c||"code inconnu")+"). Réessaie ou change de réseau.";
-}
-function initBzTurnstile(){
- const container=$("bzTurnstileAuth");
- if(!container||!$("accountPanel")||$("accountPanel").classList.contains("hidden"))return;
- if(bzTurnstileWidgetId!==null&&window.turnstile)return;
- if(!window.turnstile){container.dataset.turnstileTries=String(Number(container.dataset.turnstileTries||0)+1);if(Number(container.dataset.turnstileTries)<40){setTimeout(initBzTurnstile,250)}else{bzTurnstileStatus("Le contrôle anti-robot ne se charge pas. Vérifie ta connexion puis actualise la page.")}return}
- container.dataset.turnstileTries="0";
- try{
-  bzTurnstileWidgetId=window.turnstile.render(container,{sitekey:BZ_TURNSTILE_SITEKEY,theme:"auto",size:"flexible",retry:"auto","refresh-expired":"auto","refresh-timeout":"auto",
-   callback:function(token){bzTurnstileToken=token;bzTurnstileErrorCode="";container.dataset.verified="true";bzTurnstileStatus("Vérification de sécurité validée.")},
-   "expired-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("La vérification a expiré. Recommence le contrôle.")},
-   "timeout-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("Le contrôle a pris trop de temps. Réessaie.")},
-   "unsupported-callback":function(){bzTurnstileToken="";container.dataset.verified="false";bzTurnstileStatus("Ce navigateur ne prend pas en charge le contrôle Cloudflare. Mets Chrome à jour.")},
-   "error-callback":function(code){bzTurnstileToken="";bzTurnstileErrorCode=String(code||"");container.dataset.verified="false";container.dataset.errorCode=bzTurnstileErrorCode;console.error("BAZARAMA Turnstile error:",bzTurnstileErrorCode);bzTurnstileStatus(bzTurnstileErrorMessage(bzTurnstileErrorCode))}
-  });
- }catch(e){bzTurnstileToken="";console.error("BAZARAMA Turnstile render:",e);bzTurnstileStatus("Impossible d'initialiser le contrôle de sécurité. Recharge la page.")}
-}
-function getBzCaptchaToken(){if(!bzTurnstileToken){bzTurnstileStatus(bzTurnstileErrorCode?bzTurnstileErrorMessage(bzTurnstileErrorCode):"Valide d'abord la vérification de sécurité avant de continuer.");return ""}return bzTurnstileToken}
-function resetBzTurnstile(){bzTurnstileToken="";if(window.turnstile&&bzTurnstileWidgetId!==null){try{window.turnstile.reset(bzTurnstileWidgetId)}catch(e){console.warn("Impossible de réinitialiser Turnstile:",e)}}}
 function validBzPassword(password){return password.length>=8&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)}
 $("authForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!db)return;
  const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();
  if(!validBzPassword(password)){alert("Le mot de passe doit contenir au moins 8 caractères, une minuscule, une majuscule, un chiffre et un symbole.");return}
- const captchaToken=getBzCaptchaToken();if(!captchaToken)return;
  const button=$('#authForm button[type="submit"]');if(button){button.disabled=true;button.textContent="Création…"}
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/",captchaToken}});
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/"}});
   if(error)throw error;
   alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");
   await updateAccount();
- }catch(error){alert(error.message||"Impossible de créer le compte.")}finally{resetBzTurnstile();if(button){button.disabled=false;button.textContent="Créer mon compte"}}
 });
 async function saveProfileSettings(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
@@ -4261,9 +4228,7 @@ async function sendPasswordReset(){
  if(!db){alert("Le service de compte n'est pas disponible.");return}
  const email=$("email").value.trim();
  if(!email){alert("Saisissez d'abord votre adresse e-mail dans le champ de connexion.");return}
- const captchaToken=getBzCaptchaToken();if(!captchaToken)return;
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://bazarama-fr.github.io/",captchaToken});
- resetBzTurnstile();
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://bazarama-fr.github.io/"});
  if(error){alert("Impossible d'envoyer le lien : "+error.message);return}
  alert("Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d'être envoyé. Vérifiez aussi vos courriers indésirables.");
 }
@@ -4276,9 +4241,7 @@ async function signIn(){
  if(button){button.disabled=true;button.textContent="Connexion…"}
  if(status)status.textContent="Connexion en cours…";
  try{
-  const captchaToken=getBzCaptchaToken();if(!captchaToken)throw new Error("Valide d'abord la vérification de sécurité.");
-  const {data,error}=await db.auth.signInWithPassword({email,password,options:{captchaToken}});
-  resetBzTurnstile();
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   await updateAccount();
   if(status)status.textContent="Connexion réussie !";
