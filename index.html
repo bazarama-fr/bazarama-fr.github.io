@@ -6114,7 +6114,7 @@ function applyBvLiveLook(){const video=$("bvLivePreview");if(video)video.style.f
 function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.checked;$("bvLiveFanButton").classList.toggle("active",input.checked);$("bvLiveStatus").textContent=input.checked?"Fan Club activé pour ce projet de direct.":"Fan Club désactivé."}
 function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA VIBE</strong><br>Les créateurs pourront progresser avec des missions hebdomadaires. Notre mission collective permettra aux spectateurs de voter et de faire évoluer l'objectif du live."}
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
-let bvLiveHeartCount=0,bvLiveLastHeartAt=0;
+let bvLiveHeartCount=0,bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null;
 let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;
@@ -6135,8 +6135,8 @@ function handleBvLiveData(payload,participant){
    if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
-   if(msg.type==="heart"&&participant){bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($("bvHostHeartLayer"));spawnBvLiveHeart($("bvViewerHeartLayer"));}
-   if(msg.type==="heartCount"&&Number.isFinite(msg.count)){bvLiveHeartCount=Math.max(bvLiveHeartCount,msg.count);updateBvLiveHeartMeter();}
+   if(msg.type==="heartBatch"&&Number.isSafeInteger(msg.count)&&msg.count>0&&msg.count<=200&&participant&&bvLiveRoom){bvLivePendingHeartCount+=msg.count;}
+   if(msg.type==="heartCount"&&Number.isSafeInteger(msg.count)&&msg.count>=0){bvLiveHeartCount=Math.max(bvLiveHeartCount,msg.count);updateBvLiveHeartMeter();}
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
@@ -6155,16 +6155,37 @@ function updateBvLiveHeartMeter(){
 function spawnBvLiveHeart(layer){
  if(!layer)return;const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";heart.style.left=(12+Math.random()*76)+"%";heart.style.animationDuration="1.15s";layer.appendChild(heart);requestAnimationFrame(()=>heart.classList.add("bv-heart-active"));setTimeout(()=>heart.remove(),1200);
 }
+function flushBvLiveHeartBatch(){
+ const count=bvLiveHeartBatchCount;if(!count)return;
+ bvLiveHeartBatchCount=0;clearTimeout(bvLiveHeartBatchTimer);bvLiveHeartBatchTimer=null;
+ const room=bvLiveViewerRoom,hostId=bvLiveViewerSession?.host_id;
+ if(!room?.localParticipant||!hostId)return;
+ const packet=new TextEncoder().encode(JSON.stringify({type:"heartBatch",count}));
+ room.localParticipant.publishData(packet,{reliable:false,destinationIdentities:[String(hostId)]})
+  .catch(error=>console.warn("Envoi du lot de cœurs LIVE:",error));
+}
+function startBvLiveHeartBroadcast(){
+ clearInterval(bvLiveHeartBroadcastTimer);
+ bvLivePendingHeartCount=0;
+ bvLiveHeartBroadcastTimer=setInterval(()=>{
+  if(!bvLiveRoom||bvLivePendingHeartCount<=0)return;
+  bvLiveHeartCount+=bvLivePendingHeartCount;bvLivePendingHeartCount=0;
+  updateBvLiveHeartMeter();
+  const packet=new TextEncoder().encode(JSON.stringify({type:"heartCount",count:bvLiveHeartCount}));
+  bvLiveRoom.localParticipant.publishData(packet,{reliable:false})
+   .catch(error=>console.warn("Diffusion du compteur de cœurs:",error));
+ },500);
+}
 async function sendBvLiveHeart(event,source="viewer"){
  const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;
  if(!room||!room.localParticipant)return;
  if(event?.target?.closest?.("button,input,textarea,form,a"))return;
  if(event?.cancelable)event.preventDefault();
  const now=Date.now();if(now-bvLiveLastHeartAt<45)return;bvLiveLastHeartAt=now;
- bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
- const packet=new TextEncoder().encode(JSON.stringify({type:"heart"}));
- try{room.localParticipant.publishData(packet,{reliable:false}).catch(error=>console.warn("Envoi du cœur LIVE:",error));}
- catch(error){bvLiveHeartCount=Math.max(0,bvLiveHeartCount-1);updateBvLiveHeartMeter();console.warn("Envoi du cœur LIVE:",error)}
+ spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
+ if(host){bvLivePendingHeartCount++;return;}
+ bvLiveHeartBatchCount++;
+ if(!bvLiveHeartBatchTimer)bvLiveHeartBatchTimer=setTimeout(flushBvLiveHeartBatch,1000);
 }
 function showBvHostToast(message){
   let toast=$("bvHostToast");if(!toast){toast=document.createElement("div");toast.id="bvHostToast";toast.style.cssText="position:fixed;z-index:10260;left:12%;right:12%;bottom:105px;padding:12px 14px;border-radius:14px;background:#171322ed;color:#fff;text-align:center;font-size:12px";$("bvLiveHostStage").appendChild(toast)}
@@ -6292,12 +6313,13 @@ async function startBazaVibeLive(){
   if(result.error)throw new Error(result.error.message||"Supabase a refusé la création du direct.");
   const data=result.data;
   if(!data?.token||!data?.serverUrl)throw new Error(data?.error||"Supabase n’a pas fourni les informations de connexion LiveKit.");
-  bvLiveSession=data.live||null;bvLiveHeartCount=0;updateBvLiveHeartMeter();
+  bvLiveSession=data.live||null;bvLiveHeartCount=0;bvLivePendingHeartCount=0;updateBvLiveHeartMeter();
   setStatus("Connexion au serveur vidéo…");
   createdRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
   bvLiveRoom=createdRoom;
   bindBvLiveRoom(createdRoom);
   await createdRoom.connect(data.serverUrl,data.token);
+  startBvLiveHeartBroadcast();
   setStatus("Publication de la caméra et du microphone…");
   for(const track of tracks){
    await createdRoom.localParticipant.publishTrack(track,{source:track.kind==="video"?window.BazaLiveKit.Track.Source.Camera:window.BazaLiveKit.Track.Source.Microphone});
@@ -6324,7 +6346,7 @@ window.startBazaVibeLive=startBazaVibeLive;
 async function endBazaVibeLive(){
  const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
  button.disabled=true;status.textContent="Fermeture du direct…";
- try{if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
+ try{clearInterval(bvLiveHeartBroadcastTimer);bvLiveHeartBroadcastTimer=null;bvLivePendingHeartCount=0;if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
  bvLiveRoom=null;bvLiveSession=null;$("bvLiveHostStage").hidden=true;$("bvLiveHostVideo").srcObject=null;button.disabled=false;button.textContent="Démarrer le LIVE";
  await bvLiveReleaseCurrentCamera();
  status.textContent="Direct terminé.";loadBvLiveRooms();
@@ -6394,7 +6416,7 @@ async function joinBazaVibeLive(liveId){
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
-async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
+async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
