@@ -6043,7 +6043,11 @@ function showBvHostToast(message){
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
 }
 function openBvLiveHostStage(){
-  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");video.srcObject=bvLiveOutputStream||bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","fill","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
+  const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview");
+  // Le stage doit vivre directement sous body : son ancien conteneur peut être masqué
+  // quand le studio de préparation se ferme après le démarrage du direct.
+  if(stage && stage.parentElement!==document.body)document.body.appendChild(stage);
+  video.srcObject=bvLiveOutputStream||bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","fill","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
