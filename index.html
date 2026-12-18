@@ -6140,7 +6140,7 @@ function showBvHostToast(message){
 }
 function openBvLiveHostStage(){
   const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview"),setup=$("vibeLiveSetupModal");
-  video.srcObject=bvLiveOutputStream||bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");
+  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");
   stage.hidden=false;stage.style.setProperty("display","flex","important");stage.style.setProperty("visibility","visible","important");stage.style.setProperty("z-index","2147483000","important");
   if(setup){setup.classList.add("hidden");setup.setAttribute("aria-hidden","true");}
   document.body.classList.remove("baza-live-studio-open");
