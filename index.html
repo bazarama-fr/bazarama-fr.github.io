@@ -8024,7 +8024,7 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 <script id="creator-program-challenges-bonuses-engine-v1">
 (function(){
   function byId(id){return document.getElementById(id)}
-  function numberFrom(id){var el=byId(id);if(!el)return 0;var raw=(el.textContent||"").replace(/\\s/g,"").replace(/[^\\d,.-]/g,"").replace(",",".");var n=Number(raw);return Number.isFinite(n)?n:0}
+  function numberFrom(id){var el=byId(id);if(!el)return 0;var raw=(el.textContent||"").replace(/\s/g,"").replace(/[^\d,.-]/g,"").replace(",",".");var n=Number(raw);return Number.isFinite(n)?n:0}
   function fmt(n){return Math.max(0,Number(n)||0).toLocaleString("fr-FR")}
   function dateFr(value){if(!value)return "—";var d=new Date(value+"T00:00:00Z");return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"})}
   function safe(value){return typeof esc==="function"?esc(String(value??"")):String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
