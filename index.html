@@ -6200,7 +6200,15 @@ async function startBazaVibeLive(){
  try{
   setStatus("Démarrage demandé · vérification de la caméra…");
   const title=$("bvLiveTitle")?.value?.trim()||"",goal=$("bvLiveGoal")?.value?.trim()||"";
-  if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live"))throw new Error("La caméra n’est pas active. Ferme puis rouvre le studio pour réautoriser la caméra.");
+  // Reprise autonome : le clic utilisateur relance l’acquisition si Android a perdu la piste caméra.
+  if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live")){
+   setStatus("Caméra absente · nouvelle tentative d’activation…");
+   await startBvLiveCamera(bvLiveFacing||"user");
+  }
+  if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live")){
+   const cameraStatus=status.textContent||"aucun détail fourni";
+   throw new Error("La caméra n’a pas pu être activée. "+cameraStatus);
+  }
   if(!title){$("bvLiveTitle")?.focus();throw new Error("Ajoute un titre à ton direct avant de continuer.")}
   if(!db?.functions)throw new Error("La connexion à Supabase n’est pas disponible. Vérifie ta connexion et reconnecte-toi.");
   if(bvLiveRawMode||!bvLiveOutputStream){
