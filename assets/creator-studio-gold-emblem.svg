@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Emblème de luxe doré sur skyline de Miami">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f33bb9"/><stop offset=".48" stop-color="#ff965e"/><stop offset="1" stop-color="#14143d"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff7b0"/><stop offset=".28" stop-color="#ffcf48"/><stop offset=".58" stop-color="#b66a12"/><stop offset=".82" stop-color="#ffe88a"/><stop offset="1" stop-color="#8d4a0b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffcb4d" stop-opacity=".55"/><stop offset="1" stop-color="#ffcb4d" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="300" fill="url(#sky)"/>
+<circle cx="650" cy="70" r="180" fill="url(#halo)"/>
+<path d="M0 220h900v80H0z" fill="#080d2c"/>
+<g fill="#11183b" stroke="#27eaff" stroke-opacity=".48" stroke-width="2">
+ <path d="M410 222V115h42V72h35v150h22V98h48v124h25V48h50v174h20V110h44v112h22V82h54v140h20V130h46v92h24V165h40v57z"/>
+ <path d="M0 222V145h42v-38h35v115h24V128h42v94h25V88h48v134h24V145h40v77h24V118h44v104h25V160h42v62z"/>
+</g>
+<g fill="none" stroke="#ff4ccf" stroke-width="3" opacity=".8"><path d="M0 254h900M40 266h420M520 265h320"/></g>
+<g filter="url(#glow)" transform="translate(650 150)">
+ <path d="M-145 65Q-210 18-205-45Q-145-12-112 12Q-112-64-60-112Q-45-48-36-5Q0-72 58-112Q70-48 45 12Q105-26 168-40Q145 35 82 66Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="5"/>
+ <circle r="77" fill="#2a1740" stroke="url(#gold)" stroke-width="15"/>
+ <circle r="59" fill="none" stroke="#fff0a0" stroke-width="4"/>
+ <path d="M-38 12L-48-28L-12-7L0-52L15-7L50-28L38 12Z" fill="url(#gold)" stroke="#fff1a4" stroke-width="4"/>
+ <path d="M-58 34H58L45 62H-45Z" fill="url(#gold)" stroke="#fff1a4" stroke-width="4"/>
+ <path d="M-28 76H28L20 98H-20Z" fill="url(#gold)" stroke="#fff1a4" stroke-width="3"/>
+</g>
+<g fill="#fff1a4" opacity=".8"><circle cx="550" cy="35" r="3"/><circle cx="800" cy="30" r="4"/><circle cx="510" cy="105" r="2"/><circle cx="860" cy="180" r="3"/></g>
+<rect x="7" y="7" width="886" height="286" rx="28" fill="none" stroke="#fff0a0" stroke-opacity=".5" stroke-width="3"/>
+</svg>
