@@ -7292,3 +7292,17 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 #creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:2!important}
 </style>
+
+
+<style id="creator-studio-six-cards-pseudo-layer-fix-20261218">
+/* Le pseudo-élément précédent recouvrait le background-image des boutons. On le retire pour révéler les six fonds. */
+#creatorDashboardPanel .cs2-shortcuts button:before{
+ content:none!important;display:none!important;background:none!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background-repeat:no-repeat!important;background-size:cover!important;background-position:center!important;
+ background-color:#080b20!important;
+}
+#creatorDashboardPanel .cs2-shortcuts button>*{position:relative!important;z-index:1!important}
+</style>
