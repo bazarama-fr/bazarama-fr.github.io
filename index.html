@@ -6127,7 +6127,7 @@ let bvLivePiPOptIn=false,bvLivePiPHandlerReady=false;
 function registerBvLiveAutoPiP(){
  if(bvLivePiPHandlerReady||!navigator.mediaSession?.setActionHandler)return;
  try{
-  navigator.mediaSession.setActionHandler("enterpictureinpicture",async(details)=>{
+  navigator.mediaSession.setActionHandler("enterpictureinpicture",async()=>{
    if(!bvLivePiPOptIn||!bvLiveRoom||!bvLiveStream)return;
    const video=$("bvLiveHostVideo");
    if(!video||video.readyState<2||document.pictureInPictureElement)return;
@@ -6140,16 +6140,25 @@ function registerBvLiveAutoPiP(){
 async function toggleBvLivePiP(){
  const video=$("bvLiveHostVideo"),stage=$("bvLiveHostStage");
  if(!video||!stage||stage.hidden||!bvLiveRoom||!bvLiveStream){showBvHostToast("Démarre d'abord ton LIVE et attends que l'image soit affichée.");return;}
- if(document.pictureInPictureElement){try{await document.exitPictureInPicture();showBvHostToast("Retour au LIVE en plein écran.");}catch(error){console.warn("BAZA LIVE PiP fermeture:",error);showBvHostToast("Impossible de fermer la fenêtre flottante : "+(error?.name||error?.message||"erreur inconnue"));}return;}
- if(!document.pictureInPictureEnabled||typeof video.requestPictureInPicture!=="function"){showBvHostToast("Le navigateur ne prend pas en charge le Mini LIVE. Le direct reste actif dans BAZARAMA tant que le système garde la page active.");return;}
+ if(document.pictureInPictureElement){
+  try{await document.exitPictureInPicture();bvLivePiPOptIn=false;video.autoPictureInPicture=false;showBvHostToast("Mini LIVE désactivé. Retour au direct.");}
+  catch(error){console.warn("BAZA LIVE PiP fermeture:",error);showBvHostToast("Impossible de fermer la fenêtre flottante.");}
+  return;
+ }
  const source=video.srcObject,videoTrack=source?.getVideoTracks?.().find(track=>track.readyState==="live");
  if(!videoTrack||video.readyState<2||!video.videoWidth||!video.videoHeight){showBvHostToast("L'image LIVE n'est pas encore prête. Attends une seconde puis réessaie.");return;}
- try{
-  video.disablePictureInPicture=false;video.playsInline=true;video.setAttribute("playsinline","");video.setAttribute("webkit-playsinline","");
-  bvLivePiPOptIn=true;registerBvLiveAutoPiP();
-  const pipRequest=video.requestPictureInPicture();await pipRequest;
-  showBvHostToast("Mini LIVE activé. Sur les navigateurs compatibles, il s'ouvrira automatiquement quand tu quittes BAZARAMA.");
- }catch(error){bvLivePiPOptIn=false;console.warn("BAZA LIVE PiP indisponible:",error);const name=error?.name||"Erreur";const detail={NotAllowedError:"Android a refusé la demande. Appuie directement sur Mini LIVE pendant le direct.",InvalidStateError:"La vidéo n'est pas en lecture. Vérifie que l'image LIVE bouge.",SecurityError:"Le système bloque le Picture-in-Picture pour cette fenêtre.",AbortError:"Android a interrompu l'ouverture de la fenêtre flottante."}[name]||"Le navigateur n'a pas pu ouvrir la fenêtre flottante.";showBvHostToast(detail+" ("+name+")");}
+ // L'activation arme seulement le mode automatique : surtout ne pas appeler
+ // requestPictureInPicture ici, sinon la vignette apparaît immédiatement.
+ video.disablePictureInPicture=false;video.playsInline=true;
+ video.setAttribute("playsinline","");video.setAttribute("webkit-playsinline","");
+ bvLivePiPOptIn=!bvLivePiPOptIn;
+ video.autoPictureInPicture=bvLivePiPOptIn;
+ if(bvLivePiPOptIn){
+  registerBvLiveAutoPiP();
+  showBvHostToast("Mini LIVE automatique activé. La fenêtre apparaîtra uniquement lorsque tu quitteras BAZARAMA, si ton navigateur prend cette fonction en charge.");
+ }else{
+  showBvHostToast("Mini LIVE automatique désactivé.");
+ }
 }
 window.toggleBvLivePiP=toggleBvLivePiP;
 document.addEventListener("enterpictureinpicture",event=>{
