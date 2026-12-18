@@ -5854,8 +5854,11 @@ async function openVibeLiveSetup(){
   $("accountStatus").textContent="Connecte-toi pour accéder à ton studio Baza Live.";
   return;
  }
- // Le studio est monté directement sous body pour éviter qu'un panneau parent masqué le cache.
+ // Studio et écran LIVE hôte sont montés directement sous body pour échapper
+ // aux contextes d'empilement et panneaux masqués de Baza Vibe.
  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ const hostStage=$("bvLiveHostStage");
+ if(hostStage&&hostStage.parentElement!==document.body)document.body.appendChild(hostStage);
  modal.classList.remove("hidden");
  modal.setAttribute("aria-hidden","false");
  document.body.classList.add("baza-live-studio-open");
