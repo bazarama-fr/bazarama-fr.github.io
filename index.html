@@ -8020,6 +8020,127 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+
+<script id="creator-program-challenges-bonuses-engine-v1">
+(function(){
+  function byId(id){return document.getElementById(id)}
+  function numberFrom(id){var el=byId(id);if(!el)return 0;var raw=(el.textContent||"").replace(/\\s/g,"").replace(/[^\\d,.-]/g,"").replace(",",".");var n=Number(raw);return Number.isFinite(n)?n:0}
+  function fmt(n){return Math.max(0,Number(n)||0).toLocaleString("fr-FR")}
+  function dateFr(value){if(!value)return "—";var d=new Date(value+"T00:00:00Z");return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"})}
+  function safe(value){return typeof esc==="function"?esc(String(value??"")):String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  window.loadCreatorProgramCenter=function(){
+    var eligible=numberFrom("creatorEligibleViews");
+    var paidText=byId("creatorValidatedEarnings")?.textContent||"0 €";
+    var pendingText=byId("creatorPendingEarnings")?.textContent||"0 €";
+    if(byId("creatorProgramEligible"))byId("creatorProgramEligible").textContent=fmt(eligible);
+    if(byId("creatorProgramValidated"))byId("creatorProgramValidated").textContent=paidText;
+    if(byId("creatorProgramPending"))byId("creatorProgramPending").textContent=pendingText;
+    var posts=numberFrom("creatorPostCount"),watch=byId("creatorWatchTime")?.textContent||"0 min";
+    if(byId("creatorProgramDetails"))byId("creatorProgramDetails").textContent="Ton compte compte actuellement "+fmt(posts)+" publication(s), "+fmt(eligible)+" vue(s) qualifiée(s) et "+watch+" de visionnage cumulé. La rémunération reste liée aux recettes publicitaires effectivement encaissées et validées.";
+  };
+  window.loadCreatorChallengeCenter=async function(){
+    var box=byId("creatorChallengeLeaderboard"),summary=byId("creatorChallengeSummary"),period=byId("creatorChallengePeriod"),rules=byId("creatorChallengeRules");
+    if(!box||!summary)return;
+    if(!window.db){box.innerHTML="<p>Connexion aux services Bazarama indisponible.</p>";summary.textContent="Classement temporairement indisponible.";return}
+    box.innerHTML="<p>Chargement du classement officiel…</p>";summary.textContent="Récupération des résultats hebdomadaires…";
+    try{
+      var result=await db.rpc("get_weekly_creator_contest",{p_limit:25});
+      if(result.error)throw result.error;
+      var data=result.data||{},rows=Array.isArray(data.ranking)?data.ranking:[];
+      if(period)period.textContent="Du "+dateFr(data.week_start)+" au "+dateFr(data.week_end)+" · semaine UTC";
+      if(rules)rules.textContent="Classement calculé sur les vues qualifiées (10 secondes minimum). Départage : publications de la semaine, abonnés, puis nom. "+(data.rules?.reward||"Aucune récompense financière annoncée pour cette édition.");
+      var mine=window.currentUser&&rows.find(function(row){return row.creator_id===currentUser.id});
+      if(mine)summary.textContent="Ta position actuelle : #"+mine.rank+" · "+fmt(mine.eligible_views)+" vues qualifiées · "+fmt(mine.posts_count)+" publication(s) cette semaine.";
+      else if(window.currentUser)summary.textContent="Tu n’apparais pas encore dans le top 25. Publie et cumule des vues qualifiées pour rejoindre le classement.";
+      else summary.textContent="Connecte-toi pour suivre ta position personnelle. Le classement public reste consultable.";
+      if(!rows.length){box.innerHTML="<p>Le classement est ouvert. Les premiers créateurs apparaîtront dès que des vues qualifiées seront enregistrées.</p>";return}
+      box.innerHTML=rows.map(function(row){
+        var isMe=window.currentUser&&row.creator_id===currentUser.id;
+        var avatar=row.avatar_url?'<img src="'+safe(row.avatar_url)+'" alt="" loading="lazy">':'<span class="cs2-challenge-avatar">'+safe((row.display_name||"B").slice(0,1).toUpperCase())+"</span>";
+        return '<article class="cs2-challenge-row'+(isMe?" is-me":"")+'"><span class="cs2-challenge-rank">#'+fmt(row.rank)+'</span>'+avatar+'<div class="cs2-challenge-person"><strong>'+safe(row.display_name||"Créateur Bazarama")+(isMe?" · Toi":"")+'</strong><small>'+fmt(row.posts_count)+' publication(s) · '+fmt(row.followers)+' abonnés</small></div><div class="cs2-challenge-score"><strong>'+fmt(row.eligible_views)+'</strong><small>vues qualifiées</small></div></article>';
+      }).join("");
+    }catch(error){console.warn("Creator challenge center:",error);box.innerHTML="<p>Le classement n’a pas pu être chargé. Réessaie dans quelques instants.</p>";summary.textContent="Impossible de récupérer les résultats.";if(period)period.textContent="Période indisponible"}
+  };
+  window.loadCreatorBonusCenter=function(){
+    var posts=numberFrom("creatorPostCount"),views=numberFrom("creatorEligibleViews"),followers=numberFrom("creatorStatsFollowers");
+    var milestones=[
+      {name:"Première publication",desc:"Publier ton premier contenu sur Baza Vibe.",metric:"Publications",value:posts,target:1,icon:"▣"},
+      {name:"Créateur régulier",desc:"Atteindre cinq publications.",metric:"Publications",value:posts,target:5,icon:"✦"},
+      {name:"Premières vues qualifiées",desc:"Obtenir 100 vues d’au moins 10 secondes.",metric:"Vues qualifiées",value:views,target:100,icon:"▷"},
+      {name:"Audience en croissance",desc:"Atteindre 500 vues qualifiées.",metric:"Vues qualifiées",value:views,target:500,icon:"⚡"},
+      {name:"Premiers abonnés",desc:"Rassembler 10 abonnés.",metric:"Abonnés",value:followers,target:10,icon:"♙"},
+      {name:"Communauté engagée",desc:"Atteindre 50 abonnés.",metric:"Abonnés",value:followers,target:50,icon:"✿"}
+    ];
+    var unlocked=milestones.filter(function(m){return m.value>=m.target}).length;
+    var summary=byId("creatorBonusSummary"),grid=byId("creatorBonusGrid");
+    if(summary)summary.textContent=unlocked+" / "+milestones.length+" badges débloqués · "+fmt(posts)+" publications · "+fmt(views)+" vues qualifiées · "+fmt(followers)+" abonnés.";
+    if(grid)grid.innerHTML=milestones.map(function(m){
+      var done=m.value>=m.target,pct=Math.min(100,Math.round(m.value/m.target*100));
+      return '<article class="cs2-bonus-card'+(done?" is-unlocked":"")+'"><div class="cs2-bonus-icon">'+m.icon+'</div><div class="cs2-bonus-copy"><strong>'+safe(m.name)+'</strong><p>'+safe(m.desc)+'</p><small>'+safe(m.metric)+' · '+fmt(Math.min(m.value,m.target))+' / '+fmt(m.target)+'</small><div class="cs2-bonus-track"><span style="width:'+pct+'%"></span></div></div><span class="cs2-bonus-state">'+(done?"DÉBLOQUÉ":"EN COURS")+'</span></article>';
+    }).join("");
+  };
+  var originalLoad=window.loadCreatorDashboard;
+  if(typeof originalLoad==="function"){
+    window.loadCreatorDashboard=async function(){
+      var result=await originalLoad.apply(this,arguments);
+      window.loadCreatorProgramCenter();
+      window.loadCreatorBonusCenter();
+      return result;
+    };
+  }
+  var originalTab=window.openCreatorTab;
+  if(typeof originalTab==="function"){
+    window.openCreatorTab=function(tab,scrollToPanel){
+      var result=originalTab.apply(this,arguments);
+      if(tab==="program")window.loadCreatorProgramCenter();
+      if(tab==="challenges")window.loadCreatorChallengeCenter();
+      if(tab==="bonuses")window.loadCreatorBonusCenter();
+      return result;
+    };
+  }
+})();
+</script>
+<style id="creator-program-challenges-bonuses-style-v1">
+#creatorDashboardPanel .cs2-module-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:hidden;margin:12px 0;padding:18px;border:1px solid rgba(75,220,255,.55);border-radius:20px;background:radial-gradient(circle at 85% 20%,rgba(255,45,204,.25),transparent 40%),linear-gradient(130deg,rgba(13,16,48,.96),rgba(25,8,48,.94));box-shadow:0 0 22px rgba(183,45,255,.16),inset 0 0 20px rgba(49,203,255,.06)}
+#creatorDashboardPanel .cs2-module-kicker{display:block;color:#62eaff;font-size:10px;font-weight:950;letter-spacing:.13em}
+#creatorDashboardPanel .cs2-module-hero h3{margin:7px 0;color:#fff;font-size:20px;font-weight:950}
+#creatorDashboardPanel .cs2-module-hero p{margin:5px 0;color:#d4cce9;font-size:13px;line-height:1.5}
+#creatorDashboardPanel .cs2-module-hero small{color:#ffb4eb;font-size:11px}
+#creatorDashboardPanel .cs2-module-emoji{flex:0 0 auto;font-size:42px;color:#ff71dd;text-shadow:0 0 18px #f32bd9}
+#creatorDashboardPanel .cs2-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+#creatorDashboardPanel .cs2-module-card{min-width:0;padding:13px;border:1px solid rgba(75,220,255,.35);border-radius:15px;background:rgba(9,13,35,.88)}
+#creatorDashboardPanel .cs2-module-card small{display:block;color:#a8c9e8;font-size:10px}
+#creatorDashboardPanel .cs2-module-card strong{display:block;margin:7px 0;color:#65f4d0;font-size:clamp(17px,4vw,25px);overflow-wrap:anywhere}
+#creatorDashboardPanel .cs2-module-card p{margin:0;color:#c9c1db;font-size:11px;line-height:1.4}
+#creatorDashboardPanel .cs2-program-rules ol{padding-left:20px;color:#e5dff1;font-size:13px;line-height:1.7}
+#creatorDashboardPanel .cs2-program-rules p,#creatorDashboardPanel .cs2-module-footnote{color:#b8abc9;font-size:11px;line-height:1.5}
+#creatorDashboardPanel .cs2-challenge-summary,#creatorDashboardPanel .cs2-bonus-summary{margin:12px 0;padding:13px 15px;border:1px solid rgba(255,93,217,.55);border-radius:14px;background:linear-gradient(110deg,rgba(79,20,91,.58),rgba(10,20,49,.86));color:#fff;font-weight:850;font-size:13px}
+#creatorDashboardPanel .cs2-challenge-list,#creatorDashboardPanel .cs2-bonus-grid{display:grid;gap:9px}
+#creatorDashboardPanel .cs2-challenge-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(105,90,166,.55);border-radius:14px;background:rgba(8,11,30,.78)}
+#creatorDashboardPanel .cs2-challenge-row.is-me{border-color:#45eaff;box-shadow:0 0 14px rgba(45,220,255,.22)}
+#creatorDashboardPanel .cs2-challenge-rank{min-width:28px;color:#ffb4ed;font-weight:950}
+#creatorDashboardPanel .cs2-challenge-row img,#creatorDashboardPanel .cs2-challenge-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;background:#292044;display:grid;place-items:center;color:#fff;font-weight:900}
+#creatorDashboardPanel .cs2-challenge-person{display:grid;min-width:0;flex:1}
+#creatorDashboardPanel .cs2-challenge-person strong{color:#fff;font-size:12px;overflow-wrap:anywhere}
+#creatorDashboardPanel .cs2-challenge-person small,#creatorDashboardPanel .cs2-challenge-score small{color:#bdb2d4;font-size:10px}
+#creatorDashboardPanel .cs2-challenge-score{text-align:right}
+#creatorDashboardPanel .cs2-challenge-score strong{display:block;color:#65f4d0;font-size:15px}
+#creatorDashboardPanel .cs2-bonus-card{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid rgba(118,91,177,.55);border-radius:15px;background:rgba(8,11,30,.82)}
+#creatorDashboardPanel .cs2-bonus-card.is-unlocked{border-color:#58f2c8;box-shadow:0 0 13px rgba(75,245,196,.13)}
+#creatorDashboardPanel .cs2-bonus-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#40205f,#143d5b);color:#65f4ff;font-size:22px}
+#creatorDashboardPanel .cs2-bonus-copy{min-width:0;flex:1}
+#creatorDashboardPanel .cs2-bonus-copy strong{color:#fff;font-size:13px}
+#creatorDashboardPanel .cs2-bonus-copy p{margin:3px 0;color:#c9c1db;font-size:11px;line-height:1.35}
+#creatorDashboardPanel .cs2-bonus-copy small{color:#9eacd0;font-size:10px}
+#creatorDashboardPanel .cs2-bonus-track{height:5px;margin-top:7px;overflow:hidden;border-radius:8px;background:#282743}
+#creatorDashboardPanel .cs2-bonus-track span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#35dfff,#ff4bda)}
+#creatorDashboardPanel .cs2-bonus-state{flex:0 0 auto;color:#ff9ee9;font-size:9px;font-weight:950}
+#creatorDashboardPanel .cs2-bonus-card.is-unlocked .cs2-bonus-state{color:#65f4d0}
+#creatorDashboardPanel .cs2-module-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#creatorDashboardPanel .cs2-module-actions button{flex:1 1 150px}
+@media(max-width:520px){#creatorDashboardPanel .cs2-module-grid{grid-template-columns:1fr}#creatorDashboardPanel .cs2-module-hero{padding:14px}#creatorDashboardPanel .cs2-module-emoji{font-size:34px}}
+</style>
+
 </body></html>
 
 
