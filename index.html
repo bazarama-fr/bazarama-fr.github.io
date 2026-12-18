@@ -5838,8 +5838,8 @@ function setBvLiveZoom(value){
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 let bvLiveGeometryResizeTimer=null;
-window.addEventListener("resize",()=>{clearTimeout(bvLiveGeometryResizeTimer);bvLiveGeometryResizeTimer=setTimeout(()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}},80)});
-if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),false)}});
+window.addEventListener("resize",()=>{clearTimeout(bvLiveGeometryResizeTimer);bvLiveGeometryResizeTimer=setTimeout(()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),bvLiveFacing==="user")}},80)});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if(bvLiveStream&&!bvLiveRawMode){applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");const host=$("bvLiveHostStage");if(host&&!host.hidden)applyBvLivePortraitOrientation($("bvLiveHostVideo"),bvLiveFacing==="user")}});
 async function openVibeLiveSetup(){
  const modal=$("vibeLiveSetupModal"),status=$("bvLiveStatus");
  if(!modal||!status){console.error("Studio Baza Live introuvable dans le document.");showMessage("Le studio Baza Live est momentanément indisponible.");return}
@@ -6140,7 +6140,7 @@ function showBvHostToast(message){
 }
 function openBvLiveHostStage(){
   const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview"),setup=$("vibeLiveSetupModal");
-  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");
+  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");applyBvLivePortraitOrientation(video,bvLiveFacing==="user");
   stage.hidden=false;stage.style.setProperty("display","flex","important");stage.style.setProperty("visibility","visible","important");stage.style.setProperty("z-index","2147483000","important");
   if(setup){setup.classList.add("hidden");setup.setAttribute("aria-hidden","true");}
   document.body.classList.remove("baza-live-studio-open");
