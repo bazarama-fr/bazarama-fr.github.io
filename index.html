@@ -3769,7 +3769,7 @@ body.creator-studio-mode{
 <nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="bvOpenSection('messages')"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><button id="bvViewerFollowButton" class="bv-host-follow hidden" type="button">+ Suivre</button><small id="bvLiveViewerCount">LIVE</small></header>
- <div id="bvLiveViewerStage" class="bv-live-viewer-stage" onclick="sendBvLiveHeart(event)"><p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div></div>
+ <div id="bvLiveViewerStage" class="bv-live-viewer-stage" onpointerdown="sendBvLiveHeart(event)"><p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div></div>
  <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div>
  <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
  <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button></form>
@@ -3804,7 +3804,7 @@ body.creator-studio-mode{
  <div class="bv-live-start"><button type="button" onclick="startBazaVibeLive()">Démarrer le LIVE</button><p id="bvLiveStatus" class="bv-live-status" role="status">Caméra en attente d'autorisation.</p></div>
  <nav class="bv-live-modebar"><span class="active" aria-current="page">LIVE</span><button type="button" onclick="closeVibeLiveSetup();openVibeCamera()">CAMÉRA</button><button type="button" onclick="closeVibeLiveSetup();showSocialComposer()">CRÉER</button></nav>
 </section>
-<section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours" onclick="sendBvLiveHeart(event,'host')">
+<section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours" onpointerdown="sendBvLiveHeart(event,'host')">
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
 <div class="bv-host-top"><div class="bv-host-profile"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><small id="bvHostHandle">@bazarama</small></div></div>
 <span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
@@ -6157,9 +6157,11 @@ async function sendBvLiveHeart(event,source="viewer"){
  const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;
  if(!room||!room.localParticipant)return;
  if(event?.target?.closest?.("button,input,textarea,form,a"))return;
- const now=Date.now();if(now-bvLiveLastHeartAt<65)return;bvLiveLastHeartAt=now;
+ if(event?.cancelable)event.preventDefault();
+ const now=Date.now();if(now-bvLiveLastHeartAt<45)return;bvLiveLastHeartAt=now;
  bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
- try{await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({type:"heart"})),{reliable:false});}
+ const packet=new TextEncoder().encode(JSON.stringify({type:"heart"}));
+ try{room.localParticipant.publishData(packet,{reliable:false}).catch(error=>console.warn("Envoi du cœur LIVE:",error));}
  catch(error){bvLiveHeartCount=Math.max(0,bvLiveHeartCount-1);updateBvLiveHeartMeter();console.warn("Envoi du cœur LIVE:",error)}
 }
 function showBvHostToast(message){
