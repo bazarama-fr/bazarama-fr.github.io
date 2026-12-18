@@ -8041,7 +8041,7 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
   window.loadCreatorChallengeCenter=async function(){
     var box=byId("creatorChallengeLeaderboard"),summary=byId("creatorChallengeSummary"),period=byId("creatorChallengePeriod"),rules=byId("creatorChallengeRules");
     if(!box||!summary)return;
-    if(!window.db){box.innerHTML="<p>Connexion aux services Bazarama indisponible.</p>";summary.textContent="Classement temporairement indisponible.";return}
+    if((typeof db==="undefined"||!db)){box.innerHTML="<p>Connexion aux services Bazarama indisponible.</p>";summary.textContent="Classement temporairement indisponible.";return}
     box.innerHTML="<p>Chargement du classement officiel…</p>";summary.textContent="Récupération des résultats hebdomadaires…";
     try{
       var result=await db.rpc("get_weekly_creator_contest",{p_limit:25});
@@ -8049,13 +8049,13 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
       var data=result.data||{},rows=Array.isArray(data.ranking)?data.ranking:[];
       if(period)period.textContent="Du "+dateFr(data.week_start)+" au "+dateFr(data.week_end)+" · semaine UTC";
       if(rules)rules.textContent="Classement calculé sur les vues qualifiées (10 secondes minimum). Départage : publications de la semaine, abonnés, puis nom. "+(data.rules?.reward||"Aucune récompense financière annoncée pour cette édition.");
-      var mine=window.currentUser&&rows.find(function(row){return row.creator_id===currentUser.id});
+      var mine=currentUser&&rows.find(function(row){return row.creator_id===currentUser.id});
       if(mine)summary.textContent="Ta position actuelle : #"+mine.rank+" · "+fmt(mine.eligible_views)+" vues qualifiées · "+fmt(mine.posts_count)+" publication(s) cette semaine.";
-      else if(window.currentUser)summary.textContent="Tu n’apparais pas encore dans le top 25. Publie et cumule des vues qualifiées pour rejoindre le classement.";
+      else if(currentUser)summary.textContent="Tu n’apparais pas encore dans le top 25. Publie et cumule des vues qualifiées pour rejoindre le classement.";
       else summary.textContent="Connecte-toi pour suivre ta position personnelle. Le classement public reste consultable.";
       if(!rows.length){box.innerHTML="<p>Le classement est ouvert. Les premiers créateurs apparaîtront dès que des vues qualifiées seront enregistrées.</p>";return}
       box.innerHTML=rows.map(function(row){
-        var isMe=window.currentUser&&row.creator_id===currentUser.id;
+        var isMe=currentUser&&row.creator_id===currentUser.id;
         var avatar=row.avatar_url?'<img src="'+safe(row.avatar_url)+'" alt="" loading="lazy">':'<span class="cs2-challenge-avatar">'+safe((row.display_name||"B").slice(0,1).toUpperCase())+"</span>";
         return '<article class="cs2-challenge-row'+(isMe?" is-me":"")+'"><span class="cs2-challenge-rank">#'+fmt(row.rank)+'</span>'+avatar+'<div class="cs2-challenge-person"><strong>'+safe(row.display_name||"Créateur Bazarama")+(isMe?" · Toi":"")+'</strong><small>'+fmt(row.posts_count)+' publication(s) · '+fmt(row.followers)+' abonnés</small></div><div class="cs2-challenge-score"><strong>'+fmt(row.eligible_views)+'</strong><small>vues qualifiées</small></div></article>';
       }).join("");
