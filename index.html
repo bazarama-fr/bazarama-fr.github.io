@@ -1414,6 +1414,13 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-live-viewer-head button{border:1px solid #ffffff35;background:#211333;color:#fff;border-radius:99px;padding:8px 12px}
 .bv-live-viewer-stage{position:relative;flex:1;min-height:0;background:#100d29;display:grid;place-items:center;overflow:hidden}
 .bv-live-viewer-stage video{width:100%;height:100%;object-fit:contain}
+.bv-heart-meter{position:absolute;z-index:8;left:14px;right:14px;top:14px;height:28px;border:1px solid #ffffff55;border-radius:20px;background:#100b20c9;overflow:hidden;pointer-events:none;box-shadow:0 2px 12px #0006}
+.bv-heart-meter-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#ff347d,#ff70b7);transition:width .18s ease}
+.bv-heart-meter-label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000}
+.bv-heart-float{position:absolute;z-index:9;bottom:16%;font-size:30px;line-height:1;pointer-events:none;animation:bvHeartRise 1.15s ease-out forwards;filter:drop-shadow(0 2px 4px #0008)}
+@keyframes bvHeartRise{0%{opacity:0;transform:translateY(12px) scale(.65)}15%{opacity:1}100%{opacity:0;transform:translateY(-155px) scale(1.35)}}
+.bv-live-viewer-stage{touch-action:pan-y}
+
 .bv-live-chat{height:150px;overflow:auto;padding:9px 13px;background:linear-gradient(#151027,#0c0919);font-size:12px}
 .bv-live-chat p{margin:4px 0;color:#f5eafa;overflow-wrap:anywhere}
 .bv-live-chat b{color:#ff8bd6}
@@ -3762,7 +3769,7 @@ body.creator-studio-mode{
 <nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="bvOpenSection('messages')"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><button id="bvViewerFollowButton" class="bv-host-follow hidden" type="button">+ Suivre</button><small id="bvLiveViewerCount">LIVE</small></header>
- <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
+ <div id="bvLiveViewerStage" class="bv-live-viewer-stage" onclick="sendBvLiveHeart(event)"><p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div></div>
  <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div>
  <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
  <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button></form>
@@ -3801,7 +3808,7 @@ body.creator-studio-mode{
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
 <div class="bv-host-top"><div class="bv-host-profile"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><small id="bvHostHandle">@bazarama</small></div></div>
 <span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
-<div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
+<div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-heart-meter" style="top:calc(env(safe-area-inset-top) + 108px);left:auto;right:14px;width:min(48%,220px)"><div id="bvHostHeartFill" class="bv-heart-meter-fill"></div><div id="bvHostHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div><div id="bvHostHeartLayer" style="position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden"></div><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="showBvHostToast('Les demandes pour rejoindre seront activées dans une prochaine étape.')">＋<small>Demande</small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
 <form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')"><input id="bvLiveHostMessage" maxlength="240" placeholder="Saisis ton message…" autocomplete="off"><button type="submit">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="showBvHostToast('Les réactions seront bientôt disponibles.')">❤️</button></form></section>
@@ -6105,6 +6112,7 @@ function applyBvLiveLook(){const video=$("bvLivePreview");if(video)video.style.f
 function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.checked;$("bvLiveFanButton").classList.toggle("active",input.checked);$("bvLiveStatus").textContent=input.checked?"Fan Club activé pour ce projet de direct.":"Fan Club désactivé."}
 function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA VIBE</strong><br>Les créateurs pourront progresser avec des missions hebdomadaires. Notre mission collective permettra aux spectateurs de voter et de faire évoluer l'objectif du live."}
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
+let bvLiveHeartCount=0,bvLiveLastHeartAt=0;
 let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;
@@ -6125,6 +6133,7 @@ function handleBvLiveData(payload,participant){
    if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
+   if(msg.type==="heart"&&participant){bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($("bvHostHeartLayer"));spawnBvLiveHeart($("bvViewerHeartLayer"));}
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
@@ -6133,7 +6142,23 @@ async function sendBvLiveChat(event,where){
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Membre";
   try{await sendBvLivePacket({type:"chat",name,text:textValue.slice(0,240)},room);input.value="";appendBvLiveChat(where==="viewer"?"bvLiveViewerChat":"bvLiveHostChat","Moi",textValue.slice(0,240))}catch(e){console.warn(e)}
 }
-async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ J'ai voté pour la mission !")}catch(e){console.warn(e)}}
+async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ Vote envoyé !")}catch(e){console.warn(e)}}
+function updateBvLiveHeartMeter(){
+ const count=Math.max(0,bvLiveHeartCount),width=Math.min(100,count/1000*100);
+ for(const [fillId,labelId] of [["bvHostHeartFill","bvHostHeartLabel"],["bvViewerHeartFill","bvViewerHeartLabel"]]){
+  const fill=$(fillId),label=$(labelId);if(fill)fill.style.width=width+"%";if(label)label.textContent="❤️ "+count.toLocaleString("fr-FR")+" cœurs";
+ }
+}
+function spawnBvLiveHeart(layer){
+ if(!layer)return;const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";heart.style.left=(12+Math.random()*76)+"%";layer.appendChild(heart);setTimeout(()=>heart.remove(),1250);
+}
+async function sendBvLiveHeart(event){
+ if(!bvLiveViewerRoom||!bvLiveViewerRoom.localParticipant)return;
+ const now=Date.now();if(now-bvLiveLastHeartAt<65)return;bvLiveLastHeartAt=now;
+ bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($("bvViewerHeartLayer"));
+ try{await bvLiveViewerRoom.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({type:"heart"})),{reliable:false});}
+ catch(error){bvLiveHeartCount=Math.max(0,bvLiveHeartCount-1);updateBvLiveHeartMeter();console.warn("Envoi du cœur LIVE:",error)}
+}
 function showBvHostToast(message){
   let toast=$("bvHostToast");if(!toast){toast=document.createElement("div");toast.id="bvHostToast";toast.style.cssText="position:fixed;z-index:10260;left:12%;right:12%;bottom:105px;padding:12px 14px;border-radius:14px;background:#171322ed;color:#fff;text-align:center;font-size:12px";$("bvLiveHostStage").appendChild(toast)}
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
@@ -6259,7 +6284,7 @@ async function startBazaVibeLive(){
   if(result.error)throw new Error(result.error.message||"Supabase a refusé la création du direct.");
   const data=result.data;
   if(!data?.token||!data?.serverUrl)throw new Error(data?.error||"Supabase n’a pas fourni les informations de connexion LiveKit.");
-  bvLiveSession=data.live||null;
+  bvLiveSession=data.live||null;bvLiveHeartCount=0;updateBvLiveHeartMeter();
   setStatus("Connexion au serveur vidéo…");
   createdRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});
   bvLiveRoom=createdRoom;
@@ -6350,7 +6375,7 @@ async function joinBazaVibeLive(liveId){
  try{
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
-  bvLiveViewerSession=data.live;
+  bvLiveViewerSession=data.live;bvLiveHeartCount=0;updateBvLiveHeartMeter();
   status.textContent="🔴 "+data.live.title;
   await updateBvViewerFollowButton(data.live.host_id);
   $("bvGiftTray")?.classList.add("hidden");
