@@ -7943,6 +7943,38 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+
+<style id="creator-bottom-nav-fixed-miami-image-v2">
+/* Explicitly keep the uploaded Miami banner visible on the fixed mobile bar. */
+@media(max-width:650px){
+ body.creator-studio-mode #creatorDashboardPanel nav.cs2-tabs{
+   background:rgba(5,7,23,.20)!important;
+ }
+ body.creator-studio-mode #creatorDashboardPanel nav.cs2-tabs::before{
+   content:""!important;
+   position:absolute!important;
+   inset:0!important;
+   z-index:0!important;
+   display:block!important;
+   pointer-events:none!important;
+   background-image:linear-gradient(180deg,rgba(5,7,23,.16),rgba(5,7,23,.34)),url("/assets/file_00000000bacc82108784196cc6edbdc7.png?v=20261218-nav2")!important;
+   background-repeat:no-repeat,no-repeat!important;
+   background-position:center center,center center!important;
+   background-size:100% 100%,100% 100%!important;
+   opacity:1!important;
+ }
+ body.creator-studio-mode #creatorDashboardPanel nav.cs2-tabs button{
+   background:rgba(7,8,26,.10)!important;
+ }
+ body.creator-studio-mode #creatorDashboardPanel nav.cs2-tabs button.active{
+   background:rgba(37,8,55,.48)!important;
+ }
+ body.creator-studio-mode #creatorDashboardPanel nav.cs2-tabs button.cs2-mobile-publish{
+   background:linear-gradient(135deg,rgba(239,24,177,.92),rgba(112,35,229,.92))!important;
+ }
+}
+</style>
+
 </body></html>
 
 
