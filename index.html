@@ -3591,7 +3591,8 @@ body.creator-studio-mode{
 <section class="panel hidden creator-panel creator-studio-v2" id="creatorDashboardPanel" aria-label="BAZARAMA Creator Studio">
 <header class="cs2-hero"><div class="cs2-mobile-topbar"><button type="button" aria-label="Menu" onclick="toggleMemberMenu()">☰</button><strong>🌴 BAZARAMA</strong><button type="button" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" aria-label="Profil" onclick="openBazaVibeProfile()"><img id="creatorHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt=""></button></div><div class="cs2-topline"><button class="cs2-back" type="button" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><div class="cs2-top-actions"><button type="button" aria-label="Notifications" onclick="openMemberSection('alerts')">♧</button><button type="button" aria-label="Paramètres" onclick="showAccount()">⚙</button></div></div><div class="cs2-brand"><span class="cs2-crown">♛</span><strong>BAZARAMA</strong><small>▶ CREATOR STUDIO</small></div><div class="cs2-hero-copy"><h1>Ton espace créateur</h1><p>Analyse tes performances, développe ta communauté et gagne de l'argent avec ton contenu sur Bazarama.</p></div><div class="cs2-skyline" aria-hidden="true"><span>🌴</span><span>🏙️</span><span>🚁</span><span>🌴</span><span class="cs2-car">🏎️</span></div></header>
 <section class="cs2-profile"><img id="creatorHeroAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil" onclick="openBazaVibeProfile()"><div class="cs2-profile-info"><strong id="creatorWelcomeName">Ton espace créateur</strong><small id="creatorProfileHandle">Compte Bazarama connecté</small><span class="cs2-verified" id="creatorVerifiedBadge">✦ Profil Bazarama</span></div><div class="cs2-level"><strong id="creatorLevelName">Progression créateur</strong><small id="creatorXpLabel">Système XP non activé</small><div class="cs2-level-track"><span id="creatorXpFill"></span></div><small id="creatorLevelCaption">Aucun niveau officiel configuré</small></div></section>
-<div id="creatorDashboardStatus" class="notice cs2-status" role="status">Chargement des données de ton compte…</div>
+<div id="creatorDashboardStatus" class="notice cs2-status" role="status" aria-live="polite" hidden>Chargement des données de ton compte…</div>
+<section class="cs2-recent-block" aria-label="Publications récentes"><div class="cs2-recent-heading"><span>▣</span><h2>Tes vidéos et publications</h2><small>Dernières publications</small></div><div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div></section>
 <section class="cs2-metrics" aria-label="Statistiques créateur"><article class="cs2-metric pink"><span>▷</span><small>Tes vidéos</small><strong id="creatorPostCount">0</strong><em>Publications du compte</em></article><article class="cs2-metric cyan"><span>♙</span><small>Vues uniques</small><strong id="creatorUniqueViews">0</strong><em>Mesures disponibles</em></article><article class="cs2-metric gold"><span>▤</span><small>Vues éligibles (≥ 10 s)</small><strong id="creatorEligibleViews">0</strong><em>Mesurées</em></article><article class="cs2-metric violet"><span>◷</span><small>Temps de visionnage</small><strong id="creatorWatchTime">0 min</strong><em>Durée cumulée</em></article></section>
 <section class="cs2-revenue"><article><span>€</span><div><small>Gains validés</small><strong id="creatorValidatedEarnings">0,00 €</strong></div></article><article><span>▱</span><div><small>En attente</small><strong id="creatorPendingEarnings">0,00 €</strong></div></article></section>
 <nav class="cs2-shortcuts" aria-label="Outils créateur"><button type="button" onclick="openCreatorTab('stats')"><span>▥</span><strong>Statistiques détaillées</strong></button><button type="button" onclick="openCreatorTab('videos')"><span>▷</span><strong>Mes vidéos</strong></button><button type="button" onclick="openCreatorTab('earnings')"><span>€</span><strong>Rémunération &amp; gains</strong></button><button type="button" onclick="openCreatorTab('program')"><span>▦</span><strong>Programme de rémunération</strong></button><button type="button" onclick="openCreatorTab('challenges')"><span>♜</span><strong>Défis créateurs</strong></button><button type="button" onclick="openCreatorTab('bonuses')"><span>✿</span><strong>Bonus &amp; avantages</strong></button></nav>
@@ -3604,8 +3605,7 @@ body.creator-studio-mode{
 <button type="button" onclick="document.getElementById('creatorOverviewRecent').scrollIntoView({behavior:'smooth',block:'center'})">Mes vidéos</button>
 <button type="button" onclick="document.querySelector('#creatorDashboardPanel .cs2-metrics').scrollIntoView({behavior:'smooth',block:'center'})">Statistiques</button>
 </nav>
-<div class="cs2-videos-intro"><span class="cs2-videos-icon">▣</span><div><h2>Bienvenue dans ton Creator Studio</h2><p>Retrouve tes performances et les données réellement disponibles pour ton compte.</p></div><span class="cs2-camera-art" aria-hidden="true">🎥</span></div>
-<div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div>
+
 <div class="cs2-video-actions"><button class="cs2-primary" type="button" onclick="openVibeCamera()">▣ ＋ Publier une vidéo</button><button class="cs2-secondary" type="button" onclick="openVibeLiveSetup()">◉ Lancer un Baza Live</button></div>
 <section class="cs2-deposit-banner"><div class="cs2-deposit-copy"><button type="button" onclick="showPublish()">＋ Déposer une annonce</button><p>Vends, achète ou échange tes articles sur Bazarama !</p></div><span class="cs2-deposit-car" aria-hidden="true">🏎️</span></section>
 </section>
@@ -7781,6 +7781,47 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
   #creatorDashboardPanel #creatorTabEarnings .cs2-detail-stats article,
   #creatorDashboardPanel #creatorTabEarnings .cs2-card{background:rgba(7,12,30,.90)!important}
 }
+</style>
+
+
+<style id="creator-recent-videos-under-profile-v1">
+#creatorDashboardPanel .cs2-recent-block{
+  position:relative!important;
+  margin:14px 16px 18px!important;
+  padding:13px!important;
+  border:1px solid rgba(255,73,213,.62)!important;
+  border-radius:19px!important;
+  background:linear-gradient(135deg,rgba(23,12,48,.91),rgba(7,12,30,.94))!important;
+  box-shadow:0 0 18px rgba(205,39,255,.17),inset 0 0 18px rgba(255,54,213,.06)!important;
+}
+#creatorDashboardPanel .cs2-recent-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 8px!important;
+}
+#creatorDashboardPanel .cs2-recent-heading>span{
+  color:#ff65df!important;
+  font-size:22px!important;
+  text-shadow:0 0 12px #ff31cb!important;
+}
+#creatorDashboardPanel .cs2-recent-heading h2{
+  margin:0!important;
+  color:#fff!important;
+  font-size:16px!important;
+  font-weight:950!important;
+}
+#creatorDashboardPanel .cs2-recent-heading small{
+  margin-left:auto!important;
+  color:#c7b9df!important;
+  font-size:10px!important;
+}
+#creatorDashboardPanel .cs2-recent-block .cs2-content-list{
+  margin:8px 0 0!important;
+  gap:8px!important;
+}
+#creatorDashboardPanel #creatorDashboardStatus[hidden]{display:none!important}
 </style>
 
 </body></html>
