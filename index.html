@@ -1419,7 +1419,9 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-heart-meter-label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000}
 .bv-heart-float{position:absolute;z-index:9;bottom:16%;font-size:30px;line-height:1;pointer-events:none;animation:bvHeartRise 1.15s ease-out forwards;filter:drop-shadow(0 2px 4px #0008)}
 @keyframes bvHeartRise{0%{opacity:0;transform:translateY(12px) scale(.65)}15%{opacity:1}100%{opacity:0;transform:translateY(-155px) scale(1.35)}}
-.bv-live-viewer-stage{touch-action:pan-y}
+.bv-live-viewer-stage{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+#bvLiveHostStage{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bv-heart-float{will-change:transform,opacity;transform:translateZ(0);backface-visibility:hidden}
 
 .bv-live-chat{height:150px;overflow:auto;padding:9px 13px;background:linear-gradient(#151027,#0c0919);font-size:12px}
 .bv-live-chat p{margin:4px 0;color:#f5eafa;overflow-wrap:anywhere}
@@ -6151,7 +6153,7 @@ function updateBvLiveHeartMeter(){
  }
 }
 function spawnBvLiveHeart(layer){
- if(!layer)return;const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";heart.style.left=(12+Math.random()*76)+"%";layer.appendChild(heart);setTimeout(()=>heart.remove(),1250);
+ if(!layer)return;const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";heart.style.left=(12+Math.random()*76)+"%";heart.style.animationDuration="1.15s";layer.appendChild(heart);requestAnimationFrame(()=>heart.classList.add("bv-heart-active"));setTimeout(()=>heart.remove(),1200);
 }
 async function sendBvLiveHeart(event,source="viewer"){
  const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;
@@ -6168,10 +6170,11 @@ function showBvHostToast(message){
   let toast=$("bvHostToast");if(!toast){toast=document.createElement("div");toast.id="bvHostToast";toast.style.cssText="position:fixed;z-index:10260;left:12%;right:12%;bottom:105px;padding:12px 14px;border-radius:14px;background:#171322ed;color:#fff;text-align:center;font-size:12px";$("bvLiveHostStage").appendChild(toast)}
   toast.textContent=message;clearTimeout(window.bvHostToastTimer);window.bvHostToastTimer=setTimeout(()=>toast.remove(),2600);
 }
+function warmBvHeartAnimation(){const layer=$("bvHostHeartLayer")||$("bvViewerHeartLayer");if(!layer)return;const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";heart.style.cssText="left:-100px;opacity:0;animation:none;";layer.appendChild(heart);void heart.offsetWidth;heart.remove();}
 function openBvLiveHostStage(){
   const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview"),setup=$("vibeLiveSetupModal");
   video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");applyBvLivePortraitOrientation(video,bvLiveFacing==="user"&&bvLiveMirrorPreview);
-  stage.hidden=false;stage.style.setProperty("display","flex","important");stage.style.setProperty("visibility","visible","important");stage.style.setProperty("z-index","2147483000","important");
+  warmBvHeartAnimation();stage.hidden=false;stage.style.setProperty("display","flex","important");stage.style.setProperty("visibility","visible","important");stage.style.setProperty("z-index","2147483000","important");
   if(setup){setup.classList.add("hidden");setup.setAttribute("aria-hidden","true");}
   document.body.classList.remove("baza-live-studio-open");
   setBvLiveZoom(bvLiveZoomLevel);
@@ -6380,7 +6383,7 @@ async function joinBazaVibeLive(liveId){
  try{
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
-  bvLiveViewerSession=data.live;bvLiveHeartCount=0;updateBvLiveHeartMeter();
+  bvLiveViewerSession=data.live;bvLiveHeartCount=0;updateBvLiveHeartMeter();warmBvHeartAnimation();
   status.textContent="🔴 "+data.live.title;
   await updateBvViewerFollowButton(data.live.host_id);
   $("bvGiftTray")?.classList.add("hidden");
