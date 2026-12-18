@@ -128,3 +128,12 @@ Reprendre `index.html` sur `feature/creator-studio-susmabit3` et réaliser un au
 - Ajout du visuel `assets/1797550872249.jpg` (image fournie par l'utilisateur) comme arrière-plan de `.cs2-profile` dans `index.html`.
 - Conservation du HTML du profil, de l'avatar, du bouton Profil Bazarama, de la progression XP et des données dynamiques. Le visuel n'est qu'un décor CSS avec superposition sombre pour la lisibilité.
 - Déploiement GitHub Pages et vérification visuelle sur mobile à confirmer après publication.
+
+ 
+### Intégration des quatre fonds statistiques Creator Studio — 18 décembre 2026
+- Image fournie et téléversée par l'utilisateur : `assets/file_00000000123481f4aa773a7d12364502.png`.
+- Modification de `index.html` sur `main`, commit `6b6b69470675119df32e4a5dffb195d8a3c2f72e`.
+- Le sprite 2×2 est découpé visuellement par CSS avec `background-size: 200% 200%` et quatre positions distinctes : rose (haut gauche), cyan (haut droite), or (bas gauche), violet (bas droite).
+- Application limitée aux quatre cartes `.cs2-metric`. Les titres, icônes et valeurs restent des éléments HTML dynamiques, non intégrés dans l'image.
+- Contrôle statique après commit : bloc CSS présent en fin de document, quatre positions distinctes et chemin d'asset confirmé.
+- Limite : aucune capture navigateur réelle ni comparaison visuelle mobile n'a encore été effectuée. Publication Pages à vérifier après exécution du workflow.
