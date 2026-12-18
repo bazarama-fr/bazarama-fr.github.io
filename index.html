@@ -6193,33 +6193,6 @@ function startBvLiveHeartBroadcast(){
    .catch(error=>{bvLiveHeartCountDirty=true;console.warn("Diffusion du compteur de cœurs:",error)});
  },250);
 }
-/* BAZA LIVE DIAGNOSTICS: temporary, read-only instrumentation */
-let bazaLiveDiagState=null;
-function startBazaLiveDiagnostics(){
- if(bazaLiveDiagState?.active)return;
- const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo");
- if(!stage||!video)return;
- const state={active:true,startedAt:performance.now(),events:[],lastFrameAt:0,frameCount:0,tapCount:0,longTaskCount:0,longFrameCount:0,observers:[],frameCallback:0,lastPointerAt:0};
- const push=(type,data={})=>{state.events.push({t:Math.round(performance.now()-state.startedAt),type,...data});if(state.events.length>300)state.events.splice(0,state.events.length-300)};
- state.push=push;bazaLiveDiagState=state;
- const panel=document.createElement("div");panel.id="bazaLiveDiagPanel";
- panel.style.cssText="position:fixed;z-index:2147483647;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#101827eF;color:#fff;font:11px system-ui;pointer-events:none";
- const label=document.createElement("span");label.id="bazaLiveDiagLabel";label.textContent="Diagnostic LIVE actif";label.style.cssText="flex:1;min-width:0";
- const copy=document.createElement("button");copy.type="button";copy.textContent="COPIER DIAGNOSTIC";copy.style.cssText="pointer-events:auto;border:0;border-radius:7px;padding:8px 10px;background:#20d8e8;color:#06121b;font-weight:900;font-size:10px";
- copy.addEventListener("click",async()=>{const payload={device:{ua:navigator.userAgent,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio},video:{readyState:video.readyState,paused:video.paused,videoWidth:video.videoWidth,videoHeight:video.videoHeight},summary:{durationMs:Math.round(performance.now()-state.startedAt),taps:state.tapCount,frames:state.frameCount,longTasks:state.longTaskCount,longFrames:state.longFrameCount},events:state.events};const value=JSON.stringify(payload,null,2);try{await navigator.clipboard.writeText(value);label.textContent="Diagnostic copié ✓";}catch(e){const ta=document.createElement("textarea");ta.value=value;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();label.textContent=ok?"Diagnostic copié ✓":"Copie impossible";}push("diagnostic-copied");});
- panel.append(label,copy);document.body.appendChild(panel);
- const update=()=>{if(!state.active)return;label.textContent="Diag LIVE · taps "+state.tapCount+" · frames "+state.frameCount+" · blocages "+(state.longTaskCount+state.longFrameCount);};
- state.updateTimer=setInterval(update,1000);
- const onPointer=e=>{const now=performance.now();if(e.type==="pointerdown"){state.lastPointerAt=now;push("pointerdown",{pointerType:e.pointerType});}else{state.tapCount++;push("pointerup",{pointerType:e.pointerType,downToUpMs:state.lastPointerAt?Math.round(now-state.lastPointerAt):null});}};
- stage.addEventListener("pointerdown",onPointer,true);stage.addEventListener("pointerup",onPointer,true);
- state.cleanup=()=>{stage.removeEventListener("pointerdown",onPointer,true);stage.removeEventListener("pointerup",onPointer,true);clearInterval(state.updateTimer);for(const o of state.observers)o.disconnect();if(state.frameCallback&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(state.frameCallback);panel.remove();state.active=false;};
- if("PerformanceObserver" in window){
-  for(const type of ["longtask","long-animation-frame"]){try{const observer=new PerformanceObserver(list=>{for(const entry of list.getEntries()){if(type==="longtask"){state.longTaskCount++;push("longtask",{duration:Math.round(entry.duration),name:entry.name});}else{state.longFrameCount++;push("long-animation-frame",{duration:Math.round(entry.duration),blockingDuration:Math.round(entry.blockingDuration||0),scripts:(entry.scripts||[]).slice(0,4).map(x=>({source:x.sourceURL||"",functionName:x.invoker||x.name||"",duration:Math.round(x.duration||0)}))});}}update();});observer.observe({type,buffered:true});state.observers.push(observer);}catch(e){push("observer-unavailable",{type,message:String(e)});}}
- }
- if(typeof video.requestVideoFrameCallback==="function"){const onFrame=(now,meta)=>{if(!state.active)return;if(state.lastFrameAt){const gap=now-state.lastFrameAt;if(gap>250)push("video-frame-gap",{gapMs:Math.round(gap),mediaTime:meta.mediaTime,presentedFrames:meta.presentedFrames});}state.lastFrameAt=now;state.frameCount++;state.frameCallback=video.requestVideoFrameCallback(onFrame);};state.frameCallback=video.requestVideoFrameCallback(onFrame);}else push("video-frame-callback-unavailable");
- push("diagnostics-started",{videoReadyState:video.readyState,videoWidth:video.videoWidth,videoHeight:video.videoHeight});
- window.addEventListener("pagehide",state.cleanup,{once:true});
-}
 function sendBvLiveHeart(event,source="viewer"){
  const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;
  if(!room||!room.localParticipant)return;
@@ -6251,7 +6224,6 @@ function openBvLiveHostStage(){
   setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
-  startBazaLiveDiagnostics();
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
   const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
