@@ -8046,7 +8046,7 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
     try{
       var result=await db.rpc("get_weekly_creator_contest",{p_limit:25});
       if(result.error)throw result.error;
-      var data=result.data||{},rows=Array.isArray(data.ranking)?data.ranking:[];
+      var payload=result.data||{},data=payload.contest||payload,rows=Array.isArray(data.ranking)?data.ranking:[];
       if(period)period.textContent="Du "+dateFr(data.week_start)+" au "+dateFr(data.week_end)+" · semaine UTC";
       if(rules)rules.textContent="Classement calculé sur les vues qualifiées (10 secondes minimum). Départage : publications de la semaine, abonnés, puis nom. "+(data.rules?.reward||"Aucune récompense financière annoncée pour cette édition.");
       var mine=currentUser&&rows.find(function(row){return row.creator_id===currentUser.id});
