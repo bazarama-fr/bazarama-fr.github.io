@@ -6050,7 +6050,7 @@ function openBvLiveHostStage(){
   // Le stage doit vivre directement sous body : son ancien conteneur peut être masqué
   // quand le studio de préparation se ferme après le démarrage du direct.
   if(stage && stage.parentElement!==document.body)document.body.appendChild(stage);
-  video.srcObject=bvLiveOutputStream||bvLiveStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","fill","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
+  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");stage.hidden=false;setBvLiveZoom(bvLiveZoomLevel);
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
@@ -6194,13 +6194,12 @@ async function startBazaVibeLive(){
   if(!bvLiveStream||!bvLiveStream.getVideoTracks().some(t=>t.readyState==="live"))throw new Error("La caméra n’est pas active. Ferme puis rouvre le studio pour réautoriser la caméra.");
   if(!title){$("bvLiveTitle")?.focus();throw new Error("Ajoute un titre à ton direct avant de continuer.")}
   if(!db?.functions)throw new Error("La connexion à Supabase n’est pas disponible. Vérifie ta connexion et reconnecte-toi.");
-  if(bvLiveRawMode||!bvLiveOutputStream){
-   setStatus("Préparation du flux vidéo…");
-   const ready=await setBvLiveRawDiagnostic(false);
-   if(!ready||!bvLiveOutputStream)throw new Error("La préparation du flux vidéo a échoué. Vérifie l’aperçu LIVE dans les paramètres.");
-  }
+  // Publication directe de la caméra native : éviter le détour Canvas qui ajoute
+  // du travail CPU et peut accumuler du retard sur les téléphones Android.
+  stopBvLiveCanvasOutput();
+  bvLiveOutputStream=null;
+  const tracks=bvLiveStream.getTracks().filter(t=>t.readyState==="live");
   if(!window.BazaLiveKit?.Room)throw new Error("Le module vidéo LiveKit n’est pas chargé. Recharge la page puis réessaie.");
-  const tracks=(bvLiveOutputStream||bvLiveStream).getTracks().filter(t=>t.readyState==="live");
   if(!tracks.some(t=>t.kind==="video"))throw new Error("Aucune piste vidéo active à diffuser.");
   setStatus("Demande de création du direct sécurisé…");
   const result=await db.functions.invoke("vibe-live-token",{body:{action:"start",title,goal}});
