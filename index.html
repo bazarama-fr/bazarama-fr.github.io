@@ -7985,6 +7985,42 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 #creatorDashboardPanel nav.cs2-shortcuts button>*{position:relative!important;z-index:1!important;text-shadow:0 2px 8px #030510!important}
 </style>
 
+
+<style id="creator-studio-six-cards-no-images-production-20261218">
+/* Correctif de production : les six raccourcis restent sans aucune image de fond. */
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;
+}
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(1),
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(2),
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(3),
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(4),
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(5),
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(6){
+ background:#0b0b20!important;
+ background-color:#0b0b20!important;
+ background-image:none!important;
+}
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(1)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(1)::after,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(2)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(2)::after,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(3)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(3)::after,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(4)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(4)::after,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(5)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(5)::after,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(6)::before,
+body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(6)::after{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+ background-image:none!important;
+}
+</style>
 </body></html>
 
 
