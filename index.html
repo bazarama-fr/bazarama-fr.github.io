@@ -5716,7 +5716,10 @@ function applyBvLivePortraitOrientation(video,mirror){
  video.style.setProperty("max-height","none","important");
  video.style.setProperty("object-fit","fill","important");
  video.style.setProperty("object-position","center","important");
- video.style.setProperty("transform","none","important");
+ // Retour miroir uniquement sur l'écran de l'hôte avec la caméra frontale.
+ // Le flux publié aux spectateurs reste non inversé.
+ const hostMirror=video.id==="bvLiveHostVideo"&&bvLiveFacing==="user"&&bvLiveMirrorPreview;
+ video.style.setProperty("transform",hostMirror?"scaleX(-1)":"none","important");
  video.style.setProperty("transform-origin","center","important");
  return {method:"canvas stream video playback",rotation:0};
 }
