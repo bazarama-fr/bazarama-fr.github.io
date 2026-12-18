@@ -7523,6 +7523,89 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 #creatorDashboardPanel nav.cs2-shortcuts button:nth-of-type(2)::before{background-position:center,100% 0%!important}
 </style>
 
+
+<style id="creator-stats-gta-fullpanel-v1">
+/* Creator Studio : illustration GTA Miami en fond du panneau Statistiques détaillées.
+   Les valeurs restent les éléments HTML alimentés par les services Bazarama. */
+#creatorDashboardPanel #creatorTabStats{
+  position:relative!important;
+  isolation:isolate;
+  display:none;
+  width:calc(100% - 20px)!important;
+  max-width:860px;
+  aspect-ratio:1/1;
+  box-sizing:border-box;
+  margin:12px auto 18px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:20px!important;
+  background:#08091b url('/assets/statistiques-gta.png?v=20261218-1') center center / 100% 100% no-repeat!important;
+  box-shadow:0 0 22px #ef20d866,0 0 46px #653cff44, inset 0 0 24px #08091b55!important;
+}
+#creatorDashboardPanel #creatorTabStats.active{display:block!important}
+#creatorDashboardPanel #creatorTabStats>h2,
+#creatorDashboardPanel #creatorTabStats>.cs2-muted{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+#creatorDashboardPanel #creatorTabStats .cs2-detail-stats{
+  position:absolute!important;
+  inset:29.4% 3.3% 20.5% 3.3%!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  gap:1.6% 2.4%!important;
+  margin:0!important;
+  padding:0!important;
+}
+#creatorDashboardPanel #creatorTabStats .cs2-detail-stats article{
+  position:relative!important;
+  display:block!important;
+  min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+  overflow:hidden!important;
+  border:0!important;border-radius:14px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#creatorDashboardPanel #creatorTabStats .cs2-detail-stats article small{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+#creatorDashboardPanel #creatorTabStats .cs2-detail-stats article strong{
+  position:absolute!important;
+  left:31%!important;top:64%!important;
+  display:block!important;
+  max-width:67%!important;
+  margin:0!important;padding:0!important;
+  color:#fff!important;
+  font-size:clamp(20px,4.6vw,36px)!important;
+  font-weight:950!important;line-height:1!important;letter-spacing:-.035em!important;
+  white-space:nowrap!important;
+  text-shadow:0 0 5px #fff,0 0 13px #f32bd9,0 0 24px #9b42ff!important;
+  animation:creatorStatsValueGlow 3.2s ease-in-out infinite;
+}
+#creatorDashboardPanel #creatorTabStats .cs2-detail-stats article:nth-child(3) strong{
+  font-size:clamp(17px,3.9vw,31px)!important;
+}
+@keyframes creatorStatsValueGlow{
+  0%,100%{filter:brightness(1);text-shadow:0 0 5px #fff,0 0 12px #f32bd9,0 0 22px #9b42ff}
+  50%{filter:brightness(1.16);text-shadow:0 0 7px #fff,0 0 17px #f32bd9,0 0 30px #26dfff}
+}
+@media(min-width:700px){
+  #creatorDashboardPanel #creatorTabStats .cs2-detail-stats article strong{font-size:clamp(27px,3vw,36px)!important}
+}
+@media(max-width:420px){
+  #creatorDashboardPanel #creatorTabStats{width:calc(100% - 12px)!important;border-radius:14px!important}
+  #creatorDashboardPanel #creatorTabStats .cs2-detail-stats article strong{font-size:clamp(18px,4.8vw,23px)!important}
+  #creatorDashboardPanel #creatorTabStats .cs2-detail-stats article:nth-child(3) strong{font-size:clamp(15px,4vw,20px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #creatorDashboardPanel #creatorTabStats .cs2-detail-stats article strong{animation:none!important}
+}
+</style>
+
 </body></html>
 
 
