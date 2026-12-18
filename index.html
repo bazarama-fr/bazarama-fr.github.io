@@ -6183,7 +6183,12 @@ async function sendBvLiveHeart(event,source="viewer"){
  if(event?.cancelable)event.preventDefault();
  const now=Date.now();if(now-bvLiveLastHeartAt<45)return;bvLiveLastHeartAt=now;
  spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
- if(host){bvLivePendingHeartCount++;return;}
+ if(host){
+  bvLiveHeartCount++;updateBvLiveHeartMeter();
+  const packet=new TextEncoder().encode(JSON.stringify({type:"heartCount",count:bvLiveHeartCount}));
+  room.localParticipant.publishData(packet,{reliable:false}).catch(error=>console.warn("Diffusion du cœur hôte:",error));
+  return;
+ }
  bvLiveHeartBatchCount++;
  if(!bvLiveHeartBatchTimer)bvLiveHeartBatchTimer=setTimeout(flushBvLiveHeartBatch,1000);
 }
