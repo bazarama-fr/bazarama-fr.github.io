@@ -4280,13 +4280,6 @@ async function openBvLiveHostStage(){
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
   const fallback="assets/bazarama-avatar-default.svg";
   let avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
-  avatarBox.textContent=name.slice(0,1).toUpperCase();
-  if(currentUser&&db){
-    try{
-      const {data:profile,error}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
-      if(!error&&profile?.avatar_url)avatar=profile.avatar_url;
-    }catch(error){console.warn("Photo de profil du LIVE indisponible :",error)}
-  }
   avatarBox.replaceChildren();
   const img=document.createElement("img");
   img.alt="Photo de profil de "+name;
@@ -4294,6 +4287,12 @@ async function openBvLiveHostStage(){
   img.onerror=function(){if(img.src!==new URL(fallback,location.href).href)img.src=fallback};
   avatarBox.appendChild(img);
   $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
+  if(currentUser&&db){
+    try{
+      const {data:profile,error}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+      if(!error&&profile?.avatar_url)img.src=profile.avatar_url;
+    }catch(error){console.warn("Photo de profil du LIVE indisponible :",error)}
+  }
 }
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
 function shareBvHostLive(){
