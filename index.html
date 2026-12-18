@@ -7824,6 +7824,89 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 #creatorDashboardPanel #creatorDashboardStatus[hidden]{display:none!important}
 </style>
 
+
+<style id="creator-bottom-nav-miami-art-v1">
+/* Miami neon art behind the five Creator Studio navigation actions.
+   Full uploaded PNG, displayed as one complete image with no slicing. */
+#creatorDashboardPanel nav.cs2-tabs{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:94px!important;
+  align-items:center!important;
+  justify-content:space-around!important;
+  gap:5px!important;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom))!important;
+  border-top:1px solid rgba(255,83,225,.58)!important;
+  border-bottom:1px solid rgba(90,91,255,.36)!important;
+  background:rgba(5,7,23,.94)!important;
+  box-shadow:0 -7px 24px rgba(205,34,255,.14),0 0 24px rgba(236,39,200,.10)!important;
+}
+#creatorDashboardPanel nav.cs2-tabs::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:url("/assets/file_00000000bacc82108784196cc6edbdc7.png?v=20261218-nav1")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  opacity:.72!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button{
+  position:relative!important;
+  z-index:1!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  min-height:62px!important;
+  padding:7px 3px!important;
+  border:1px solid transparent!important;
+  border-radius:15px!important;
+  background:rgba(7,8,26,.24)!important;
+  color:#fff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 8px rgba(255,49,220,.45)!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button>span{
+  color:#fff!important;
+  filter:drop-shadow(0 0 5px rgba(255,60,220,.75))!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button>small{
+  color:#fff!important;
+  font-weight:900!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.95)!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button.active{
+  border-color:rgba(255,75,218,.88)!important;
+  background:rgba(37,8,55,.70)!important;
+  color:#ff8be9!important;
+  box-shadow:0 0 13px rgba(255,49,210,.48),inset 0 0 14px rgba(255,49,210,.16)!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button.active>span,
+#creatorDashboardPanel nav.cs2-tabs button.active>small{
+  color:#ff8be9!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button.cs2-mobile-publish{
+  border:1px solid rgba(255,117,231,.95)!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(239,24,177,.92),rgba(112,35,229,.92))!important;
+  box-shadow:0 0 16px rgba(255,43,207,.65),inset 0 0 10px rgba(255,255,255,.18)!important;
+}
+#creatorDashboardPanel nav.cs2-tabs button.cs2-mobile-publish>span{
+  color:#fff!important;
+  font-size:35px!important;
+  line-height:1!important;
+  filter:none!important;
+}
+@media(min-width:651px){
+  #creatorDashboardPanel nav.cs2-tabs{min-height:100px!important;padding-left:22px!important;padding-right:22px!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  #creatorDashboardPanel nav.cs2-tabs::before{opacity:.42!important}
+  #creatorDashboardPanel nav.cs2-tabs button{background:rgba(7,8,26,.72)!important}
+}
+</style>
+
 </body></html>
 
 
