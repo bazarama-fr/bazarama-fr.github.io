@@ -6134,6 +6134,7 @@ function handleBvLiveData(payload,participant){
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
    if(msg.type==="heart"&&participant){bvLiveHeartCount++;updateBvLiveHeartMeter();spawnBvLiveHeart($("bvHostHeartLayer"));spawnBvLiveHeart($("bvViewerHeartLayer"));}
+   if(msg.type==="heartCount"&&Number.isFinite(msg.count)){bvLiveHeartCount=Math.max(bvLiveHeartCount,msg.count);updateBvLiveHeartMeter();}
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
@@ -6298,7 +6299,7 @@ async function startBazaVibeLive(){
   setStatus("🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.");
   $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
   openBvLiveHostStage();
-  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
+  createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,()=>{updateBvHostViewerCount();sendBvLivePacket({type:"heartCount",count:bvLiveHeartCount},createdRoom).catch(()=>{})});
   createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateBvHostViewerCount);
   updateBvHostViewerCount();
   loadBvLiveRooms();
@@ -6371,7 +6372,7 @@ async function updateBvViewerFollowButton(hostId){
 }
 async function joinBazaVibeLive(liveId){
  if(!currentUser){closeBazaramaSocial();showAccount();return}
- const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");$("bvLiveViewer").classList.remove("hidden");stage.innerHTML="<p>Connexion au direct…</p>";
+ const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");$("bvLiveViewer").classList.remove("hidden");stage.innerHTML='<p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div>';
  try{
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
