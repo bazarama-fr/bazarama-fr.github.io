@@ -4155,6 +4155,7 @@ $("authForm").addEventListener("submit",async e=>{
   if(error)throw error;
   alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");
   await updateAccount();
+ }catch(error){alert(error.message||"Impossible de créer le compte.")}finally{if(button){button.disabled=false;button.textContent="Créer mon compte"}}
 });
 async function saveProfileSettings(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
