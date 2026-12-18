@@ -5834,7 +5834,7 @@ function applyBvLivePortraitOrientation(video,mirror){
 function setBvLiveZoom(value){
  bvLiveZoomLevel=1;
  if(!bvLiveRawMode)applyBvLivePortraitOrientation($("bvLivePreview"),bvLiveFacing==="user");
- applyBvLivePortraitOrientation($("bvLiveHostVideo"),bvLiveFacing==="user");
+ applyBvLivePortraitOrientation($("bvLiveHostVideo"),bvLiveFacing==="user"&&bvLiveMirrorPreview);
  const label=$("bvLiveZoomValue");if(label)label.textContent="1,0×";const hostLabel=$("bvHostZoomValue");if(hostLabel)hostLabel.textContent="1,0×";
 }
 let bvLiveGeometryResizeTimer=null;
@@ -6140,7 +6140,7 @@ function showBvHostToast(message){
 }
 function openBvLiveHostStage(){
   const stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo"),preview=$("bvLivePreview"),setup=$("vibeLiveSetupModal");
-  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");applyBvLivePortraitOrientation(video,bvLiveFacing==="user");
+  video.srcObject=bvLiveStream||bvLiveOutputStream;video.style.filter=preview.style.filter||"";video.style.setProperty("object-fit","cover","important");applyBvLivePortraitOrientation(video,bvLiveFacing==="user"&&bvLiveMirrorPreview);
   stage.hidden=false;stage.style.setProperty("display","flex","important");stage.style.setProperty("visibility","visible","important");stage.style.setProperty("z-index","2147483000","important");
   if(setup){setup.classList.add("hidden");setup.setAttribute("aria-hidden","true");}
   document.body.classList.remove("baza-live-studio-open");
@@ -6150,7 +6150,7 @@ function openBvLiveHostStage(){
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
   const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
   $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
-  $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,false);updateBvHostViewerCount();
+  $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,bvLiveFacing==="user"&&bvLiveMirrorPreview);updateBvHostViewerCount();
 }
 function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
