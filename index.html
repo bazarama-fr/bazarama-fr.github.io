@@ -1788,6 +1788,23 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 #bvLiveHostStage .bv-host-action{position:relative!important;z-index:2147483003!important;pointer-events:auto!important;touch-action:manipulation!important}
 #bvLiveHostStage .bv-host-action *{pointer-events:none!important}
 #bvLiveHostStage .bv-host-top button,#bvLiveHostStage .bv-host-bottom button{pointer-events:auto!important;touch-action:manipulation!important}
+/* Android host chat: keep the composer above overlays and focusable in the installed PWA */
+#bvLiveHostStage .bv-host-bottom{
+ position:absolute!important;left:12px!important;right:12px!important;
+ bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
+ z-index:2147483004!important;isolation:isolate!important;
+ display:flex!important;align-items:center!important;pointer-events:auto!important;
+ touch-action:auto!important;user-select:text!important;-webkit-user-select:text!important;
+}
+#bvLiveHostStage .bv-host-bottom input{
+ position:relative!important;z-index:2147483005!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ flex:1 1 auto!important;min-width:0!important;min-height:48px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ user-select:text!important;-webkit-user-select:text!important;
+ font-size:16px!important;color:#fff!important;
+}
+#bvLiveHostStage .bv-host-bottom button{position:relative!important;z-index:2147483006!important;pointer-events:auto!important;touch-action:manipulation!important}
 </style><style id="baza-vibe-host-live-ui">
 #bvLiveHostStage{position:fixed;inset:0;z-index:10250;display:flex;flex-direction:column;overflow:hidden;background:#050609;color:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #bvLiveHostStage[hidden]{display:none!important}#bvLiveHostVideo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;aspect-ratio:auto!important;background:transparent!important;z-index:1;transform-origin:center center}
@@ -3818,7 +3835,7 @@ body.creator-studio-mode{
 <div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-heart-meter" style="top:calc(env(safe-area-inset-top) + 108px);left:auto;right:14px;width:min(48%,220px)"><div id="bvHostHeartFill" class="bv-heart-meter-fill"></div><div id="bvHostHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div><div id="bvHostHeartLayer" style="position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden"></div><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="showBvHostToast('Les demandes pour rejoindre seront activées dans une prochaine étape.')">＋<small>Demande</small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
-<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')"><input id="bvLiveHostMessage" maxlength="240" placeholder="Saisis ton message…" autocomplete="off"><button type="submit">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="sendBvLiveHeartFromButton('host')">❤️</button></form></section>
+<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')" onpointerdown="event.stopPropagation()"><input id="bvLiveHostMessage" type="text" inputmode="text" enterkeyhint="send" maxlength="240" placeholder="Saisis ton message…" autocomplete="off" autocapitalize="sentences" spellcheck="true" onpointerdown="event.stopPropagation()"><button type="submit" aria-label="Envoyer le message">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="sendBvLiveHeartFromButton('host')">❤️</button></form></section>
 <div id="vibeCameraModal" class="vibe-camera-modal hidden">
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
