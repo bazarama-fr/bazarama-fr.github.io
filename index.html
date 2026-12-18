@@ -6395,12 +6395,32 @@ async function startBazaVibeLive(){
 }
 window.startBazaVibeLive=startBazaVibeLive;
 async function endBazaVibeLive(){
- const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus");
- button.disabled=true;status.textContent="Fermeture du direct…";
- try{clearInterval(bvLiveHeartBroadcastTimer);bvLiveHeartBroadcastTimer=null;bvLivePendingHeartCount=0;if(bvLiveRoom)await bvLiveRoom.disconnect();if(bvLiveSession)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}})}catch(e){console.warn("Fin du live:",e)}
- bvLiveRoom=null;bvLiveSession=null;$("bvLiveHostStage").hidden=true;$("bvLiveHostVideo").srcObject=null;button.disabled=false;button.textContent="Démarrer le LIVE";
- await bvLiveReleaseCurrentCamera();
- status.textContent="Direct terminé.";loadBvLiveRooms();
+ const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus"),stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo");
+ if(button){button.disabled=true;button.textContent="Fermeture…"}
+ if(status)status.textContent="Fermeture du direct…";
+ try{
+  clearInterval(bvLiveHeartBroadcastTimer);bvLiveHeartBroadcastTimer=null;
+  clearTimeout(bvLiveHeartBatchTimer);bvLiveHeartBatchTimer=null;
+  bvLivePendingHeartCount=0;bvLiveHeartBatchCount=0;bvLiveHeartCountDirty=false;
+  if(bvLiveRoom)await bvLiveRoom.disconnect();
+  if(bvLiveSession?.id&&db?.functions)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}});
+ }catch(e){console.warn("Fin du live:",e)}
+ finally{
+  bvLiveRoom=null;bvLiveSession=null;
+  if(stage){
+   stage.hidden=true;
+   // openBvLiveHostStage applique display:flex!important : hidden seul ne suffit
+   // pas et la scène noire continue alors de recouvrir toute l'application.
+   stage.style.setProperty("display","none","important");
+   stage.style.setProperty("visibility","hidden","important");
+   stage.style.removeProperty("z-index");
+  }
+  if(video){video.pause();video.srcObject=null;}
+  try{await bvLiveReleaseCurrentCamera()}catch(cameraError){console.warn("Libération caméra Baza Live:",cameraError)}
+  if(button){button.disabled=false;button.textContent="Démarrer le LIVE"}
+  if(status)status.textContent="Direct terminé.";
+  loadBvLiveRooms();
+ }
 }
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
