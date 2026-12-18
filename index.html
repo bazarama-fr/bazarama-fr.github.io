@@ -1783,6 +1783,11 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 #bvLiveHostStage .bv-host-bottom input{background:#292929d9!important;border:0!important;border-radius:28px!important;padding:14px 16px!important}
 #bvLiveHostStage .bv-host-bottom button{flex:0 0 44px!important;width:44px!important;height:44px!important;background:#242424e8!important}
 @media(min-width:700px){#bvLiveHostStage{max-width:480px!important;left:calc(50% - 240px)!important;right:auto!important;box-shadow:0 0 0 100vmax #000!important}}
+
+#bvLiveHostStage .bv-host-actions{z-index:2147483002!important;pointer-events:auto!important}
+#bvLiveHostStage .bv-host-action{position:relative!important;z-index:2147483003!important;pointer-events:auto!important;touch-action:manipulation!important}
+#bvLiveHostStage .bv-host-action *{pointer-events:none!important}
+#bvLiveHostStage .bv-host-top button,#bvLiveHostStage .bv-host-bottom button{pointer-events:auto!important;touch-action:manipulation!important}
 </style><style id="baza-vibe-host-live-ui">
 #bvLiveHostStage{position:fixed;inset:0;z-index:10250;display:flex;flex-direction:column;overflow:hidden;background:#050609;color:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #bvLiveHostStage[hidden]{display:none!important}#bvLiveHostVideo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;aspect-ratio:auto!important;background:transparent!important;z-index:1;transform-origin:center center}
@@ -6399,32 +6404,42 @@ async function startBazaVibeLive(){
 window.startBazaVibeLive=startBazaVibeLive;
 async function endBazaVibeLive(){
  const button=document.querySelector(".bv-live-start button"),status=$("bvLiveStatus"),stage=$("bvLiveHostStage"),video=$("bvLiveHostVideo");
- if(button){button.disabled=true;button.textContent="Fermeture…"}
+ const room=bvLiveRoom,session=bvLiveSession;
+ // Fermer l'interface immédiatement : aucun await réseau ne doit laisser
+ // la scène noire au-dessus de l'application si LiveKit ou Supabase tarde.
+ if(stage){
+  stage.hidden=true;
+  stage.style.setProperty("display","none","important");
+  stage.style.setProperty("visibility","hidden","important");
+  stage.style.setProperty("pointer-events","none","important");
+  stage.style.removeProperty("z-index");
+ }
+ if(video){try{video.pause()}catch(e){}video.srcObject=null;}
+ document.body.classList.remove("baza-live-studio-open");
+ const settings=$("bvHostSettingsPanel");if(settings)settings.classList.add("hidden");
+ const rewards=$("bvLiveRewardsModal");if(rewards)rewards.style.display="none";
+ if(button){button.disabled=false;button.textContent="Démarrer le LIVE"}
  if(status)status.textContent="Fermeture du direct…";
- try{
-  clearInterval(bvLiveHeartBroadcastTimer);bvLiveHeartBroadcastTimer=null;
-  clearTimeout(bvLiveHeartBatchTimer);bvLiveHeartBatchTimer=null;
-  bvLivePendingHeartCount=0;bvLiveHeartBatchCount=0;bvLiveHeartCountDirty=false;
-  if(bvLiveRoom)await bvLiveRoom.disconnect();
-  if(bvLiveSession?.id&&db?.functions)await db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:bvLiveSession.id}});
- }catch(e){console.warn("Fin du live:",e)}
- finally{
-  bvLiveRoom=null;bvLiveSession=null;
-  if(stage){
-   stage.hidden=true;
-   // openBvLiveHostStage applique display:flex!important : hidden seul ne suffit
-   // pas et la scène noire continue alors de recouvrir toute l'application.
-   stage.style.setProperty("display","none","important");
-   stage.style.setProperty("visibility","hidden","important");
-   stage.style.removeProperty("z-index");
+ bvLiveRoom=null;bvLiveSession=null;
+ clearInterval(bvLiveHeartBroadcastTimer);bvLiveHeartBroadcastTimer=null;
+ clearTimeout(bvLiveHeartBatchTimer);bvLiveHeartBatchTimer=null;
+ bvLivePendingHeartCount=0;bvLiveHeartBatchCount=0;bvLiveHeartCountDirty=false;
+ // Le nettoyage réseau est secondaire à la fermeture visuelle et ne doit
+ // jamais bloquer la navigation Android.
+ const finishNetwork=async()=>{
+  if(room){try{await Promise.race([room.disconnect(),new Promise(resolve=>setTimeout(resolve,2500))])}catch(e){console.warn("Déconnexion LiveKit:",e)}}
+  if(session?.id&&db?.functions){
+   try{await Promise.race([db.functions.invoke("vibe-live-token",{body:{action:"end",liveId:session.id}}),new Promise(resolve=>setTimeout(resolve,3500))])}
+   catch(e){console.warn("Fin de session LIVE:",e)}
   }
-  if(video){video.pause();video.srcObject=null;}
-  try{await bvLiveReleaseCurrentCamera()}catch(cameraError){console.warn("Libération caméra Baza Live:",cameraError)}
-  if(button){button.disabled=false;button.textContent="Démarrer le LIVE"}
+  try{await Promise.race([bvLiveReleaseCurrentCamera(),new Promise(resolve=>setTimeout(resolve,2500))])}
+  catch(e){console.warn("Libération caméra Baza Live:",e)}
   if(status)status.textContent="Direct terminé.";
   loadBvLiveRooms();
- }
+ };
+ finishNetwork();
 }
+
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
  const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(20);
