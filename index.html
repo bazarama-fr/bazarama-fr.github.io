@@ -6127,10 +6127,12 @@ let bvLivePiPOptIn=false,bvLivePiPHandlerReady=false;
 function registerBvLiveAutoPiP(){
  if(bvLivePiPHandlerReady||!navigator.mediaSession?.setActionHandler)return;
  try{
-  navigator.mediaSession.setActionHandler("enterpictureinpicture",async()=>{
+  navigator.mediaSession.setActionHandler("enterpictureinpicture",async(details)=>{
    if(!bvLivePiPOptIn||!bvLiveRoom||!bvLiveStream)return;
    const video=$("bvLiveHostVideo");
    if(!video||video.readyState<2||document.pictureInPictureElement)return;
+   const reason=details?.enterPictureInPictureReason||details?.reason;
+   if(reason&&reason!=="contentoccluded"&&reason!=="useraction")return;
    try{await video.requestPictureInPicture();}
    catch(error){console.warn("BAZA LIVE auto PiP:",error);}
   });
@@ -6155,7 +6157,13 @@ async function toggleBvLivePiP(){
  video.autoPictureInPicture=bvLivePiPOptIn;
  if(bvLivePiPOptIn){
   registerBvLiveAutoPiP();
-  showBvHostToast("Mini LIVE automatique activé. La fenêtre apparaîtra uniquement lorsque tu quitteras BAZARAMA, si ton navigateur prend cette fonction en charge.");
+  // Signaler au navigateur qu'il s'agit d'une session de visioconférence
+  // utilisant réellement caméra et micro, condition d'éligibilité Auto-PiP Chrome.
+  try{
+   if(navigator.mediaSession?.setCameraActive)navigator.mediaSession.setCameraActive(!!bvLiveStream?.getVideoTracks?.().some(t=>t.readyState==="live"));
+   if(navigator.mediaSession?.setMicrophoneActive)navigator.mediaSession.setMicrophoneActive(!!bvLiveStream?.getAudioTracks?.().some(t=>t.readyState==="live"));
+  }catch(error){console.warn("BAZA LIVE MediaSession camera/mic:",error)}
+  showBvHostToast("Mini LIVE automatique activé. Si Chrome affiche une autorisation Picture-in-Picture automatique, accepte-la.");
  }else{
   showBvHostToast("Mini LIVE automatique désactivé.");
  }
