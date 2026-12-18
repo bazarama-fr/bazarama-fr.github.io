@@ -6213,6 +6213,11 @@ async function startBazaVibeLive(){
   button.disabled=false;button.textContent="Terminer le LIVE";
   setStatus("🔴 TON DIRECT EST EN LIGNE · les spectateurs peuvent rejoindre Baza Vibe.");
   $("bvLiveTip").innerHTML="<strong>TON LIVE EST EN LIGNE</strong><br>Ton direct est visible dans Baza Vibe.";
+  // Basculer du studio de préparation vers l'écran LIVE sans arrêter la caméra ni le flux publié.
+  const setupModal=$("vibeLiveSetupModal");
+  if(setupModal){setupModal.setAttribute("aria-hidden","true");setupModal.classList.add("hidden");}
+  document.body.classList.remove("baza-live-studio-open");
+  $("bvLiveSettings")?.classList.add("hidden");
   openBvLiveHostStage();
   createdRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateBvHostViewerCount);
   if(bvHostRequestsTimer)clearInterval(bvHostRequestsTimer);bvHostRequestsTimer=setInterval(loadBvGuestRequests,2500);
