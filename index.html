@@ -6160,8 +6160,23 @@ document.addEventListener("enterpictureinpicture",event=>{
  const pipVideo=event.target;
  if(pipVideo?.id==="bvLiveHostVideo")showBvHostToast("Mini LIVE actif. Garde Bazarama ouvert en arrière-plan si Android le permet.");
 });
-document.addEventListener("leavepictureinpicture",()=>{if(bvLiveRoom)showBvHostToast("Fenêtre flottante fermée. Ton LIVE reste ouvert dans Bazarama.");});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&document.pictureInPictureElement&&bvLiveRoom){document.exitPictureInPicture().catch(()=>{});}});
+document.addEventListener("leavepictureinpicture",async event=>{
+ const video=event.target?.id==="bvLiveHostVideo"?event.target:$("bvLiveHostVideo");
+ if(!bvLiveRoom||!video)return;
+ // Android peut détacher temporairement la surface vidéo lors du retour depuis PiP.
+ // Réassocier explicitement le flux caméra local et relancer la lecture dans la page.
+ try{
+  if(video.srcObject!==bvLiveStream)video.srcObject=bvLiveStream;
+  video.muted=true;video.playsInline=true;
+  await video.play();
+  applyBvLivePortraitOrientation(video,false);
+ }catch(error){console.warn("BAZA LIVE restore after PiP:",error);}
+ showBvHostToast("Retour au LIVE. Réactivation de l'aperçu caméra…");
+ setTimeout(async()=>{
+  if(!bvLiveRoom||!video.isConnected)return;
+  try{if(video.srcObject!==bvLiveStream)video.srcObject=bvLiveStream;await video.play();}catch(error){console.warn("BAZA LIVE second restore:",error);}
+ },350);
+});
 
 function shareBvHostLive(){
   const url=location.href.split("#")[0]+"#baza-vibe-live";
