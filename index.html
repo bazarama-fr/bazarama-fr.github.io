@@ -3133,6 +3133,33 @@ body.creator-studio-mode{
 @media(prefers-reduced-motion:reduce){#creatorDashboardPanel .cs2-shortcuts button{transition:none!important}}
 </style>
 
+
+<style id="creator-studio-revenue-artwork-20261218">
+/* Deux illustrations dédiées aux cartes de revenus, sans modifier les montants ni leur logique. */
+#creatorDashboardPanel .cs2-revenue article{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#creatorDashboardPanel .cs2-revenue article:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background-repeat:no-repeat!important;background-size:cover!important;opacity:1!important;
+}
+#creatorDashboardPanel .cs2-revenue article:first-child:before{
+ background-image:linear-gradient(90deg,rgba(3,14,30,.94) 0%,rgba(3,14,30,.78) 42%,rgba(3,14,30,.12) 100%),url('/assets/creator-studio-gold-emblem.svg?v=1')!important;
+ background-position:center!important;
+}
+#creatorDashboardPanel .cs2-revenue article:last-child:before{
+ background-image:linear-gradient(90deg,rgba(3,14,30,.94) 0%,rgba(3,14,30,.76) 42%,rgba(3,14,30,.08) 100%),url('/assets/creator-studio-hundred-bills.svg?v=1')!important;
+ background-position:center!important;
+}
+#creatorDashboardPanel .cs2-revenue article>*{position:relative!important;z-index:1!important}
+#creatorDashboardPanel .cs2-revenue article:first-child{
+ border-color:#38eaff!important;box-shadow:0 0 16px rgba(35,230,255,.25),inset 0 0 18px rgba(35,230,255,.08)!important;
+}
+#creatorDashboardPanel .cs2-revenue article:last-child{
+ border-color:#ff45d1!important;box-shadow:0 0 16px rgba(255,45,205,.25),inset 0 0 18px rgba(255,45,205,.08)!important;
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
