@@ -7226,4 +7226,29 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 }
 </style>
 
+
+<style id="creator-studio-four-stat-photo-panels-20261218">
+/* Les quatre cases du sprite fourni sont des fonds uniquement.
+   Titres, icônes et chiffres restent des éléments HTML dynamiques. */
+#creatorDashboardPanel .cs2-metric{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+#creatorDashboardPanel .cs2-metric:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ pointer-events:none!important;opacity:1!important;
+ background-image:linear-gradient(0deg,rgba(5,7,23,.68) 0%,rgba(5,7,23,.22) 62%,rgba(5,7,23,.08) 100%),url('/assets/file_00000000123481f4aa773a7d12364502.png?v=1')!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%,200% 200%!important;
+}
+#creatorDashboardPanel .cs2-metric.pink:before{background-position:center,0% 0%!important}
+#creatorDashboardPanel .cs2-metric.cyan:before{background-position:center,100% 0%!important}
+#creatorDashboardPanel .cs2-metric.gold:before{background-position:center,0% 100%!important}
+#creatorDashboardPanel .cs2-metric.violet:before{background-position:center,100% 100%!important}
+#creatorDashboardPanel .cs2-metric>*{position:relative!important;z-index:1!important}
+@media(max-width:650px){
+ #creatorDashboardPanel .cs2-metric:before{opacity:1!important}
+ #creatorDashboardPanel .cs2-metric>*{text-shadow:0 2px 9px #02030a!important}
+}
+</style>
+
 </body></html>
