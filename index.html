@@ -3837,12 +3837,31 @@ body.creator-studio-mode{
 </section>
 <section id="bvLiveHostStage" hidden aria-label="Direct Baza Vibe en cours" onpointerup="sendBvLiveHeart(event,'host')">
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
-<div class="bv-host-top"><button type="button" class="bv-host-profile" onclick="openBazaVibeProfile()" aria-label="Ouvrir mon profil Bazarama"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><div class="bv-heart-meter bv-host-heart-meter"><div id="bvHostHeartFill" class="bv-heart-meter-fill"></div><div id="bvHostHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div><small id="bvHostHandle">@bazarama</small></div></button>
+<div class="bv-host-top"><button type="button" class="bv-host-profile" onclick="openBvLiveCreatorCard(event)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()" aria-label="Ouvrir mes statistiques créateur sans quitter le LIVE"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><div class="bv-heart-meter bv-host-heart-meter"><div id="bvHostHeartFill" class="bv-heart-meter-fill"></div><div id="bvHostHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div><small id="bvHostHandle">@bazarama</small></div></button>
 <span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-settings-toggle" type="button" onclick="toggleBvHostSettings()" aria-label="Paramètres du LIVE" title="Paramètres du LIVE">⚙</button><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
 <div class="bv-host-settings-panel hidden" id="bvHostSettingsPanel" role="dialog" aria-label="Paramètres du LIVE"><div class="bv-host-settings-head"><strong>PARAMÈTRES DU LIVE</strong><button type="button" onclick="toggleBvHostSettings()" aria-label="Fermer les paramètres">✕</button></div><p>Gère les options de ton direct sans quitter la diffusion.</p><button class="bv-host-settings-action" type="button" onclick="toggleBvLivePiP()">▣ <span><b>Mini LIVE</b><small>Afficher le direct dans une fenêtre flottante</small></span></button><button class="bv-host-settings-done" type="button" onclick="toggleBvHostSettings()">Terminer</button></div><div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div id="bvHostHeartLayer" style="position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden"></div><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="showBvHostToast('Les demandes pour rejoindre seront activées dans une prochaine étape.')">＋<small>Demande</small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
-<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')" onpointerdown="event.stopPropagation()"><input id="bvLiveHostMessage" type="text" inputmode="text" enterkeyhint="send" maxlength="240" placeholder="Saisis ton message…" autocomplete="off" autocapitalize="sentences" spellcheck="true" onpointerdown="event.stopPropagation()"><button type="submit" aria-label="Envoyer le message">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="sendBvLiveHeartFromButton('host')">❤️</button></form></section>
+<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')" onpointerdown="event.stopPropagation()"><input id="bvLiveHostMessage" type="text" inputmode="text" enterkeyhint="send" maxlength="240" placeholder="Saisis ton message…" autocomplete="off" autocapitalize="sentences" spellcheck="true" onpointerdown="event.stopPropagation()"><button type="submit" aria-label="Envoyer le message">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="sendBvLiveHeartFromButton('host')">❤️</button></form>
+<div id="bvLiveCreatorCard" class="bv-live-creator-card hidden" role="dialog" aria-modal="true" aria-labelledby="bvLiveCreatorCardTitle" onclick="closeBvLiveCreatorCard(event)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()">
+ <section class="bv-live-creator-card-panel" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()">
+  <header class="bv-live-creator-card-head"><strong id="bvLiveCreatorCardTitle">MON PROFIL CRÉATEUR</strong><button type="button" onclick="closeBvLiveCreatorCard()" aria-label="Fermer le profil">×</button></header>
+  <div class="bv-live-creator-card-identity"><img id="bvLiveCreatorCardAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil"><div><strong id="bvLiveCreatorCardName">Créateur Bazarama</strong><small id="bvLiveCreatorCardHandle">@bazarama</small></div></div>
+  <p id="bvLiveCreatorCardStatus" class="bv-live-creator-card-status" role="status">Chargement de tes statistiques…</p>
+  <div class="bv-live-creator-stats">
+   <article><strong id="bvLiveCreatorFollowers">—</strong><small>Abonnés</small></article>
+   <article><strong id="bvLiveCreatorFollowing">—</strong><small>Abonnements</small></article>
+   <article><strong id="bvLiveCreatorPosts">—</strong><small>Publications</small></article>
+   <article><strong id="bvLiveCreatorVideos">—</strong><small>Vidéos</small></article>
+   <article><strong id="bvLiveCreatorViews">—</strong><small>Vues qualifiées</small></article>
+   <article><strong id="bvLiveCreatorRank">—</strong><small>Classement semaine</small></article>
+  </div>
+  <div class="bv-live-creator-level"><span>🏅 Niveau créateur</span><strong id="bvLiveCreatorLevel">Système XP non activé</strong></div>
+  <div class="bv-live-creator-badges"><strong>Badges et compétences</strong><div id="bvLiveCreatorBadges">Chargement…</div></div>
+  <button class="bv-live-creator-card-close" type="button" onclick="closeBvLiveCreatorCard()">Retour au LIVE</button>
+ </section>
+</div>
+</section>
 <div id="vibeCameraModal" class="vibe-camera-modal hidden">
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
@@ -6295,9 +6314,79 @@ function openBvLiveHostStage(){
   $("bvHostLiveTitle").textContent=$("bvLiveTitle").value.trim()||"En direct";
   const name=currentUser?.user_metadata?.display_name||currentUser?.email?.split("@")[0]||"Créateur Bazarama";
   $("bvHostName").textContent=name;$("bvHostHandle").textContent="@"+name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18);
-  const avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture;
-  $("bvHostAvatar").textContent=name.slice(0,1).toUpperCase();if(avatar)$("bvHostAvatar").innerHTML='<img alt="" src="'+esc(avatar)+'">';
+  const avatarBox=$("bvHostAvatar");
+  avatarBox.textContent=name.slice(0,1).toUpperCase();
+  const fallback="assets/bazarama-avatar-default.svg";
+  const avatarImage=document.createElement("img");
+  avatarImage.alt="Photo de profil de "+name;
+  avatarImage.src=fallback;
+  avatarImage.onerror=function(){avatarImage.onerror=null;avatarImage.src=fallback};
+  avatarBox.replaceChildren(avatarImage);
   $("bvLiveHostChat").innerHTML="";applyBvLivePortraitOrientation(video,bvLiveFacing==="user"&&bvLiveMirrorPreview);updateBvHostViewerCount();
+  refreshBvHostProfileAvatar(avatarImage);
+}
+async function refreshBvHostProfileAvatar(target){
+ const img=target||$("bvHostAvatar")?.querySelector("img");
+ if(!img||!currentUser||!db)return;
+ try{
+  const {data,error}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(data?.avatar_url)img.src=data.avatar_url;
+ }catch(error){console.warn("Photo de profil du LIVE :",error)}
+}
+function closeBvLiveCreatorCard(event){
+ if(event&&event.target!==$("bvLiveCreatorCard"))return;
+ $("bvLiveCreatorCard")?.classList.add("hidden");
+}
+async function openBvLiveCreatorCard(event){
+ event?.preventDefault?.();event?.stopPropagation?.();
+ const modal=$("bvLiveCreatorCard");if(!modal)return;
+ if(!currentUser){showBvHostToast("Connecte-toi pour consulter tes statistiques créateur.");return}
+ modal.classList.remove("hidden");
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ const fmt=value=>Number(value||0).toLocaleString("fr-FR");
+ set("bvLiveCreatorCardStatus","Chargement de tes statistiques…");
+ set("bvLiveCreatorCardName",$("bvHostName")?.textContent||"Créateur Bazarama");
+ set("bvLiveCreatorCardHandle",$("bvHostHandle")?.textContent||"@bazarama");
+ const liveAvatar=$("bvHostAvatar")?.querySelector("img")?.src||"assets/bazarama-avatar-default.svg";
+ $("bvLiveCreatorCardAvatar").src=liveAvatar;
+ try{
+  const [profile,posts,videoPosts,followers,following,creatorStats,contest]=await Promise.all([
+   db.from("profiles").select("display_name,username,avatar_url").eq("id",currentUser.id).maybeSingle(),
+   db.from("social_posts").select("id",{count:"exact",head:true}).eq("author_id",currentUser.id),
+   db.from("social_posts").select("id",{count:"exact",head:true}).eq("author_id",currentUser.id).eq("media_type","video"),
+   db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
+   db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
+   db.rpc("get_creator_stats"),
+   db.rpc("get_weekly_creator_contest",{p_limit:100})
+  ]);
+  const errors=[profile,posts,videoPosts,followers,following,creatorStats].filter(x=>x.error);
+  if(errors.length)throw errors[0].error;
+  const p=profile.data||{},name=p.display_name||currentUser.user_metadata?.display_name||"Créateur Bazarama";
+  set("bvLiveCreatorCardName",name);
+  set("bvLiveCreatorCardHandle","@"+(p.username||name.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18)||"bazarama"));
+  if(p.avatar_url)$("bvLiveCreatorCardAvatar").src=p.avatar_url;
+  set("bvLiveCreatorFollowers",fmt(followers.count));
+  set("bvLiveCreatorFollowing",fmt(following.count));
+  set("bvLiveCreatorPosts",fmt(posts.count));
+  set("bvLiveCreatorVideos",fmt(videoPosts.count));
+  set("bvLiveCreatorViews",fmt(creatorStats.data?.eligible_views||0));
+  const ranking=Array.isArray(contest.data?.ranking)?contest.data.ranking:[];
+  const ownRank=ranking.find(row=>row.creator_id===currentUser.id);
+  set("bvLiveCreatorRank",ownRank?.rank?"#"+fmt(ownRank.rank):contest.error?"Indisponible":"Non classé");
+  set("bvLiveCreatorLevel","Système XP non activé");
+  const earned=[
+   {icon:"🎬",name:"Premier post",done:Number(posts.count||0)>=1},
+   {icon:"🔥",name:"Créateur régulier",done:Number(posts.count||0)>=5},
+   {icon:"🤝",name:"Bien entouré",done:Number(followers.count||0)>=10}
+  ];
+  $("bvLiveCreatorBadges").innerHTML=earned.map(item=>'<span class="bv-live-creator-badge '+(item.done?"earned":"")+'">'+item.icon+" "+esc(item.name)+(item.done?" ✓":" · à débloquer")+"</span>").join("");
+  set("bvLiveCreatorCardStatus","Statistiques actualisées.");
+ }catch(error){
+  console.warn("Statistiques du profil LIVE :",error);
+  set("bvLiveCreatorCardStatus","Certaines statistiques ne sont pas disponibles : "+(error.message||"erreur de chargement"));
+  set("bvLiveCreatorBadges","Badges indisponibles pour le moment.");
+ }
 }
 function toggleBvHostSettings(){const panel=$("bvHostSettingsPanel");if(panel)panel.classList.toggle("hidden")}
 function updateBvHostViewerCount(){if($("bvHostViewerCount"))$("bvHostViewerCount").textContent=String(1+(bvLiveRoom?.remoteParticipants?.size||0))}
@@ -8243,6 +8332,34 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 
 
 
+<style id="baza-live-creator-card-style">
+#bvLiveHostStage .bv-host-profile{cursor:pointer;touch-action:manipulation}
+#bvLiveHostStage .bv-host-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.bv-live-creator-card{position:absolute;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:#050611c9;backdrop-filter:blur(10px)}
+.bv-live-creator-card.hidden{display:none!important}
+.bv-live-creator-card-panel{width:min(100%,390px);max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;border:1px solid #ff42c9a8;border-radius:24px;padding:16px;background:linear-gradient(155deg,#1b1835f7,#0b1429f8 65%,#21112f);box-shadow:0 0 24px #ff28b844,0 0 30px #21ddff22;color:#fff}
+.bv-live-creator-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:13px;letter-spacing:.7px}
+.bv-live-creator-card-head button{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff1c;color:#fff;font-size:25px}
+.bv-live-creator-card-identity{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bv-live-creator-card-identity img{width:64px;height:64px;border:2px solid #ff62d5;border-radius:50%;object-fit:cover;background:#171b36}
+.bv-live-creator-card-identity strong,.bv-live-creator-card-identity small{display:block}
+.bv-live-creator-card-identity strong{font-size:17px}
+.bv-live-creator-card-identity small{margin-top:4px;color:#c7c6db;font-size:12px}
+.bv-live-creator-card-status{min-height:18px;margin:6px 0 12px;color:#b9dff0;font-size:11px}
+.bv-live-creator-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bv-live-creator-stats article{min-width:0;padding:12px 5px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff0b;text-align:center}
+.bv-live-creator-stats strong,.bv-live-creator-stats small{display:block}
+.bv-live-creator-stats strong{font-size:19px;color:#fff}
+.bv-live-creator-stats small{margin-top:4px;color:#c6c5dc;font-size:10px;line-height:1.2}
+.bv-live-creator-level{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px solid #27dfff55;border-radius:14px;background:#0d2035}
+.bv-live-creator-level span{font-size:12px}.bv-live-creator-level strong{font-size:11px;color:#8cecff;text-align:right}
+.bv-live-creator-badges{margin-top:14px}.bv-live-creator-badges>strong{display:block;margin-bottom:8px;font-size:13px}
+#bvLiveCreatorBadges{display:flex;flex-wrap:wrap;gap:7px}
+.bv-live-creator-badge{padding:7px 9px;border:1px solid #ffffff22;border-radius:20px;background:#ffffff0a;color:#c5c3d7;font-size:10px}
+.bv-live-creator-badge.earned{border-color:#ff45c877;background:#ff2bb91a;color:#fff}
+.bv-live-creator-card-close{width:100%;margin-top:16px;padding:12px;border:1px solid #ff70d7;border-radius:24px;background:linear-gradient(100deg,#ff24b8,#8e37ff);color:#fff;font-weight:900}
+@media(max-height:650px){.bv-live-creator-card-panel{max-height:76dvh;padding:12px}.bv-live-creator-stats article{padding:8px 4px}}
+</style>
 </body></html>
 
 
