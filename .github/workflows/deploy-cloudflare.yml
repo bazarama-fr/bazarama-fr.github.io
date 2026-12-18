@@ -36,6 +36,35 @@ jobs:
             exit 1
           fi
 
+      - name: Diagnose Cloudflare API access (safe, no token output)
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          probe() {
+            label="$1"
+            url="$2"
+            echo "::group::$label"
+            response="$(curl -sS --connect-timeout 15 --max-time 30 -w '\\nHTTP_STATUS:%{http_code}' \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" "$url")"
+            body="${response%        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config wrangler.jsonc
+\\n'HTTP_STATUS:*}"
+            status="${response##*HTTP_STATUS:}"
+            echo "HTTP status: $status"
+            printf '%s\\n' "$body"
+            echo "::endgroup::"
+          }
+          probe "Token verification" "https://api.cloudflare.com/client/v4/user/tokens/verify"
+          probe "Account metadata permission" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}"
+          probe "Workers scripts permission" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts"
+          probe "Target Worker service access" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/services/bazarama-fr-github-io"
+
       - name: Deploy static website
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
