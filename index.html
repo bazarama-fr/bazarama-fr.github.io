@@ -6244,7 +6244,7 @@ function sendBvLiveHeartFromButton(source="host"){
  bvLiveHeartBatchCount++;if(!bvLiveHeartBatchTimer)bvLiveHeartBatchTimer=setTimeout(flushBvLiveHeartBatch,120);
 }
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
-let bvLiveHeartCount=0,bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null,bvLiveHeartCountDirty=false,bvLiveLastHeartVisualAt=0;
+let bvLiveHeartCount=0,bvLiveHeartTotal=0,bvLiveHeartMilestone=0,bvLiveHeartThreshold=(new URLSearchParams(location.search).get("bazaHeartTest")==="1"?100:1000),bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null,bvLiveHeartCountDirty=false,bvLiveLastHeartVisualAt=0;
 let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;
@@ -6266,6 +6266,7 @@ function handleBvLiveData(payload,participant){
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
    if(msg.type==="heartBatch"&&Number.isSafeInteger(msg.count)&&msg.count>0&&msg.count<=200&&participant&&bvLiveRoom){bvLivePendingHeartCount+=msg.count;}
+   if(msg.type==="heartState"&&Number.isSafeInteger(msg.progress)&&Number.isSafeInteger(msg.total)&&Number.isSafeInteger(msg.threshold)){const changed=Number.isSafeInteger(msg.milestone)&&msg.milestone>bvLiveHeartMilestone;bvLiveHeartCount=msg.progress;bvLiveHeartTotal=msg.total;bvLiveHeartThreshold=msg.threshold;bvLiveHeartMilestone=Math.max(bvLiveHeartMilestone,msg.milestone||0);updateBvLiveHeartMeter();if(changed)playBvLiveHeartMilestone();}
    if(msg.type==="heartCount"&&Number.isSafeInteger(msg.count)&&msg.count>=0){bvLiveHeartCount=Math.max(bvLiveHeartCount,msg.count);updateBvLiveHeartMeter();}
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
@@ -6277,13 +6278,19 @@ async function sendBvLiveChat(event,where){
 }
 async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ Vote envoyé !")}catch(e){console.warn(e)}}
 function updateBvLiveHeartMeter(){
- const count=Math.max(0,bvLiveHeartCount),width=Math.min(100,count/1000*100),formatted="❤️ "+count.toLocaleString("fr-FR")+" cœurs";
- const hostFill=$("bvHostHeartFill"),hostLabel=$("bvHostHeartLabel");
- const viewerFill=$("bvViewerHeartFill"),viewerLabel=$("bvViewerHeartLabel");
- if(hostFill)hostFill.style.width=width+"%";
- if(hostLabel)hostLabel.textContent=formatted;
- if(viewerFill)viewerFill.style.width=width+"%";
- if(viewerLabel)viewerLabel.textContent=formatted;
+ const threshold=Math.max(1,bvLiveHeartThreshold||1000),count=Math.max(0,bvLiveHeartCount),width=Math.min(100,count/threshold*100);
+ const formatted="❤️ "+count.toLocaleString("fr-FR")+" / "+threshold.toLocaleString("fr-FR")+" · total "+bvLiveHeartTotal.toLocaleString("fr-FR");
+ const hostFill=$("bvHostHeartFill"),hostLabel=$("bvHostHeartLabel"),viewerFill=$("bvViewerHeartFill"),viewerLabel=$("bvViewerHeartLabel");
+ if(hostFill)hostFill.style.width=width+"%";if(hostLabel)hostLabel.textContent=formatted;
+ if(viewerFill)viewerFill.style.width=width+"%";if(viewerLabel)viewerLabel.textContent=formatted;
+}
+function playBvLiveHeartMilestone(){
+ const stage=$("bvLiveHostStage")||$("bvLiveViewerStage");if(!stage)return;
+ const burst=document.createElement("div");burst.textContent="💥  "+bvLiveHeartThreshold.toLocaleString("fr-FR")+" CŒURS !";
+ burst.style.cssText="position:absolute;z-index:30;left:50%;top:42%;transform:translate(-50%,-50%) scale(.35);padding:16px 22px;border:1px solid #fff8;border-radius:22px;background:linear-gradient(120deg,#ff2d9b,#7c3cff,#00d9ff);box-shadow:0 0 35px #ff39c9;color:white;font-weight:1000;font-size:clamp(20px,5vw,36px);text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 2px 8px #000";
+ stage.appendChild(burst);
+ if(burst.animate)burst.animate([{transform:"translate(-50%,-50%) scale(.35)",opacity:0},{transform:"translate(-50%,-50%) scale(1.12)",opacity:1,offset:.35},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.72},{transform:"translate(-50%,-65%) scale(1.2)",opacity:0}],{duration:1450,easing:"cubic-bezier(.2,.8,.2,1)"});
+ setTimeout(()=>burst.remove(),1500);
 }
 function spawnBvLiveHeart(layer){
  if(!layer)return;
@@ -6311,14 +6318,15 @@ function startBvLiveHeartBroadcast(){
  bvLiveHeartBroadcastTimer=setInterval(()=>{
   if(!bvLiveRoom?.localParticipant)return;
   if(bvLivePendingHeartCount>0){
-   bvLiveHeartCount+=bvLivePendingHeartCount;
-   bvLivePendingHeartCount=0;
+   const accepted=bvLivePendingHeartCount;bvLivePendingHeartCount=0;
+   bvLiveHeartCount+=accepted;bvLiveHeartTotal+=accepted;
+   const threshold=Math.max(1,bvLiveHeartThreshold||1000);
+   while(bvLiveHeartCount>=threshold){bvLiveHeartCount-=threshold;bvLiveHeartMilestone++;playBvLiveHeartMilestone();}
    bvLiveHeartCountDirty=true;
   }
   if(!bvLiveHeartCountDirty)return;
-  bvLiveHeartCountDirty=false;
-  updateBvLiveHeartMeter();
-  const packet=new TextEncoder().encode(JSON.stringify({type:"heartCount",count:bvLiveHeartCount}));
+  bvLiveHeartCountDirty=false;updateBvLiveHeartMeter();
+  const packet=new TextEncoder().encode(JSON.stringify({type:"heartState",progress:bvLiveHeartCount,total:bvLiveHeartTotal,threshold:bvLiveHeartThreshold,milestone:bvLiveHeartMilestone}));
   bvLiveRoom.localParticipant.publishData(packet,{reliable:false})
    .catch(error=>{bvLiveHeartCountDirty=true;console.warn("Diffusion du compteur de cœurs:",error)});
  },250);
@@ -6332,7 +6340,7 @@ function sendBvLiveHeart(event,source="viewer"){
  spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
  if(host){
   // Rendu local immédiat. La diffusion réseau est regroupée par startBvLiveHeartBroadcast().
-  bvLiveHeartCount++;
+  bvLivePendingHeartCount++;
   bvLiveHeartCountDirty=true;
   updateBvLiveHeartMeter();
   return;
