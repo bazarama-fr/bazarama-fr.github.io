@@ -6238,10 +6238,9 @@ function showBvLiveRewards(){
 }
 function closeBvLiveRewards(){const modal=$("bvLiveRewardsModal");if(modal)modal.style.display="none"}
 function sendBvLiveHeartFromButton(source="host"){
- const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;if(!room?.localParticipant)return;
- spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
- if(host){bvLivePendingHeartCount++;bvLiveHeartCountDirty=true;return}
- bvLiveHeartBatchCount++;if(!bvLiveHeartBatchTimer)bvLiveHeartBatchTimer=setTimeout(flushBvLiveHeartBatch,120);
+ // Les boutons et les tapotements sur la vidéo passent par le même pipeline :
+ // même anti-rebond, même animation plafonnée et même regroupement réseau.
+ sendBvLiveHeart(null,source);
 }
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
 let bvLiveHeartCount=0,bvLiveHeartTotal=0,bvLiveHeartMilestone=0,bvLiveHeartThreshold=(new URLSearchParams(location.search).get("bazaHeartTest")==="1"?100:1000),bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null,bvLiveHeartCountDirty=false,bvLiveLastHeartVisualAt=0;
