@@ -4339,6 +4339,16 @@ function renderBvHeartTotal(total,animate=true){
   bvHeartAnimationQueue=bvHeartAnimationQueue.then(run).catch(error=>console.warn("Animation palier cœur:",error)).finally(()=>{bvHeartAnimationPending=false;setAllBvHeartProgress(bvHeartTotal%1000)});
  }else if(!bvHeartAnimationPending){setAllBvHeartProgress(next%1000)}
 }
+async function refreshBvLiveHeartTotal(){
+ if(!bvLiveRoom||!bvLiveSession||!db)return;
+ try{
+  const {data,error}=await db.rpc("baza_get_live_heart_total",{p_live_session_id:bvLiveSession.id});
+  if(error)throw error;
+  const total=Math.max(0,Math.floor(Number(data)||0));
+  renderBvHeartTotal(total);
+  await sendBvLivePacket({type:"heart_total",total},bvLiveRoom);
+ }catch(error){console.warn("Synchronisation du compteur de cœurs:",error)}
+}
 async function loadBvHeartTotal(liveSessionId){
  if(!liveSessionId||!db)return;
  try{
@@ -4359,14 +4369,15 @@ async function flushBvLiveHeartQueue(){
  const quantity=Math.min(20,bvHeartPending);if(!quantity)return;bvHeartPending-=quantity;
  const idempotencyKey=crypto.randomUUID();
  try{
-  if(bvLiveRoom&&bvLiveSession&&!bvLiveViewerRoom){
-   const {data,error}=await db.rpc("baza_send_live_heart",{p_live_session_id:bvLiveSession.id,p_quantity:quantity,p_idempotency_key:idempotencyKey});
-   if(error)throw error;
-   if(data?.accepted){renderBvHeartTotal(data.total);await sendBvLivePacket({type:"heart_total",total:data.total},bvLiveRoom)}
-   else bvHeartPending=Math.min(200,bvHeartPending+quantity);
-  }else if(bvLiveViewerRoom&&bvLiveViewerSession){
-   const packet={type:"heart_batch",quantity,idempotencyKey};
-   await bvLiveViewerRoom.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true,topic:"baza-hearts"});
+  const live=bvLiveViewerSession||bvLiveSession;
+  const room=bvLiveViewerRoom||bvLiveRoom;
+  if(!live||!room)throw new Error("Le direct n'est plus connecté.");
+  const {data,error}=await db.rpc("baza_send_live_heart",{p_live_session_id:live.id,p_quantity:quantity,p_idempotency_key:idempotencyKey});
+  if(error)throw error;
+  if(data?.accepted){
+   renderBvHeartTotal(data.total);
+   if(bvLiveViewerRoom)await sendBvLivePacket({type:"heart_refresh"},bvLiveViewerRoom);
+   else if(bvLiveRoom)await sendBvLivePacket({type:"heart_total",total:data.total},bvLiveRoom);
   }else bvHeartPending=Math.min(200,bvHeartPending+quantity);
  }catch(error){bvHeartPending=Math.min(200,bvHeartPending+quantity);console.warn("Envoi des cœurs impossible:",error)}
  if(bvHeartPending>0)bvHeartFlushTimer=setTimeout(flushBvLiveHeartQueue,320);
@@ -4378,17 +4389,7 @@ function sendBvLiveHeart(){
  bvHeartPending=Math.min(200,bvHeartPending+1);spawnBvHeartFloat();
  if(!bvHeartFlushTimer)bvHeartFlushTimer=setTimeout(flushBvLiveHeartQueue,180);
 }
-async function processBvLiveHeartBatch(message,participant){
- if(!bvLiveRoom||!bvLiveSession||!participant||participant.identity===currentUser?.id)return;
- const quantity=Math.max(1,Math.min(20,Math.floor(Number(message.quantity)||1)));
- const key=/^[0-9a-f-]{36}$/i.test(String(message.idempotencyKey||""))?message.idempotencyKey:crypto.randomUUID();
- try{
-  const {data,error}=await db.rpc("baza_send_live_heart",{p_live_session_id:bvLiveSession.id,p_quantity:quantity,p_idempotency_key:key});
-  if(error)throw error;
-  if(data?.accepted){renderBvHeartTotal(data.total);await sendBvLivePacket({type:"heart_total",total:data.total},bvLiveRoom)}
-  else if(data?.reason==="rate_limited"&&bvLiveRoom&&bvLiveSession&&(message._retry||0)<5)setTimeout(()=>processBvLiveHeartBatch({...message,_retry:(message._retry||0)+1},participant),320);
- }catch(error){console.warn("Réaction live refusée:",error)}
-}
+
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
@@ -4398,7 +4399,7 @@ function handleBvLiveData(payload,participant,kind,topic){
    if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
-   if(msg.type==="heart_batch"&&participant&&bvLiveRoom&&bvLiveSession)processBvLiveHeartBatch(msg,participant);
+   if(msg.type==="heart_refresh"&&participant&&bvLiveRoom&&bvLiveSession)refreshBvLiveHeartTotal();
    if(msg.type==="heart_total"&&participant&&bvLiveViewerSession&&participant.identity===bvLiveViewerSession.host_id&&Number.isFinite(Number(msg.total)))renderBvHeartTotal(msg.total);
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
