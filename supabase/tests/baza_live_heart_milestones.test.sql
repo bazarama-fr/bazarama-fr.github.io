@@ -1,30 +1,37 @@
-begin;
-select plan(8);
+-- Run after applying 20261219000100_baza_live_heart_milestones.sql.
+-- Plain PostgreSQL assertions; no pgTAP extension required.
 
-select has_table('public', 'baza_live_heart_counters', 'sharded cumulative counter table exists');
-select has_table('public', 'baza_live_heart_events', 'idempotency ledger exists');
-select has_table('public', 'baza_live_heart_rate_limits', 'per-user rate limiter exists');
+do $checks$
+begin
+  if to_regclass('public.baza_live_heart_counters') is null then
+    raise exception 'Missing table public.baza_live_heart_counters';
+  end if;
+  if to_regclass('public.baza_live_heart_events') is null then
+    raise exception 'Missing table public.baza_live_heart_events';
+  end if;
+  if to_regclass('public.baza_live_heart_rate_limits') is null then
+    raise exception 'Missing table public.baza_live_heart_rate_limits';
+  end if;
 
-select ok(
-  (select c.relrowsecurity from pg_class c where c.oid = 'public.baza_live_heart_counters'::regclass),
-  'counter table has RLS enabled'
-);
-select ok(
-  (select p.prosecdef from pg_proc p where p.oid = 'public.baza_send_live_heart(uuid,integer,uuid)'::regprocedure),
-  'write RPC runs with definer privileges'
-);
-select ok(
-  (select 'search_path=""' = any(p.proconfig) from pg_proc p where p.oid = 'public.baza_send_live_heart(uuid,integer,uuid)'::regprocedure),
-  'write RPC pins an empty search_path'
-);
-select ok(
-  not has_function_privilege('anon', 'public.baza_send_live_heart(uuid,integer,uuid)', 'EXECUTE'),
-  'anonymous users cannot execute the heart write RPC'
-);
-select ok(
-  has_function_privilege('authenticated', 'public.baza_send_live_heart(uuid,integer,uuid)', 'EXECUTE'),
-  'authenticated users can execute the heart write RPC'
-);
+  if not (select c.relrowsecurity from pg_class c where c.oid='public.baza_live_heart_counters'::regclass) then
+    raise exception 'RLS is not enabled on the heart counter table';
+  end if;
+  if not (select p.prosecdef from pg_proc p where p.oid='public.baza_send_live_heart(uuid,integer,uuid)'::regprocedure) then
+    raise exception 'The heart write RPC must be SECURITY DEFINER';
+  end if;
+  if not (select 'search_path=""'=any(p.proconfig) from pg_proc p where p.oid='public.baza_send_live_heart(uuid,integer,uuid)'::regprocedure) then
+    raise exception 'The heart write RPC must pin an empty search_path';
+  end if;
+  if has_function_privilege('anon','public.baza_send_live_heart(uuid,integer,uuid)','EXECUTE') then
+    raise exception 'anon must not be able to execute the heart write RPC';
+  end if;
+  if not has_function_privilege('authenticated','public.baza_send_live_heart(uuid,integer,uuid)','EXECUTE') then
+    raise exception 'authenticated must be able to execute the heart write RPC';
+  end if;
+  if has_table_privilege('anon','public.baza_live_heart_counters','SELECT') then
+    raise exception 'anon must not be able to read internal heart counters';
+  end if;
+end
+$checks$;
 
-select * from finish();
-rollback;
+select 'Baza Vibe live heart security checks passed' as result;
