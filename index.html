@@ -6285,11 +6285,36 @@ function updateBvLiveHeartMeter(){
 }
 function playBvLiveHeartMilestone(){
  const stage=bvLiveRoom?$("bvLiveHostStage"):($("bvLiveViewerStage")||$("bvLiveHostStage"));if(!stage)return;
- const burst=document.createElement("div");burst.textContent="💥  "+bvLiveHeartThreshold.toLocaleString("fr-FR")+" CŒURS !";
- burst.style.cssText="position:absolute;z-index:30;left:50%;top:42%;transform:translate(-50%,-50%) scale(.35);padding:16px 22px;border:1px solid #fff8;border-radius:22px;background:linear-gradient(120deg,#ff2d9b,#7c3cff,#00d9ff);box-shadow:0 0 35px #ff39c9;color:white;font-weight:1000;font-size:clamp(20px,5vw,36px);text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 2px 8px #000";
- stage.appendChild(burst);
- if(burst.animate)burst.animate([{transform:"translate(-50%,-50%) scale(.35)",opacity:0},{transform:"translate(-50%,-50%) scale(1.12)",opacity:1,offset:.35},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.72},{transform:"translate(-50%,-65%) scale(1.2)",opacity:0}],{duration:1450,easing:"cubic-bezier(.2,.8,.2,1)"});
- setTimeout(()=>burst.remove(),1500);
+ // Explosion courte et légère : les cœurs sont animés par le navigateur, sans boucle JS ni travail vidéo.
+ const fx=document.createElement("div");
+ fx.setAttribute("aria-hidden","true");
+ fx.style.cssText="position:absolute;inset:0;z-index:35;overflow:hidden;pointer-events:none;contain:layout paint";
+ const cx=50,cy=43;
+ for(let n=0;n<28;n++){
+  const heart=document.createElement("span");
+  const angle=(Math.PI*2*n/28)+(Math.random()-.5)*.16;
+  const distance=90+Math.random()*150;
+  const dx=Math.cos(angle)*distance,dy=Math.sin(angle)*distance;
+  heart.textContent=n%5===0?"💖":"❤️";
+  heart.style.cssText="position:absolute;left:"+cx+"%;top:"+cy+"%;font-size:"+(17+Math.random()*19)+"px;line-height:1;filter:drop-shadow(0 0 7px #ff2d9b);will-change:transform,opacity";
+  fx.appendChild(heart);
+  if(heart.animate)heart.animate([
+   {transform:"translate(-50%,-50%) scale(.15) rotate(0deg)",opacity:0},
+   {transform:"translate(-50%,-50%) scale(1.25) rotate("+((Math.random()-.5)*35)+"deg)",opacity:1,offset:.18},
+   {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.72) rotate("+((Math.random()-.5)*100)+"deg)",opacity:0}
+  ],{duration:1050+Math.random()*450,delay:Math.random()*90,easing:"cubic-bezier(.12,.72,.24,1)",fill:"forwards"});
+ }
+ const ring=document.createElement("div");
+ ring.style.cssText="position:absolute;left:50%;top:"+cy+"%;width:24px;height:24px;border:4px solid #ff7acb;border-radius:50%;box-shadow:0 0 22px #ff2d9b;transform:translate(-50%,-50%);pointer-events:none";
+ fx.appendChild(ring);
+ if(ring.animate)ring.animate([{transform:"translate(-50%,-50%) scale(.2)",opacity:1},{transform:"translate(-50%,-50%) scale(13)",opacity:0}],{duration:700,easing:"ease-out",fill:"forwards"});
+ const title=document.createElement("div");
+ title.textContent="❤️ "+bvLiveHeartThreshold.toLocaleString("fr-FR")+" CŒURS !";
+ title.style.cssText="position:absolute;left:50%;top:"+cy+"%;transform:translate(-50%,-50%) scale(.4);padding:12px 19px;border:1px solid #fff9;border-radius:18px;background:linear-gradient(110deg,#ff258e,#8c35ff,#00cfff);box-shadow:0 0 35px #ff39c9;color:#fff;font-weight:1000;font-size:clamp(19px,5vw,32px);white-space:nowrap;text-shadow:0 2px 8px #000";
+ fx.appendChild(title);
+ if(title.animate)title.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:0},{transform:"translate(-50%,-50%) scale(1.08)",opacity:1,offset:.28},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.68},{transform:"translate(-50%,-65%) scale(1.15)",opacity:0}],{duration:1350,easing:"cubic-bezier(.2,.8,.2,1)"});
+ stage.appendChild(fx);
+ setTimeout(()=>fx.remove(),1650);
 }
 function spawnBvLiveHeart(layer){
  if(!layer)return;
