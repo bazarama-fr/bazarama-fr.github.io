@@ -13,14 +13,19 @@ This feature adds a cumulative, server-authoritative heart counter to Baza Vibe 
 - The database uses idempotency keys, a per-user rate limit, and 32 counter shards to reduce contention.
 - Animation uses CSS transforms/opacity and is isolated from the camera video element.
 
-## Deployment sequence
+## Deployment and verification status
 
-1. Review the migration in `supabase/migrations/`.
-2. Apply it to a non-production Supabase environment first.
-3. Run `supabase test db` with the pgTAP test in `supabase/tests/`.
-4. Deploy the feature branch to a private preview.
-5. Test on Android with one host and at least two viewer accounts.
-6. Only after approval, apply the migration to production and release the app code.
+- The additive database migration has been applied to the configured Supabase project.
+- Database assertions passed: internal tables exist, RLS is enabled, the write RPC pins an empty `search_path`, and `anon` cannot execute the write RPC or read the counter table.
+- A transactional RPC smoke test accepted a batch, confirmed the cumulative total, confirmed duplicate idempotency, and confirmed rate limiting. The transaction was rolled back; no test hearts were retained.
+- The application changes remain isolated on `feature/live-heart-milestones-20261219`; they have not been merged into the working redesign branch or `main`.
+
+## Remaining release sequence
+
+1. Deploy this feature branch to a private preview or merge it into the agreed test branch.
+2. Test on Android with one host and at least two viewer accounts.
+3. Verify 999 -> 1,000 -> 1,999 -> 2,000, reconnection, and rapid taps while checking that the camera never freezes.
+4. Only after those checks pass, release the app code. The database migration is already present in the configured Supabase project.
 
 ## Manual acceptance checks
 
