@@ -4287,15 +4287,117 @@ function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.c
 function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA VIBE</strong><br>Les créateurs pourront progresser avec des missions hebdomadaires. Notre mission collective permettra aux spectateurs de voter et de faire évoluer l'objectif du live."}
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
 let bvLiveViewerSession=null,bvGiftCatalog=[];
+let bvHeartPending=0,bvHeartFlushTimer=null,bvHeartTotal=0,bvHeartLastMilestone=0;
+let bvHeartAnimationQueue=Promise.resolve(),bvHeartAnimationPending=false;
+function bindBvLiveRoom(room){
+ if(!room||!window.BazaLiveKit?.RoomEvent?.DataReceived)return;
+ room.on(window.BazaLiveKit.RoomEvent.DataReceived,(payload,participant,kind,topic)=>handleBvLiveData(payload,participant,kind,topic));
+}
+function formatBvHeartNumber(value){return Math.max(0,Number(value)||0).toLocaleString("fr-FR")}
+function setBvHeartProgress(prefix,value){
+ const progress=Math.max(0,Math.min(1000,Number(value)||0)),bar=$(prefix+"HeartProgress"),label=$(prefix+"HeartProgressLabel"),milestone=$(prefix+"HeartMilestone");
+ if(bar)bar.style.width=(progress/10)+"%";
+ if(label)label.textContent=formatBvHeartNumber(progress)+" / 1 000";
+ if(milestone)milestone.textContent=formatBvHeartNumber((Math.floor(bvHeartTotal/1000)+1)*1000);
+}
+function setAllBvHeartProgress(value){setBvHeartProgress("bvHost",value);setBvHeartProgress("bvViewer",value)}
+function playBvHeartExplosion(prefix,milestone){
+ const layer=$(prefix+"HeartCinematic"),title=$(prefix+"HeartBurstTitle");
+ if(!layer)return Promise.resolve();
+ layer.classList.remove("is-exploding");
+ layer.querySelectorAll(".bv-heart-particle").forEach(node=>node.remove());
+ if(title)title.textContent="PALIER "+formatBvHeartNumber(milestone*1000)+" ATTEINT !";
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ if(reduced)return new Promise(resolve=>setTimeout(resolve,120));
+ const symbols=["💗","💖","✨","💜","💫","❤️"];
+ for(let i=0;i<18;i++){
+  const particle=document.createElement("span");particle.className="bv-heart-particle";particle.textContent=symbols[i%symbols.length];
+  const angle=(Math.PI*2*i)/18,radius=58+(i%3)*16;
+  particle.style.setProperty("--dx",Math.cos(angle)*radius+"px");
+  particle.style.setProperty("--dy",Math.sin(angle)*radius+"px");
+  particle.style.setProperty("--spin",(i%2?160:-160)+"deg");
+  layer.appendChild(particle);
+ }
+ requestAnimationFrame(()=>layer.classList.add("is-exploding"));
+ return new Promise(resolve=>setTimeout(()=>{layer.classList.remove("is-exploding");layer.querySelectorAll(".bv-heart-particle").forEach(node=>node.remove());resolve()},980));
+}
+function renderBvHeartTotal(total,animate=true){
+ const next=Math.max(bvHeartTotal,Math.floor(Number(total)||0));
+ if(!Number.isSafeInteger(next))return;
+ const previousMilestone=bvHeartLastMilestone,nextMilestone=Math.floor(next/1000);
+ bvHeartTotal=next;
+ ["bvHostHeartTotal","bvViewerHeartTotal"].forEach(id=>{const el=$(id);if(el)el.textContent=formatBvHeartNumber(next)});
+ if(animate&&nextMilestone>previousMilestone){
+  bvHeartLastMilestone=nextMilestone;bvHeartAnimationPending=true;
+  const run=async()=>{
+   for(let milestone=previousMilestone+1;milestone<=nextMilestone;milestone++){
+    setAllBvHeartProgress(1000);
+    await Promise.all([playBvHeartExplosion("bvHost",milestone),playBvHeartExplosion("bvViewer",milestone)]);
+    setAllBvHeartProgress(0);
+   }
+  };
+  bvHeartAnimationQueue=bvHeartAnimationQueue.then(run).catch(error=>console.warn("Animation palier cœur:",error)).finally(()=>{bvHeartAnimationPending=false;setAllBvHeartProgress(bvHeartTotal%1000)});
+ }else if(!bvHeartAnimationPending){setAllBvHeartProgress(next%1000)}
+}
+async function loadBvHeartTotal(liveSessionId){
+ if(!liveSessionId||!db)return;
+ try{
+  const {data,error}=await db.rpc("baza_get_live_heart_total",{p_live_session_id:liveSessionId});
+  if(error)throw error;
+  if(Number.isFinite(Number(data))){bvHeartTotal=Math.max(0,Math.floor(Number(data)));bvHeartLastMilestone=Math.floor(bvHeartTotal/1000);renderBvHeartTotal(bvHeartTotal,false)}
+ }catch(error){console.warn("Compteur de cœurs indisponible:",error)}
+}
+function spawnBvHeartFloat(){
+ const hostStage=$("bvLiveHostStage"),viewerStage=$("bvLiveViewer");
+ const stage=hostStage&&!hostStage.hidden?hostStage:viewerStage;
+ if(!stage)return;
+ const heart=document.createElement("span");heart.className="bv-heart-float";heart.textContent="❤️";stage.appendChild(heart);
+ setTimeout(()=>heart.remove(),950);
+}
+async function flushBvLiveHeartQueue(){
+ if(bvHeartFlushTimer){clearTimeout(bvHeartFlushTimer);bvHeartFlushTimer=null}
+ const quantity=Math.min(20,bvHeartPending);if(!quantity)return;bvHeartPending-=quantity;
+ const idempotencyKey=crypto.randomUUID();
+ try{
+  if(bvLiveRoom&&bvLiveSession&&!bvLiveViewerRoom){
+   const {data,error}=await db.rpc("baza_send_live_heart",{p_live_session_id:bvLiveSession.id,p_quantity:quantity,p_idempotency_key:idempotencyKey});
+   if(error)throw error;
+   if(data?.accepted){renderBvHeartTotal(data.total);await sendBvLivePacket({type:"heart_total",total:data.total},bvLiveRoom)}
+  }else if(bvLiveViewerRoom&&bvLiveViewerSession){
+   const packet={type:"heart_batch",quantity,idempotencyKey};
+   await bvLiveViewerRoom.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true,topic:"baza-hearts"});
+  }
+ }catch(error){console.warn("Envoi des cœurs impossible:",error)}
+ if(bvHeartPending>0)bvHeartFlushTimer=setTimeout(flushBvLiveHeartQueue,180);
+}
+function sendBvLiveHeart(){
+ const room=bvLiveViewerRoom||bvLiveRoom,live=bvLiveViewerSession||bvLiveSession;
+ if(!currentUser){showAccount();return}
+ if(!room||!live){if(typeof showBvHostToast==="function")showBvHostToast("Le compteur de cœurs sera disponible au démarrage du LIVE.");return}
+ bvHeartPending=Math.min(200,bvHeartPending+1);spawnBvHeartFloat();
+ if(!bvHeartFlushTimer)bvHeartFlushTimer=setTimeout(flushBvLiveHeartQueue,180);
+}
+async function processBvLiveHeartBatch(message,participant){
+ if(!bvLiveRoom||!bvLiveSession||!participant||participant.identity===currentUser?.id)return;
+ const quantity=Math.max(1,Math.min(20,Math.floor(Number(message.quantity)||1)));
+ const key=/^[0-9a-f-]{36}$/i.test(String(message.idempotencyKey||""))?message.idempotencyKey:crypto.randomUUID();
+ try{
+  const {data,error}=await db.rpc("baza_send_live_heart",{p_live_session_id:bvLiveSession.id,p_quantity:quantity,p_idempotency_key:key});
+  if(error)throw error;
+  if(data?.accepted){renderBvHeartTotal(data.total);await sendBvLivePacket({type:"heart_total",total:data.total},bvLiveRoom)}
+ }catch(error){console.warn("Réaction live refusée:",error)}
+}
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=(name||"Membre")+": ";p.append(b,document.createTextNode(message));box.appendChild(p);box.scrollTop=box.scrollHeight;
 }
-function handleBvLiveData(payload,participant){
+function handleBvLiveData(payload,participant,kind,topic){
   try{
    const msg=JSON.parse(new TextDecoder().decode(payload));
    if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
+   if(msg.type==="heart_batch"&&participant&&bvLiveRoom&&bvLiveSession)processBvLiveHeartBatch(msg,participant);
+   if(msg.type==="heart_total"&&participant&&bvLiveViewerSession&&participant.identity===bvLiveViewerSession.host_id&&Number.isFinite(Number(msg.total)))renderBvHeartTotal(msg.total);
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
 async function sendBvLivePacket(packet,room){if(!room||!room.localParticipant)return;await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(packet)),{reliable:true})}
@@ -4323,7 +4425,7 @@ async function openBvLiveHostStage(){
   img.src=avatar||fallback;
   img.onerror=function(){if(img.src!==new URL(fallback,location.href).href)img.src=fallback};
   avatarBox.appendChild(img);
-  $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();
+  $("bvLiveHostChat").innerHTML="";stage.hidden=false;updateBvHostViewerCount();loadBvHeartTotal(bvLiveSession?.id);
   if(currentUser&&db){
     try{
       const {data:profile,error}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();
@@ -4412,6 +4514,7 @@ async function joinBazaVibeLive(liveId){
    const element=track.attach();element.autoplay=true;element.playsInline=true;if(track.kind==="video"){stage.querySelector("p")?.remove();stage.appendChild(element)}else{element.style.display="none";element.dataset.bvLiveAudio="1";document.body.appendChild(element)}
   });
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
+  await loadBvHeartTotal(bvLiveViewerSession.id);
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
 async function leaveBvLiveViewer(){if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
