@@ -9,7 +9,8 @@ This feature adds a cumulative, server-authoritative heart counter to Baza Vibe 
 - Every crossed 1,000-heart boundary queues a cinematic burst, then the progress bar resumes from zero.
 - Reaching 2,000, 3,000, and later milestones does not reset the cumulative total.
 - Reactions are batched on the client and persisted through an authenticated Supabase RPC.
-- LiveKit data packets carry viewer batches to the host and carry authoritative totals back to viewers.
+- Each viewer submits their own batch through the authenticated Supabase RPC, so the database attributes hearts to the real sender rather than the host.
+- A lightweight LiveKit refresh signal asks the host to read the authoritative total from Supabase and broadcast it to viewers. Refresh signals are debounced.
 - The database uses idempotency keys, a per-user rate limit, and 32 counter shards to reduce contention.
 - Animation uses CSS transforms/opacity and is isolated from the camera video element.
 
