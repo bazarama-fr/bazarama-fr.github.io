@@ -4288,7 +4288,7 @@ function showBvLiveRewards(){$("bvLiveTip").innerHTML="<strong>RÉCOMPENSES BAZA
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
 let bvLiveViewerSession=null,bvGiftCatalog=[];
 let bvHeartPending=0,bvHeartFlushTimer=null,bvHeartTotal=0,bvHeartLastMilestone=0;
-let bvHeartAnimationQueue=Promise.resolve(),bvHeartAnimationPending=false;
+let bvHeartAnimationQueue=Promise.resolve(),bvHeartAnimationPending=false,bvHeartRefreshTimer=null;
 function bindBvLiveRoom(room){
  if(!room||!window.BazaLiveKit?.RoomEvent?.DataReceived)return;
  room.on(window.BazaLiveKit.RoomEvent.DataReceived,(payload,participant,kind,topic)=>handleBvLiveData(payload,participant,kind,topic));
@@ -4338,6 +4338,10 @@ function renderBvHeartTotal(total,animate=true){
   };
   bvHeartAnimationQueue=bvHeartAnimationQueue.then(run).catch(error=>console.warn("Animation palier cœur:",error)).finally(()=>{bvHeartAnimationPending=false;setAllBvHeartProgress(bvHeartTotal%1000)});
  }else if(!bvHeartAnimationPending){setAllBvHeartProgress(next%1000)}
+}
+function scheduleBvLiveHeartRefresh(){
+ if(bvHeartRefreshTimer)return;
+ bvHeartRefreshTimer=setTimeout(()=>{bvHeartRefreshTimer=null;refreshBvLiveHeartTotal()},220);
 }
 async function refreshBvLiveHeartTotal(){
  if(!bvLiveRoom||!bvLiveSession||!db)return;
@@ -4399,7 +4403,7 @@ function handleBvLiveData(payload,participant,kind,topic){
    if(msg.type==="chat"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat",msg.name,msg.text);appendBvLiveChat("bvLiveHostChat",msg.name,msg.text)}
    if(msg.type==="gift"&&typeof msg.text==="string"){appendBvLiveChat("bvLiveViewerChat","🎁 "+(msg.name||"Membre"),msg.text);appendBvLiveChat("bvLiveHostChat","🎁 "+(msg.name||"Membre"),msg.text)}
    if(msg.type==="vote"&&participant&&!bvLiveVoters.has(participant.identity)){bvLiveVoters.add(participant.identity);bvLiveVoteCount++;$("bvLiveMissionCount").textContent=bvLiveVoteCount+" / 100";appendBvLiveChat("bvLiveViewerChat","BAZA VIBE","⚡ Un vote vient de rejoindre la mission !")}
-   if(msg.type==="heart_refresh"&&participant&&bvLiveRoom&&bvLiveSession)refreshBvLiveHeartTotal();
+   if(msg.type==="heart_refresh"&&participant&&bvLiveRoom&&bvLiveSession)scheduleBvLiveHeartRefresh();
    if(msg.type==="heart_total"&&participant&&bvLiveViewerSession&&participant.identity===bvLiveViewerSession.host_id&&Number.isFinite(Number(msg.total)))renderBvHeartTotal(msg.total);
   }catch(e){console.warn("Donnée live ignorée",e)}
 }
