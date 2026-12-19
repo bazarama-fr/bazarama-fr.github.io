@@ -3689,7 +3689,7 @@ main>.hero{display:none!important}
     <h3>Bienvenue sur BAZARAMA</h3><p>Connecte-toi pour retrouver ton espace personnel.</p>
     <form id="authForm">
       <input id="email" type="email" placeholder="Adresse e-mail" required>
-      <input id="password" type="password" placeholder="Mot de passe (8 caractères, majuscule, minuscule, chiffre et symbole)" minlength="8" required>
+      <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" autocomplete="new-password" required>
       <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
 
       <button class="dark" type="submit">Créer mon compte</button>
@@ -4306,19 +4306,52 @@ async function updateAccount(){
   const avatar=$("settingsAvatarPreview");if(avatar)avatar.src="assets/bazarama-avatar-default.svg";
  }
 }
-function validBzPassword(password){return password.length>=8&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)}
+function setSignupFeedback(message,type="info"){
+ let box=$("signupFeedback");
+ if(!box){
+  box=document.createElement("div");box.id="signupFeedback";box.setAttribute("role","status");box.setAttribute("aria-live","polite");
+  box.style.cssText="margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;display:none";
+  $("authForm")?.insertAdjacentElement("afterend",box);
+ }
+ box.textContent=message;
+ box.style.display=message?"block":"none";
+ box.style.background=type==="error"?"#4a1420":"#102b28";
+ box.style.border=type==="error"?"1px solid #ff657e":"1px solid #35d7b2";
+ box.style.color=type==="error"?"#ffdce2":"#d7fff4";
+}
 $("authForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!db)return;
+ e.preventDefault();
  const email=$("email").value.trim(),password=$("password").value,displayName=$("displayName").value.trim();
- if(!validBzPassword(password)){alert("Le mot de passe doit contenir au moins 8 caractères, une minuscule, une majuscule, un chiffre et un symbole.");return}
+ if(!db){setSignupFeedback("Le service de compte n'est pas encore prêt. Actualisez la page et réessayez.", "error");return}
+ if(!email){setSignupFeedback("Saisissez une adresse e-mail valide.","error");$("email").focus();return}
+ if(password.length<8){setSignupFeedback("Le mot de passe doit contenir au moins 8 caractères.","error");$("password").focus();return}
 
- const button=$('#authForm button[type="submit"]');if(button){button.disabled=true;button.textContent="Création…"}
+ const button=$('#authForm button[type="submit"]');
+ if(button){button.disabled=true;button.textContent="Création…"}
+ setSignupFeedback("Création de votre compte en cours…");
  try{
   const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:"https://bazarama-fr.github.io/"}});
   if(error)throw error;
-  alert(data.session?"Compte créé et connecté !":"Compte créé. Vérifiez votre boîte e-mail pour confirmer votre inscription.");
-  await updateAccount();
- }catch(error){alert(error.message||"Impossible de créer le compte.")}finally{if(button){button.disabled=false;button.textContent="Créer mon compte"}}
+  if(data.session){
+   setSignupFeedback("Compte créé et connecté. Bienvenue sur BAZARAMA !");
+   try{await updateAccount()}catch(profileError){console.error("Mise à jour du profil après inscription:",profileError)}
+  }else{
+   setSignupFeedback("Demande d'inscription reçue. Vérifiez votre boîte e-mail (et les courriers indésirables) pour confirmer votre adresse avant de vous connecter.");
+  }
+ }catch(error){
+  console.error("Erreur inscription BAZARAMA:",error);
+  const message=error?.message||"Impossible de créer le compte.";
+  const friendly=message.toLowerCase().includes("already registered")||message.toLowerCase().includes("already been registered")
+   ?"Cette adresse e-mail possède déjà un compte. Essayez « Me connecter » ou « Mot de passe oublié »."
+   :message.toLowerCase().includes("password")
+    ?"Le mot de passe ne respecte pas les exigences de sécurité. Utilisez au moins 8 caractères."
+    :message.toLowerCase().includes("rate limit")||message.toLowerCase().includes("email_address_not_authorized")
+     ?"L'envoi de l'e-mail de confirmation est temporairement limité. Réessayez plus tard ou contactez l'assistance."
+     :message;
+  setSignupFeedback(friendly,"error");
+ }finally{
+  if(button){button.disabled=false;button.textContent="Créer mon compte"}
+ }
 });
 async function saveProfileSettings(){
  if(!currentUser){alert("Connectez-vous d'abord.");return}
