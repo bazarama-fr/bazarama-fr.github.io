@@ -4141,7 +4141,7 @@ async function loadCategories(){
  const fallback=[{id:11,name:"Animaux",slug:"animaux"},{id:1,name:"Automobile",slug:"automobile"},{id:12,name:"Autres",slug:"autres"},{id:9,name:"Emploi",slug:"emploi"},{id:3,name:"Immobilier",slug:"immobilier"},{id:5,name:"Informatique",slug:"informatique"},{id:8,name:"Loisirs et sports",slug:"loisirs-sports"},{id:4,name:"Maison et jardin",slug:"maison-jardin"},{id:7,name:"Mode et vêtements",slug:"mode-vetements"},{id:2,name:"Motos et scooters",slug:"motos-scooters"},{id:10,name:"Services",slug:"services"},{id:6,name:"Téléphones",slug:"telephones"}];
  let data=null,error=null;
  try{const result=await db.from("categories").select("id,name,slug").order("name");data=result.data;error=result.error}catch(e){error=e}
- categories=error?fallback:(data||[]);
+ categories=error||!Array.isArray(data)||data.length===0?fallback:data;
  if(error)console.warn("Catégories affichées depuis la sauvegarde locale:",error.message);
  // Les six raccourcis de la maquette sont fixes visuellement; les catégories métier restent toutes disponibles dans « Voir tout ».
  const priority=["automobile","maison-jardin","informatique","mode-vetements","animaux"];
