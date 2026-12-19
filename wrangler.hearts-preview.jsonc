@@ -5,6 +5,12 @@
   "workers_dev": true,
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "exclude": [
+      ".git/**",
+      ".github/**",
+      ".wrangler/**",
+      "node_modules/**"
+    ]
   }
 }
