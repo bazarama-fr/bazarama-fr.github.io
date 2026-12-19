@@ -6243,7 +6243,8 @@ function sendBvLiveHeartFromButton(source="host"){
  sendBvLiveHeart(null,source);
 }
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
-function isBvLiveHeartTestOwner(){return !!(currentUser&&currentUser.id==="70849ff8-585c-4017-8a5f-c7fa0caf23cb"&&(currentUser.email||"").toLowerCase()==="sebastien.italia.90@gmail.com")}\nfunction configureBvLiveHeartThreshold(){bvLiveHeartThreshold=isBvLiveHeartTestOwner()&&new URLSearchParams(location.search).get("bazaHeartTest")==="1"?100:1000;updateBvLiveHeartMeter()}\nlet bvLiveHeartCount=0,bvLiveHeartTotal=0,bvLiveHeartMilestone=0,bvLiveHeartThreshold=1000,bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null,bvLiveHeartCountDirty=false,bvLiveLastHeartVisualAt=0;
+function isBvLiveHeartTestOwner(){return !!(currentUser&&currentUser.id==="70849ff8-585c-4017-8a5f-c7fa0caf23cb"&&(currentUser.email||"").toLowerCase()==="sebastien.italia.90@gmail.com")}\nfunction configureBvLiveHeartThreshold(){bvLiveHeartThreshold=isBvLiveHeartTestOwner()&&new URLSearchParams(location.search).get("bazaHeartTest")==="1"?100:1000;updateBvLiveHeartMeter()}
+let bvLiveHeartCount=0,bvLiveHeartTotal=0,bvLiveHeartMilestone=0,bvLiveHeartThreshold=1000,bvLiveLastHeartAt=0,bvLivePendingHeartCount=0,bvLiveHeartBatchCount=0,bvLiveHeartBatchTimer=null,bvLiveHeartBroadcastTimer=null,bvLiveHeartCountDirty=false,bvLiveLastHeartVisualAt=0;
 let bvLiveViewerSession=null,bvGiftCatalog=[];
 function appendBvLiveChat(target,name,message){
  const box=$(target);if(!box)return;
