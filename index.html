@@ -6279,7 +6279,7 @@ async function sendBvLiveChat(event,where){
 async function sendBvLiveVote(){const room=bvLiveViewerRoom||bvLiveRoom;if(!room)return;try{await sendBvLivePacket({type:"vote"},room);appendBvLiveChat("bvLiveViewerChat","Moi","⚡ Vote envoyé !")}catch(e){console.warn(e)}}
 function updateBvLiveHeartMeter(){
  const threshold=Math.max(1,bvLiveHeartThreshold||1000),count=Math.max(0,bvLiveHeartCount),width=Math.min(100,count/threshold*100);
- const formatted="❤️ "+count.toLocaleString("fr-FR")+" / "+threshold.toLocaleString("fr-FR")+" · total "+bvLiveHeartTotal.toLocaleString("fr-FR");
+ const formatted="❤️ "+count.toLocaleString("fr-FR")+" / "+threshold.toLocaleString("fr-FR")+" · total "+bvLiveHeartTotal.toLocaleString("fr-FR")+(threshold===100?" · MODE TEST":"");
  const hostFill=$("bvHostHeartFill"),hostLabel=$("bvHostHeartLabel"),viewerFill=$("bvViewerHeartFill"),viewerLabel=$("bvViewerHeartLabel");
  if(hostFill)hostFill.style.width=width+"%";if(hostLabel)hostLabel.textContent=formatted;
  if(viewerFill)viewerFill.style.width=width+"%";if(viewerLabel)viewerLabel.textContent=formatted;
