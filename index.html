@@ -1601,7 +1601,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-host-actions{display:flex;justify-content:flex-end;align-items:flex-end;gap:9px;padding:0 12px 12px}.bv-host-action{width:58px;min-height:62px;border:1px solid #ffffff24;border-radius:13px;background:#171923a8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:23px}.bv-host-action small{font-size:10px;font-weight:800}
 .bv-host-bottom{display:flex;align-items:center;gap:8px;padding:9px 12px 12px;background:#0506097a}.bv-host-bottom input{flex:1;min-width:0;border:1px solid #ffffff32;border-radius:28px;background:#ffffff25;color:#fff;padding:13px 15px;font-size:14px;outline:none}.bv-host-bottom input::placeholder{color:#eee}.bv-host-bottom button{width:43px;height:43px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:21px}
 .bv-host-live-tag{position:absolute;right:13px;top:145px;z-index:2;border-radius:20px;padding:6px 10px;background:#e92967d9;font-size:11px;font-weight:1000}
-.bv-heart-meter{position:relative;z-index:3;margin:4px 12px 8px;padding:9px 12px 10px;border:1px solid #ff59d8a8;border-radius:18px;background:linear-gradient(110deg,#110d25ef,#28103be8 55%,#11172eef);box-shadow:0 0 12px #ff31c65c,inset 0 0 18px #8d36ff22;overflow:hidden;isolation:isolate}
+.bv-heart-meter{position:relative;z-index:3;margin:4px 12px 8px;padding:9px 12px 10px;border:1px solid #ff59d8a8;border-radius:18px;background:linear-gradient(110deg,#110d25ef,#28103be8 55%,#11172eef);box-shadow:0 0 12px #ff31c65c,inset 0 0 18px #8d36ff22;overflow:visible;isolation:isolate}
 .bv-heart-meter:before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(100deg,#ff36ae22,#7d4dff22,#20d9ff18);pointer-events:none}
 .bv-heart-meter-head,.bv-heart-meter-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bv-heart-meter-head{font-size:11px;font-weight:900;letter-spacing:.04em}
@@ -1617,7 +1617,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-heart-shockwave{position:absolute;width:18px;height:18px;border:3px solid #ffb4ed;border-radius:50%;box-shadow:0 0 14px #ff3acb,inset 0 0 10px #fff;opacity:0}
 .is-exploding .bv-heart-shockwave{animation:bvHeartShock .85s ease-out both}
 .bv-heart-particle{position:absolute;left:50%;top:50%;font-size:15px;filter:drop-shadow(0 0 6px #ff4acb);animation:bvHeartParticle .85s cubic-bezier(.12,.75,.2,1) both}
-.bv-heart-button{position:relative;overflow:hidden}
+.bv-heart-button{position:relative;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 .bv-heart-button:active{transform:scale(.92)}
 .bv-heart-float{position:absolute;right:13px;bottom:72px;z-index:9;pointer-events:none;font-size:23px;filter:drop-shadow(0 0 7px #ff38b6);animation:bvHeartFloat .9s ease-out forwards}
 @keyframes bvHeartFlash{0%{opacity:0;filter:brightness(1)}12%{opacity:1;filter:brightness(2.2)}35%{opacity:.95;filter:brightness(1.3)}100%{opacity:0;filter:brightness(1)}}
