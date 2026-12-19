@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d29">
 <meta name="description" content="Bazarama : achetez, vendez et échangez près de chez vous ou partout en France. Découvrez les annonces, Baza Vibe, la communauté et les services Bazarama.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -3635,7 +3635,7 @@ main>.hero{display:none!important}
   <button class="feature-tile" type="button" onclick="showAccount()"><span>👤</span><strong>Mon compte</strong><small>Connexion et paramètres</small></button>
  </div>
 </section>
-<div class="categories" id="categories"><button class="category active" onclick="chooseCategory(null)" style="--img:linear-gradient(135deg,#6ac900,#153b0b)"><span class="cat-label">▣ TOUT</span></button></div>
+<div class="categories" id="categories"><button class="category" type="button" onclick="chooseCategory(1)" aria-label="Automobile"><span class="cat-label"><span class="cat-icon">🚘</span>Automobile</span></button><button class="category" type="button" onclick="chooseCategory(2)" aria-label="Motos et scooters"><span class="cat-label"><span class="cat-icon">🏍️</span>Motos et scooters</span></button><button class="category" type="button" onclick="chooseCategory(3)" aria-label="Immobilier"><span class="cat-label"><span class="cat-icon">⌂</span>Immobilier</span></button><button class="category" type="button" onclick="chooseCategory(4)" aria-label="Maison et jardin"><span class="cat-label"><span class="cat-icon">🌿</span>Maison et jardin</span></button><button class="category" type="button" onclick="chooseCategory(5)" aria-label="Informatique"><span class="cat-label"><span class="cat-icon">💻</span>Informatique</span></button><button class="category" type="button" onclick="chooseCategory(6)" aria-label="Téléphones"><span class="cat-label"><span class="cat-icon">📱</span>Téléphones</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(7)" aria-label="Mode et vêtements"><span class="cat-label"><span class="cat-icon">👕</span>Mode et vêtements</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(8)" aria-label="Loisirs et sports"><span class="cat-label"><span class="cat-icon">🚴</span>Loisirs et sports</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(9)" aria-label="Emploi"><span class="cat-label"><span class="cat-icon">🏭</span>Emploi</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(10)" aria-label="Services"><span class="cat-label"><span class="cat-icon">🛠️</span>Services</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(11)" aria-label="Animaux"><span class="cat-label"><span class="cat-icon">🐾</span>Animaux</span></button><button class="category category-extra hidden" type="button" onclick="chooseCategory(12)" aria-label="Autres"><span class="cat-label"><span class="cat-icon">📦</span>Autres</span></button><button class="category category-view-all" type="button" onclick="toggleAllCategories()"><span class="cat-label"><span class="cat-icon">▦</span><span id="categoryViewAllLabel">Voir tout</span></span></button></div>
 
 <section class="hero" aria-label="Bienvenue sur Bazarama"><div class="hero-copy"><h1>Bienvenue sur <span>BAZARAMA</span></h1><p>Le réseau social des bonnes affaires et du divertissement !</p></div></section>
 <section class="home-baza-live-wrap" aria-label="Accès rapides Bazarama">
@@ -4141,7 +4141,7 @@ async function loadCategories(){
  const fallback=[{id:11,name:"Animaux",slug:"animaux"},{id:1,name:"Automobile",slug:"automobile"},{id:12,name:"Autres",slug:"autres"},{id:9,name:"Emploi",slug:"emploi"},{id:3,name:"Immobilier",slug:"immobilier"},{id:5,name:"Informatique",slug:"informatique"},{id:8,name:"Loisirs et sports",slug:"loisirs-sports"},{id:4,name:"Maison et jardin",slug:"maison-jardin"},{id:7,name:"Mode et vêtements",slug:"mode-vetements"},{id:2,name:"Motos et scooters",slug:"motos-scooters"},{id:10,name:"Services",slug:"services"},{id:6,name:"Téléphones",slug:"telephones"}];
  let data=null,error=null;
  try{const result=await db.from("categories").select("id,name,slug").order("name");data=result.data;error=result.error}catch(e){error=e}
- categories=error?fallback:(data||[]);
+ categories=error||!Array.isArray(data)||data.length===0?fallback:data;
  if(error)console.warn("Catégories affichées depuis la sauvegarde locale:",error.message);
  // Les six raccourcis de la maquette sont fixes visuellement; les catégories métier restent toutes disponibles dans « Voir tout ».
  const priority=["automobile","maison-jardin","informatique","mode-vetements","animaux"];
@@ -5455,7 +5455,7 @@ let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
  const wrap=$("bvFeedWrapper");if(!wrap)return;
- wrap.insertAdjacentHTML("afterbegin",'<div class="bv-feed-reference"><div class="bv-feed-hero"><div class="bv-feed-hero-brand"><img id="bvFeedHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt="Profil Baza Vibe" onclick="openBazaVibeProfile()"><div class="bv-feed-hero-wordmark">BAZARAMA<small>BAZA VIBE · ESPACE SOCIAL</small></div></div><div class="bv-feed-hero-actions"><button class="bv-feed-icon-btn" type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧<span class="bv-feed-count" id="bvFeedNotificationCount">0</span></button><button class="bv-feed-icon-btn" type="button" onclick="bvBackToMenu()" aria-label="Menu Baza Vibe">☰</button></div></div><div class="bv-feed-title-row"><h1 class="bv-feed-title">◉ Fil d’actualité</h1><button class="bv-feed-live" type="button" onclick="bvOpenSection('live')">🔴 Voir les LIVE en cours ›</button></div><nav class="bv-feed-tabs bv-top-tabs" aria-label="Filtres du fil"><button type="button" data-feed-mode="for_you" class="active" onclick="setSocialFeed(\'for_you\')">BAZA VIBE</button><button type="button" data-feed-mode="following" onclick="setSocialFeed(\'following\')">Suivis</button><button type="button" data-feed-mode="for_you" onclick="setSocialFeed(\'for_you\')">Pour toi</button><button type="button" data-feed-mode="trending" onclick="setSocialFeed(\'trending\')">▥ Tendances</button><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button></nav><div class="bv-feed-composer"><img class="bv-feed-composer-avatar" id="bvFeedComposerAvatar" src="assets/bazarama-avatar-default.svg" alt=""><div class="bv-feed-composer-main"><button type="button" onclick="showSocialComposer()">Quoi de neuf sur Baza Vibe ?</button></div><div class="bv-feed-composer-tools"><button type="button" onclick="document.getElementById(\'socialMediaFile\').click()" aria-label="Ajouter une photo">▧</button><button type="button" onclick="openVibeCamera()" aria-label="Créer une vidéo">▣</button><button type="button" onclick="showSocialComposer()" aria-label="Écrire une publication">☻</button><button type="button" class="bv-feed-send" onclick="showSocialComposer()" aria-label="Publier">➤</button></div></div><div class="bv-feed-stories" id="bvFeedStories"><button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button><span class="bv-feed-story-empty">Les créateurs apparaîtront ici au fil des publications.</span></div><div class="bv-feed-posts-label"><span>LE FIL DE LA COMMUNAUTÉ</span><span>✦ BAZA VIBE</span></div><div id="bvFeedListHost"></div></div><nav class="bv-feed-bottom" aria-label="Navigation Baza Vibe"><button class="active" type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="bv-feed-create" type="button" onclick="openVibeCamera()" aria-label="Créer"><i>＋</i></button><button type="button" onclick="bvOpenSection('live')"><i>🔴</i><small>Directs</small></button><button type="button" onclick="bvOpenSection(\'messages\')"><i>▤</i><small>Messages</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>');
+ wrap.insertAdjacentHTML("afterbegin",'<div class="bv-feed-reference"><div class="bv-feed-hero"><div class="bv-feed-hero-brand"><img id="bvFeedHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt="Profil Baza Vibe" onclick="openBazaVibeProfile()"><div class="bv-feed-hero-wordmark">BAZARAMA<small>BAZA VIBE · ESPACE SOCIAL</small></div></div><div class="bv-feed-hero-actions"><button class="bv-feed-icon-btn" type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧<span class="bv-feed-count" id="bvFeedNotificationCount">0</span></button><button class="bv-feed-icon-btn" type="button" onclick="bvBackToMenu()" aria-label="Menu Baza Vibe">☰</button></div></div><div class="bv-feed-title-row"><h1 class="bv-feed-title">◉ Fil d’actualité</h1><button class="bv-feed-live" type="button" onclick="bvOpenSection(\'live\')">🔴 Voir les LIVE en cours ›</button></div><nav class="bv-feed-tabs bv-top-tabs" aria-label="Filtres du fil"><button type="button" data-feed-mode="for_you" class="active" onclick="setSocialFeed(\'for_you\')">BAZA VIBE</button><button type="button" data-feed-mode="following" onclick="setSocialFeed(\'following\')">Suivis</button><button type="button" data-feed-mode="for_you" onclick="setSocialFeed(\'for_you\')">Pour toi</button><button type="button" data-feed-mode="trending" onclick="setSocialFeed(\'trending\')">▥ Tendances</button><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button></nav><div class="bv-feed-composer"><img class="bv-feed-composer-avatar" id="bvFeedComposerAvatar" src="assets/bazarama-avatar-default.svg" alt=""><div class="bv-feed-composer-main"><button type="button" onclick="showSocialComposer()">Quoi de neuf sur Baza Vibe ?</button></div><div class="bv-feed-composer-tools"><button type="button" onclick="document.getElementById(\'socialMediaFile\').click()" aria-label="Ajouter une photo">▧</button><button type="button" onclick="openVibeCamera()" aria-label="Créer une vidéo">▣</button><button type="button" onclick="showSocialComposer()" aria-label="Écrire une publication">☻</button><button type="button" class="bv-feed-send" onclick="showSocialComposer()" aria-label="Publier">➤</button></div></div><div class="bv-feed-stories" id="bvFeedStories"><button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button><span class="bv-feed-story-empty">Les créateurs apparaîtront ici au fil des publications.</span></div><div class="bv-feed-posts-label"><span>LE FIL DE LA COMMUNAUTÉ</span><span>✦ BAZA VIBE</span></div><div id="bvFeedListHost"></div></div><nav class="bv-feed-bottom" aria-label="Navigation Baza Vibe"><button class="active" type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="bv-feed-create" type="button" onclick="openVibeCamera()" aria-label="Créer"><i>＋</i></button><button type="button" onclick="bvOpenSection(\'live\')"><i>🔴</i><small>Directs</small></button><button type="button" onclick="bvOpenSection(\'messages\')"><i>▤</i><small>Messages</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>');
  const nodes=[document.querySelector("#bazaramaSocialPanel > .bv-top"),$("socialFeed"),document.querySelector("#bazaramaSocialPanel > .bv-empty-create"),document.querySelector("#bazaramaSocialPanel > .bv-bottom")].filter(Boolean);
  const host=$("bvFeedListHost");
  nodes.forEach(node=>{if(node.id==="socialFeed"&&host)host.appendChild(node);else wrap.appendChild(node)});
@@ -8639,11 +8639,6 @@ main>.hero{display:none!important}
 .bv-live-directory-card .bv-section-action{width:100%;margin-top:8px}
 @media(max-width:520px){.bv-live-room-list{grid-template-columns:1fr!important}.bv-live-directory-grid{grid-template-columns:1fr}}
 </style>
-</body></html>
-
-
-
-
 <style id="creator-studio-six-cards-exact-asset-final-20261218">
 /* Asset exact fourni par l'utilisateur : 6 vignettes en grille 3 colonnes × 2 rangées. */
 body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts{
@@ -8682,3 +8677,58 @@ body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button>*{
  text-shadow:0 2px 8px #030510!important;
 }
 </style>
+
+
+<style id="bazarama-responsive-cross-device-baseline-20261219">
+/* Socle commun iPhone, Android et ordinateur : empêcher les débordements causés par padding/bordures et les enfants flex/grid. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-width:320px}
+body{margin:0;overflow-x:hidden}
+img,video,iframe,canvas,svg{max-width:100%}
+input,textarea,select,button{max-width:100%}
+main,header,section,article,aside,nav,form,dialog,.panel,.card,.detail-layout,.detail-gallery,.detail-side{min-width:0}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+/* Le bandeau d'accueil avait été forcé à 350px sur toutes les tailles, malgré son ancien format desktop de 430px. */
+@media(min-width:900px){header.miami-header{height:430px!important;min-height:430px!important}}
+/* Repli pour les navigateurs mobiles anciens qui ne comprennent pas les unités dynamiques dvh. */
+@supports not (height:100dvh){
+ .community-modal.open,.vibe-camera-modal,.bv-live-modal,#bazaramaSocialPanel{height:100vh!important;max-height:100vh!important}
+}
+</style>
+
+<style id="bazarama-responsive-layout-pass2-20261219">
+/* Passe 2 : conserver des zones tactiles et des libellés lisibles sur les écrans étroits. */
+html,body{min-width:0!important}
+@media(max-width:390px){
+  #categories{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+  #categories .category{min-height:82px!important;height:82px!important;padding:7px 4px!important}
+  #categories .category .cat-label{font-size:clamp(9px,2.8vw,11px)!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+  #categories .category .cat-icon{font-size:clamp(22px,7vw,28px)!important}
+  #listings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #listings .listing-feed-card .content h3{font-size:clamp(11px,3.3vw,13px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+  #listings .listing-feed-card .price{font-size:clamp(12px,3.6vw,15px)!important}
+  #listings .listing-feed-card .feed-location{font-size:10px!important;overflow-wrap:anywhere!important}
+}
+@media(min-width:391px) and (max-width:519px){
+  #categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+  #categories .category .cat-label{font-size:clamp(9px,2.5vw,11px)!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+  #listings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #listings .listing-feed-card .content h3{font-size:clamp(11px,3vw,14px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+  #listings .listing-feed-card .price{font-size:clamp(12px,3.3vw,15px)!important}
+  #listings .listing-feed-card .feed-location{font-size:10px!important}
+}
+@media(min-width:520px) and (max-width:650px){
+  #categories{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important}
+  #categories .category .cat-label{font-size:clamp(9px,2vw,11px)!important;line-height:1.15!important}
+  #listings{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+  #listings .listing-feed-card .content h3{font-size:clamp(11px,2.4vw,14px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+  #listings .listing-feed-card .price{font-size:clamp(12px,2.7vw,15px)!important}
+}
+@media(min-width:651px) and (max-width:1000px){
+  #listings{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1001px){
+  #listings{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+}
+</style>
+</body></html>
