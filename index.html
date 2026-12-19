@@ -3689,7 +3689,8 @@ main>.hero{display:none!important}
     <h3>Bienvenue sur BAZARAMA</h3><p>Connecte-toi pour retrouver ton espace personnel.</p>
     <form id="authForm">
       <input id="email" type="email" placeholder="Adresse e-mail" required>
-      <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" autocomplete="new-password" required>
+      <input id="password" type="password" placeholder="Mot de passe" minlength="8" autocomplete="new-password" aria-describedby="signupPasswordHint" required>
+      <small id="signupPasswordHint" style="display:block;margin:-6px 2px 4px;color:#c9f5d9;font-size:12px;line-height:1.45">Pour créer votre compte, choisissez un mot de passe de 8 caractères minimum. Aucune majuscule, aucun chiffre ni symbole obligatoire.</small>
       <input id="displayName" placeholder="Votre pseudo (pour l'inscription)">
 
       <button class="dark" type="submit">Créer mon compte</button>
