@@ -5607,10 +5607,9 @@ function bvBackToMenu(){
 async function loadBvPageLiveRooms(){
  const box=$("bvPageLiveRooms");if(!box)return;if(!db){box.textContent="Connexion Supabase indisponible.";return}
  box.innerHTML='<p class="bv-section-muted">Recherche de tous les directs en cours…</p>';
- const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(100);
- if(error){box.innerHTML='<div class="bv-section-empty">Les directs ne peuvent pas être chargés : '+esc(error.message)+'</div>';return}
- const latestByHost=new Map();(data||[]).forEach(live=>{if(!latestByHost.has(live.host_id))latestByHost.set(live.host_id,live)});
- const lives=[...latestByHost.values()];
+ const {data:result,error}=await db.functions.invoke("vibe-live-token",{body:{action:"list"}});
+ if(error||result?.error){box.innerHTML='<div class="bv-section-empty">Les directs ne peuvent pas être chargés : '+esc(error?.message||result?.error||"Erreur inconnue")+'</div>';return}
+ const lives=result?.lives||[];
  if(!lives.length){box.innerHTML='<div class="bv-section-empty">Aucun LIVE en cours pour le moment. Tu peux démarrer le premier direct.</div>';return}
  const ids=[...new Set(lives.map(x=>x.host_id))],pr=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids),profiles=new Map((pr.data||[]).map(x=>[x.id,x]));
  box.innerHTML='<div class="bv-live-directory-grid">'+lives.map(x=>{const p=profiles.get(x.host_id)||{};const elapsed=Math.max(0,Math.floor((Date.now()-new Date(x.started_at).getTime())/60000));const duration=elapsed<1?"À l'instant":elapsed<60?"Depuis "+elapsed+" min":"Depuis "+Math.floor(elapsed/60)+" h";return '<article class="bv-live-directory-card"><div class="bv-live-directory-host"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"><div><strong>'+esc(p.display_name||"Créateur Baza Vibe")+'</strong><small><i class="bv-page-live-dot"></i> EN DIRECT · '+duration+'</small></div></div><h4>'+esc(x.title)+'</h4>'+(x.goal?'<p>'+esc(x.goal)+'</p>':'')+'<button class="bv-section-action cyan" type="button" data-bv-live-id="'+esc(x.id)+'">▶ REGARDER LE LIVE</button></article>'}).join("")+'</div>';
@@ -6763,10 +6762,9 @@ async function endBazaVibeLive(){
 
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
- const {data,error}=await db.from("vibe_live_sessions").select("id,host_id,title,goal,started_at").eq("status","live").order("started_at",{ascending:false}).limit(100);
- if(error){box.innerHTML='<div class="bv-live-empty">Les directs sont momentanément indisponibles. Réessaie dans quelques instants.</div>';console.warn("Chargement annuaire LIVE:",error);return}
- const latestByHost=new Map();(data||[]).forEach(live=>{if(!latestByHost.has(live.host_id))latestByHost.set(live.host_id,live)});
- const lives=[...latestByHost.values()];
+ const {data:result,error}=await db.functions.invoke("vibe-live-token",{body:{action:"list"}});
+ if(error||result?.error){box.innerHTML='<div class="bv-live-empty">Les directs sont momentanément indisponibles. Réessaie dans quelques instants.</div>';console.warn("Chargement annuaire LIVE:",error||result?.error);return}
+ const lives=result?.lives||[];
  if(!lives.length){box.innerHTML='<div class="bv-live-empty">Aucun LIVE en cours pour le moment.<br>Reviens bientôt ou lance ton propre direct !</div>';return}
  const ids=[...new Set(lives.map(x=>x.host_id))];
  const profiles=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);
