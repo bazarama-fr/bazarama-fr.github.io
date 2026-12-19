@@ -6163,7 +6163,7 @@ async function setBvLiveRawDiagnostic(enabled){
  if(bvLiveRoom){$("bvLiveStatus").textContent="Le mode caméra ne peut pas être changé pendant un direct.";return false}
  if(enabled){
   bvLiveRawMode=true;bvLiveDisposeCanvasForRaw();
-  video.style.setProperty("opacity","1","important");video.style.setProperty("pointer-events","auto","important");
+  video.style.setProperty("opacity","1","important");video.style.setProperty("pointer-events","none","important");
   video.style.setProperty("position","absolute","important");video.style.setProperty("inset","0","important");
   video.style.setProperty("width","100%","important");video.style.setProperty("height","100%","important");
   video.style.setProperty("object-fit","contain","important");video.style.setProperty("object-position","center","important");
@@ -8434,6 +8434,30 @@ body.member-menu-open{overflow:hidden!important;touch-action:pan-y}
 .bv-live-creator-badge.earned{border-color:#ff45c877;background:#ff2bb91a;color:#fff}
 .bv-live-creator-card-close{width:100%;margin-top:16px;padding:12px;border:1px solid #ff70d7;border-radius:24px;background:linear-gradient(100deg,#ff24b8,#8e37ff);color:#fff;font-weight:900}
 @media(max-height:650px){.bv-live-creator-card-panel{max-height:76dvh;padding:12px}.bv-live-creator-stats article{padding:8px 4px}}
+</style>
+
+<style id="bv-live-setup-touch-layer-fix-v1">
+/* Keep the camera layers transparent to touch input. Only the visible controls receive taps. */
+#vibeLiveSetupModal #bvLivePreview,
+#vibeLiveSetupModal #bvLivePortraitCanvas,
+#vibeLiveSetupModal .bv-live-shade,
+#vibeLiveSetupModal .bv-live-focus{pointer-events:none!important}
+#vibeLiveSetupModal .bv-live-top,
+#vibeLiveSetupModal .bv-live-reward,
+#vibeLiveSetupModal .bv-live-tip,
+#vibeLiveSetupModal .bv-live-tools,
+#vibeLiveSetupModal .bv-live-compose,
+#vibeLiveSetupModal .bv-live-start,
+#vibeLiveSetupModal .bv-live-modebar,
+#vibeLiveSetupModal .bv-live-settings{position:relative!important;z-index:20!important;pointer-events:auto!important}
+#vibeLiveSetupModal .bv-live-top button,
+#vibeLiveSetupModal .bv-live-reward button,
+#vibeLiveSetupModal .bv-live-tools button,
+#vibeLiveSetupModal .bv-live-start button,
+#vibeLiveSetupModal .bv-live-modebar button,
+#vibeLiveSetupModal .bv-live-settings button,
+#vibeLiveSetupModal .bv-live-settings input,
+#vibeLiveSetupModal .bv-live-compose input{position:relative!important;z-index:21!important;pointer-events:auto!important;touch-action:manipulation}
 </style>
 </body></html>
 
