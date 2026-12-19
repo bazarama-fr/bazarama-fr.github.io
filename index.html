@@ -6240,7 +6240,7 @@ function closeBvLiveRewards(){const modal=$("bvLiveRewardsModal");if(modal)modal
 function sendBvLiveHeartFromButton(source="host"){
  const host=source==="host",room=host?bvLiveRoom:bvLiveViewerRoom;if(!room?.localParticipant)return;
  spawnBvLiveHeart($(host?"bvHostHeartLayer":"bvViewerHeartLayer"));
- if(host){bvLiveHeartCount++;bvLiveHeartCountDirty=true;updateBvLiveHeartMeter();return}
+ if(host){bvLivePendingHeartCount++;bvLiveHeartCountDirty=true;return}
  bvLiveHeartBatchCount++;if(!bvLiveHeartBatchTimer)bvLiveHeartBatchTimer=setTimeout(flushBvLiveHeartBatch,120);
 }
 let bvLiveRoom=null,bvLiveSession=null,bvLiveViewerRoom=null,bvLiveRoomsTimer=null,bvLiveVoteCount=0,bvLiveVoters=new Set();
@@ -6285,7 +6285,7 @@ function updateBvLiveHeartMeter(){
  if(viewerFill)viewerFill.style.width=width+"%";if(viewerLabel)viewerLabel.textContent=formatted;
 }
 function playBvLiveHeartMilestone(){
- const stage=$("bvLiveHostStage")||$("bvLiveViewerStage");if(!stage)return;
+ const stage=bvLiveRoom?$("bvLiveHostStage"):($("bvLiveViewerStage")||$("bvLiveHostStage"));if(!stage)return;
  const burst=document.createElement("div");burst.textContent="💥  "+bvLiveHeartThreshold.toLocaleString("fr-FR")+" CŒURS !";
  burst.style.cssText="position:absolute;z-index:30;left:50%;top:42%;transform:translate(-50%,-50%) scale(.35);padding:16px 22px;border:1px solid #fff8;border-radius:22px;background:linear-gradient(120deg,#ff2d9b,#7c3cff,#00d9ff);box-shadow:0 0 35px #ff39c9;color:white;font-weight:1000;font-size:clamp(20px,5vw,36px);text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 2px 8px #000";
  stage.appendChild(burst);
@@ -6312,8 +6312,8 @@ function flushBvLiveHeartBatch(){
 }
 function startBvLiveHeartBroadcast(){
  clearInterval(bvLiveHeartBroadcastTimer);
- bvLivePendingHeartCount=0;
- bvLiveHeartCountDirty=false;
+ bvLivePendingHeartCount=0;bvLiveHeartCount=0;bvLiveHeartTotal=0;bvLiveHeartMilestone=0;
+ bvLiveHeartCountDirty=false;updateBvLiveHeartMeter();
  // Un seul instantané agrégé toutes les 250 ms, jamais un paquet réseau par tap.
  bvLiveHeartBroadcastTimer=setInterval(()=>{
   if(!bvLiveRoom?.localParticipant)return;
