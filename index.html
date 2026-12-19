@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d29">
 <meta name="description" content="Bazarama : achetez, vendez et échangez près de chez vous ou partout en France. Découvrez les annonces, Baza Vibe, la communauté et les services Bazarama.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -8639,11 +8639,6 @@ main>.hero{display:none!important}
 .bv-live-directory-card .bv-section-action{width:100%;margin-top:8px}
 @media(max-width:520px){.bv-live-room-list{grid-template-columns:1fr!important}.bv-live-directory-grid{grid-template-columns:1fr}}
 </style>
-</body></html>
-
-
-
-
 <style id="creator-studio-six-cards-exact-asset-final-20261218">
 /* Asset exact fourni par l'utilisateur : 6 vignettes en grille 3 colonnes × 2 rangées. */
 body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts{
@@ -8682,3 +8677,22 @@ body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button>*{
  text-shadow:0 2px 8px #030510!important;
 }
 </style>
+
+
+<style id="bazarama-responsive-cross-device-baseline-20261219">
+/* Socle commun iPhone, Android et ordinateur : empêcher les débordements causés par padding/bordures et les enfants flex/grid. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-width:320px}
+body{margin:0;overflow-x:hidden}
+img,video,iframe,canvas,svg{max-width:100%}
+input,textarea,select,button{max-width:100%}
+main,header,section,article,aside,nav,form,dialog,.panel,.card,.detail-layout,.detail-gallery,.detail-side{min-width:0}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+/* Le bandeau d'accueil avait été forcé à 350px sur toutes les tailles, malgré son ancien format desktop de 430px. */
+@media(min-width:900px){header.miami-header{height:430px!important;min-height:430px!important}}
+/* Repli pour les navigateurs mobiles anciens qui ne comprennent pas les unités dynamiques dvh. */
+@supports not (height:100dvh){
+ .community-modal.open,.vibe-camera-modal,.bv-live-modal,#bazaramaSocialPanel{height:100vh!important;max-height:100vh!important}
+}
+</style>
+</body></html>
