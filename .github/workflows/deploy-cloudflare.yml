@@ -5,6 +5,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Diagnostic en lecture seule ou déploiement de production"
+        required: true
+        type: choice
+        options:
+          - diagnostic
+          - deploy
+        default: diagnostic
 
 permissions:
   contents: read
@@ -36,29 +45,46 @@ jobs:
             exit 1
           fi
 
-      - name: Diagnose Cloudflare API access (safe, no token output)
+      - name: Diagnose Cloudflare API access (read-only, token redacted)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnostic'
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          failed=0
           probe() {
             label="$1"
             url="$2"
-            echo "::group::$label"
-            code="$(curl -sS --connect-timeout 15 --max-time 30 -o /tmp/cf_probe.json -w '%{http_code}' -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -H 'Content-Type: application/json' "$url")"
-            echo "HTTP status: $code"
-            cat /tmp/cf_probe.json
-            echo
-            echo "::endgroup::"
+            body="$(mktemp)"
+            code="$(curl -sS --connect-timeout 15 --max-time 30 -o "$body" -w '%{http_code}' \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H 'Content-Type: application/json' "$url")" || code="000"
+            success="$(jq -r '.success // false' "$body" 2>/dev/null || echo false)"
+            echo "$label: HTTP $code, success=$success"
+            if [[ "$success" != "true" ]]; then
+              jq -c '{errors: [.errors[]? | {code, message}]}' "$body" 2>/dev/null || true
+              failed=1
+            fi
+            rm -f "$body"
           }
+          if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+            echo "CLOUDFLARE_API_TOKEN is missing."
+            exit 1
+          fi
           probe "Token verification" "https://api.cloudflare.com/client/v4/user/tokens/verify"
-          probe "Account metadata permission" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}"
-          probe "Workers scripts permission" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts"
-          probe "Target Worker service access" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/services/bazarama-fr-github-io"
+          probe "Account metadata (Account Settings Read)" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}"
+          probe "Workers scripts (Workers Scripts Edit)" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts"
+          probe "Target Worker service" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/services/bazarama-fr-github-io"
+          if [[ "$failed" -ne 0 ]]; then
+            echo "Cloudflare read-only diagnostic failed. No deployment was attempted."
+            exit 1
+          fi
+          echo "All Cloudflare API probes succeeded. No deployment was attempted."
 
       - name: Deploy static website
+        if: github.event_name == 'push' || inputs.mode == 'deploy'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
