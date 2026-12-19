@@ -6229,12 +6229,52 @@ function toggleBvLiveFan(){const input=$("bvLiveFanClub");input.checked=!input.c
 function showBvLiveRewards(){
  let modal=$("bvLiveRewardsModal");
  if(!modal){
-  modal=document.createElement("section");modal.id="bvLiveRewardsModal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
-  modal.style.cssText="position:fixed;z-index:2147483647;inset:0;background:#080612ed;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:18px;pointer-events:auto;isolation:isolate";
-  modal.innerHTML='<div style="width:min(100%,520px);background:#21133b;border:1px solid #ffffff35;border-radius:24px;padding:20px"><div style="display:flex;justify-content:space-between"><strong>🏆 RÉCOMPENSES BAZA VIBE</strong><button type="button" onclick="closeBvLiveRewards()">×</button></div><p>Participe au direct, envoie des cœurs et vote pour faire progresser la mission collective.</p><p><strong id="bvRewardsHearts">0</strong> cœurs reçus</p><p><strong id="bvRewardsVotes">0 / 100</strong> votes de la mission</p><button type="button" onclick="closeBvLiveRewards()">Continuer le LIVE</button></div>';
+  modal=document.createElement("section");
+  modal.id="bvLiveRewardsModal";
+  modal.setAttribute("role","dialog");
+  modal.setAttribute("aria-modal","true");
+  modal.setAttribute("aria-labelledby","bvRewardsTitle");
+  modal.style.cssText="position:fixed;z-index:2147483647;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(7,5,18,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);color:#fff;pointer-events:auto;isolation:isolate";
+  modal.innerHTML=`
+   <div id="bvRewardsSheet" style="position:relative;width:min(100%,520px);max-height:min(82dvh,760px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(155deg,#241044 0%,#160d2b 58%,#101a35 100%);border:1px solid rgba(198,151,255,.48);border-radius:28px 28px 22px 22px;padding:22px 20px max(20px,env(safe-area-inset-bottom));box-shadow:0 0 34px rgba(153,70,255,.24),0 22px 70px #0009">
+    <div style="width:42px;height:4px;border-radius:9px;background:#ffffff45;margin:-8px auto 18px"></div>
+    <div style="display:flex;align-items:center;gap:12px">
+     <div style="width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#ffcf68,#e88b26);box-shadow:0 0 22px #ffbd4b55;font-size:26px">🏆</div>
+     <div style="min-width:0;flex:1"><div style="font-size:11px;letter-spacing:1.7px;color:#d4a9ff;font-weight:800">BAZA VIBE · LIVE</div><h2 id="bvRewardsTitle" style="margin:3px 0 0;font-size:21px;line-height:1.2;font-weight:900">Récompenses</h2></div>
+     <button type="button" id="bvRewardsClose" aria-label="Fermer les récompenses" style="width:42px;height:42px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;color:white;font-size:25px;line-height:1">×</button>
+    </div>
+    <p style="margin:17px 0 18px;color:#d9d1e8;font-size:14px;line-height:1.5">Chaque cœur fait avancer le palier collectif. Suis la progression sans quitter ton direct.</p>
+    <div style="padding:17px;border-radius:20px;background:linear-gradient(110deg,#3b1b62,#24204f);border:1px solid #c18bff45">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;font-weight:800;color:#eadcff">❤️ PROGRESSION DES CŒURS</span><span id="bvRewardsPercent" style="font-size:13px;font-weight:900;color:#ffd47a">0 %</span></div>
+     <div style="display:flex;align-items:baseline;gap:5px;margin:9px 0 12px"><strong id="bvRewardsHearts" style="font-size:34px;line-height:1;font-weight:900">0</strong><span id="bvRewardsTarget" style="font-size:14px;color:#d6c6ed">/ 1 000 cœurs</span></div>
+     <div style="height:12px;background:#100b25;border-radius:20px;overflow:hidden;border:1px solid #ffffff18"><div id="bvRewardsBar" style="height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#ff4bb8,#a65bff,#55e5f4);box-shadow:0 0 16px #b85bff88;transition:width .35s ease"></div></div>
+     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:#cbbce1"><span>Palier en cours</span><strong id="bvRewardsTotal" style="color:#fff">Total cumulé : 0</strong></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px">
+     <div style="padding:15px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff1b"><div style="font-size:11px;letter-spacing:.7px;color:#c9b4e9;font-weight:800">🗳️ MISSION COLLECTIVE</div><div style="font-size:25px;font-weight:900;margin-top:7px" id="bvRewardsVotes">0 / 100</div><div style="font-size:12px;color:#cfc4df;margin-top:3px">Votes enregistrés</div></div>
+     <div style="padding:15px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff1b"><div style="font-size:11px;letter-spacing:.7px;color:#c9b4e9;font-weight:800">✨ OBJECTIF</div><div style="font-size:18px;font-weight:900;margin-top:10px">1 000 cœurs</div><div style="font-size:12px;color:#cfc4df;margin-top:5px">Prochain grand palier</div></div>
+    </div>
+    <div style="margin-top:14px;padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid #ffffff15;color:#d9d0e7;font-size:12px;line-height:1.45">💜 Reste dans le LIVE, participe et fais monter la jauge avec la communauté.</div>
+    <button type="button" id="bvRewardsContinue" style="width:100%;margin-top:17px;padding:15px 18px;border:0;border-radius:16px;background:linear-gradient(100deg,#e83aa9,#783cf0 58%,#287de9);color:white;font-size:16px;font-weight:900;box-shadow:0 8px 24px #8c38df44">Continuer le LIVE</button>
+   </div>`;
   document.body.appendChild(modal);
+  $("bvRewardsClose")?.addEventListener("click",closeBvLiveRewards);
+  $("bvRewardsContinue")?.addEventListener("click",closeBvLiveRewards);
+  modal.addEventListener("click",event=>{if(event.target===modal)closeBvLiveRewards()});
+  modal.addEventListener("keydown",event=>{if(event.key==="Escape")closeBvLiveRewards()});
  }else modal.style.display="flex";
- const h=$("bvRewardsHearts"),v=$("bvRewardsVotes");if(h)h.textContent=String(bvLiveHeartCount);if(v)v.textContent=(bvLiveVoteCount||0)+" / 100";
+ const threshold=Math.max(1,Number(bvLiveHeartThreshold)||1000);
+ const current=Math.max(0,Number(bvLiveHeartCount)||0);
+ const total=Math.max(current,Number(bvLiveHeartTotal)||0);
+ const percent=Math.max(0,Math.min(100,current/threshold*100));
+ const votes=Math.max(0,Number(bvLiveVoteCount)||0);
+ const h=$("bvRewardsHearts"),v=$("bvRewardsVotes"),bar=$("bvRewardsBar");
+ if(h)h.textContent=current.toLocaleString("fr-FR");
+ if(v)v.textContent=votes.toLocaleString("fr-FR")+" / 100";
+ if(bar)bar.style.width=percent.toFixed(1)+"%";
+ const p=$("bvRewardsPercent");if(p)p.textContent=Math.floor(percent)+" %";
+ const target=$("bvRewardsTarget");if(target)target.textContent="/ "+threshold.toLocaleString("fr-FR")+" cœurs";
+ const t=$("bvRewardsTotal");if(t)t.textContent="Total cumulé : "+total.toLocaleString("fr-FR");
 }
 function closeBvLiveRewards(){const modal=$("bvLiveRewardsModal");if(modal)modal.style.display="none"}
 function sendBvLiveHeartFromButton(source="host"){
