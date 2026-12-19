@@ -3513,7 +3513,27 @@ body.creator-studio-mode{
 }
 .search input{background:rgba(9,10,29,.72)!important;color:#fff!important}
 .search input::placeholder{color:#d9d4ef!important}
-</style></head>
+</style><style id="bazarama-exact-home-poster-v1">
+/* Affiche Miami exacte fournie par l'utilisateur : le visuel remplace l'ancien bandeau. */
+header.miami-header{
+ position:relative!important;isolation:isolate!important;display:block!important;width:100%!important;
+ height:350px!important;min-height:350px!important;padding:48px 12px 0!important;overflow:visible!important;
+ background-image:linear-gradient(180deg,rgba(10,6,24,.20),rgba(10,6,24,.04) 48%,rgba(10,6,24,.40)),url('/assets/file_0000000058a881f4b760c3c1c7f81b47.png')!important;
+ background-position:center 38%!important;background-size:cover!important;background-repeat:no-repeat!important;
+ border:0!important;box-shadow:0 12px 30px rgba(0,0,0,.24)!important
+}
+header.miami-header:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,7,28,.16),transparent 44%,rgba(12,7,28,.30))}
+.miami-header .top{position:relative!important;z-index:2!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;align-items:start!important;min-height:50px!important;gap:8px!important}
+.miami-header .logo{display:none!important}
+.miami-header .account-orb{grid-column:1!important;grid-row:1!important}
+.miami-header .header-tools{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;gap:8px!important}
+.miami-header .notification-orb,.miami-header .menu-trigger{display:grid!important;place-items:center!important}
+.miami-header .miami-action-strip{position:absolute!important;z-index:2!important;left:10px!important;right:10px!important;bottom:14px!important;margin:0!important}
+.miami-header .member-menu{z-index:10090!important}
+main>.hero{display:none!important}
+@media(min-width:700px){header.miami-header{height:430px!important;min-height:430px!important;padding:24px 18px 0!important}.miami-header .miami-action-strip{bottom:22px!important}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
