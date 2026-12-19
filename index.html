@@ -1601,6 +1601,31 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-host-actions{display:flex;justify-content:flex-end;align-items:flex-end;gap:9px;padding:0 12px 12px}.bv-host-action{width:58px;min-height:62px;border:1px solid #ffffff24;border-radius:13px;background:#171923a8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:23px}.bv-host-action small{font-size:10px;font-weight:800}
 .bv-host-bottom{display:flex;align-items:center;gap:8px;padding:9px 12px 12px;background:#0506097a}.bv-host-bottom input{flex:1;min-width:0;border:1px solid #ffffff32;border-radius:28px;background:#ffffff25;color:#fff;padding:13px 15px;font-size:14px;outline:none}.bv-host-bottom input::placeholder{color:#eee}.bv-host-bottom button{width:43px;height:43px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:21px}
 .bv-host-live-tag{position:absolute;right:13px;top:75px;z-index:2;border-radius:20px;padding:6px 10px;background:#e92967d9;font-size:11px;font-weight:1000}
+.bv-heart-meter{position:relative;z-index:3;margin:4px 12px 8px;padding:9px 12px 10px;border:1px solid #ff59d8a8;border-radius:18px;background:linear-gradient(110deg,#110d25ef,#28103be8 55%,#11172eef);box-shadow:0 0 12px #ff31c65c,inset 0 0 18px #8d36ff22;overflow:hidden;isolation:isolate}
+.bv-heart-meter:before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(100deg,#ff36ae22,#7d4dff22,#20d9ff18);pointer-events:none}
+.bv-heart-meter-head,.bv-heart-meter-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bv-heart-meter-head{font-size:11px;font-weight:900;letter-spacing:.04em}
+.bv-heart-meter-total{color:#fff;text-shadow:0 0 8px #ff4bbd;font-variant-numeric:tabular-nums}
+.bv-heart-meter-target{color:#ffd5f1;font-size:10px;white-space:nowrap}
+.bv-heart-track{height:9px;margin:7px 0 6px;border-radius:99px;background:#080817;border:1px solid #ffffff20;overflow:hidden;box-shadow:inset 0 2px 5px #000b}
+.bv-heart-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff3c9f,#ff75d7 48%,#8d63ff 78%,#54eaff);box-shadow:0 0 10px #ff4cc9,0 0 18px #a84cff;transition:width .24s cubic-bezier(.2,.8,.2,1)}
+.bv-heart-meter-foot{font-size:9px;color:#cfc4e8;font-weight:800;letter-spacing:.04em}
+.bv-heart-cinematic{position:absolute;inset:-20px;z-index:8;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden}
+.bv-heart-cinematic.is-exploding{visibility:visible;animation:bvHeartFlash .95s ease-out both}
+.bv-heart-burst-title{position:relative;z-index:3;padding:7px 14px;border:1px solid #fff9;border-radius:999px;background:linear-gradient(100deg,#ff238d,#9d42ff);box-shadow:0 0 22px #ff3bc9,0 0 48px #8c45ff;color:#fff;font-size:12px;font-weight:1000;letter-spacing:.12em;text-shadow:0 1px 5px #5b155c;transform:scale(.45);opacity:0}
+.is-exploding .bv-heart-burst-title{animation:bvHeartTitle .9s cubic-bezier(.15,.8,.2,1) both}
+.bv-heart-shockwave{position:absolute;width:18px;height:18px;border:3px solid #ffb4ed;border-radius:50%;box-shadow:0 0 14px #ff3acb,inset 0 0 10px #fff;opacity:0}
+.is-exploding .bv-heart-shockwave{animation:bvHeartShock .85s ease-out both}
+.bv-heart-particle{position:absolute;left:50%;top:50%;font-size:15px;filter:drop-shadow(0 0 6px #ff4acb);animation:bvHeartParticle .85s cubic-bezier(.12,.75,.2,1) both}
+.bv-heart-button{position:relative;overflow:hidden}
+.bv-heart-button:active{transform:scale(.92)}
+.bv-heart-float{position:absolute;right:13px;bottom:72px;z-index:9;pointer-events:none;font-size:23px;filter:drop-shadow(0 0 7px #ff38b6);animation:bvHeartFloat .9s ease-out forwards}
+@keyframes bvHeartFlash{0%{opacity:0;filter:brightness(1)}12%{opacity:1;filter:brightness(2.2)}35%{opacity:.95;filter:brightness(1.3)}100%{opacity:0;filter:brightness(1)}}
+@keyframes bvHeartTitle{0%{opacity:0;transform:scale(.45) rotate(-7deg)}25%{opacity:1;transform:scale(1.08) rotate(2deg)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2) translateY(-12px)}}
+@keyframes bvHeartShock{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(17)}}
+@keyframes bvHeartParticle{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.1)}}
+@keyframes bvHeartFloat{0%{opacity:0;transform:translateY(8px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-76px) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.bv-heart-fill,.bv-heart-cinematic,.bv-heart-particle,.bv-heart-float{animation:none!important;transition:none!important}.bv-heart-cinematic.is-exploding{opacity:0!important}}
 .bv-host-zoom{position:absolute;right:12px;top:46%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px;border:1px solid #ffffff35;border-radius:24px;background:#111a;color:#fff;backdrop-filter:blur(8px)}.bv-host-zoom button{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:25px;line-height:1}.bv-host-zoom strong{font-size:11px;min-width:36px;text-align:center}
 @media(min-width:700px){#bvLiveHostStage{max-width:480px;left:calc(50% - 240px);right:auto;box-shadow:0 0 0 100vmax #000}}
 
@@ -2727,10 +2752,16 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="openCommunity()"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
 <section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
  <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><small id="bvLiveViewerCount">LIVE</small></header>
- <div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
+ <div class="bv-heart-meter" id="bvViewerHeartMeter" aria-live="polite">
+ <div class="bv-heart-meter-head"><span class="bv-heart-meter-total">❤️ <b id="bvViewerHeartTotal">0</b> CŒURS</span><span class="bv-heart-meter-target">PALIER <b id="bvViewerHeartMilestone">1 000</b></span></div>
+ <div class="bv-heart-track"><span class="bv-heart-fill" id="bvViewerHeartProgress"></span></div>
+ <div class="bv-heart-meter-foot"><span id="bvViewerHeartProgressLabel">0 / 1 000</span><span>PROCHAIN PALIER</span></div>
+ <div class="bv-heart-cinematic" id="bvViewerHeartCinematic" aria-hidden="true"><span class="bv-heart-shockwave"></span><span class="bv-heart-burst-title" id="bvViewerHeartBurstTitle">PALIER ATTEINT !</span></div>
+</div>
+<div id="bvLiveViewerStage" class="bv-live-viewer-stage"><p>Connexion au direct…</p></div>
  <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div>
  <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
- <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button></form>
+ <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" class="bv-heart-button" aria-label="Envoyer un cœur" onclick="sendBvLiveHeart()">❤️</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button></form>
  <div id="bvGiftTray" class="bv-gift-tray hidden"><div class="bv-gift-tray-head"><strong>🎁 Cadeaux Baza</strong><span id="bvGiftBalance">Solde : …</span><button type="button" onclick="toggleBvGiftTray(false)" aria-label="Fermer">×</button></div><div id="bvGiftGrid" class="bv-gift-grid"><p>Chargement des cadeaux…</p></div><p id="bvGiftStatus" role="status"></p></div>
  <button type="button" class="bv-live-chat-form" style="justify-content:center;border:0;color:#fff" onclick="sendBvLiveVote()">⚡ VOTER POUR LE DÉFI</button>
 </section>
@@ -2767,10 +2798,16 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 <video id="bvLiveHostVideo" autoplay muted playsinline></video><div class="bv-host-shade"></div>
 <div class="bv-host-top"><div class="bv-host-profile"><div class="bv-host-avatar" id="bvHostAvatar">B</div><div class="bv-host-identity"><strong id="bvHostName">Créateur Bazarama</strong><small id="bvHostHandle">@bazarama</small></div></div>
 <button class="bv-host-follow" type="button" onclick="showBvHostToast('Tu es déjà le créateur de ce LIVE.')">+ Suivre</button><span class="bv-host-count">👁 <b id="bvHostViewerCount">1</b></span><button class="bv-host-close" type="button" onclick="endBazaVibeLive()">×</button></div>
+<div class="bv-heart-meter" id="bvHostHeartMeter" aria-live="polite">
+ <div class="bv-heart-meter-head"><span class="bv-heart-meter-total">❤️ <b id="bvHostHeartTotal">0</b> CŒURS</span><span class="bv-heart-meter-target">PALIER <b id="bvHostHeartMilestone">1 000</b></span></div>
+ <div class="bv-heart-track"><span class="bv-heart-fill" id="bvHostHeartProgress"></span></div>
+ <div class="bv-heart-meter-foot"><span id="bvHostHeartProgressLabel">0 / 1 000</span><span>PROCHAIN PALIER</span></div>
+ <div class="bv-heart-cinematic" id="bvHostHeartCinematic" aria-hidden="true"><span class="bv-heart-shockwave"></span><span class="bv-heart-burst-title" id="bvHostHeartBurstTitle">PALIER ATTEINT !</span></div>
+</div>
 <div class="bv-host-label">🟠 LIVE BAZA VIBE · <span id="bvHostLiveTitle">En direct</span></div><span class="bv-host-live-tag">● EN DIRECT</span><div class="bv-host-zoom" aria-label="Réglage du zoom caméra"><button type="button" aria-label="Dézoomer" onclick="setBvLiveZoom(bvLiveZoomLevel-0.2)">−</button><strong id="bvHostZoomValue">1,0×</strong><button type="button" aria-label="Zoomer" onclick="setBvLiveZoom(bvLiveZoomLevel+0.2)">＋</button></div>
 <div id="bvLiveHostChat" class="bv-host-chat" aria-live="polite"></div>
 <div class="bv-host-actions"><button class="bv-host-action" type="button" onclick="showBvHostToast('Les demandes pour rejoindre seront activées dans une prochaine étape.')">＋<small>Demande</small></button><button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button><button class="bv-host-action" type="button" onclick="shareBvHostLive()">↗<small>Partager</small></button></div>
-<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')"><input id="bvLiveHostMessage" maxlength="240" placeholder="Saisis ton message…" autocomplete="off"><button type="submit">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" onclick="showBvHostToast('Les réactions seront bientôt disponibles.')">❤️</button></form></section>
+<form class="bv-host-bottom" onsubmit="sendBvLiveChat(event,'host')"><input id="bvLiveHostMessage" maxlength="240" placeholder="Saisis ton message…" autocomplete="off"><button type="submit">➤</button><button type="button" onclick="showBvHostToast('Les cadeaux LIVE arrivent bientôt.')">🎁</button><button type="button" class="bv-heart-button" aria-label="Envoyer un cœur" onclick="sendBvLiveHeart()">❤️</button></form></section>
 <div id="vibeCameraModal" class="vibe-camera-modal hidden">
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
