@@ -5643,7 +5643,7 @@ async function openBazaramaSocial(){
  await updateBvLandingIdentity();
  await Promise.all([loadCreatorLeaderboard(),loadSocialFeed(),loadSocialListings(),loadBvLiveRooms()]);
  if(bvLiveRoomsTimer)clearInterval(bvLiveRoomsTimer);
- bvLiveRoomsTimer=setInterval(loadBvLiveRooms,5000);
+ bvLiveRoomsTimer=setInterval(()=>{loadBvLiveRooms();if($('bvSectionPage')?.dataset.section==='live'&&!$('bvSectionPage')?.classList.contains('hidden'))loadBvPageLiveRooms()},10000);
  const sharedId=new URL(location.href).searchParams.get("social_post");
  if(sharedId){
   await bvOpenSection("feed");
