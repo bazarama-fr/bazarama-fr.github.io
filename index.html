@@ -9531,6 +9531,23 @@ main>.hero{display:none!important}
   }
 }
 </style>
+
+<style id="baza-stories-discover-video-size-mobile-20261220">
+/* Réduction des cartes qui contiennent une vidéo sur la page Stories mobile.
+   Cible la vraie page Social Club (et non le lecteur du Fil Baza Vibe). */
+@media (max-width:699px){
+  #bvSectionPage[data-section="stories"] .baza-stories-discover-grid
+  .baza-stories-discover-card:has(.baza-stories-discover-media video){
+    width:70%!important;
+    max-width:70%!important;
+    align-self:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    aspect-ratio:4/5!important;
+    height:auto!important;
+  }
+}
+</style>
 </body></html>
 
 
