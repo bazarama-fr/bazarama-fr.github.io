@@ -3699,6 +3699,34 @@ main>.hero{display:none!important}
 @media(max-width:650px){.mobile-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobile-bottom-nav #navStories{position:relative;overflow:visible;color:#fff!important;font-weight:1000!important}.mobile-bottom-nav #navStories .nav-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;font-size:27px!important;line-height:1;background:linear-gradient(145deg,#ffcf42 0%,#ff4fb7 48%,#8d4bff 100%);color:#fff!important;border:2px solid #fff;box-shadow:0 0 0 2px #ff4fb766,0 0 16px #ff39c8aa,0 0 24px #8d4bff66}.mobile-bottom-nav #navStories span:not(.nav-icon){color:#ffb7e9!important;text-shadow:0 0 9px #ff36c8}.mobile-bottom-nav #navStories .nav-stories-spark{position:absolute;top:-2px;right:8px;font-style:normal;font-size:11px;color:#ffe77a;text-shadow:0 0 8px #ffdc45;pointer-events:none}.mobile-bottom-nav #navStories.active .nav-icon{box-shadow:0 0 0 2px #fff,0 0 18px #ff39c8,0 0 30px #8d4bff}}
 @media(min-width:651px){.mobile-bottom-nav #navStories{display:none!important}}
 </style>
+<style id="baza-stories-screen">
+.baza-stories-screen{min-height:100dvh;padding:0 0 82px;background:#fff;color:#171321;overflow:hidden}
+.baza-stories-head{height:76px;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:8px 12px;background:#fff;position:sticky;top:0;z-index:5}
+.baza-stories-head h2{font-size:25px;font-weight:800;margin:0 auto;color:#171321}
+.baza-stories-head button{width:44px;height:44px;border:0;border-radius:50%;background:#f0f1f5;color:#171321;font-size:26px;display:grid;place-items:center}
+.baza-stories-head button:first-child{background:transparent;font-size:32px}
+.baza-stories-section-title{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+.baza-stories-section-title h3{margin:0;font-size:20px;font-weight:900;color:#211b2a}
+.baza-stories-section-title span{font-size:28px;color:#b9bdc8}
+.baza-stories-friends-rail{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 18px;scrollbar-width:none}
+.baza-stories-friends-rail::-webkit-scrollbar{display:none}
+.baza-stories-friends-rail .bv-feed-story{flex:0 0 92px;color:#171321;gap:8px}
+.baza-stories-friends-rail .bv-feed-story-ring{width:88px;height:88px;padding:4px;border:3px solid #a62cff;background:linear-gradient(135deg,#ff36c8,#843cff 55%,#25dfff);box-shadow:0 0 0 2px #fff,0 0 12px #a62cff55}
+.baza-stories-friends-rail .bv-feed-story-ring img{border:3px solid #fff}
+.baza-stories-friends-rail .bv-feed-story-name{max-width:92px;color:#241d2c;font-size:12px;font-weight:800}
+.baza-stories-discover{padding-bottom:20px}
+.baza-stories-discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:4px 12px}
+.baza-stories-discover-card{position:relative;display:block;padding:0;min-width:0;height:260px;overflow:hidden;border:0;border-radius:9px;background:#171321;text-align:left}
+.baza-stories-discover-media,.baza-stories-discover-media img,.baza-stories-discover-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.baza-stories-discover-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#080612d9)}
+.baza-stories-discover-author{position:absolute;z-index:2;left:8px;right:6px;bottom:9px;color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 5px #000;overflow-wrap:anywhere}
+.baza-stories-bottom{position:fixed;z-index:6;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:space-around;background:#fff;border-top:1px solid #ececf1;padding-bottom:env(safe-area-inset-bottom)}
+.baza-stories-bottom button{display:grid;gap:3px;place-items:center;border:0;background:transparent;color:#171321;min-width:48px;font-size:25px}
+.baza-stories-bottom small{font-size:10px;font-weight:700}
+.baza-stories-bottom .baza-stories-camera{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff36bd,#803bff);color:#fff;font-size:35px;box-shadow:0 0 14px #b72bff66}
+@media(min-width:700px){.baza-stories-screen{max-width:560px;margin:0 auto}.baza-stories-bottom{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%)}}
+@media(max-width:390px){.baza-stories-discover-card{height:220px}.baza-stories-friends-rail .bv-feed-story-ring{width:78px;height:78px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4031,6 +4059,7 @@ main>.hero{display:none!important}
   <div class="bv-landing-script">BazaVibe</div>
   <p class="bv-landing-tagline">Réseau social · Création · Live · Défis</p>
   <div class="bv-landing-list">
+   <button type="button" class="bv-landing-item" onclick="bvOpenSection('stories')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><path d="M24 6v36M6 24h36"/></svg></span><span class="bv-landing-copy"><strong>Stories</strong><small>Amis·es, découvertes et moments du jour</small></span><span class="bv-landing-new">24 H</span></button>
    <button type="button" class="bv-landing-item" onclick="bvOpenSection('feed')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><path d="M5 22 24 5l19 17M10 19v23h11V29h7v13h10V19"/></svg></span><span class="bv-landing-copy"><strong>Fil d’actualité</strong><small>Découvrez les tendances</small></span></button>
    <button type="button" class="bv-landing-item" onclick="bvOpenSection('live')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m20 14 15 10-15 10z" fill="currentColor" stroke="none"/></svg></span><span class="bv-landing-copy"><strong>Live Vibe</strong><small>Diffusez, défiez et interagissez</small></span></button>
    <button type="button" class="bv-landing-item" onclick="bvOpenSection('clash')"><span class="bv-landing-icon"><svg viewBox="0 0 48 48"><path d="m8 7 33 34M40 7 7 40M4 10l5-5 8 8-5 5zM31 35l5-5 8 8-5 5z"/></svg></span><span class="bv-landing-copy"><strong>Clash Vibe</strong><small>Duels de créateurs</small></span><span class="bv-landing-new">NOUVEAU</span></button>
@@ -5773,7 +5802,7 @@ async function updateBvLandingIdentity(){
 
 
 /* BAZA VIBE SECTION ROUTER — isolated from marketplace navigation. */
-const bvSectionLabels={feed:"Fil d’actualité",live:"Live Vibe",clash:"Clash Vibe",missions:"Défis & Missions",maps:"Vibe Maps",communities:"Communautés",studio:"Créa Studio AI",shop:"Vibe Shop",wallet:"Bazar Coin",rewards:"Récompenses du jour",notifications:"Notifications",messages:"Messages privés",search:"Recherche Baza Vibe"};
+const bvSectionLabels={stories:"Stories",feed:"Fil d’actualité",live:"Live Vibe",clash:"Clash Vibe",missions:"Défis & Missions",maps:"Vibe Maps",communities:"Communautés",studio:"Créa Studio AI",shop:"Vibe Shop",wallet:"Bazar Coin",rewards:"Récompenses du jour",notifications:"Notifications",messages:"Messages privés",search:"Recherche Baza Vibe"};
 let bvFeedNodesMoved=false;
 function bvPrepareFeedPage(){
  if(bvFeedNodesMoved)return;
@@ -5801,8 +5830,8 @@ async function bvUpdateFeedAvatar(){
  try{if(currentUser&&db){const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(data?.avatar_url)url=data.avatar_url}}catch(error){console.warn("Avatar fil Baza Vibe:",error)}
  ["bvFeedHeaderAvatar","bvFeedComposerAvatar"].forEach(id=>{const el=$(id);if(el)el.src=url});
 }
-async function bvRenderStoryRail(){
- const rail=$("bvFeedStories");if(!rail||!db)return;
+async function bvRenderStoryRail(profileRows,targetId="bvFeedStories"){
+ const rail=$(targetId);if(!rail||!db)return;
  const selfUrl=$("bvFeedHeaderAvatar")?.src||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
  if(!currentUser){rail.innerHTML='<button class="bv-feed-story" type="button" onclick="showAccount()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Connecte-toi</span></button>';return}
  const {data:stories,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(150);
@@ -5825,6 +5854,17 @@ async function bvRenderStoryRail(){
   html+='<button class="bv-feed-story" type="button" onclick="openBazaStory(\''+esc(uid)+'\')"><span class="bv-feed-story-ring '+(hasUnseen?'has-unseen':'has-seen')+'"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Membre")+'</span></button>';
  }
  rail.innerHTML=html;
+}
+async function loadBazaStoriesDiscover(){
+ const box=$("bazaStoriesDiscover");if(!box)return;
+ if(!db){box.innerHTML='<div class="bv-section-empty">Connexion à Baza Vibe indisponible.</div>';return}
+ const {data:posts,error}=await db.from("social_posts").select("id,author_id,media_url,media_type,caption,created_at").order("created_at",{ascending:false}).limit(12);
+ if(error){box.innerHTML='<div class="bv-section-empty">Découvertes indisponibles pour le moment.</div>';return}
+ if(!posts?.length){box.innerHTML='<div class="bv-section-empty">Les découvertes de la communauté apparaîtront ici.</div>';return}
+ const ids=[...new Set(posts.map(p=>p.author_id))];
+ const {data:profiles}=ids.length?await db.from("profiles").select("id,display_name,avatar_url,username").in("id",ids):{data:[]};
+ const pmap=new Map((profiles||[]).map(p=>[p.id,p]));
+ box.innerHTML=posts.map(p=>{const profile=pmap.get(p.author_id)||{},name=profile.display_name||profile.username||"Créateur Bazarama";const media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(p.media_url)+'" alt="" loading="lazy">';return '<button class="baza-stories-discover-card" type="button" onclick="bvOpenSection(\'feed\');setTimeout(()=>{const target=document.getElementById(\'socialPost_'+esc(p.id)+'\');target?.scrollIntoView({behavior:\'smooth\',block:\'start\'})},500)"><span class="baza-stories-discover-media">'+media+'</span><span class="baza-stories-discover-author">'+esc(name)+'</span></button>'}).join("");
 }
 let bazaStoryState={items:[],index:0,timer:null};
 function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src");v.load()}document.getElementById("bazaStoryViewer")?.remove()}
@@ -5882,6 +5922,10 @@ async function bvOpenSection(section){
  if(page.classList.contains("hidden"))history.pushState(typeof bazaramaCaptureView==="function"?bazaramaCaptureView():{bazaramaView:true},"",location.href);
  $("bvSectionTitle").textContent=bvSectionLabels[section];
  page.dataset.section=section;page.classList.remove("hidden");
+ if(section==="stories"){
+  content.innerHTML='<div class="baza-stories-screen"><header class="baza-stories-head"><button type="button" onclick="bvBackToMenu()" aria-label="Retour au menu">‹</button><h2>Stories</h2><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button><button type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧</button><button type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">♙</button></header><section class="baza-stories-friends"><div class="baza-stories-section-title"><h3>Amis·es</h3><span>›</span></div><div class="baza-stories-friends-rail" id="bazaStoriesFriends"><span class="bv-section-muted">Chargement des Stories…</span></div></section><section class="baza-stories-discover"><div class="baza-stories-section-title"><h3>Découvrir</h3><span>›</span></div><div class="baza-stories-discover-grid" id="bazaStoriesDiscover"><div class="bv-section-muted">Chargement des découvertes…</div></div></section><nav class="baza-stories-bottom"><button type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="baza-stories-camera" type="button" onclick="openVibeCamera()" aria-label="Créer une Story">＋</button><button type="button" onclick="bvOpenSection(\'feed\')"><i>▤</i><small>Fil</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav></div>';
+  await bvRenderStoryRail(null,"bazaStoriesFriends");await loadBazaStoriesDiscover();return;
+ }
  if(section==="feed"){
   bvPrepareFeedPage();content.classList.add("hidden");feed.classList.remove("hidden");
   setSocialFeed("for_you");await loadCreatorLeaderboard();await loadBvLiveRooms();return;
