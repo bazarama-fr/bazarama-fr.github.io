@@ -1,0 +1,1 @@
+ALTER FUNCTION public.baza_send_live_gift(uuid,text,integer,text) SET search_path = '';
