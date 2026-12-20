@@ -3776,6 +3776,50 @@ main>.hero{display:none!important}
  #bvSectionPage[data-section="stories"] .baza-stories-friends .baza-stories-section-title{padding:9px 16px 8px!important}
  #bvSectionPage[data-section="stories"] .baza-stories-discover{position:relative;z-index:1;margin-top:150vw!important;background:linear-gradient(180deg,rgba(8,5,24,.20),rgba(8,5,24,.55))}
 </style>
+
+<style id="baza-stories-mobile-composition-fix">
+/* Mobile Social Club: image in natural proportions, Stories and Discover placed on the artwork. */
+@media(max-width:650px){
+  #bvSectionPage[data-section="stories"] .baza-stories-screen{
+    position:relative!important;isolation:isolate;min-height:0!important;
+    padding:0 0 calc(94px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;background:#090719!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-hero{
+    position:relative!important;inset:auto!important;display:block!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    margin:0!important;overflow:visible!important;line-height:0!important;z-index:0!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-hero>img{
+    position:relative!important;display:block!important;width:100%!important;
+    height:auto!important;max-height:none!important;object-fit:contain!important;
+    object-position:top center!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-topline{
+    position:absolute!important;top:0!important;left:0!important;right:0!important;
+    z-index:3!important;min-height:58px;pointer-events:auto;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-friends{
+    position:absolute!important;top:68vw!important;left:0!important;right:0!important;
+    z-index:2!important;margin:0!important;padding:0 0 8px!important;
+    background:transparent!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-friends .baza-stories-section-title{
+    padding:9px 16px 8px!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-discover{
+    position:relative!important;z-index:2!important;left:auto!important;right:auto!important;
+    margin-top:-67vw!important;padding:0 0 22px!important;
+    background:linear-gradient(180deg,rgba(8,5,24,.12),rgba(8,5,24,.58))!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-feed-heading{
+    padding:12px 16px 11px!important;
+    background:linear-gradient(90deg,rgba(7,5,22,.55),rgba(7,5,22,.16))!important;
+    border-top:1px solid #ffffff20!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-discover-grid{background:transparent!important;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
