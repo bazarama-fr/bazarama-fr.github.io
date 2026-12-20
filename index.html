@@ -6291,8 +6291,8 @@ function bvRenderSocialInbox(){
    <button class="sc-profile" type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">${avatar?'<img src="'+esc(avatar)+'" alt="Mon profil">':'<span>'+esc(initials)+'</span>'}</button>
    <button class="sc-round" type="button" onclick="bvToggleSocialInboxSearch()" aria-label="Rechercher">⌕</button>
    <h1>Chat</h1>
-   <button class="sc-round" type="button" onclick="bvOpenSection('notifications')" aria-label="Notifications">♧</button>
-   <button class="sc-add" type="button" onclick="bvOpenSection('communities')" aria-label="Ajouter des amis">♙<b>＋</b></button>
+   <button class="sc-round" type="button" onclick="bvExitSocialInboxToSection('notifications')" aria-label="Notifications">♧</button>
+   <button class="sc-add" type="button" onclick="bvExitSocialInboxToSection('communities')" aria-label="Ajouter des amis">♙<b>＋</b></button>
    <button class="sc-round sc-more" type="button" onclick="showAccount()" aria-label="Plus">•••</button>
   </header>
   <div class="sc-ad" role="complementary" aria-label="Publicité">
@@ -6307,15 +6307,15 @@ function bvRenderSocialInbox(){
    <button type="button" data-tab="birthdays" onclick="bvSelectSocialInboxTab(this)">Date de naissance</button>
   </nav>
   <div class="sc-conversations" id="scInboxResults">
-   <div class="sc-empty"><span>✉</span><strong>Bienvenue dans ta messagerie Social Club</strong><p>Tes conversations avec les membres de BAZARAMA apparaîtront ici. Retrouve des amis pour démarrer une discussion.</p><button type="button" onclick="bvOpenSection('communities')">Trouver des amis</button></div>
+   <div class="sc-empty"><span>✉</span><strong>Bienvenue dans ta messagerie Social Club</strong><p>Tes conversations avec les membres de BAZARAMA apparaîtront ici. Retrouve des amis pour démarrer une discussion.</p><button type="button" onclick="bvExitSocialInboxToSection('communities')">Trouver des amis</button></div>
   </div>
-  <button class="sc-compose" type="button" onclick="bvOpenSection('communities')" aria-label="Nouvelle conversation">✎</button>
+  <button class="sc-compose" type="button" onclick="bvExitSocialInboxToSection('communities')" aria-label="Nouvelle conversation">✎</button>
   <nav class="sc-bottom-nav" aria-label="Navigation Social Club">
-   <button type="button" onclick="bvOpenSection('maps')"><i>⌖</i></button>
+   <button type="button" onclick="bvExitSocialInboxToSection('maps')"><i>⌖</i></button>
    <button class="active" type="button" aria-label="Messagerie"><i>▣</i><b>0</b></button>
    <button type="button" onclick="openVibeCamera()" aria-label="Caméra"><i>◎</i></button>
-   <button type="button" onclick="bvOpenSection('communities')" aria-label="Amis"><i>♧</i></button>
-   <button type="button" onclick="bvOpenSection('clash')" aria-label="Jeux"><i>▷</i></button>
+   <button type="button" onclick="bvExitSocialInboxToSection('communities')" aria-label="Amis"><i>♧</i></button>
+   <button type="button" onclick="bvExitSocialInboxToSection('clash')" aria-label="Jeux"><i>▷</i></button>
   </nav>
  </section>`;
 }
@@ -6337,6 +6337,11 @@ function bvSelectSocialInboxTab(button){
  const labels={unread:"Aucun message non lu",ai:"My AI arrive bientôt",games:"Les discussions de jeux arrivent bientôt",groups:"Tes groupes apparaîtront ici",birthdays:"Les anniversaires de tes amis apparaîtront ici"};
  const tab=button.dataset.tab;
  box.innerHTML='<div class="sc-empty"><span>'+(tab==="ai"?'✦':tab==="games"?'♟':tab==="groups"?'♧':tab==="birthdays"?'🎂':'✉')+'</span><strong>'+labels[tab]+'</strong><p>Cette rubrique est prête dans l’interface Social Club. Les conversations seront affichées lorsqu’elles seront reliées au service de messagerie sociale.</p><button type="button" onclick="bvOpenSection(\'communities\')">Découvrir la communauté</button></div>';
+}
+function bvExitSocialInboxToSection(section){
+ document.body.classList.remove("baza-vibe-chat-mode");
+ $("memberArea")?.classList.add("hidden");
+ bvOpenSection(section);
 }
 function bvReturnToStoriesFromChat(){
  document.body.classList.remove("baza-vibe-chat-mode");
