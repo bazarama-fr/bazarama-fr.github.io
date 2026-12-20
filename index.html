@@ -3667,7 +3667,7 @@ main>.hero{display:none!important}
 .home-sales-video-feed{height:min(68vh,570px);min-height:320px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b52fcb #151326;display:flex;flex-direction:column;gap:12px;padding:2px 3px 8px}
 .home-sales-video-card{flex:0 0 auto;overflow:hidden;border:1px solid #44345d;border-radius:14px;background:#0b1122}
 .home-sales-video-player{position:relative;width:100%;background:#050914;aspect-ratio:16/9}
-.home-sales-video-player video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#050914}
+.home-sales-video-player{overflow:hidden}.home-sales-video-player video,.home-sales-listing-image{display:block;width:100%;height:100%;object-fit:contain;background:#050914}.home-sales-media-tag{position:absolute;z-index:3;top:10px;left:10px;padding:5px 9px;border-radius:20px;background:#111a;color:#75f5ff;border:1px solid #35dce9;font-size:10px;font-weight:900}.home-sales-listing-no-image{height:100%;display:grid;place-items:center;color:#72f4ff;font-weight:900;letter-spacing:2px}.home-sales-video-player video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#050914}
 .home-sales-video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
 .home-sales-video-info{padding:10px 12px 12px}
 .home-sales-featured{display:inline-block;margin-bottom:5px;padding:3px 8px;border-radius:20px;background:#54214e;color:#ffd2f2;font-size:10px;font-weight:900}
@@ -7031,20 +7031,27 @@ async function loadHomeSalesVideos(){
  const feed=$("homeSalesVideoFeed");if(!feed||!db||homeSalesVideosBusy)return;
  homeSalesVideosBusy=true;
  try{
-  const {data,error}=await db.from("listing_videos").select("listing_id,video_url,mime_type,listings!inner(id,title,description,price,city,postal_code,is_featured,featured_until,created_at,status,listing_images(image_url,position))").eq("listings.status","active").order("created_at",{ascending:false}).limit(100);
+  const {data,error}=await db.from("listings")
+   .select("id,title,description,price,city,postal_code,is_featured,featured_until,created_at,status,listing_images(image_url,position),listing_videos(video_url,mime_type)")
+   .eq("status","active").order("created_at",{ascending:false}).limit(1000);
   if(error)throw error;
-  const rows=(data||[]).filter(v=>v.video_url&&v.listings).sort((a,b)=>{
-   const af=Boolean(a.listings.is_featured&&a.listings.featured_until&&new Date(a.listings.featured_until)>new Date());
-   const bf=Boolean(b.listings.is_featured&&b.listings.featured_until&&new Date(b.listings.featured_until)>new Date());
-   return Number(bf)-Number(af)||new Date(b.listings.created_at)-new Date(a.listings.created_at);
+  const rows=(data||[]).slice().sort((a,b)=>{
+   const af=Boolean(a.is_featured&&a.featured_until&&new Date(a.featured_until)>new Date());
+   const bf=Boolean(b.is_featured&&b.featured_until&&new Date(b.featured_until)>new Date());
+   return Number(bf)-Number(af)||new Date(b.created_at)-new Date(a.created_at);
   });
-  if(!rows.length){feed.innerHTML='<div class="home-sales-video-empty"><strong>Aucune vidéo de vente pour le moment</strong><span>Les vidéos ajoutées aux annonces apparaîtront ici automatiquement.</span></div>';return}
-  feed.innerHTML=rows.map(v=>{
-   const l=v.listings;const image=(l.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;
+  if(!rows.length){feed.innerHTML='<div class="home-sales-video-empty"><strong>Aucune annonce disponible pour le moment</strong><span>Les annonces publiées apparaîtront automatiquement ici.</span></div>';return}
+  feed.innerHTML=rows.map(l=>{
+   const image=(l.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;
+   const videoData=Array.isArray(l.listing_videos)?l.listing_videos[0]:l.listing_videos;
+   const videoUrl=videoData?.video_url||"";
    const featured=Boolean(l.is_featured&&l.featured_until&&new Date(l.featured_until)>new Date());
-   return '<article class="home-sales-video-card"><div class="home-sales-video-player">'+(image?'<img class="home-sales-video-poster" src="'+esc(image)+'" alt="" loading="lazy">':'')+'<video controls playsinline muted preload="metadata"'+(image?' poster="'+esc(image)+'"':'')+'><source src="'+esc(v.video_url)+'" type="'+esc(v.mime_type||"video/mp4")+'"></video></div><div class="home-sales-video-info">'+(featured?'<span class="home-sales-featured">⭐ À LA UNE</span>':'')+'<div class="home-sales-video-title">'+esc(l.title||"Annonce")+'</div><strong class="home-sales-video-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €</strong><p>'+esc((l.description||"").slice(0,240))+'</p><small>📍 '+esc(l.city||"")+(l.postal_code?" "+esc(l.postal_code):"")+'</small><button type="button" onclick="openListingDetail(\''+esc(l.id)+'\')">Voir l’annonce complète</button></div></article>';
+   const media=videoUrl
+    ? '<video controls playsinline muted preload="metadata"'+(image?' poster="'+esc(image)+'"':'')+'><source src="'+esc(videoUrl)+'" type="'+esc(videoData.mime_type||"video/mp4")+'"></video>'
+    : image?'<img class="home-sales-listing-image" src="'+esc(image)+'" alt="'+esc(l.title||"Photo de l’annonce")+'" loading="lazy">':'<div class="home-sales-listing-no-image">🌴 BAZARAMA</div>';
+   return '<article class="home-sales-video-card"><div class="home-sales-video-player">'+media+(videoUrl?'<span class="home-sales-media-tag">▶ VIDÉO</span>':'<span class="home-sales-media-tag">ANNONCE</span>')+'</div><div class="home-sales-video-info">'+(featured?'<span class="home-sales-featured">⭐ À LA UNE</span>':'')+'<div class="home-sales-video-title">'+esc(l.title||"Annonce")+'</div><strong class="home-sales-video-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €</strong><p>'+esc((l.description||"").slice(0,240))+'</p><small>📍 '+esc(l.city||"")+(l.postal_code?" "+esc(l.postal_code):"")+'</small><button type="button" onclick="openListingDetail(\''+esc(l.id)+'\')">Voir l’annonce complète</button></div></article>';
   }).join("");
- }catch(e){console.warn("Vidéos des annonces:",e);feed.innerHTML='<div class="home-sales-video-empty">Impossible de charger les vidéos pour le moment.</div>'}
+ }catch(e){console.warn("Fil des annonces:",e);feed.innerHTML='<div class="home-sales-video-empty">Impossible de charger les annonces pour le moment.</div>'}
  finally{homeSalesVideosBusy=false}
 }
 let homeLiveCarouselBusy=false;
