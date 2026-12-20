@@ -4081,6 +4081,16 @@ main>.hero{display:none!important}
 .baza-world-map .maplibregl-ctrl-group{background:#071126eF!important;border:1px solid #23eaff88!important;box-shadow:0 0 16px #00dfff44!important}
 .baza-world-map .maplibregl-ctrl-group button{filter:drop-shadow(0 0 5px #1ceaff55)}
 .baza-world-map .maplibregl-ctrl-attrib{background:#080b20bb!important;color:#c7eaff!important}
+</style><style id="bazarama-world-fun-rooftop-props-v1">
+.baza-world-prop{appearance:none;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0;pointer-events:none;transform:translateY(8px) scale(.72);transition:opacity .28s,transform .28s;filter:drop-shadow(0 3px 5px #020617)!important}
+.baza-world-prop.is-visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.baza-world-prop-glyph{display:grid;place-items:center;width:42px;height:42px;border:1.5px solid #ff55dc;border-radius:15px 15px 15px 5px;background:linear-gradient(145deg,#24134dF2,#07172cf5);box-shadow:0 0 9px #ff39d9,0 0 20px #00dfff66,inset 0 0 10px #fff2;font-size:25px;animation:bazaPropBob 2.8s ease-in-out infinite}
+.baza-world-prop-tag{max-width:100px;padding:3px 6px;border:1px solid #32eaff88;border-radius:8px;background:#070d22ed;color:#f8eaff;font:800 9px/1.2 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 3px #000}
+.baza-world-prop-popup .maplibregl-popup-content{background:#0b1029;color:#fff;border:1px solid #ff48d8;border-radius:12px;box-shadow:0 0 18px #ff35d977;font:13px/1.5 system-ui,sans-serif}
+.baza-world-prop-popup .maplibregl-popup-tip{border-top-color:#0b1029;border-bottom-color:#0b1029}
+.baza-world-prop-popup strong{color:#51edff;font-size:14px}
+@keyframes bazaPropBob{50%{transform:translateY(-5px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.baza-world-prop-glyph{animation:none}.baza-world-prop{transition:none}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10239,6 +10249,34 @@ window.bazaWorldInit=async function(){
      }catch(_){}
     });
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
+   try{
+    /* Décorations fantaisie BAZARAMA : objets de monde ouvert, visibles au zoom urbain. */
+    if(!window.bazaWorldProps){
+     window.bazaWorldProps=[];
+     const props=[
+      {at:[7.0328,47.5051],emoji:"🦩",name:"Le flamant rose",desc:"Il paraît qu'il surveille les toits. Personne ne sait pourquoi."},
+      {at:[7.0381,47.5018],emoji:"🛸",name:"Parking OVNI",desc:"Stationnement réservé aux visiteurs intergalactiques."},
+      {at:[7.0257,47.4994],emoji:"🦆",name:"Le canard colossal",desc:"Il est beaucoup trop grand pour cette ville. Et il le sait."},
+      {at:[7.0442,47.5072],emoji:"👑",name:"Couronne clandestine",desc:"Un petit signe royal caché dans la ville."}
+     ];
+     props.forEach((item,index)=>{
+      const el=document.createElement("button");
+      el.type="button";el.className="baza-world-prop";el.setAttribute("aria-label",item.name);
+      const glyph=document.createElement("span");glyph.className="baza-world-prop-glyph";glyph.textContent=item.emoji;
+      const tag=document.createElement("span");tag.className="baza-world-prop-tag";tag.textContent=item.name;
+      el.append(glyph,tag);
+      el.addEventListener("click",ev=>{
+       ev.stopPropagation();
+       new ml.Popup({closeButton:true,closeOnClick:true,offset:24,className:"baza-world-prop-popup"})
+        .setLngLat(item.at).setHTML('<strong>'+item.name+'</strong><br>'+item.desc).addTo(bazaWorldMapInstance);
+      });
+      const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
+      window.bazaWorldProps.push(marker);
+     });
+     const updateProps=()=>{const visible=bazaWorldMapInstance.getZoom()>=14;document.querySelectorAll(".baza-world-prop").forEach(el=>el.classList.toggle("is-visible",visible))};
+     bazaWorldMapInstance.on("zoom",updateProps);updateProps();
+    }
+   }catch(e){console.warn("Décorations fantaisie BAZARAMA indisponibles",e)}
    try{
     if(!window.bazaWorldMarkers){
      window.bazaWorldMarkers=[];
