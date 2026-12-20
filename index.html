@@ -2460,7 +2460,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-feed-composer-tools{display:flex;align-items:center;gap:7px}
 .bv-feed-composer-tools button{width:29px;height:34px;border:0;background:none;color:#9beeff;font-size:20px}
 .bv-feed-composer-tools .bv-feed-send{width:47px;height:47px;border-radius:50%;background:linear-gradient(135deg,#ff1bb7,#9b22db);color:#fff;font-size:23px;box-shadow:0 0 13px #fa24d7}
-.bv-feed-stories{display:flex;gap:13px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}
+.bv-story-viewer{position:fixed;inset:0;z-index:100500;background:#070817f7;display:flex;align-items:center;justify-content:center;padding:12px}.bv-story-frame{position:relative;width:min(100%,440px);height:min(88svh,820px);border:1px solid #35e8ff;border-radius:26px;overflow:hidden;background:#101326;box-shadow:0 0 32px #23dff955}.bv-story-frame img,.bv-story-frame video{width:100%;height:100%;object-fit:contain;background:#05060d}.bv-story-top{position:absolute;z-index:2;left:12px;right:12px;top:12px;display:flex;gap:4px}.bv-story-progress{height:3px;flex:1;background:#ffffff55;border-radius:4px;overflow:hidden}.bv-story-progress i{display:block;height:100%;background:#fff;width:0}.bv-story-author{position:absolute;z-index:3;top:26px;left:14px;color:#fff;text-shadow:0 1px 5px #000;font-weight:900}.bv-story-close,.bv-story-prev,.bv-story-next{position:absolute;z-index:4;border:1px solid #ffffff66;background:#080b1dcc;color:#fff;border-radius:50%;width:42px;height:42px;font-size:22px}.bv-story-close{right:12px;top:42px}.bv-story-prev{left:10px;top:50%}.bv-story-next{right:10px;top:50%}.bv-story-caption{position:absolute;bottom:22px;left:16px;right:16px;color:#fff;text-shadow:0 2px 6px #000;font-weight:700}.bv-story-add{border:1px solid #ff64d2;background:linear-gradient(110deg,#ed20aa,#8b35e9);color:white;border-radius:50%;width:25px;height:25px;padding:0;font-weight:900;position:absolute;right:-2px;bottom:0;z-index:3;box-shadow:0 0 10px #f32de4}.bv-feed-story{position:relative}.bv-feed-story-open{border:0;background:none;padding:0;display:block}.bv-feed-story-open .bv-feed-story-ring{display:block}.bv-feed-story-ring.has-unseen{box-shadow:0 0 0 3px #ff39bd,0 0 18px #ff39bd}.bv-feed-story-ring.has-seen{box-shadow:0 0 0 2px #48dff2}.bv-feed-story-ring img{object-fit:cover}.bv-feed-stories{display:flex;gap:13px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}
 .bv-feed-stories::-webkit-scrollbar{display:none}
 .bv-feed-story{flex:0 0 72px;display:grid;justify-items:center;gap:5px;min-width:0;border:0;background:none;color:#fff;text-align:center}
 .bv-feed-story-ring{position:relative;width:67px;height:67px;padding:3px;border:2px solid #f32de4;border-radius:50%;background:linear-gradient(135deg,#ff21bc,#7b35ff 55%,#24eaff);box-shadow:0 0 10px #ff23da,0 0 17px #24dfff55}
@@ -3691,7 +3691,10 @@ main>.hero{display:none!important}
 .home-sales-video-empty strong{color:#fff}
 @media(min-width:700px){.home-sales-video-panel{max-width:760px;margin:18px auto}.home-sales-video-feed{height:620px}.home-sales-video-player{aspect-ratio:16/9}}
 </style>
-</head>
+<style id="baza-call-ui">
+.baza-thread-title{min-width:0;flex:1}.baza-thread-call-actions{display:flex;gap:8px;align-items:center;margin-left:auto}.baza-thread-call-actions button{width:42px;height:42px;border:1px solid #42eaff;border-radius:14px;background:linear-gradient(135deg,#30204e,#172a4a);color:#fff;font-size:21px;box-shadow:0 0 12px #2ceaff35}.thread-head{display:flex;align-items:center;gap:12px}
+.baza-call-overlay{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:18px;background:#070817ed;backdrop-filter:blur(16px)}.baza-call-card{width:min(100%,440px);padding:26px 20px;border:1px solid #3ceaff;border-radius:28px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 0%,#422052,#19152f 60%,#0b1126);box-shadow:0 0 32px #24dfff45,0 0 36px #f32bbd2b}.baza-call-card>small{font-size:11px;font-weight:1000;letter-spacing:3px;color:#8ef7ff}.baza-call-card h2{margin:12px 0 5px;font-size:27px}.baza-call-card p{color:#d7c9e8}.baza-call-orbit{width:104px;height:104px;margin:12px auto 20px;display:grid;place-items:center;border:3px solid #e83dbf;border-right-color:#39eaff;border-radius:50%;font-size:42px;box-shadow:0 0 25px #e83dbf77,0 0 28px #39eaff55}.baza-call-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.baza-call-actions button{min-height:48px;padding:12px 18px;border:1px solid #5deaff;border-radius:999px;background:#211a3a;color:#fff;font-weight:900}.baza-call-actions .baza-call-accept{border:0;background:linear-gradient(110deg,#12c9e5,#b52de5);box-shadow:0 0 16px #2ceaff55}.baza-call-actions .baza-call-reject{border:0;background:linear-gradient(110deg,#f22d84,#aa2bd7)}.baza-call-videos{position:relative;display:grid;grid-template-columns:1fr 100px;gap:8px;margin:15px 0;border-radius:18px;overflow:hidden;background:#050713;min-height:230px}.baza-call-videos video{width:100%;height:100%;min-height:220px;object-fit:cover;background:#090d1e}.baza-call-videos video:last-of-type{position:absolute;right:9px;top:9px;width:92px;height:130px;border:1px solid #55efff;border-radius:13px}.baza-call-videos.audio-only{min-height:130px;background:radial-gradient(circle,#3c1b58,#11142b)}.baza-call-videos.audio-only video{display:none}.baza-call-audio-mark{display:none}.baza-call-videos.audio-only .baza-call-audio-mark{display:grid;place-items:center;font-size:52px;color:#75f5ff}.baza-call-live{max-height:90dvh;overflow:auto}@media(max-width:480px){.baza-call-card{padding:22px 14px}.baza-call-videos{grid-template-columns:1fr 76px}.baza-call-videos video:last-of-type{width:72px;height:104px}}
+</style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
@@ -4137,7 +4140,7 @@ main>.hero{display:none!important}
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
 <div class="vibe-camera-controls"><button class="vibe-gallery" onclick="document.getElementById('vibeGalleryInput').click()">▧<small>Galerie</small></button><button id="vibeRecordButton" class="vibe-record" onclick="toggleVibeRecording()"><span></span></button><button class="vibe-camera-switch" onclick="switchVibeCamera()">↻<small>Retourner</small></button></div>
-<div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Utiliser la vidéo</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/*" hidden></div>
+<div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Publier dans le fil</button><button id="vibePublishStory" class="hidden" onclick="publishBazaStory(vibeRecordedFile||vibeStoryFile)">＋ Ajouter à ma Story</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></div>
 </div>
 
 <div id="bazaStudioEditor" class="bzs-editor hidden" role="dialog" aria-modal="true" aria-label="Éditeur vidéo Baza Studio">
@@ -5075,7 +5078,7 @@ async function renderConversationThread(c,keepScroll=false){
   if(wasNearBottom)scroller.scrollTop=scroller.scrollHeight;
   return;
  }
- thread.innerHTML=`<div class="thread-head"><strong>${esc(listing.title||"Conversation")}</strong><small>${Number(listing.price||0).toLocaleString("fr-FR")} € · ${esc(listing.city||"")} · Vous êtes ${role.toLowerCase()}</small></div><div class="thread-messages" id="threadMessages">${messagesHtml}</div><form class="thread-compose" onsubmit="sendConversationMessage(event,'${c.id}')"><textarea id="messageDraft" maxlength="4000" rows="2" placeholder="Écrivez votre message..." required></textarea><button class="neon" type="submit">Envoyer</button></form><p class="muted" style="padding:0 12px 8px;margin:0">Ne partagez jamais vos coordonnées bancaires ni vos codes de sécurité.</p>`;
+ thread.innerHTML=`<div class="thread-head"><div class="baza-thread-title"><strong>${esc(listing.title||"Conversation")}</strong><small>${Number(listing.price||0).toLocaleString("fr-FR")} € · ${esc(listing.city||"")} · Vous êtes ${role.toLowerCase()}</small></div><div class="baza-thread-call-actions"><button type="button" aria-label="Appel vocal" onclick="startBazaCall(&quot;audio&quot;)">☎</button><button type="button" aria-label="Appel vidéo" onclick="startBazaCall(&quot;video&quot;)">▣</button><button type="button" aria-label="Autoriser les alertes" onclick="enableBazaCallNotifications()">♧</button></div></div><div class="thread-messages" id="threadMessages">${messagesHtml}</div><form class="thread-compose" onsubmit="sendConversationMessage(event,'${c.id}')"><textarea id="messageDraft" maxlength="4000" rows="2" placeholder="Écrivez votre message..." required></textarea><button class="neon" type="submit">Envoyer</button></form><p class="muted" style="padding:0 12px 8px;margin:0">Ne partagez jamais vos coordonnées bancaires ni vos codes de sécurité.</p>`;
  const scroller=$("threadMessages");if(scroller)scroller.scrollTop=scroller.scrollHeight;
  await db.rpc("set_listing_conversation_read",{p_conversation_id:c.id});
 }
@@ -5086,6 +5089,44 @@ async function sendConversationMessage(event,id){
  if(error){alert("Le message n'a pas pu être envoyé : "+error.message);if(button)button.disabled=false;return}
  await loadConversations();await openConversation(id);
 }
+
+let bazaCallInbox=null,bazaCallSignals=null,bazaCallState=null,bazaCallPeer=null,bazaCallLocal=null,bazaCallRemote=null,bazaCallIceQueue=[],bazaCallPendingOffer=null,bazaCallTimeout=null;
+const BAZA_CALL_ICE={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"}]};
+function bazaCallShow(html){let n=document.getElementById("bazaCallOverlay");if(!n){n=document.createElement("div");n.id="bazaCallOverlay";n.className="baza-call-overlay";document.body.appendChild(n)}n.innerHTML=html;n.classList.remove("hidden")}
+function bazaCallClose(){document.getElementById("bazaCallOverlay")?.remove()}
+async function setupBazaCallInbox(){if(!db||!currentUser)return;if(bazaCallInbox)db.removeChannel(bazaCallInbox);bazaCallInbox=db.channel("baza-call-inbox:"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"baza_calls",filter:"callee_id=eq."+currentUser.id},async p=>{const c=p.new;if(!c||c.status!=="ringing"||bazaCallState)return;const {data:u}=await db.from("profiles").select("display_name").eq("id",c.caller_id).maybeSingle();bazaCallState={id:c.id,role:"callee",type:c.call_type,status:"ringing",name:u?.display_name||"Un membre Bazarama"};await bazaWatchSignals(c.id);bazaCallShow('<div class="baza-call-card"><div class="baza-call-orbit">✦</div><small>BAZARAMA · APPEL ENTRANT</small><h2>'+esc(bazaCallState.name)+'</h2><p>'+(c.call_type==="video"?"Appel vidéo":"Appel vocal")+'</p><div class="baza-call-actions"><button class="baza-call-reject" onclick="rejectBazaCall()">Refuser</button><button class="baza-call-accept" onclick="acceptBazaCall()">Répondre</button></div></div>');if("Notification"in window&&Notification.permission==="granted"){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification("Appel Bazarama",{body:bazaCallState.name+" vous appelle.",icon:"/bazarama-app.svg",tag:"baza-call-"+c.id,data:{url:"/?call="+c.id}})}catch(e){}}}).subscribe();const incomingId=new URLSearchParams(location.search).get("call");if(incomingId){const {data:c}=await db.from("baza_calls").select("id,caller_id,callee_id,call_type,status,conversation_id").eq("id",incomingId).maybeSingle();if(c&&c.callee_id===currentUser.id&&c.status==="ringing"&&!bazaCallState){const {data:u}=await db.from("profiles").select("display_name").eq("id",c.caller_id).maybeSingle();bazaCallState={id:c.id,role:"callee",type:c.call_type,status:"ringing",name:u?.display_name||"Un membre Bazarama"};await bazaWatchSignals(c.id);bazaCallShow('<div class="baza-call-card"><div class="baza-call-orbit">✦</div><small>BAZARAMA · APPEL ENTRANT</small><h2>'+esc(bazaCallState.name)+'</h2><p>'+(c.call_type==="video"?"Appel vidéo":"Appel vocal")+'</p><div class="baza-call-actions"><button class="baza-call-reject" onclick="rejectBazaCall()">Refuser</button><button class="baza-call-accept" onclick="acceptBazaCall()">Répondre</button></div></div>')}}}
+async function enableBazaCallNotifications(){
+ if(!currentUser){alert("Connecte-toi pour activer les notifications Bazarama.");return}
+ if(!("Notification"in window)||!("serviceWorker"in navigator)||!("PushManager"in window)){alert("Les notifications Push ne sont pas prises en charge par ce navigateur. Essaie depuis Bazarama installée sur ton écran d'accueil.");return}
+ if(!window.isSecureContext){alert("Les notifications nécessitent une connexion HTTPS sécurisée.");return}
+ try{
+  const permission=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+  if(permission!=="granted"){alert("Autorisation de notification non accordée. Tu peux l'activer dans les paramètres du navigateur.");return}
+  const registration=await navigator.serviceWorker.ready;
+  const {data:keyData,error:keyError}=await db.functions.invoke("baza-push",{body:{action:"public-key"}});
+  if(keyError||!keyData?.publicKey){console.warn("BAZA PUSH public key",keyError||keyData);alert("Le service de notifications est en préparation. La configuration sécurisée du serveur doit encore être terminée.");return}
+  const publicKey=keyData.publicKey.replace(/-/g,"+").replace(/_/g,"/");
+  const applicationServerKey=Uint8Array.from(atob(publicKey+"=".repeat((4-publicKey.length%4)%4)),c=>c.charCodeAt(0));
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+  const payload=subscription.toJSON(),keys=payload.keys||{};
+  if(!payload.endpoint||!keys.p256dh||!keys.auth)throw new Error("Le navigateur n'a pas fourni les clés nécessaires à l'abonnement.");
+  const {error:saveError}=await db.from("baza_push_subscriptions").upsert({user_id:currentUser.id,endpoint:payload.endpoint,p256dh:keys.p256dh,auth_key:keys.auth,device_label:(navigator.userAgent||"Appareil").slice(0,180),updated_at:new Date().toISOString()},{onConflict:"endpoint"});
+  if(saveError)throw saveError;
+  alert("Notifications Bazarama activées sur cet appareil. Tu pourras recevoir les alertes d'appel lorsque l'application est en arrière-plan.");
+ }catch(error){console.error("Activation BAZA PUSH",error);alert("Impossible d'activer les notifications : "+(error?.message||"erreur inconnue"))}
+}const result=await Notification.requestPermission();alert(result==="granted"?"Les alertes locales BAZARAMA sont autorisées sur cet appareil. Pour les appels en arrière-plan, l'activation du service Push reste nécessaire.":"Autorisation de notification non accordée.");}
+async function bazaSendSignal(type,payload){const {error}=await db.from("baza_call_signals").insert({call_id:bazaCallState.id,sender_id:currentUser.id,signal_type:type,payload});if(error)throw error}
+async function bazaWatchSignals(id){if(bazaCallSignals)await db.removeChannel(bazaCallSignals);bazaCallIceQueue=[];bazaCallSignals=db.channel("baza-call-signals:"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"baza_call_signals",filter:"call_id=eq."+id},async p=>{const x=p.new;if(!x||x.sender_id===currentUser?.id||!bazaCallState)return;try{if(x.signal_type==="offer"&&bazaCallState.role==="callee"){if(!bazaCallPeer){bazaCallPendingOffer=x.payload;return}await bazaCallPeer.setRemoteDescription(x.payload);for(const c of bazaCallIceQueue.splice(0))await bazaCallPeer.addIceCandidate(c);const a=await bazaCallPeer.createAnswer();await bazaCallPeer.setLocalDescription(a);await bazaSendSignal("answer",bazaCallPeer.localDescription.toJSON());bazaCallState.status="connecting";bazaRenderCall()}else if(x.signal_type==="answer"&&bazaCallState.role==="caller"&&bazaCallPeer){await bazaCallPeer.setRemoteDescription(x.payload);for(const c of bazaCallIceQueue.splice(0))await bazaCallPeer.addIceCandidate(c);bazaCallState.status="connecting";bazaRenderCall()}else if(x.signal_type==="ice"){if(bazaCallPeer?.remoteDescription)await bazaCallPeer.addIceCandidate(x.payload);else bazaCallIceQueue.push(x.payload)}else if(x.signal_type==="hangup")await finishBazaCall(false)}catch(e){console.warn("Signal d'appel",e);bazaCallStatus("Connexion interrompue.")}}).subscribe()}
+async function bazaMakePeer(){bazaCallPeer=new RTCPeerConnection(BAZA_CALL_ICE);bazaCallRemote=new MediaStream();bazaCallPeer.ontrack=e=>{e.streams[0]?.getTracks().forEach(t=>bazaCallRemote.addTrack(t));const v=document.getElementById("bazaCallRemoteVideo");if(v){v.srcObject=bazaCallRemote;v.play().catch(()=>{})}};bazaCallPeer.onicecandidate=e=>{if(e.candidate)bazaSendSignal("ice",e.candidate.toJSON()).catch(console.warn)};bazaCallPeer.onconnectionstatechange=()=>{if(bazaCallPeer?.connectionState==="connected")bazaCallStatus("Connecté · "+bazaCallState?.name)};bazaCallLocal=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:bazaCallState.type==="video"?{facingMode:"user",width:{ideal:1280},height:{ideal:720}}:false});bazaCallLocal.getTracks().forEach(t=>bazaCallPeer.addTrack(t,bazaCallLocal));const v=document.getElementById("bazaCallLocalVideo");if(v){v.srcObject=bazaCallLocal;v.muted=true;v.play().catch(()=>{})}}
+function bazaRenderCall(){if(!bazaCallState)return;bazaCallShow('<div class="baza-call-card baza-call-live"><small>BAZARAMA CALL</small><h2>'+esc(bazaCallState.name)+'</h2><p id="bazaCallStatus">'+(bazaCallState.status==="ringing"?"Appel en cours…":"Connexion…")+'</p><div class="baza-call-videos '+(bazaCallState.type==="audio"?"audio-only":"")+'"><video id="bazaCallRemoteVideo" autoplay playsinline></video><video id="bazaCallLocalVideo" autoplay muted playsinline></video><div class="baza-call-audio-mark">☎</div></div><div class="baza-call-actions"><button onclick="toggleBazaCallMic()" id="bazaCallMic">🎙 Micro</button>'+(bazaCallState.type==="video"?'<button onclick="toggleBazaCallCamera()" id="bazaCallCamera">📷 Caméra</button>':'')+'<button class="baza-call-reject" onclick="finishBazaCall(true)">Raccrocher</button></div></div>');if(bazaCallLocal){const v=document.getElementById("bazaCallLocalVideo");v.srcObject=bazaCallLocal;v.muted=true;v.play().catch(()=>{})}if(bazaCallRemote){const v=document.getElementById("bazaCallRemoteVideo");v.srcObject=bazaCallRemote;v.play().catch(()=>{})}}
+function bazaCallStatus(t){const e=document.getElementById("bazaCallStatus");if(e)e.textContent=t}
+async function startBazaCall(type){if(!currentUser||!activeConversationId){alert("Ouvre une conversation avant d'appeler.");return}if(bazaCallState){alert("Un appel est déjà en cours.");return}if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){alert("Appels indisponibles : navigateur ou HTTPS incompatible.");return}const {data:c,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id").eq("id",activeConversationId).single();if(error||!c){alert("Conversation introuvable.");return}const other=c.buyer_id===currentUser.id?c.seller_id:c.buyer_id;const {data:u}=await db.from("profiles").select("display_name").eq("id",other).maybeSingle();const {data:call,error:e}=await db.from("baza_calls").insert({conversation_id:c.id,caller_id:currentUser.id,callee_id:other,call_type:type}).select().single();if(e||!call){alert("Appel impossible : "+(e?.message||"erreur"));return}bazaCallState={id:call.id,role:"caller",type,status:"ringing",name:u?.display_name||"Contact Bazarama"};db.functions.invoke("baza-push",{body:{action:"notify-call",call_id:call.id}}).then(({error,data})=>{if(error)console.warn("Notification Push appel non envoyée",error);else console.info("Notification Push appel",data)}).catch(e=>console.warn("Notification Push appel",e));bazaRenderCall();bazaCallStatus("Appel envoyé…");bazaCallTimeout=setTimeout(async()=>{if(bazaCallState?.id===call.id&&bazaCallState.status==="ringing"){await db.from("baza_calls").update({status:"missed"}).eq("id",call.id);await finishBazaCall(false);alert("Pas de réponse. Appel manqué.")}},40000);try{await bazaWatchSignals(call.id);await bazaMakePeer();const offer=await bazaCallPeer.createOffer();await bazaCallPeer.setLocalDescription(offer);await bazaSendSignal("offer",bazaCallPeer.localDescription.toJSON())}catch(err){await finishBazaCall(true);alert("Accès micro/caméra impossible : "+err.message)}}
+async function acceptBazaCall(){if(!bazaCallState||bazaCallState.role!=="callee")return;try{const {error}=await db.from("baza_calls").update({status:"accepted"}).eq("id",bazaCallState.id);if(error)throw error;await bazaMakePeer();bazaCallState.status="connecting";bazaRenderCall();if(bazaCallPendingOffer){await bazaCallPeer.setRemoteDescription(bazaCallPendingOffer);bazaCallPendingOffer=null;for(const c of bazaCallIceQueue.splice(0))await bazaCallPeer.addIceCandidate(c);const answer=await bazaCallPeer.createAnswer();await bazaCallPeer.setLocalDescription(answer);await bazaSendSignal("answer",bazaCallPeer.localDescription.toJSON())}}catch(e){alert("Impossible de répondre : "+e.message);await finishBazaCall(false)}}
+async function rejectBazaCall(){if(!bazaCallState)return;try{await bazaSendSignal("hangup",{})}catch(e){}await db.from("baza_calls").update({status:"rejected"}).eq("id",bazaCallState.id);await finishBazaCall(false)}
+async function finishBazaCall(updateServer=true){const st=bazaCallState;if(!st)return;if(bazaCallTimeout){clearTimeout(bazaCallTimeout);bazaCallTimeout=null}if(updateServer){try{await bazaSendSignal("hangup",{})}catch(e){}await db.from("baza_calls").update({status:st.status==="ringing"&&st.role==="caller"?"cancelled":"ended"}).eq("id",st.id)}if(bazaCallPeer){bazaCallPeer.close();bazaCallPeer=null}if(bazaCallLocal){bazaCallLocal.getTracks().forEach(t=>t.stop());bazaCallLocal=null}if(bazaCallSignals){await db.removeChannel(bazaCallSignals);bazaCallSignals=null}bazaCallState=null;bazaCallRemote=null;bazaCallIceQueue=[];bazaCallPendingOffer=null;bazaCallClose()}
+function toggleBazaCallMic(){const t=bazaCallLocal?.getAudioTracks()[0];if(t){t.enabled=!t.enabled;const b=document.getElementById("bazaCallMic");if(b)b.textContent=t.enabled?"🎙 Micro":"🔇 Micro coupé"}}
+function toggleBazaCallCamera(){const t=bazaCallLocal?.getVideoTracks()[0];if(t){t.enabled=!t.enabled;const b=document.getElementById("bazaCallCamera");if(b)b.textContent=t.enabled?"📷 Caméra":"🚫 Caméra coupée"}}
 function getSavedSearches(){try{return JSON.parse(localStorage.getItem("lba_saved_searches")||"[]")}catch(e){return []}}
 function saveCurrentSearch(){if(!requireMember())return;const x={id:Date.now(),term:$("searchInput").value.trim(),category:selectedCategory,region:$("regionSelect").value,department:$("departmentSelect").value,city:$("geoCity").value.trim(),radius:geoRadius||30,min:$("minPrice").value,max:$("maxPrice").value};if(!x.term&&!x.region&&!x.department&&!x.city&&!x.min&&!x.max&&x.category===null){alert("Choisissez au moins un critère.");return}const a=getSavedSearches();a.unshift(x);localStorage.setItem("lba_saved_searches",JSON.stringify(a.slice(0,30)));alert("Recherche enregistrée dans Favoris > Recherches.");}
 function renderSavedSearches(){renderFavoritesHub("recherches")}
@@ -5754,14 +5795,78 @@ async function bvUpdateFeedAvatar(){
  try{if(currentUser&&db){const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(data?.avatar_url)url=data.avatar_url}}catch(error){console.warn("Avatar fil Baza Vibe:",error)}
  ["bvFeedHeaderAvatar","bvFeedComposerAvatar"].forEach(id=>{const el=$(id);if(el)el.src=url});
 }
-function bvRenderStoryRail(profiles){
- const rail=$("bvFeedStories");if(!rail)return;
+async function bvRenderStoryRail(){
+ const rail=$("bvFeedStories");if(!rail||!db)return;
  const selfUrl=$("bvFeedHeaderAvatar")?.src||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
- let html='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self"><img src="'+esc(selfUrl)+'" alt=""></span><span class="bv-feed-story-name">Votre Story</span></button>';
- const rows=(profiles||[]).filter(p=>p.id!==currentUser?.id).slice(0,12);
- html+=rows.map(p=>'<button class="bv-feed-story" type="button" onclick="openPublicCreator(\''+esc(p.username||"")+'\')"><span class="bv-feed-story-ring"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Créateur")+'</span></button>').join("");
- if(!rows.length)html+='<span class="bv-feed-story-empty">Les stories et créateurs apparaîtront ici.</span>';
+ if(!currentUser){rail.innerHTML='<button class="bv-feed-story" type="button" onclick="showAccount()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Connecte-toi</span></button>';return}
+ const {data:stories,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(150);
+ if(error){console.warn("Stories Baza Vibe:",error.message);rail.innerHTML='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button>';return}
+ const rows=stories||[],ids=[...new Set(rows.map(x=>x.user_id))],storyIds=rows.map(x=>x.id);
+ const [{data:profiles},{data:views, error:viewError}]=await Promise.all([
+  ids.length?db.from("profiles").select("id,display_name,avatar_url,username").in("id",ids):Promise.resolve({data:[]}),
+  storyIds.length?db.from("social_story_views").select("story_id").eq("viewer_id",currentUser.id).in("story_id",storyIds):Promise.resolve({data:[],error:null})
+ ]);
+ if(viewError)console.warn("Vues Stories:",viewError.message);
+ const seenIds=new Set((views||[]).map(v=>v.story_id));
+ const pmap=new Map((profiles||[]).map(p=>[p.id,p]));
+ const grouped=new Map();rows.forEach(x=>{if(!grouped.has(x.user_id))grouped.set(x.user_id,[]);grouped.get(x.user_id).push(x)});
+ const own=grouped.get(currentUser.id)||[];
+ const selfRing=own.length?'has-unseen':'';
+ let html='<div class="bv-feed-story"><button class="bv-feed-story-open" type="button" onclick="'+(own.length?'openBazaStory(\''+currentUser.id+'\')':'openVibeCamera()')+'" aria-label="'+(own.length?'Voir votre Story':'Créer votre Story')+'"><span class="bv-feed-story-ring is-self '+selfRing+'"><img src="'+esc(selfUrl)+'" alt=""></span></button><button class="bv-story-add" type="button" onclick="openVibeCamera()" aria-label="Ajouter une Story">＋</button><span class="bv-feed-story-name">Votre Story</span></div>';
+ for(const [uid,list] of grouped){
+  if(uid===currentUser.id)continue;
+  const p=pmap.get(uid)||{},hasUnseen=list.some(item=>!seenIds.has(item.id));
+  html+='<button class="bv-feed-story" type="button" onclick="openBazaStory(\''+esc(uid)+'\')"><span class="bv-feed-story-ring '+(hasUnseen?'has-unseen':'has-seen')+'"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Membre")+'</span></button>';
+ }
  rail.innerHTML=html;
+}
+let bazaStoryState={items:[],index:0,timer:null};
+function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src");v.load()}document.getElementById("bazaStoryViewer")?.remove()}
+async function openBazaStory(userId){
+ if(!db||!currentUser)return;
+ const {data,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").eq("user_id",userId).gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true});
+ if(error||!data?.length){if(error)console.warn("Ouverture Story:",error.message);return}
+ const {data:profile}=await db.from("profiles").select("display_name,avatar_url,username").eq("id",userId).maybeSingle();
+ bazaStoryState={items:data,index:0,timer:null,profile:profile||{}};
+ if(!document.getElementById("bazaStoryViewer"))document.body.insertAdjacentHTML("beforeend",'<div id="bazaStoryViewer" class="bv-story-viewer" role="dialog" aria-modal="true" aria-label="Story Baza Vibe" onclick="if(event.target===this)closeBazaStory()"><div class="bv-story-frame" id="bazaStoryFrame"><div class="bv-story-top" id="bazaStoryProgress"></div><div class="bv-story-author" id="bazaStoryAuthor"></div><button class="bv-story-close" type="button" onclick="closeBazaStory()" aria-label="Fermer">×</button><button class="bv-story-prev" type="button" onclick="stepBazaStory(-1)" aria-label="Story précédente">‹</button><button class="bv-story-next" type="button" onclick="stepBazaStory(1)" aria-label="Story suivante">›</button><div id="bazaStoryMedia"></div><div class="bv-story-caption" id="bazaStoryCaption"></div></div></div>');
+ await renderBazaStory();
+}
+async function renderBazaStory(){
+ if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);
+ const index=bazaStoryState.index,item=bazaStoryState.items[index];if(!item){closeBazaStory();return}
+ $("bazaStoryMedia").innerHTML='<div style="color:white;text-align:center;padding:30px">Chargement de la Story…</div>';
+ const {data:signed,error}=await db.storage.from("social-stories").createSignedUrl(item.media_path,300);
+ if(error||!signed?.signedUrl){console.warn("Média Story inaccessible:",error?.message);if(index===bazaStoryState.index)stepBazaStory(1);return}
+ if(index!==bazaStoryState.index||!document.getElementById("bazaStoryViewer"))return;
+ const media=item.media_type==="video"?'<video id="bazaStoryVideo" src="'+esc(signed.signedUrl)+'" autoplay playsinline controls></video>':'<img src="'+esc(signed.signedUrl)+'" alt="Story Bazarama">';
+ $("bazaStoryMedia").innerHTML=media;
+ $("bazaStoryAuthor").textContent=bazaStoryState.profile?.display_name||bazaStoryState.profile?.username||"BAZARAMA";
+ $("bazaStoryCaption").textContent=item.caption||"";
+ $("bazaStoryProgress").innerHTML=bazaStoryState.items.map((x,i)=>'<span class="bv-story-progress"><i style="width:'+(i<index?'100%':'0%')+'"></i></span>').join("");
+ const progress=$("bazaStoryProgress").children[index]?.firstElementChild;
+ if(currentUser&&currentUser.id!==item.user_id)db.from("social_story_views").insert({story_id:item.id,viewer_id:currentUser.id}).then(({error})=>{if(error&&error.code!=="23505")console.warn("Vue Story:",error.message)});
+ const video=$("bazaStoryVideo");
+ if(video){video.onended=()=>stepBazaStory(1);video.onloadedmetadata=()=>{if(progress){const durationMs=Number.isFinite(video.duration)?Math.max(3000,video.duration*1000):15000;progress.style.transition='width '+durationMs+'ms linear'}requestAnimationFrame(()=>progress&&(progress.style.width='100%'))}}
+ else{if(progress){progress.style.transition='width 5000ms linear';requestAnimationFrame(()=>progress.style.width='100%')}bazaStoryState.timer=setTimeout(()=>stepBazaStory(1),5000)}
+}
+function stepBazaStory(delta){const next=bazaStoryState.index+delta;if(next<0)return;if(next>=bazaStoryState.items.length){closeBazaStory();return}bazaStoryState.index=next;renderBazaStory()}
+async function publishBazaStory(file){
+ if(!currentUser||!db||!file)return;
+ const status=$("vibeCameraStatus"),button=$("vibePublishStory");
+ if(!/^image\/(jpeg|png|webp)$|^video\/(mp4|webm)$/.test(file.type)){if(status)status.textContent="Format accepté : JPG, PNG, WebP, MP4 ou WebM.";return}
+ if(file.size>50*1024*1024){if(status)status.textContent="La Story doit faire 50 Mo maximum.";return}
+ if(button)button.disabled=true;if(status)status.textContent="Publication de ta Story…";
+ let uploadedPath=null;
+ try{
+  const id=crypto.randomUUID(),ext=(file.name.split(".").pop()|| (file.type.startsWith("video/")?"webm":"jpg")).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=currentUser.id+"/stories/"+id+"."+ext;uploadedPath=path;
+  const {error:uploadError}=await db.storage.from("social-stories").upload(path,file,{contentType:file.type,upsert:false,cacheControl:"60"});
+  if(uploadError)throw uploadError;
+  const {error:insertError}=await db.from("social_stories").insert({id,user_id:currentUser.id,media_url:"",media_path:path,media_type:file.type.startsWith("video/")?"video":"image",caption:"",visibility:"public"});
+  if(insertError)throw insertError;
+  vibeRecordedFile=null;vibeStoryFile=null;closeVibeCamera();await bvRenderStoryRail();alert("Ta Story est en ligne pour 24 heures !");
+ }catch(e){if(uploadedPath)await db.storage.from("social-stories").remove([uploadedPath]);console.error("Publication Story:",e);if(status)status.textContent="Publication impossible : "+(e.message||"erreur inconnue")}
+ finally{if(button)button.disabled=false}
 }
 function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}
 async function bvOpenSection(section){
@@ -7125,14 +7230,39 @@ async function loadBvGiftCatalog(){
   grid.innerHTML=bvGiftCatalog.length?bvGiftCatalog.map(g=>'<button type="button" class="bv-gift-choice" onclick="sendBvLiveGift(\''+esc(g.code)+'\')" '+(coins<Number(g.price_coins)?"disabled":"")+'><span class="gift-emoji">'+esc(g.emoji)+'</span><strong>'+esc(g.name)+'</strong><small>'+Number(g.price_coins).toLocaleString("fr-FR")+' pièces</small></button>').join(""):"<p>Aucun cadeau disponible pour le moment.</p>";
 }
 async function sendBvLiveGift(code){
-  const status=$("bvGiftStatus");if(!currentUser){showAccount();return}if(!bvLiveViewerSession?.id){status.textContent="Le direct n'est pas correctement connecté. Quitte puis rejoins le direct.";return}
-  const gift=bvGiftCatalog.find(x=>x.code===code);if(!gift){status.textContent="Ce cadeau n'est plus disponible.";return}
-  const button=[...$("bvGiftGrid").querySelectorAll("button")].find(b=>b.getAttribute("onclick")?.includes("sendBvLiveGift('"+code+"')"));if(button)button.disabled=true;status.textContent="Envoi du cadeau…";
-  try{const {error}=await db.rpc("baza_send_live_gift",{p_live_session_id:bvLiveViewerSession.id,p_gift_code:code,p_quantity:1});if(error)throw error;
-    const giftText=gift.emoji+" "+gift.name+" envoyé !";appendBvLiveChat("bvLiveViewerChat","Moi",giftText);
+  const status=$("bvGiftStatus");
+  if(!currentUser){showAccount();return}
+  if(!bvLiveViewerSession?.id){status.textContent="Le direct n'est pas correctement connecté. Quitte puis rejoins le direct.";return}
+  const gift=bvGiftCatalog.find(x=>x.code===code);
+  if(!gift){status.textContent="Ce cadeau n'est plus disponible.";return}
+  const button=[...$("bvGiftGrid").querySelectorAll("button")].find(b=>b.getAttribute("onclick")?.includes("sendBvLiveGift('"+code+"')"));
+  if(button)button.disabled=true;
+  status.textContent="Envoi du cadeau…";
+  const storageKey="baza_live_gift_pending:"+bvLiveViewerSession.id+":"+code;
+  let idempotencyKey=null;
+  try{
+    try{idempotencyKey=sessionStorage.getItem(storageKey)}catch(e){}
+    if(!idempotencyKey){
+      idempotencyKey=crypto.randomUUID?crypto.randomUUID():("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));
+      try{sessionStorage.setItem(storageKey,idempotencyKey)}catch(e){}
+    }
+    const {data,error}=await db.rpc("baza_send_live_gift",{
+      p_live_session_id:bvLiveViewerSession.id,
+      p_gift_code:code,
+      p_quantity:1,
+      p_idempotency_key:idempotencyKey
+    });
+    if(error)throw error;
+    try{sessionStorage.removeItem(storageKey)}catch(e){}
+    const giftText=gift.emoji+" "+gift.name+" envoyé !";
+    appendBvLiveChat("bvLiveViewerChat","Moi",giftText);
     await sendBvLivePacket({type:"gift",name:currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Membre",text:giftText},bvLiveViewerRoom);
-    status.textContent="Cadeau envoyé !";await loadBvGiftCatalog();
-  }catch(error){status.textContent=error.message||"Impossible d'envoyer ce cadeau.";if(button)button.disabled=false}
+    status.textContent=data?.replayed?"Cadeau déjà confirmé. Aucun second débit.":"Cadeau envoyé !";
+    await loadBvGiftCatalog();
+  }catch(error){
+    status.textContent=error.message||"Impossible d'envoyer ce cadeau. Une nouvelle tentative réutilisera la même transaction.";
+    if(button)button.disabled=false;
+  }
 }
 async function updateBvViewerFollowButton(hostId){
  const button=$("bvViewerFollowButton");if(!button)return;
@@ -7199,7 +7329,7 @@ async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)a
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
-async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
+async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}vibeStoryFile=null;vibeRecordedFile=null;$("vibePublishStory")?.classList.add("hidden");$("vibeUseVideo")?.classList.add("hidden");hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
 async function startVibeCamera(facing){
  const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");
  if(!video||!status||!navigator.mediaDevices?.getUserMedia){if(status)status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}
@@ -7239,9 +7369,9 @@ async function startVibeCamera(facing){
 async function switchVibeCamera(){await startVibeCamera(vibeFacing==="user"?"environment":"user")}
 function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});vibeStream=null;const video=$("vibeCameraPreview");if(video){video.pause();video.srcObject=null} $("vibeCameraModal").classList.add("hidden")}
 $("vibeCameraStage").addEventListener("pointerup",()=>{const now=Date.now();if(now-vibeLastTap<320)switchVibeCamera();vibeLastTap=now});
-async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("vibeCameraStatus");if(!vibeStream){status.textContent="Caméra non disponible.";return}if(vibeRecorder&&vibeRecorder.state==="recording"){vibeRecorder.stop();btn.classList.remove("recording");return}const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!window.MediaRecorder){status.textContent="Enregistrement non pris en charge. Utilise la galerie.";return}vibeChunks=[];try{vibeRecorder=new MediaRecorder(vibeStream,mime?{mimeType:mime}:{});vibeRecorder.ondataavailable=e=>{if(e.data.size)vibeChunks.push(e.data)};vibeRecorder.onstop=()=>{const blob=new Blob(vibeChunks,{type:vibeRecorder.mimeType||"video/webm"});vibeRecordedFile=new File([blob],"baza-vibe-"+Date.now()+".webm",{type:blob.type});const dt=new DataTransfer();dt.items.add(vibeRecordedFile);$("socialMediaFile").files=dt.files;$("vibeUseVideo").classList.remove("hidden");status.textContent="Vidéo enregistrée · prête à publier";};vibeRecorder.start(500);btn.classList.add("recording");status.textContent="Enregistrement en cours…"}catch(e){status.textContent="Impossible de démarrer l’enregistrement."}}
+async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("vibeCameraStatus");if(!vibeStream){status.textContent="Caméra non disponible.";return}if(vibeRecorder&&vibeRecorder.state==="recording"){vibeRecorder.stop();btn.classList.remove("recording");return}const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!window.MediaRecorder){status.textContent="Enregistrement non pris en charge. Utilise la galerie.";return}vibeChunks=[];try{vibeRecorder=new MediaRecorder(vibeStream,mime?{mimeType:mime}:{});vibeRecorder.ondataavailable=e=>{if(e.data.size)vibeChunks.push(e.data)};vibeRecorder.onstop=()=>{const blob=new Blob(vibeChunks,{type:vibeRecorder.mimeType||"video/webm"});vibeRecordedFile=new File([blob],"baza-vibe-"+Date.now()+".webm",{type:blob.type});const dt=new DataTransfer();dt.items.add(vibeRecordedFile);$("socialMediaFile").files=dt.files;$("vibeUseVideo").classList.remove("hidden");$("vibePublishStory").classList.remove("hidden");status.textContent="Vidéo enregistrée · choisis Fil ou Story";};vibeRecorder.start(500);btn.classList.add("recording");status.textContent="Enregistrement en cours…"}catch(e){status.textContent="Impossible de démarrer l’enregistrement."}}
 function useRecordedVibeVideo(){if(!vibeRecordedFile)return;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ Vidéo enregistrée prête à publier";loadSocialListings()}
-$("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$("socialMediaFile").files=dt.files;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ "+f.name;loadSocialListings()});
+let vibeStoryFile=null;$("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;vibeStoryFile=f;vibeRecordedFile=null;$("vibePublishStory").classList.remove("hidden");$("vibeUseVideo").classList.add("hidden");$("vibeCameraStatus").textContent="Média sélectionné · ajoute-le à ta Story"});
 
 function renderBazaVibeBadges(postsCount,followersCount,likesCount){
  const badges=[
@@ -7497,7 +7627,7 @@ async function requestCreatorPayout(){
 }
 
 function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
-async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();await loadHomeLiveCarousel();await loadHomeSalesVideos();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
+async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();setupBazaCallInbox();await loadHomeLiveCarousel();await loadHomeSalesVideos();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();setupBazaCallInbox();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
 </script>
 <script type="module">
 import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/+esm";

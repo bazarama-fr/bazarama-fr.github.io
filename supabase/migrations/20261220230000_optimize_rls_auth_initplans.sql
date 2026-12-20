@@ -1,0 +1,10 @@
+ALTER POLICY "members cancel own registration" ON public.community_event_registrations USING ((select auth.uid()) = user_id);
+ALTER POLICY "members read own registrations" ON public.community_event_registrations USING ((select auth.uid()) = user_id);
+ALTER POLICY "members register themselves" ON public.community_event_registrations WITH CHECK ((select auth.uid()) = user_id);
+ALTER POLICY "admin manages community events" ON public.community_events USING ((select auth.uid()) = '70849ff8-585c-4017-8a5f-c7fa0caf23cb'::uuid) WITH CHECK ((select auth.uid()) = '70849ff8-585c-4017-8a5f-c7fa0caf23cb'::uuid);
+ALTER POLICY "events published readable" ON public.community_events USING ((status = 'published'::text) OR ((select auth.uid()) = created_by));
+ALTER POLICY "Sellers can attach a video to their own listing" ON public.listing_videos WITH CHECK ((seller_id = (select auth.uid())) AND (EXISTS (SELECT 1 FROM public.listings l WHERE l.id = listing_videos.listing_id AND l.seller_id = (select auth.uid()))));
+ALTER POLICY "Sellers can delete video from their own listing" ON public.listing_videos USING ((seller_id = (select auth.uid())) AND (EXISTS (SELECT 1 FROM public.listings l WHERE l.id = listing_videos.listing_id AND l.seller_id = (select auth.uid()))));
+ALTER POLICY "users mark own notifications read" ON public.user_notifications USING ((select auth.uid()) = user_id) WITH CHECK ((select auth.uid()) = user_id);
+ALTER POLICY "users read own notifications" ON public.user_notifications USING ((select auth.uid()) = user_id);
+ALTER POLICY "admin creates notifications" ON public.user_notifications WITH CHECK ((select auth.uid()) = '70849ff8-585c-4017-8a5f-c7fa0caf23cb'::uuid);

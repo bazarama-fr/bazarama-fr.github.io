@@ -1,0 +1,13 @@
+ALTER FUNCTION public.baza_request_live_guest(uuid) SET search_path = '';
+ALTER FUNCTION public.create_self_test_notification() SET search_path = '';
+ALTER FUNCTION public.finish_goal_match(uuid,uuid) SET search_path = '';
+ALTER FUNCTION public.join_goal_match() SET search_path = '';
+ALTER FUNCTION public.leave_goal_match(uuid) SET search_path = '';
+ALTER FUNCTION public.report_social_post(uuid,text,text) SET search_path = '';
+ALTER FUNCTION public.set_listing_conversation_read(uuid) SET search_path = '';
+ALTER FUNCTION public.start_listing_conversation(uuid) SET search_path = '';
+ALTER FUNCTION public.touch_listing_conversation() SET search_path = '';
+ALTER FUNCTION public.get_creator_stats() SET search_path = '';
+ALTER FUNCTION public.get_creator_leaderboard(integer) SET search_path = '';
+ALTER FUNCTION public.get_weekly_creator_contest(integer) SET search_path = '';
+ALTER FUNCTION public.request_creator_payout() SET search_path = '';
