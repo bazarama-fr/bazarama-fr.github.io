@@ -10287,6 +10287,14 @@ window.bazaWorldInit=async function(){
       {at:[7.0402,47.5040],emoji:"🤖",name:"Le robot en pause",rarity:"ÉPIQUE",desc:"Il recharge ses batteries. Merci de ne pas lui parler de lundi.",clue:"Indice : il cherche une prise depuis 2084."}
      ];
      let previouslyFound=[];try{previouslyFound=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");if(!Array.isArray(previouslyFound))previouslyFound=[]}catch(_){}
+     /* Synchronise la collection du compte quand une session Supabase existe. */
+     try{
+      if(db){const auth=await db.auth.getUser();const uid=auth?.data?.user?.id;
+       if(uid){const remote=await db.from("baza_world_collections").select("item_id").eq("user_id",uid);
+        if(!remote.error&&Array.isArray(remote.data)){const merged=[...new Set([...previouslyFound,...remote.data.map(row=>row.item_id)])];previouslyFound=merged;try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(merged))}catch(_){}}
+       }
+      }
+     }catch(e){console.warn("Collection BAZARAMA WORLD : mode local conservé",e)}
      props.forEach((item,index)=>{
       item.id="delle-"+(index+1);
       if(previouslyFound.includes(item.id))return;
@@ -10312,11 +10320,18 @@ window.bazaWorldInit=async function(){
        const foot=document.createElement("div");foot.className="baza-prop-foot";foot.textContent="✦ BAZA MYSTERY · SECRET CACHÉ";
        const collect=document.createElement("button");collect.type="button";collect.className="baza-prop-collect";
        collect.textContent=already?"✓ DÉJÀ DÉCOUVERT":"✦ MARQUER COMME DÉCOUVERT";collect.disabled=already;
-       collect.addEventListener("click",()=>{
+       collect.addEventListener("click",async()=>{
         if(found.includes(item.id))return;
         found.push(item.id);
         try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(found))}catch(_){}
         collect.textContent="✓ SECRET DÉCOUVERT";collect.disabled=true;
+        try{
+         if(db){const auth=await db.auth.getUser();const uid=auth?.data?.user?.id;
+          if(uid){const saved=await db.from("baza_world_collections").upsert({user_id:uid,item_id:item.id},{onConflict:"user_id,item_id"});
+           if(saved.error)console.warn("Collection serveur non synchronisée, copie locale conservée",saved.error.message);
+          }
+         }
+        }catch(e){console.warn("Collection hors ligne, copie locale conservée",e)}
         const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=Math.min(found.length,6)+" / 6 SECRETS";
         const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" récupéré ! Il disparaît de ta carte.";
         document.body.appendChild(note);setTimeout(()=>note.remove(),2600);
