@@ -5801,7 +5801,7 @@ function stepBazaStory(delta){const next=bazaStoryState.index+delta;if(next<0||n
 async function publishBazaStory(file){
  if(!currentUser||!db||!file)return;
  const status=$("vibeCameraStatus"),button=$("vibePublishStory");
- if(!/^image\\/(jpeg|png|webp)$|^video\\/(mp4|webm)$/.test(file.type)){if(status)status.textContent="Format accepté : JPG, PNG, WebP, MP4 ou WebM.";return}
+ if(!/^image\/(jpeg|png|webp)$|^video\/(mp4|webm)$/.test(file.type)){if(status)status.textContent="Format accepté : JPG, PNG, WebP, MP4 ou WebM.";return}
  if(file.size>50*1024*1024){if(status)status.textContent="La Story doit faire 50 Mo maximum.";return}
  if(button)button.disabled=true;if(status)status.textContent="Publication de ta Story…";
  try{
@@ -7252,7 +7252,7 @@ async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)a
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
-async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
+async function openVibeCamera(){if(!currentUser){closeBazaramaSocial();showAccount();return}vibeStoryFile=null;vibeRecordedFile=null;$("vibePublishStory")?.classList.add("hidden");$("vibeUseVideo")?.classList.add("hidden");hideSocialComposer();$("vibeCameraModal").classList.remove("hidden");await startVibeCamera("user")}
 async function startVibeCamera(facing){
  const video=$("vibeCameraPreview"),status=$("vibeCameraStatus");
  if(!video||!status||!navigator.mediaDevices?.getUserMedia){if(status)status.textContent="Caméra indisponible. Choisis une vidéo dans la galerie.";return}
