@@ -3701,15 +3701,15 @@ main>.hero{display:none!important}
 </style>
 <style id="baza-stories-screen">
 .baza-stories-screen{position:relative;isolation:isolate;min-height:100dvh;padding:0 0 calc(94px + env(safe-area-inset-bottom));overflow:hidden;color:#fff;background:#090719}
-.baza-stories-hero{position:relative;width:100%;overflow:hidden;background:#090719;line-height:0}
-.baza-stories-hero>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:top center}
+.baza-stories-hero{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:hidden;background:#090719;line-height:0;pointer-events:none}
+.baza-stories-hero>img{display:block;width:100%;height:100%;max-height:none;object-fit:fill;object-position:top center}
 .baza-stories-topline{position:absolute;z-index:2;top:0;left:0;right:0;min-height:58px;padding:10px 14px;display:flex;align-items:flex-start;justify-content:space-between;color:#52eaff;font-size:9px;font-weight:950;letter-spacing:2px;background:linear-gradient(180deg,rgba(5,4,18,.78),rgba(5,4,18,.08));}
-.baza-stories-friends,.baza-stories-discover{background:linear-gradient(180deg,#0b081b 0%,#090719 100%)}
+.baza-stories-friends,.baza-stories-discover{position:relative;z-index:1;background:linear-gradient(180deg,rgba(8,5,24,.24) 0%,rgba(8,5,24,.48) 100%)}
 .baza-stories-topline{display:flex;align-items:center;justify-content:space-between;padding:8px 15px 3px;color:#52eaff;font-size:9px;font-weight:950;letter-spacing:2px}
 .baza-stories-topline b{color:#ff52d4}
 .baza-stories-quick-actions{display:flex;gap:8px}
 .baza-stories-quick-actions button{width:37px;height:37px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:50%;background:#ffffff13;color:#fff;font-size:20px;backdrop-filter:blur(12px)}
-.baza-stories-friends{padding:5px 0 8px}
+.baza-stories-friends{padding:5px 0 8px;background:linear-gradient(180deg,rgba(8,5,24,.22),rgba(8,5,24,.34))}
 .baza-stories-section-title{display:flex;align-items:center;justify-content:space-between;padding:9px 16px 8px}
 .baza-stories-section-title h3{margin:0;color:#fff;font-size:18px;font-weight:950;letter-spacing:-.3px}
 .baza-stories-see-all{border:0;background:transparent;color:#5feaff;font-size:11px;font-weight:850;padding:8px}
@@ -3722,7 +3722,7 @@ main>.hero{display:none!important}
 .baza-stories-friends-rail .bv-feed-story-name{max-width:70px;color:#f8f4ff;font-size:10px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .baza-stories-friends-rail.is-expanded{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 5px;overflow:visible;padding:8px 12px 14px}
 .baza-stories-friends-rail.is-expanded .bv-feed-story{justify-self:center}
-.baza-stories-discover{padding:0 0 22px}
+.baza-stories-discover{position:relative;z-index:1;padding:0 0 22px;background:linear-gradient(180deg,rgba(8,5,24,.34),rgba(8,5,24,.58))}
 .baza-stories-feed-heading{padding:12px 16px 11px;border-top:1px solid #ffffff12}
 .baza-stories-feed-heading>span{font-size:8px;font-weight:950;letter-spacing:2px;color:#56eaff}
 .baza-stories-feed-heading h3{margin:4px 0 2px;font-size:22px;line-height:1.1;font-weight:950;color:#fff}
@@ -3765,8 +3765,12 @@ main>.hero{display:none!important}
 #bvSectionPage[data-section="stories"]>.bv-section-head{display:none!important}
 #bvSectionPage[data-section="stories"]>#bvSectionContent{width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none}
 #bvSectionPage[data-section="stories"] .baza-stories-screen{width:100%;max-width:none;margin:0;padding:0 0 calc(94px + env(safe-area-inset-bottom));border:0;border-radius:0;box-shadow:none;background:#090719}
-#bvSectionPage[data-section="stories"] .baza-stories-hero{width:100%;margin:0;border:0;border-radius:0;box-shadow:none}
-#bvSectionPage[data-section="stories"] .baza-stories-hero>img{width:100%;height:auto;object-fit:contain;object-position:top center}
+#bvSectionPage[data-section="stories"] .baza-stories-hero{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;z-index:0;pointer-events:none}
+#bvSectionPage[data-section="stories"] .baza-stories-hero>img{width:100%;height:100%;object-fit:fill;object-position:top center}
+ #bvSectionPage[data-section="stories"] .baza-stories-topline{position:absolute;top:0;z-index:3;pointer-events:auto}
+ #bvSectionPage[data-section="stories"] .baza-stories-friends,#bvSectionPage[data-section="stories"] .baza-stories-discover{position:relative;z-index:1}
+ #bvSectionPage[data-section="stories"] .baza-stories-feed-heading{background:linear-gradient(90deg,rgba(7,5,22,.55),rgba(7,5,22,.16));border-top-color:#ffffff20}
+ #bvSectionPage[data-section="stories"] .baza-stories-discover-grid{background:transparent}
 </style>
 </head>
 <body>
