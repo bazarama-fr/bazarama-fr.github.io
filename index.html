@@ -3702,7 +3702,7 @@ main>.hero{display:none!important}
 <style id="baza-stories-screen">
 .baza-stories-screen{position:relative;isolation:isolate;display:block!important;width:100%;height:auto!important;min-height:100dvh;padding:0 0 calc(94px + env(safe-area-inset-bottom));overflow:visible!important;color:#fff;background:#090719}
 .baza-stories-hero{position:absolute;z-index:0;top:0;right:0;bottom:0;left:0;width:100%;height:auto!important;min-height:100%;overflow:hidden;background:#090719;line-height:0;pointer-events:none}
-.baza-stories-hero>img{display:block;width:100%;height:100%;max-height:none;object-fit:fill;object-position:top center}
+.baza-stories-hero>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:top center}
 .baza-stories-topline{position:absolute;z-index:2;top:0;left:0;right:0;min-height:58px;padding:10px 14px;display:flex;align-items:flex-start;justify-content:space-between;color:#52eaff;font-size:9px;font-weight:950;letter-spacing:2px;background:linear-gradient(180deg,rgba(5,4,18,.78),rgba(5,4,18,.08));}
 .baza-stories-friends,.baza-stories-discover{position:relative;z-index:1;background:linear-gradient(180deg,rgba(8,5,24,.24) 0%,rgba(8,5,24,.48) 100%)}
 .baza-stories-topline{display:flex;align-items:center;justify-content:space-between;padding:8px 15px 3px;color:#52eaff;font-size:9px;font-weight:950;letter-spacing:2px}
@@ -9643,5 +9643,142 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
   left:24px!important;right:auto!important;width:360px!important;top:80px!important;
   bottom:20px!important;
  }
+}
+</style>
+
+
+<style id="baza-stories-natural-image-ratio-fix-20261220">
+/* Social Club: afficher l'illustration source entière à son ratio natif.
+   Ne jamais dimensionner l'image à la hauteur du contenu du fil. */
+#bvSectionPage[data-section="stories"] .baza-stories-hero{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:auto!important;
+  left:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  line-height:0!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-hero>img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:top center!important;
+  transform:none!important;
+}
+/* Le décor reste derrière Stories et le fil, sans toucher aux lecteurs vidéo. */
+#bvSectionPage[data-section="stories"] .baza-stories-friends,
+#bvSectionPage[data-section="stories"] .baza-stories-discover{
+  position:relative!important;
+  z-index:1!important;
+  background:linear-gradient(180deg,rgba(8,5,24,.12),rgba(8,5,24,.34))!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover-grid{
+  background:transparent!important;
+}
+</style>
+
+
+<style id="baza-social-club-image-overlay-layout-20261220">
+/* Social Club: image intact, puis fondu alpha sur ses 40 % inférieurs.
+   Les Stories et le titre de découverte se posent dans le décor, pas dans des blocs séparés. */
+#bvSectionPage[data-section="stories"] .baza-stories-hero>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:top center!important;
+  transform:none!important;
+  -webkit-mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0,0,0,.88) 68%,
+    rgba(0,0,0,.52) 82%,
+    rgba(0,0,0,.18) 94%,
+    transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0,0,0,.88) 68%,
+    rgba(0,0,0,.52) 82%,
+    rgba(0,0,0,.18) 94%,
+    transparent 100%)!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-friends{
+  position:relative!important;
+  z-index:1!important;
+  padding:min(55vw,260px) 0 8px!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-section-title,
+#bvSectionPage[data-section="stories"] .baza-stories-friends-rail{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+  padding-bottom:22px!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-feed-heading{
+  background:linear-gradient(90deg,rgba(7,5,22,.30),rgba(7,5,22,.06))!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover-grid{
+  background:transparent!important;
+}
+@media(min-width:700px){
+  #bvSectionPage[data-section="stories"] .baza-stories-friends{
+    padding:min(55vw,300px) 0 8px!important;
+  }
+}
+</style>
+
+
+<style id="baza-social-club-layout-reference-20261220">
+/* Calage sur la maquette de référence :
+   Stories dans le tiers supérieur du décor, puis À découvrir dans sa zone basse.
+   Le visuel garde son ratio natif et les cartes vidéo restent inchangées. */
+#bvSectionPage[data-section="stories"] .baza-stories-friends{
+  padding:min(55vw,380px) 0 8px!important;
+  margin:0!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover{
+  padding:min(55vw,380px) 0 22px!important;
+  margin:0!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-section-title,
+#bvSectionPage[data-section="stories"] .baza-stories-friends-rail,
+#bvSectionPage[data-section="stories"] .baza-stories-feed-heading,
+#bvSectionPage[data-section="stories"] .baza-stories-discover-grid{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-feed-heading{
+  border-top:0!important;
 }
 </style>
