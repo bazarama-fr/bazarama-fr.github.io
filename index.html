@@ -1721,6 +1721,9 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .listing-card-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
 @media(max-width:650px){.home-filter-dropdown{margin:12px 5px 16px}.home-filter-dropdown-body{padding:12px 10px}.home-filter-dropdown .filter-grid{gap:9px}.home-filter-dropdown .filter-grid input,.home-filter-dropdown .filter-grid select{font-size:12px;padding:10px 7px}}
 
+
+/* Le fil intégré devient l'unique affichage des annonces sur l'accueil. Les anciens conteneurs restent présents pour les fonctions de recherche historiques. */
+#listingsPanel>#message,#listingsPanel>#listings{display:none!important}
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -3670,6 +3673,14 @@ main>.hero{display:none!important}
 .home-sales-video-player{overflow:hidden}.home-sales-video-player video,.home-sales-listing-image{display:block;width:100%;height:100%;object-fit:contain;background:#050914}.home-sales-media-tag{position:absolute;z-index:3;top:10px;left:10px;padding:5px 9px;border-radius:20px;background:#111a;color:#75f5ff;border:1px solid #35dce9;font-size:10px;font-weight:900}.home-sales-listing-no-image{height:100%;display:grid;place-items:center;color:#72f4ff;font-weight:900;letter-spacing:2px}.home-sales-video-player video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#050914}
 .home-sales-video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
 .home-sales-video-info{padding:10px 12px 12px}
+.home-sales-favorite{position:absolute;z-index:5;right:12px;top:12px;width:42px;height:42px;border:1px solid #fff9;border-radius:50%;background:#101326dd;color:#fff;font-size:25px;display:grid;place-items:center}
+.home-sales-category{display:block;color:#a9a2bb;font-size:11px;margin:0 0 3px}
+.home-sales-negotiable{display:inline-block;margin-left:5px;padding:4px 8px;border:1px solid #a34db5;border-radius:18px;background:#392044;color:#f6d5ff;font-size:11px;vertical-align:middle}
+.home-sales-pills{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
+.home-sales-pills span{padding:3px 7px;border:1px solid #665078;border-radius:12px;color:#e8d9f4;font-size:10px}
+.home-sales-details{margin:5px 0;color:#d9d4e4;font-size:11px}
+.home-sales-location{margin-top:7px}
+
 .home-sales-featured{display:inline-block;margin-bottom:5px;padding:3px 8px;border-radius:20px;background:#54214e;color:#ffd2f2;font-size:10px;font-weight:900}
 .home-sales-video-title{font-size:16px;font-weight:900;color:#fff}
 .home-sales-video-price{display:block;margin:4px 0;color:#ff8ddd;font-size:18px}
@@ -7032,7 +7043,7 @@ async function loadHomeSalesVideos(){
  homeSalesVideosBusy=true;
  try{
   const {data,error}=await db.from("listings")
-   .select("id,title,description,price,city,postal_code,is_featured,featured_until,created_at,status,listing_images(image_url,position),listing_videos(video_url,mime_type)")
+   .select("id,seller_id,title,description,price,city,postal_code,is_featured,featured_until,created_at,status,condition,seller_type,negotiable,year,mileage,fuel,categories(name),listing_images(image_url,position),listing_videos(video_url,mime_type)")
    .eq("status","active").order("created_at",{ascending:false}).limit(1000);
   if(error)throw error;
   const rows=(data||[]).slice().sort((a,b)=>{
@@ -7049,7 +7060,8 @@ async function loadHomeSalesVideos(){
    const media=videoUrl
     ? '<video controls playsinline muted preload="metadata"'+(image?' poster="'+esc(image)+'"':'')+'><source src="'+esc(videoUrl)+'" type="'+esc(videoData.mime_type||"video/mp4")+'"></video>'
     : image?'<img class="home-sales-listing-image" src="'+esc(image)+'" alt="'+esc(l.title||"Photo de l’annonce")+'" loading="lazy">':'<div class="home-sales-listing-no-image">🌴 BAZARAMA</div>';
-   return '<article class="home-sales-video-card"><div class="home-sales-video-player">'+media+(videoUrl?'<span class="home-sales-media-tag">▶ VIDÉO</span>':'<span class="home-sales-media-tag">ANNONCE</span>')+'</div><div class="home-sales-video-info">'+(featured?'<span class="home-sales-featured">⭐ À LA UNE</span>':'')+'<div class="home-sales-video-title">'+esc(l.title||"Annonce")+'</div><strong class="home-sales-video-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €</strong><p>'+esc((l.description||"").slice(0,240))+'</p><small>📍 '+esc(l.city||"")+(l.postal_code?" "+esc(l.postal_code):"")+'</small><button type="button" onclick="openListingDetail(\''+esc(l.id)+'\')">Voir l’annonce complète</button></div></article>';
+   const details=[l.year?esc(l.year):"",l.mileage!=null?Number(l.mileage).toLocaleString("fr-FR")+" km":"",l.fuel?esc(l.fuel):""].filter(Boolean).join(" · ");
+   return '<article class="home-sales-video-card"><div class="home-sales-video-player" onclick="'+(videoUrl?'':'openListingDetail(\''+esc(l.id)+'\')')+'">'+media+(videoUrl?'<span class="home-sales-media-tag">▶ VIDÉO</span>':'<span class="home-sales-media-tag">ANNONCE</span>')+'<button class="home-sales-favorite" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite(\''+esc(l.id)+'\')">♡</button></div><div class="home-sales-video-info">'+(featured?'<span class="home-sales-featured">⭐ À LA UNE</span>':'')+'<small class="home-sales-category">'+esc(l.categories?.name||"Annonce")+'</small><div class="home-sales-video-title">'+esc(l.title||"Annonce")+'</div><strong class="home-sales-video-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €'+(l.negotiable?' <span class="home-sales-negotiable">Négociable</span>':'')+'</strong>'+(l.condition||l.seller_type?'<div class="home-sales-pills">'+(l.condition?'<span>'+esc(l.condition)+'</span>':'')+(l.seller_type?'<span>'+esc(l.seller_type)+'</span>':'')+'</div>':'')+(details?'<p class="home-sales-details">'+details+'</p>':'')+'<p>'+esc((l.description||"").slice(0,240))+'</p><small class="home-sales-location">📍 '+esc(l.city||"")+(l.postal_code?" "+esc(l.postal_code):"")+'</small><button type="button" onclick="openListingDetail(\''+esc(l.id)+'\')">Voir l’annonce complète</button></div></article>';
   }).join("");
  }catch(e){console.warn("Fil des annonces:",e);feed.innerHTML='<div class="home-sales-video-empty">Impossible de charger les annonces pour le moment.</div>'}
  finally{homeSalesVideosBusy=false}
