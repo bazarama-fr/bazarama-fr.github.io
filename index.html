@@ -6848,8 +6848,16 @@ async function updateBvViewerFollowButton(hostId){
  }catch(error){console.warn("BAZA LIVE follow state:",error)}
 }
 async function joinBazaVibeLive(liveId){
- if(!currentUser){closeBazaramaSocial();showAccount();return}
- const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");$("bvLiveViewer").classList.remove("hidden");stage.innerHTML='<p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div>';
+ // Le lecteur était enfant du panneau social masqué sur l'accueil : le monter
+ // directement sous body pour qu'il soit visible depuis toutes les pages.
+ const viewer=$("bvLiveViewer");
+ if(!viewer){showMessage("Le lecteur LIVE est indisponible. Recharge BAZARAMA.");return}
+ if(viewer.parentElement!==document.body)document.body.appendChild(viewer);
+ if(!currentUser&&db){try{const {data}=await db.auth.getSession();currentUser=data.session?.user||null}catch(error){console.warn("Session spectateur LIVE:",error)}}
+ if(!currentUser){viewer.classList.add("hidden");viewer.setAttribute("aria-hidden","true");closeBazaramaSocial();showAccount();return}
+ const stage=$("bvLiveViewerStage"),status=$("bvLiveViewerTitle");
+ viewer.classList.remove("hidden");viewer.setAttribute("aria-hidden","false");document.body.classList.add("bv-live-viewer-open");
+ stage.innerHTML='<p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div>';
  try{
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
@@ -6864,7 +6872,7 @@ async function joinBazaVibeLive(liveId){
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
-async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());$("bvLiveViewer").classList.add("hidden");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
+async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());const viewer=$("bvLiveViewer");viewer?.classList.add("hidden");viewer?.setAttribute("aria-hidden","true");document.body.classList.remove("bv-live-viewer-open");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
 
 // BAZA VIBE CAMERA: front camera first, double-tap preview to flip.
 let vibeStream=null,vibeRecorder=null,vibeChunks=[],vibeFacing="user",vibeLastTap=0,vibeRecordedFile=null;
@@ -8698,6 +8706,7 @@ main>.hero{display:none!important}
 @keyframes homeLivePulse{50%{opacity:.35;transform:scale(.75)}}
 @media(min-width:700px){.home-live-card{flex-basis:260px}.home-live-track{padding-left:16px;padding-right:16px}}
 </style>
+<style id="bv-live-viewer-root-fix">body.bv-live-viewer-open{overflow:hidden!important}#bvLiveViewer{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}</style>
 </body></html>
 
 
