@@ -4270,7 +4270,7 @@ function showAccount(){
  $("accountPanel").classList.remove("hidden");updateAccount();
  $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function showPublish(){if(!currentUser){showAccount();return}if(document.body.classList.contains("creator-studio-mode")||!$("creatorDashboardPanel")?.classList.contains("hidden"))closeCreatorDashboard(false);showHomeSections(false);document.body.classList.remove("creator-studio-mode");$("creatorDashboardPanel")?.classList.add("hidden");setMobileNav("publish");$("publishPanel").classList.remove("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function showPublish(){if(!currentUser){showAccount();return}try{if(typeof closeCreatorDashboard==="function")closeCreatorDashboard(false)}catch(e){console.warn("Fermeture Creator Studio:",e)}document.body.classList.remove("creator-studio-mode","creator-global-menu-open","member-menu-open");$("creatorDashboardPanel")?.classList.add("hidden");document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");showHomeSections(false);$("accountPanel")?.classList.add("hidden");$("detailPanel")?.classList.add("hidden");$("memberArea")?.classList.add("hidden");$("publishPanel")?.classList.remove("hidden");setMobileNav("publish");$("publishPanel")?.scrollIntoView({behavior:"instant",block:"start"})}
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
@@ -9051,6 +9051,9 @@ main>.hero{display:none!important}
   sheet?.classList.add("hidden");
   closeBazaStudio();
   showPublish();
+  $("creatorDashboardPanel")?.classList.add("hidden");
+  document.body.classList.remove("creator-studio-mode","creator-global-menu-open");
+  $("publishPanel")?.classList.remove("hidden");
   const handoff=$("bzsListingHandoffStatus");
   if(handoff){handoff.classList.remove("hidden");handoff.textContent="Ouverture du formulaire réussie. Préparation de ta vidéo en arrière-plan…";}
   S.exporting=true;
