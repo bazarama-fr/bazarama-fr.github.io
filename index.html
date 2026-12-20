@@ -3884,14 +3884,32 @@ main>.hero{display:none!important}
 <section class="bv-live-rooms"><div class="bv-live-rooms-head"><strong>🔴 DIRECTS EN COURS</strong><button type="button" onclick="loadBvLiveRooms()">Actualiser</button></div><div id="bvLiveRoomList" class="bv-live-room-list"><small>Recherche des directs…</small></div></section><div class="bv-feed" id="socialFeed"><div class="social-loading">Chargement des vidéos…</div></div>
 <div class="bv-empty-create"><span>Les vidéos de la communauté arrivent ici</span></div>
 <nav class="bv-bottom"><button class="active" onclick="setSocialFeed('for_you')"><i>⌂</i><small>Accueil</small></button><button onclick="setSocialFeed('following')"><i>♧</i><small>Amis</small></button><button class="bv-plus" onclick="openVibeCamera()"><i>＋</i></button><button onclick="bvOpenSection('messages')"><i>▤</i><small>Messages</small></button><button onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav>
-<section id="bvLiveViewer" class="bv-live-viewer hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
- <header class="bv-live-viewer-head"><button type="button" onclick="leaveBvLiveViewer()">← Quitter</button><strong id="bvLiveViewerTitle">🔴 BAZA VIBE LIVE</strong><button id="bvViewerFollowButton" class="bv-host-follow hidden" type="button">+ Suivre</button><small id="bvLiveViewerCount">LIVE</small></header>
- <div id="bvLiveViewerStage" class="bv-live-viewer-stage" onpointerup="sendBvLiveHeart(event)"><p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="bv-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 cœurs</div></div></div>
- <div class="bv-live-vote">⚡ Mission collective : vote pour faire progresser le défi du créateur.</div>
- <div id="bvLiveViewerChat" class="bv-live-chat"><p>Bienvenue dans le direct Baza Vibe.</p></div>
- <form class="bv-live-chat-form" onsubmit="sendBvLiveChat(event,'viewer')"><input id="bvLiveViewerMessage" maxlength="240" placeholder="Écris un message…" required><button type="submit">Envoyer</button><button type="button" aria-label="Envoyer un cadeau" onclick="toggleBvGiftTray()">🎁</button><button type="button" aria-label="Envoyer un cœur" onclick="sendBvLiveHeartFromButton('viewer')">❤️</button></form>
- <div id="bvGiftTray" class="bv-gift-tray hidden"><div class="bv-gift-tray-head"><strong>🎁 Cadeaux Baza</strong><span id="bvGiftBalance">Solde : …</span><button type="button" onclick="toggleBvGiftTray(false)" aria-label="Fermer">×</button></div><div id="bvGiftGrid" class="bv-gift-grid"><p>Chargement des cadeaux…</p></div><p id="bvGiftStatus" role="status"></p></div>
- <button type="button" class="bv-live-chat-form" style="justify-content:center;border:0;color:#fff" onclick="sendBvLiveVote()">⚡ VOTER POUR LE DÉFI</button>
+<section id="bvLiveViewer" class="bv-live-viewer bv-live-viewer-premium hidden" role="dialog" aria-modal="true" aria-label="Regarder un direct Baza Vibe">
+ <div id="bvLiveViewerStage" class="bv-live-viewer-stage bv-viewer-video-stage" onpointerup="sendBvLiveHeart(event)"><p>Connexion au direct…</p><div id="bvViewerHeartLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div></div>
+ <div class="bv-viewer-shade" aria-hidden="true"></div>
+ <header class="bv-host-top bv-viewer-top">
+  <div class="bv-host-profile bv-viewer-profile">
+   <div class="bv-host-avatar" id="bvViewerAvatar">B</div>
+   <div class="bv-host-identity"><strong id="bvLiveViewerTitle">Créateur Bazarama</strong><div class="bv-heart-meter bv-host-heart-meter"><div id="bvViewerHeartFill" class="bv-heart-meter-fill"></div><div id="bvViewerHeartLabel" class="bv-heart-meter-label">❤️ 0 / 1 000 · total 0</div></div><small id="bvViewerHandle">@bazarama</small></div>
+  </div>
+  <span class="bv-host-count">👁 <b id="bvLiveViewerCount">1</b></span>
+  <button id="bvViewerFollowButton" class="bv-host-settings-toggle" type="button" aria-label="Suivre ce créateur" title="Suivre ce créateur">＋</button>
+  <button class="bv-host-close" type="button" onclick="leaveBvLiveViewer()" aria-label="Quitter le direct">×</button>
+ </header>
+ <span class="bv-host-live-tag bv-viewer-live-tag">● EN DIRECT</span>
+ <div id="bvLiveViewerChat" class="bv-host-chat bv-viewer-chat" aria-live="polite"><p>Bienvenue dans le direct Baza Vibe.</p></div>
+ <div class="bv-host-actions bv-viewer-actions">
+  <button class="bv-host-action" type="button" onclick="showBvViewerRequestToast()">＋<small>Demande</small></button>
+  <button class="bv-host-action" type="button" onclick="showBvLiveRewards()">🏆<small>Récompenses</small></button>
+  <button class="bv-host-action" type="button" onclick="shareBvViewerLive()">↗<small>Partager</small></button>
+ </div>
+ <form class="bv-host-bottom bv-viewer-bottom" onsubmit="sendBvLiveChat(event,'viewer')" onpointerdown="event.stopPropagation()">
+  <input id="bvLiveViewerMessage" type="text" inputmode="text" enterkeyhint="send" maxlength="240" placeholder="Saisis ton message…" autocomplete="off" onpointerdown="event.stopPropagation()" required>
+  <button type="submit" aria-label="Envoyer le message">➤</button>
+  <button type="button" onclick="toggleBvGiftTray()" aria-label="Envoyer un cadeau">🎁</button>
+  <button type="button" onclick="sendBvLiveHeartFromButton('viewer')" aria-label="Envoyer un cœur">❤️</button>
+ </form>
+ <div id="bvGiftTray" class="bv-gift-tray bv-viewer-gift-tray hidden"><div class="bv-gift-tray-head"><strong>🎁 Cadeaux Baza</strong><span id="bvGiftBalance">Solde : …</span><button type="button" onclick="toggleBvGiftTray(false)" aria-label="Fermer">×</button></div><div id="bvGiftGrid" class="bv-gift-grid"><p>Chargement des cadeaux…</p></div><p id="bvGiftStatus" role="status"></p></div>
 </section>
 <section id="bvPublicCreator" class="bv-public-creator hidden" role="dialog" aria-modal="true" aria-label="Profil public du créateur">
  <header class="bv-public-head"><button type="button" onclick="closePublicCreator()">← Retour</button><strong>BAZA VIBE · CRÉATEUR</strong><button type="button" onclick="sharePublicCreator()">↗ Partager</button></header>
@@ -6836,7 +6854,8 @@ async function updateBvViewerFollowButton(hostId){
   const {data,error}=await db.from("social_follows").select("followed_id").eq("follower_id",currentUser.id).eq("followed_id",hostId).maybeSingle();
   if(error)throw error;
   if(data)return;
-  button.textContent="+ Suivre";
+  button.textContent="＋";
+  button.setAttribute("aria-label","Suivre ce créateur");
   button.onclick=async()=>{
    button.disabled=true;
    const result=await db.from("social_follows").insert({follower_id:currentUser.id,followed_id:hostId});
@@ -6847,6 +6866,8 @@ async function updateBvViewerFollowButton(hostId){
   button.classList.remove("hidden");
  }catch(error){console.warn("BAZA LIVE follow state:",error)}
 }
+function showBvViewerRequestToast(){showBvHostToast("La demande pour rejoindre ce LIVE sera bientôt disponible.")}
+async function shareBvViewerLive(){const title=$("bvLiveViewerTitle")?.textContent||"LIVE Baza Vibe";const url=location.href;try{if(navigator.share)await navigator.share({title:"LIVE Baza Vibe",text:"Rejoins "+title+" sur BAZARAMA",url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);showBvHostToast("Lien du LIVE copié !")}}catch(error){if(error?.name!=="AbortError")showBvHostToast("Impossible de partager ce LIVE pour le moment.")}}
 async function joinBazaVibeLive(liveId){
  // Le lecteur était enfant du panneau social masqué sur l'accueil : le monter
  // directement sous body pour qu'il soit visible depuis toutes les pages.
@@ -6862,14 +6883,28 @@ async function joinBazaVibeLive(liveId){
   const {data,error}=await db.functions.invoke("vibe-live-token",{body:{action:"join",liveId}});
   if(error||!data?.token)throw new Error(data?.error||error?.message||"Ce direct n'est plus disponible.");
   bvLiveViewerSession=data.live;bvLiveHeartCount=0;updateBvLiveHeartMeter();warmBvHeartAnimation();
-  status.textContent="🔴 "+data.live.title;
+  status.textContent=data.live.title||"Créateur Bazarama";
+  $("bvViewerHandle").textContent="@"+(data.live.host_id===currentUser.id?"vous":String(data.live.host_id||"bazarama").slice(0,8));
+  $("bvLiveViewerCount").textContent="1";
+  try{
+   const {data:hostProfile}=await db.from("profiles").select("display_name,username,avatar_url").eq("id",data.live.host_id).maybeSingle();
+   if(hostProfile){
+    status.textContent=hostProfile.display_name||data.live.title||"Créateur Bazarama";
+    $("bvViewerHandle").textContent="@"+(hostProfile.username||hostProfile.display_name||"bazarama").toString().replace(/^@/,"");
+    const avatar=$("bvViewerAvatar");avatar.innerHTML=hostProfile.avatar_url?'<img src="'+esc(hostProfile.avatar_url)+'" alt="">':(status.textContent.trim().charAt(0).toUpperCase()||"B");
+   }
+  }catch(profileError){console.warn("Profil du créateur LIVE:",profileError)}
   await updateBvViewerFollowButton(data.live.host_id);
   $("bvGiftTray")?.classList.add("hidden");
   bvLiveViewerRoom=new window.BazaLiveKit.Room({adaptiveStream:true,dynacast:true});bindBvLiveRoom(bvLiveViewerRoom);
   bvLiveViewerRoom.on(window.BazaLiveKit.RoomEvent.TrackSubscribed,(track,publication,participant)=>{
    const element=track.attach();element.autoplay=true;element.playsInline=true;if(track.kind==="video"){stage.querySelector("p")?.remove();stage.appendChild(element)}else{element.style.display="none";element.dataset.bvLiveAudio="1";document.body.appendChild(element)}
   });
+  const updateViewerCount=()=>{const count=$("bvLiveViewerCount");if(count)count.textContent=String(1+bvLiveViewerRoom.remoteParticipants.size)};
+  bvLiveViewerRoom.on(window.BazaLiveKit.RoomEvent.ParticipantConnected,updateViewerCount);
+  bvLiveViewerRoom.on(window.BazaLiveKit.RoomEvent.ParticipantDisconnected,updateViewerCount);
   await bvLiveViewerRoom.connect(data.serverUrl,data.token);
+  updateViewerCount();
  }catch(e){stage.textContent=e.message||"Impossible de rejoindre ce direct."}
 }
 async function leaveBvLiveViewer(){flushBvLiveHeartBatch();if(bvLiveViewerRoom)await bvLiveViewerRoom.disconnect();bvLiveViewerRoom=null;bvLiveViewerSession=null;$("bvGiftTray")?.classList.add("hidden");document.querySelectorAll("[data-bv-live-audio]").forEach(x=>x.remove());const viewer=$("bvLiveViewer");viewer?.classList.add("hidden");viewer?.setAttribute("aria-hidden","true");document.body.classList.remove("bv-live-viewer-open");$("bvLiveViewerStage").innerHTML="<p>Connexion au direct…</p>"}
@@ -8707,6 +8742,39 @@ main>.hero{display:none!important}
 @media(min-width:700px){.home-live-card{flex-basis:260px}.home-live-track{padding-left:16px;padding-right:16px}}
 </style>
 <style id="bv-live-viewer-root-fix">body.bv-live-viewer-open{overflow:hidden!important}#bvLiveViewer{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}</style>
+<style id="bv-viewer-host-design-match">
+#bvLiveViewer.bv-live-viewer-premium{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#050609!important;color:#fff!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+#bvLiveViewer.bv-live-viewer-premium.hidden{display:none!important}
+#bvLiveViewer .bv-viewer-video-stage{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;min-height:0!important;background:#050609!important;overflow:hidden!important;touch-action:manipulation!important}
+#bvLiveViewer .bv-viewer-video-stage video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;background:transparent!important}
+#bvLiveViewer .bv-viewer-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0009 0%,transparent 23%,transparent 55%,#0007 76%,#000c 100%)}
+#bvLiveViewer .bv-viewer-top{position:absolute!important;top:calc(env(safe-area-inset-top) + 10px)!important;left:12px!important;right:12px!important;z-index:4!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0!important}
+#bvLiveViewer .bv-viewer-profile{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;flex:1 1 auto!important;max-width:62%!important;padding:5px 10px 5px 5px!important;border:1px solid #ff54d488!important;border-radius:28px!important;background:linear-gradient(110deg,#18132cdb,#291238c9)!important;box-shadow:0 0 15px #f32bb866!important;backdrop-filter:blur(12px)!important}
+#bvLiveViewer .bv-host-avatar{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;display:grid!important;place-items:center!important;overflow:hidden!important;border:2px solid #ff58d4!important;background:linear-gradient(135deg,#13d9a0,#8847ff)!important}
+#bvLiveViewer .bv-host-avatar img{width:100%;height:100%;object-fit:cover}
+#bvLiveViewer .bv-host-identity{flex:1 1 auto!important;min-width:0!important;width:100%!important}
+#bvLiveViewer .bv-host-identity strong{display:block!important;max-width:130px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important}
+#bvLiveViewer .bv-host-heart-meter{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;max-width:210px!important;height:20px!important;margin:3px 0 2px!important;border-radius:12px!important}
+#bvLiveViewer .bv-host-heart-meter .bv-heart-meter-label{font-size:10px!important;white-space:nowrap!important}
+#bvLiveViewer .bv-host-identity small{font-size:11px!important;color:#eee!important}
+#bvLiveViewer .bv-host-count{flex:0 0 auto!important;border-radius:24px!important;background:#161923d9!important;padding:9px 11px!important;font-size:12px!important;white-space:nowrap!important}
+#bvLiveViewer .bv-host-settings-toggle{width:38px!important;height:38px!important;flex:0 0 38px!important;border:1px solid #ffffff55!important;border-radius:50%!important;background:#171923d9!important;color:#fff!important;font-size:19px!important}
+#bvLiveViewer .bv-host-close{width:40px!important;height:40px!important;flex:0 0 40px!important;border:0!important;border-radius:50%!important;background:#1119!important;color:#fff!important;font-size:25px!important}
+#bvLiveViewer .bv-viewer-live-tag{position:absolute!important;top:calc(env(safe-area-inset-top) + 68px)!important;right:16px!important;z-index:4!important;border-radius:20px!important;padding:6px 10px!important;background:#e92967e8!important;font-size:11px!important;font-weight:1000!important}
+#bvLiveViewer .bv-viewer-chat{position:absolute!important;left:12px!important;right:90px!important;bottom:calc(env(safe-area-inset-bottom) + 84px)!important;z-index:3!important;margin:0!important;padding:0!important;max-height:27vh!important;overflow:auto!important;display:flex!important;flex-direction:column!important;gap:8px!important;background:transparent!important;text-shadow:0 1px 3px #000!important}
+#bvLiveViewer .bv-viewer-chat p{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;font-size:14px!important;line-height:1.35!important;color:#fff!important}
+#bvLiveViewer .bv-viewer-chat b{color:#ff9bdc!important}
+#bvLiveViewer .bv-viewer-actions{position:absolute!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 88px)!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;padding:0!important}
+#bvLiveViewer .bv-host-action{width:48px!important;min-height:48px!important;border:0!important;border-radius:50%!important;background:#171923a8!important;color:#fff!important;font-size:23px!important}
+#bvLiveViewer .bv-host-action small{font-size:9px!important}
+#bvLiveViewer .bv-viewer-bottom{position:absolute!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 12px)!important;z-index:8!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0!important;background:transparent!important;pointer-events:auto!important}
+#bvLiveViewer .bv-viewer-bottom input{flex:1 1 auto!important;min-width:0!important;min-height:48px!important;border:0!important;border-radius:28px!important;background:#292929d9!important;color:#fff!important;padding:14px 16px!important;font-size:16px!important;pointer-events:auto!important;touch-action:manipulation!important;user-select:text!important;-webkit-user-select:text!important}
+#bvLiveViewer .bv-viewer-bottom input::placeholder{color:#eee!important}
+#bvLiveViewer .bv-viewer-bottom button{position:relative!important;z-index:2!important;flex:0 0 44px!important;width:44px!important;height:44px!important;border:0!important;border-radius:50%!important;background:#242424e8!important;color:#fff!important;font-size:21px!important;pointer-events:auto!important;touch-action:manipulation!important}
+#bvLiveViewer .bv-viewer-gift-tray{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 68px)!important;z-index:12!important;border:1px solid #ff55c877!important;border-radius:18px!important;box-shadow:0 12px 35px #000b!important}
+#bvLiveViewer .bv-viewer-gift-tray.hidden{display:none!important}
+@media(min-width:700px){#bvLiveViewer.bv-live-viewer-premium{max-width:480px!important;left:calc(50% - 240px)!important;right:auto!important;box-shadow:0 0 0 100vmax #000!important}}
+</style>
 </body></html>
 
 
