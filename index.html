@@ -4727,11 +4727,11 @@ function closeMemberMenu(){
  if(button)button.setAttribute("aria-expanded","false");
  document.querySelector('#creatorDashboardPanel .cs2-mobile-topbar [aria-controls="memberMenu"]')?.setAttribute("aria-expanded","false");
 }
+/* Les actions inline des rubriques doivent s'exécuter avant toute fermeture du menu.
+   Ne pas intercepter les clics en phase capture : cela annulait les navigations. */
 $("memberMenu")?.addEventListener("click",event=>{
- if(!event.target.closest(".member-menu-item"))return;
- if(document.body.classList.contains("creator-studio-mode"))closeCreatorDashboard();
- else closeMemberMenu();
-},true);
+ if(event.target.closest(".member-menu-item"))closeMemberMenu();
+});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberMenu()});
 /* BAZARAMA_GROWTH_V1 */
 async function saveSearchAlert(){
@@ -8879,4 +8879,34 @@ body.creator-global-menu-open #memberMenu .menu-head small{color:#d8c8ed!importa
 body.creator-global-menu-open #memberMenu button{min-height:46px!important;margin:3px 0!important;border:1px solid #ffffff16!important;border-radius:12px!important;background:#ffffff0b!important;color:#fff!important;text-align:left!important}
 body.creator-global-menu-open #memberMenu button:active{background:#e72bbd33!important;border-color:#f34bd2!important}
 @media(min-width:700px){body.creator-global-menu-open #memberMenu{left:24px!important;right:auto!important;top:88px!important;width:360px!important}}
+
+/* Menu dans Creator Studio : panneau réellement scrollable, croix fixe et clics actifs. */
+body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu.open{
+ display:flex!important;visibility:visible!important;pointer-events:auto!important;
+ position:fixed!important;z-index:2147483000!important;
+ top:calc(env(safe-area-inset-top,0px) + 64px)!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
+ left:12px!important;right:12px!important;width:auto!important;max-width:420px!important;
+ max-height:none!important;height:auto!important;min-height:0!important;
+ flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+ touch-action:pan-y!important;
+}
+body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu .member-menu-head{
+ position:sticky!important;top:0!important;z-index:2!important;flex:none!important;
+ background:linear-gradient(155deg,#17102e 0%,#090b20 95%)!important;
+ padding-bottom:12px!important;
+}
+body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu .member-menu-items{
+ display:grid!important;flex:none!important;overflow:visible!important;padding-bottom:18px!important;
+}
+body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu button{
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+@media(min-width:700px){
+ body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu{
+  left:24px!important;right:auto!important;width:360px!important;top:80px!important;
+  bottom:20px!important;
+ }
+}
 </style>
