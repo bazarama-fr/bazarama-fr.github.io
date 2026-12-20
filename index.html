@@ -7230,14 +7230,39 @@ async function loadBvGiftCatalog(){
   grid.innerHTML=bvGiftCatalog.length?bvGiftCatalog.map(g=>'<button type="button" class="bv-gift-choice" onclick="sendBvLiveGift(\''+esc(g.code)+'\')" '+(coins<Number(g.price_coins)?"disabled":"")+'><span class="gift-emoji">'+esc(g.emoji)+'</span><strong>'+esc(g.name)+'</strong><small>'+Number(g.price_coins).toLocaleString("fr-FR")+' pièces</small></button>').join(""):"<p>Aucun cadeau disponible pour le moment.</p>";
 }
 async function sendBvLiveGift(code){
-  const status=$("bvGiftStatus");if(!currentUser){showAccount();return}if(!bvLiveViewerSession?.id){status.textContent="Le direct n'est pas correctement connecté. Quitte puis rejoins le direct.";return}
-  const gift=bvGiftCatalog.find(x=>x.code===code);if(!gift){status.textContent="Ce cadeau n'est plus disponible.";return}
-  const button=[...$("bvGiftGrid").querySelectorAll("button")].find(b=>b.getAttribute("onclick")?.includes("sendBvLiveGift('"+code+"')"));if(button)button.disabled=true;status.textContent="Envoi du cadeau…";
-  try{const {error}=await db.rpc("baza_send_live_gift",{p_live_session_id:bvLiveViewerSession.id,p_gift_code:code,p_quantity:1});if(error)throw error;
-    const giftText=gift.emoji+" "+gift.name+" envoyé !";appendBvLiveChat("bvLiveViewerChat","Moi",giftText);
+  const status=$("bvGiftStatus");
+  if(!currentUser){showAccount();return}
+  if(!bvLiveViewerSession?.id){status.textContent="Le direct n'est pas correctement connecté. Quitte puis rejoins le direct.";return}
+  const gift=bvGiftCatalog.find(x=>x.code===code);
+  if(!gift){status.textContent="Ce cadeau n'est plus disponible.";return}
+  const button=[...$("bvGiftGrid").querySelectorAll("button")].find(b=>b.getAttribute("onclick")?.includes("sendBvLiveGift('"+code+"')"));
+  if(button)button.disabled=true;
+  status.textContent="Envoi du cadeau…";
+  const storageKey="baza_live_gift_pending:"+bvLiveViewerSession.id+":"+code;
+  let idempotencyKey=null;
+  try{
+    try{idempotencyKey=sessionStorage.getItem(storageKey)}catch(e){}
+    if(!idempotencyKey){
+      idempotencyKey=crypto.randomUUID?crypto.randomUUID():("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));
+      try{sessionStorage.setItem(storageKey,idempotencyKey)}catch(e){}
+    }
+    const {data,error}=await db.rpc("baza_send_live_gift",{
+      p_live_session_id:bvLiveViewerSession.id,
+      p_gift_code:code,
+      p_quantity:1,
+      p_idempotency_key:idempotencyKey
+    });
+    if(error)throw error;
+    try{sessionStorage.removeItem(storageKey)}catch(e){}
+    const giftText=gift.emoji+" "+gift.name+" envoyé !";
+    appendBvLiveChat("bvLiveViewerChat","Moi",giftText);
     await sendBvLivePacket({type:"gift",name:currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Membre",text:giftText},bvLiveViewerRoom);
-    status.textContent="Cadeau envoyé !";await loadBvGiftCatalog();
-  }catch(error){status.textContent=error.message||"Impossible d'envoyer ce cadeau.";if(button)button.disabled=false}
+    status.textContent=data?.replayed?"Cadeau déjà confirmé. Aucun second débit.":"Cadeau envoyé !";
+    await loadBvGiftCatalog();
+  }catch(error){
+    status.textContent=error.message||"Impossible d'envoyer ce cadeau. Une nouvelle tentative réutilisera la même transaction.";
+    if(button)button.disabled=false;
+  }
 }
 async function updateBvViewerFollowButton(hostId){
  const button=$("bvViewerFollowButton");if(!button)return;
