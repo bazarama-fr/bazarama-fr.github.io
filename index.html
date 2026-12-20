@@ -9548,6 +9548,51 @@ main>.hero{display:none!important}
   }
 }
 </style>
+
+<style id="bazarama-stories-horizontal-carousel-lock-20261220">
+/* BAZA VIBE Stories mobile: écran fixe + navigation horizontale des publications.
+   Les cartes et leurs lecteurs conservent leur HTML et leurs actions existants. */
+@media(max-width:650px){
+  html:has(#bvSectionPage[data-section="stories"]:not(.hidden)),
+  body:has(#bvSectionPage[data-section="stories"]:not(.hidden)){
+    height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;
+  }
+  #bvSectionPage[data-section="stories"]:not(.hidden){
+    position:fixed!important;inset:0!important;width:100%!important;
+    height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+    overscroll-behavior:none!important;touch-action:pan-x!important;
+  }
+  #bvSectionPage[data-section="stories"]>#bvSectionContent{
+    width:100%!important;height:100%!important;max-height:100dvh!important;overflow:hidden!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-screen{
+    width:100%!important;height:100dvh!important;min-height:0!important;
+    max-height:100dvh!important;padding-bottom:calc(70px + env(safe-area-inset-bottom))!important;
+    overflow:hidden!important;overscroll-behavior:none!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-discover{overflow:visible!important;}
+  #bvSectionPage[data-section="stories"] .baza-stories-discover-grid{
+    display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+    justify-content:flex-start!important;flex-wrap:nowrap!important;gap:16px!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:calc(100dvh - 190px)!important;padding:0 15vw 12px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    overscroll-behavior-x:contain!important;overscroll-behavior-y:none!important;
+    -webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory!important;
+    scroll-snap-stop:always!important;scroll-padding-inline:15vw!important;
+    scrollbar-width:none!important;touch-action:pan-x!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-discover-grid::-webkit-scrollbar{display:none!important;}
+  #bvSectionPage[data-section="stories"] .baza-stories-discover-card{
+    display:block!important;flex:0 0 70%!important;width:70%!important;
+    min-width:70%!important;max-width:70%!important;height:auto!important;
+    aspect-ratio:4/5!important;margin:0!important;scroll-snap-align:center!important;
+    scroll-snap-stop:always!important;touch-action:pan-x!important;
+  }
+  #bvSectionPage[data-section="stories"] .baza-stories-bottom{z-index:20!important;}
+}
+</style>
+
 </body></html>
 
 
