@@ -4046,6 +4046,16 @@ main>.hero{display:none!important}
 @media(max-height:740px){.baza-world-map{top:235px!important;bottom:320px!important}.baza-world-bottom{gap:6px!important}.baza-world-panel{padding:10px 12px 9px!important}.baza-world-panel p{font-size:11px!important}}
 @media(min-width:700px){.baza-world-hero{height:210px}.baza-world-map{top:280px!important;bottom:300px!important;left:10%!important;right:10%!important;border-radius:24px}.baza-world-top{top:225px!important}.baza-world-toolbar{top:265px!important}.baza-world-bottom{width:min(440px,42vw)!important}}
 </style>
+
+<style id="bazarama-world-reference-polish-v1">
+.baza-world-top{top:calc(8px + env(safe-area-inset-top))!important;left:auto!important;right:13px!important}.baza-world-brand{display:none!important}.baza-world-close{width:44px!important;height:44px!important;background:#08091ddd!important;border:1px solid #45eaff77!important;box-shadow:0 0 16px #00dfff44!important}
+.baza-world-map{top:clamp(235px,31svh,285px)!important;bottom:clamp(250px,30svh,295px)!important}
+.baza-world-crown-marker{width:35px;height:42px;display:grid;place-items:center;position:relative;color:#fff;font-size:23px;text-shadow:0 0 5px #fff,0 0 12px #ff31d5;filter:drop-shadow(0 0 6px #ff28d9);animation:bazaWorldMarkerFloat 2.4s ease-in-out infinite}
+.baza-world-crown-marker:before{content:"";position:absolute;inset:1px 2px 6px;border:2px solid #ff47dc;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:linear-gradient(145deg,#ff36d977,#6719aacc);box-shadow:0 0 14px #ff36d5, inset 0 0 8px #fff5}
+.baza-world-crown-marker span{position:relative;z-index:1;line-height:1;color:#fff}
+@keyframes bazaWorldMarkerFloat{50%{transform:translateY(-5px)}}
+@media(max-height:740px){.baza-world-map{top:235px!important;bottom:320px!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10179,6 +10189,16 @@ window.bazaWorldInit=async function(){
     }
     if(!bazaWorldMapInstance.getLayer("baza-world-atmosphere"))bazaWorldMapInstance.addLayer({id:"baza-world-atmosphere",type:"sky",paint:{"sky-type":"atmosphere","sky-atmosphere-sun":[0,0],"sky-atmosphere-sun-intensity":15}});
    }catch(e){console.warn("Effets 3D BAZARAMA WORLD partiellement indisponibles",e)}
+   try{
+    if(!window.bazaWorldMarkers){
+     window.bazaWorldMarkers=[];
+     [[2.35,48.86],[-80.19,25.76],[-46.63,-23.55],[36.82,-1.29],[18.42,-33.92]].forEach((coords,index)=>{
+      const el=document.createElement("div");el.className="baza-world-crown-marker";el.innerHTML="<span>♛</span>";
+      const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(coords).addTo(bazaWorldMapInstance);
+      window.bazaWorldMarkers.push(marker);
+     });
+    }
+   }catch(e){console.warn("Repères BAZARAMA non disponibles",e)}
    if(state)state.textContent="Globe 3D connecté · monde entier";
    setTimeout(()=>{if(bazaWorldMapInstance)bazaWorldMapInstance.resize()},220);
   });
