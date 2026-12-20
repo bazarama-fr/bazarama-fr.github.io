@@ -4730,7 +4730,9 @@ function closeMemberMenu(){
 /* Les actions inline des rubriques doivent s'exécuter avant toute fermeture du menu.
    Ne pas intercepter les clics en phase capture : cela annulait les navigations. */
 $("memberMenu")?.addEventListener("click",event=>{
- if(event.target.closest(".member-menu-item"))closeMemberMenu();
+ if(!event.target.closest(".member-menu-item"))return;
+ if(document.body.classList.contains("creator-studio-mode"))closeCreatorDashboard(false);
+ else closeMemberMenu();
 });
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberMenu()});
 /* BAZARAMA_GROWTH_V1 */
@@ -7122,14 +7124,15 @@ async function showCreatorDashboard(){
   if(button){button.disabled=false;button.removeAttribute("aria-busy")}
  }
 }
-function closeCreatorDashboard(){
+function closeCreatorDashboard(returnHome=true){
  closeMemberMenu();
  const globalMenu=$("memberMenu"),anchor=globalMenu?.__creatorHomeAnchor;
  if(globalMenu&&anchor?.parentNode){anchor.parentNode.insertBefore(globalMenu,anchor);anchor.remove();delete globalMenu.__creatorHomeAnchor}
  $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode","creator-global-menu-open");
  document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");
  document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");
- $("featureDirectory")?.classList.remove("hidden");goHome();
+ $("featureDirectory")?.classList.remove("hidden");
+ if(returnHome)goHome();
 }
 function openCreatorTab(tab,scrollToPanel=true){
  const allowed=["overview","videos","stats","earnings","program","challenges","bonuses","tips"];
