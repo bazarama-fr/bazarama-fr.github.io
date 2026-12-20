@@ -4270,7 +4270,7 @@ function showAccount(){
  $("accountPanel").classList.remove("hidden");updateAccount();
  $("accountPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function showPublish(){if(!currentUser){showAccount();return}setMobileNav("publish");$("publishPanel").classList.remove("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function showPublish(){if(!currentUser){showAccount();return}if(document.body.classList.contains("creator-studio-mode")||!$("creatorDashboardPanel")?.classList.contains("hidden"))closeCreatorDashboard(false);showHomeSections(false);document.body.classList.remove("creator-studio-mode");$("creatorDashboardPanel")?.classList.add("hidden");setMobileNav("publish");$("publishPanel").classList.remove("hidden");$("accountPanel").classList.add("hidden");$("publishPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
