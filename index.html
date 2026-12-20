@@ -3831,6 +3831,28 @@ main>.hero{display:none!important}
   }
 }
 </style>
+<style id="baza-social-feed-video-size-70">
+/* Social Club mobile: reduce every feed video display area by 30%, without changing playback or image posts. */
+@media(max-width:650px){
+  #bvSectionPage[data-section="stories"] .social-post .social-media-wrap:has(> video){
+    width:70%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:9/15!important;
+    margin-inline:auto!important;
+    border-radius:18px!important;
+    overflow:hidden!important;
+  }
+  #bvSectionPage[data-section="stories"] .social-post .social-media-wrap:has(> video) > video{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
