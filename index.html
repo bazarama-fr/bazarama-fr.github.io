@@ -6407,7 +6407,12 @@ function bvOpenSocialMap(){
   document.body.classList.add("app-page-mode");
   $("memberArea")?.classList.add("hidden");
   $("bvLandingMenu")?.classList.add("hidden");
-  closeBazaramaSocial();
+  /* Ne pas appeler closeBazaramaSocial() ici : cette fonction exécute goHome(). */
+  if(typeof bvLiveRoomsTimer!=="undefined"&&bvLiveRoomsTimer){clearInterval(bvLiveRoomsTimer);bvLiveRoomsTimer=null}
+  if(typeof socialFeedObserver!=="undefined"&&socialFeedObserver){socialFeedObserver.disconnect();socialFeedObserver=null}
+  $("bazaramaSocialPanel")?.classList.add("hidden");
+  $("bazaramaSocialPanel")?.classList.remove("bv-landing-active");
+  document.body.classList.remove("social-mode");
   if(typeof showHomeSections==="function")showHomeSections(false);
   ["accountPanel","publishPanel","detailPanel","filterPanel","geoPanel","adminDashboardPanel","listingsPanel"].forEach(id=>$(id)?.classList.add("hidden"));
   bvOpenSection("maps");
