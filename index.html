@@ -9594,3 +9594,63 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
   background:transparent!important;
 }
 </style>
+
+
+<style id="baza-social-club-image-overlay-layout-20261220">
+/* Social Club: image intact, puis fondu alpha sur ses 40 % inférieurs.
+   Les Stories et le titre de découverte se posent dans le décor, pas dans des blocs séparés. */
+#bvSectionPage[data-section="stories"] .baza-stories-hero>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:top center!important;
+  transform:none!important;
+  -webkit-mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0,0,0,.88) 68%,
+    rgba(0,0,0,.52) 82%,
+    rgba(0,0,0,.18) 94%,
+    transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0,0,0,.88) 68%,
+    rgba(0,0,0,.52) 82%,
+    rgba(0,0,0,.18) 94%,
+    transparent 100%)!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-friends{
+  position:relative!important;
+  z-index:1!important;
+  padding:min(55vw,260px) 0 8px!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-section-title,
+#bvSectionPage[data-section="stories"] .baza-stories-friends-rail{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+  padding-bottom:22px!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-feed-heading{
+  background:linear-gradient(90deg,rgba(7,5,22,.30),rgba(7,5,22,.06))!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+#bvSectionPage[data-section="stories"] .baza-stories-discover-grid{
+  background:transparent!important;
+}
+@media(min-width:700px){
+  #bvSectionPage[data-section="stories"] .baza-stories-friends{
+    padding:min(55vw,300px) 0 8px!important;
+  }
+}
+</style>
