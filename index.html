@@ -8912,7 +8912,7 @@ main>.hero{display:none!important}
   const file=list[0];if(state.url)URL.revokeObjectURL(state.url);state.file=file;state.url=URL.createObjectURL(file);state.projectId=null;
   const video=$("bzsVideo"),img=$("bzsImage"),isVideo=file.type.startsWith("video/");
   video.pause();video.removeAttribute("src");video.load();img.classList.add("hidden");video.classList.toggle("hidden",!isVideo);
-  if(isVideo){video.src=state.url;video.onloadedmetadata=()=>{state.duration=Number.isFinite(video.duration)?video.duration:0;state.start=0;state.end=state.duration;updateTimeline();video.currentTime=0;};video.on timeupdate=undefined;}
+  if(isVideo){video.src=state.url;video.onloadedmetadata=()=>{state.duration=Number.isFinite(video.duration)?video.duration:0;state.start=0;state.end=state.duration;updateTimeline();video.currentTime=0;};video.onloadedmetadata=()=>{state.duration=Number.isFinite(video.duration)?video.duration:0;state.start=0;state.end=state.duration;updateTimeline();video.currentTime=0;};}
   else{img.src=state.url;img.classList.remove("hidden");state.duration=5;state.start=0;state.end=5;updateTimeline();}
   $("bzsPreview").classList.add("has-media");$("bzsMediaInfo").textContent=file.name+" · "+(isVideo?"Vidéo":"Photo");$("bzsVideoTrack").innerHTML='<span class="bzs-track-chip">'+file.name.replace(/[<>]/g,"")+'</span>';status("Média chargé. Ajuste le début et la fin, ajoute du texte ou une musique, puis enregistre ton projet.");
   $("bzsMediaInput").value="";
