@@ -3790,7 +3790,7 @@ main>.hero{display:none!important}
   </form>
 </section>
 
-<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><section id="homeLiveCarousel" class="home-live-carousel" aria-label="Diffusions en direct sur BAZARAMA"><div class="home-live-head"><div><span class="home-live-kicker"><i></i> BAZARAMA EN DIRECT</span><h3>Les LIVE en cours</h3><p>Retrouve et rejoins les créateurs en direct.</p></div><button type="button" class="home-live-refresh" onclick="loadHomeLiveCarousel()">↻ Actualiser</button></div><div id="homeLiveTrack" class="home-live-track" aria-live="polite"><div class="home-live-empty">Recherche des LIVE en cours…</div></div></section><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <div class="home-shortcuts" aria-label="Les univers Bazarama">
 <button class="home-shortcut" type="button" onclick="openBazaramaSocial()"><span class="hs-icon">▶️</span><span><strong>Baza Vibe</strong><small>Vidéos · Lives · Communauté</small></span></button>
 <button class="home-shortcut" type="button" onclick="openCommunity()"><span class="hs-icon">👥</span><span><strong>Bazarama</strong><small>Réseau social</small></span></button>
@@ -6760,6 +6760,36 @@ async function endBazaVibeLive(){
  finishNetwork();
 }
 
+let homeLiveCarouselBusy=false;
+async function loadHomeLiveCarousel(){
+ const track=$("homeLiveTrack");if(!track||!db||homeLiveCarouselBusy)return;
+ homeLiveCarouselBusy=true;
+ try{
+  const {data:result,error}=await db.functions.invoke("vibe-live-token",{body:{action:"list"}});
+  if(error||result?.error)throw new Error(result?.error||error?.message||"Chargement indisponible");
+  const lives=result?.lives||[];
+  if(!lives.length){track.innerHTML='<div class="home-live-empty"><span>◉</span><strong>Aucun LIVE pour le moment</strong><small>Les prochaines diffusions apparaîtront automatiquement ici.</small></div>';return}
+  const ids=[...new Set(lives.map(x=>x.host_id))];
+  const {data:profiles,error:profileError}=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);
+  if(profileError)console.warn("Profils des LIVE:",profileError);
+  const byId=new Map((profiles||[]).map(p=>[p.id,p]));
+  track.innerHTML=lives.map(live=>{
+   const profile=byId.get(live.host_id)||{};
+   const name=profile.display_name||"Créateur BAZARAMA";
+   const elapsed=Math.max(0,Math.floor((Date.now()-new Date(live.started_at).getTime())/60000));
+   const duration=elapsed<1?"À l'instant":elapsed<60?elapsed+" min":Math.floor(elapsed/60)+" h";
+   const avatar=profile.avatar_url||"assets/bazarama-avatar-default.svg";
+   return '<article class="home-live-card"><div class="home-live-card-top"><span class="home-live-badge"><i></i> EN DIRECT</span><small>'+duration+'</small></div><div class="home-live-creator"><img src="'+esc(avatar)+'" alt="" loading="lazy"><div><strong>'+esc(name)+'</strong><small>'+esc(live.title||"LIVE Baza Vibe")+'</small></div></div>'+(live.goal?'<p class="home-live-goal">'+esc(live.goal)+'</p>':'<p class="home-live-goal">Rejoins la communauté en direct.</p>')+'<button type="button" class="home-live-watch" data-home-live-id="'+esc(live.id)+'">REGARDER LE LIVE <span>➜</span></button></article>';
+  }).join("");
+  track.querySelectorAll("[data-home-live-id]").forEach(button=>button.addEventListener("click",()=>{
+   if(typeof joinBazaVibeLive==="function")joinBazaVibeLive(button.dataset.homeLiveId);
+   else openBazaramaSocial();
+  }));
+ }catch(error){
+  console.warn("Annuaire LIVE accueil:",error);
+  track.innerHTML='<div class="home-live-empty home-live-error"><strong>Les LIVE sont momentanément indisponibles.</strong><small>La liste sera actualisée automatiquement.</small></div>';
+ }finally{homeLiveCarouselBusy=false}
+}
 async function loadBvLiveRooms(){
  const box=$("bvLiveRoomList");if(!box||!db)return;
  const {data:result,error}=await db.functions.invoke("vibe-live-token",{body:{action:"list"}});
@@ -8638,6 +8668,35 @@ main>.hero{display:none!important}
 .bv-live-directory-card p{color:#d4c3e6;font-size:12px}
 .bv-live-directory-card .bv-section-action{width:100%;margin-top:8px}
 @media(max-width:520px){.bv-live-room-list{grid-template-columns:1fr!important}.bv-live-directory-grid{grid-template-columns:1fr}}
+</style>
+<style id="home-live-carousel-style">
+#homeLiveCarousel{margin:18px 0 22px;padding:15px 0 17px;border-top:1px solid rgba(54,225,255,.25);border-bottom:1px solid rgba(255,66,198,.3);background:radial-gradient(ellipse at 15% 0%,rgba(0,221,255,.12),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,35,190,.13),transparent 55%)}
+.home-live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 12px}
+.home-live-kicker{display:flex;align-items:center;gap:7px;color:#ff72d5;font-size:10px;font-weight:950;letter-spacing:1.5px}
+.home-live-kicker i,.home-live-badge i{width:7px;height:7px;border-radius:50%;background:#ff315e;box-shadow:0 0 10px #ff315e;display:inline-block;animation:homeLivePulse 1.4s infinite}
+.home-live-head h3{margin:5px 0 3px;color:#fff;font-size:clamp(18px,4vw,23px);font-weight:950}
+.home-live-head p{margin:0;color:#c9c4dc;font-size:11px}
+.home-live-refresh{flex:0 0 auto;border:1px solid rgba(65,226,255,.6);border-radius:20px;padding:8px 11px;background:#10152c;color:#65edff;font-size:11px;font-weight:850}
+.home-live-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:3px 12px 12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#d52ac7 transparent}
+.home-live-card{position:relative;display:flex;flex:0 0 min(78vw,260px);min-width:0;flex-direction:column;scroll-snap-align:start;padding:13px;border:1px solid rgba(255,69,205,.72);border-radius:17px;background:linear-gradient(145deg,#241039 0%,#10162f 75%);box-shadow:0 0 15px rgba(230,37,194,.16),inset 0 0 20px rgba(25,206,255,.06);color:#fff}
+.home-live-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.home-live-badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 8px;background:rgba(255,43,89,.13);color:#ff9ab3;font-size:9px;font-weight:950;letter-spacing:.8px}
+.home-live-card-top>small{color:#aaa4c5;font-size:10px}
+.home-live-creator{display:flex;align-items:center;gap:10px;min-width:0}
+.home-live-creator img{width:47px;height:47px;flex:0 0 47px;object-fit:cover;border-radius:50%;border:2px solid #ec4bc8;box-shadow:0 0 12px #ec4bc855}
+.home-live-creator>div{display:flex;min-width:0;flex-direction:column;gap:4px}
+.home-live-creator strong{overflow:hidden;color:#fff;font-size:13px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+.home-live-creator small{overflow:hidden;color:#c9c0df;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.home-live-goal{min-height:28px;margin:12px 0;color:#d9d1eb;font-size:11px;line-height:1.4}
+.home-live-watch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;border:1px solid #e63dbd;border-radius:11px;padding:10px 12px;background:linear-gradient(100deg,#e725a4,#7434dd);color:#fff;font-size:10px;font-weight:950;letter-spacing:.5px}
+.home-live-watch span{font-size:16px}
+.home-live-empty{display:flex;flex:0 0 100%;min-height:105px;align-items:center;justify-content:center;flex-direction:column;gap:7px;border:1px dashed rgba(60,225,255,.45);border-radius:15px;background:rgba(12,18,42,.65);color:#fff;text-align:center;padding:15px}
+.home-live-empty>span{color:#54edff;font-size:24px}
+.home-live-empty strong{font-size:13px}
+.home-live-empty small{color:#bcb6d2;font-size:11px}
+.home-live-error{border-color:rgba(255,100,150,.5)}
+@keyframes homeLivePulse{50%{opacity:.35;transform:scale(.75)}}
+@media(min-width:700px){.home-live-card{flex-basis:260px}.home-live-track{padding-left:16px;padding-right:16px}}
 </style>
 </body></html>
 
