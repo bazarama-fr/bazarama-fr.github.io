@@ -9509,6 +9509,28 @@ main>.hero{display:none!important}
 })();
 </script>
 
+
+<style id="bazarama-mobile-video-size-fix">
+/* Fil Baza Vibe : réduire uniquement les lecteurs contenant une vidéo de 30 %, sans toucher aux images. */
+@media (max-width: 699px){
+  #bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap:has(video){
+    width:70%!important;
+    max-width:70%!important;
+    margin:0 auto!important;
+    aspect-ratio:1.62/1!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  #bvSectionPage[data-section="feed"] #socialFeed .social-media-wrap:has(video) video{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
+</style>
 </body></html>
 
 
