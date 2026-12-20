@@ -7025,6 +7025,28 @@ async function endBazaVibeLive(){
  finishNetwork();
 }
 
+
+let homeSalesVideosBusy=false;
+async function loadHomeSalesVideos(){
+ const feed=$("homeSalesVideoFeed");if(!feed||!db||homeSalesVideosBusy)return;
+ homeSalesVideosBusy=true;
+ try{
+  const {data,error}=await db.from("listing_videos").select("listing_id,video_url,mime_type,listings!inner(id,title,description,price,city,postal_code,is_featured,featured_until,created_at,status,listing_images(image_url,position))").eq("listings.status","active").order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  const rows=(data||[]).filter(v=>v.video_url&&v.listings).sort((a,b)=>{
+   const af=Boolean(a.listings.is_featured&&a.listings.featured_until&&new Date(a.listings.featured_until)>new Date());
+   const bf=Boolean(b.listings.is_featured&&b.listings.featured_until&&new Date(b.listings.featured_until)>new Date());
+   return Number(bf)-Number(af)||new Date(b.listings.created_at)-new Date(a.listings.created_at);
+  });
+  if(!rows.length){feed.innerHTML='<div class="home-sales-video-empty"><strong>Aucune vidéo de vente pour le moment</strong><span>Les vidéos ajoutées aux annonces apparaîtront ici automatiquement.</span></div>';return}
+  feed.innerHTML=rows.map(v=>{
+   const l=v.listings;const image=(l.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;
+   const featured=Boolean(l.is_featured&&l.featured_until&&new Date(l.featured_until)>new Date());
+   return '<article class="home-sales-video-card"><div class="home-sales-video-player">'+(image?'<img class="home-sales-video-poster" src="'+esc(image)+'" alt="" loading="lazy">':'')+'<video controls playsinline muted preload="metadata"'+(image?' poster="'+esc(image)+'"':'')+'><source src="'+esc(v.video_url)+'" type="'+esc(v.mime_type||"video/mp4")+'"></video></div><div class="home-sales-video-info">'+(featured?'<span class="home-sales-featured">⭐ À LA UNE</span>':'')+'<div class="home-sales-video-title">'+esc(l.title||"Annonce")+'</div><strong class="home-sales-video-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €</strong><p>'+esc((l.description||"").slice(0,240))+'</p><small>📍 '+esc(l.city||"")+(l.postal_code?" "+esc(l.postal_code):"")+'</small><button type="button" onclick="openListingDetail(\''+esc(l.id)+'\')">Voir l’annonce complète</button></div></article>';
+  }).join("");
+ }catch(e){console.warn("Vidéos des annonces:",e);feed.innerHTML='<div class="home-sales-video-empty">Impossible de charger les vidéos pour le moment.</div>'}
+ finally{homeSalesVideosBusy=false}
+}
 let homeLiveCarouselBusy=false;
 async function loadHomeLiveCarousel(){
  const track=$("homeLiveTrack");if(!track||!db||homeLiveCarouselBusy)return;
