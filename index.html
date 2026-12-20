@@ -2460,7 +2460,7 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .bv-feed-composer-tools{display:flex;align-items:center;gap:7px}
 .bv-feed-composer-tools button{width:29px;height:34px;border:0;background:none;color:#9beeff;font-size:20px}
 .bv-feed-composer-tools .bv-feed-send{width:47px;height:47px;border-radius:50%;background:linear-gradient(135deg,#ff1bb7,#9b22db);color:#fff;font-size:23px;box-shadow:0 0 13px #fa24d7}
-.bv-feed-stories{display:flex;gap:13px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}
+.bv-story-viewer{position:fixed;inset:0;z-index:100500;background:#070817f7;display:flex;align-items:center;justify-content:center;padding:12px}.bv-story-frame{position:relative;width:min(100%,440px);height:min(88svh,820px);border:1px solid #35e8ff;border-radius:26px;overflow:hidden;background:#101326;box-shadow:0 0 32px #23dff955}.bv-story-frame img,.bv-story-frame video{width:100%;height:100%;object-fit:contain;background:#05060d}.bv-story-top{position:absolute;z-index:2;left:12px;right:12px;top:12px;display:flex;gap:4px}.bv-story-progress{height:3px;flex:1;background:#ffffff55;border-radius:4px;overflow:hidden}.bv-story-progress i{display:block;height:100%;background:#fff;width:0}.bv-story-author{position:absolute;z-index:3;top:26px;left:14px;color:#fff;text-shadow:0 1px 5px #000;font-weight:900}.bv-story-close,.bv-story-prev,.bv-story-next{position:absolute;z-index:4;border:1px solid #ffffff66;background:#080b1dcc;color:#fff;border-radius:50%;width:42px;height:42px;font-size:22px}.bv-story-close{right:12px;top:42px}.bv-story-prev{left:10px;top:50%}.bv-story-next{right:10px;top:50%}.bv-story-caption{position:absolute;bottom:22px;left:16px;right:16px;color:#fff;text-shadow:0 2px 6px #000;font-weight:700}.bv-story-add{border:1px solid #ff64d2;background:linear-gradient(110deg,#ed20aa,#8b35e9);color:white;border-radius:18px;padding:8px 12px;font-weight:900}.bv-feed-story-ring.has-unseen{box-shadow:0 0 0 3px #ff39bd,0 0 18px #ff39bd}.bv-feed-story-ring.has-seen{box-shadow:0 0 0 2px #48dff2}.bv-feed-story-ring img{object-fit:cover}.bv-feed-stories{display:flex;gap:13px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}
 .bv-feed-stories::-webkit-scrollbar{display:none}
 .bv-feed-story{flex:0 0 72px;display:grid;justify-items:center;gap:5px;min-width:0;border:0;background:none;color:#fff;text-align:center}
 .bv-feed-story-ring{position:relative;width:67px;height:67px;padding:3px;border:2px solid #f32de4;border-radius:50%;background:linear-gradient(135deg,#ff21bc,#7b35ff 55%,#24eaff);box-shadow:0 0 10px #ff23da,0 0 17px #24dfff55}
@@ -4137,7 +4137,7 @@ main>.hero{display:none!important}
 <div class="vibe-camera-top"><button onclick="closeVibeCamera()">✕</button><span>BAZA VIBE</span><button onclick="switchVibeCamera()">↻</button></div>
 <div class="vibe-camera-stage" id="vibeCameraStage"><video id="vibeCameraPreview" autoplay muted playsinline></video><div class="vibe-camera-hint">Double-touche pour changer de caméra</div><div class="vibe-camera-focus"></div></div>
 <div class="vibe-camera-controls"><button class="vibe-gallery" onclick="document.getElementById('vibeGalleryInput').click()">▧<small>Galerie</small></button><button id="vibeRecordButton" class="vibe-record" onclick="toggleVibeRecording()"><span></span></button><button class="vibe-camera-switch" onclick="switchVibeCamera()">↻<small>Retourner</small></button></div>
-<div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Utiliser la vidéo</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/*" hidden></div>
+<div class="vibe-camera-footer"><span id="vibeCameraStatus">Caméra frontale</span><button id="vibeUseVideo" class="hidden" onclick="useRecordedVibeVideo()">Publier dans le fil</button><button id="vibePublishStory" class="hidden" onclick="publishBazaStory(vibeRecordedFile||vibeStoryFile)">＋ Ajouter à ma Story</button><input id="vibeGalleryInput" type="file" accept="video/mp4,video/webm,image/jpeg,image/png,image/webp" hidden></div>
 </div>
 
 <div id="bazaStudioEditor" class="bzs-editor hidden" role="dialog" aria-modal="true" aria-label="Éditeur vidéo Baza Studio">
@@ -5754,14 +5754,67 @@ async function bvUpdateFeedAvatar(){
  try{if(currentUser&&db){const {data}=await db.from("profiles").select("avatar_url").eq("id",currentUser.id).maybeSingle();if(data?.avatar_url)url=data.avatar_url}}catch(error){console.warn("Avatar fil Baza Vibe:",error)}
  ["bvFeedHeaderAvatar","bvFeedComposerAvatar"].forEach(id=>{const el=$(id);if(el)el.src=url});
 }
-function bvRenderStoryRail(profiles){
- const rail=$("bvFeedStories");if(!rail)return;
+async function bvRenderStoryRail(){
+ const rail=$("bvFeedStories");if(!rail||!db)return;
  const selfUrl=$("bvFeedHeaderAvatar")?.src||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
- let html='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self"><img src="'+esc(selfUrl)+'" alt=""></span><span class="bv-feed-story-name">Votre Story</span></button>';
- const rows=(profiles||[]).filter(p=>p.id!==currentUser?.id).slice(0,12);
- html+=rows.map(p=>'<button class="bv-feed-story" type="button" onclick="openPublicCreator(\''+esc(p.username||"")+'\')"><span class="bv-feed-story-ring"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Créateur")+'</span></button>').join("");
- if(!rows.length)html+='<span class="bv-feed-story-empty">Les stories et créateurs apparaîtront ici.</span>';
+ const {data:stories,error}=await db.from("social_stories").select("id,user_id,media_url,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true}).limit(150);
+ if(error){console.warn("Stories Baza Vibe:",error.message);rail.innerHTML='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button>';return}
+ const rows=stories||[],ids=[...new Set(rows.map(x=>x.user_id))];
+ const {data:profiles}=ids.length?await db.from("profiles").select("id,display_name,avatar_url,username").in("id",ids):{data:[]};
+ const pmap=new Map((profiles||[]).map(p=>[p.id,p]));
+ const grouped=new Map();rows.forEach(x=>{if(!grouped.has(x.user_id))grouped.set(x.user_id,[]);grouped.get(x.user_id).push(x)});
+ const own=grouped.get(currentUser?.id)||[];
+ let html='<button class="bv-feed-story" type="button" onclick="'+(own.length?'openBazaStory(\\''+esc(currentUser.id)+'\\')':'openVibeCamera()')+'"><span class="bv-feed-story-ring is-self '+(own.length?'has-unseen':'')+'"><img src="'+esc(selfUrl)+'" alt=""><b class="bv-story-add">＋</b></span><span class="bv-feed-story-name">Votre Story</span></button>';
+ for(const [uid,list] of grouped){
+  if(uid===currentUser?.id)continue;
+  const p=pmap.get(uid)||{},last=list[list.length-1];
+  html+='<button class="bv-feed-story" type="button" onclick="openBazaStory(\\''+esc(uid)+'\\')"><span class="bv-feed-story-ring has-unseen"><img src="'+esc(p.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt="" loading="lazy"></span><span class="bv-feed-story-name">'+esc(p.display_name||p.username||"Membre")+'</span></button>';
+ }
  rail.innerHTML=html;
+}
+let bazaStoryState={items:[],index:0,timer:null};
+function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;document.getElementById("bazaStoryViewer")?.remove();const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src")}}
+async function openBazaStory(userId){
+ if(!db)return;
+ const {data,error}=await db.from("social_stories").select("id,user_id,media_url,media_type,caption,created_at,expires_at").eq("user_id",userId).gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true});
+ if(error||!data?.length)return;
+ const {data:profile}=await db.from("profiles").select("display_name,avatar_url,username").eq("id",userId).maybeSingle();
+ bazaStoryState={items:data,index:0,timer:null,profile:profile||{}};
+ if(!document.getElementById("bazaStoryViewer"))document.body.insertAdjacentHTML("beforeend",'<div id="bazaStoryViewer" class="bv-story-viewer" role="dialog" aria-modal="true" aria-label="Story Baza Vibe" onclick="if(event.target===this)closeBazaStory()"><div class="bv-story-frame" id="bazaStoryFrame"><div class="bv-story-top" id="bazaStoryProgress"></div><div class="bv-story-author" id="bazaStoryAuthor"></div><button class="bv-story-close" type="button" onclick="closeBazaStory()" aria-label="Fermer">×</button><button class="bv-story-prev" type="button" onclick="stepBazaStory(-1)" aria-label="Story précédente">‹</button><button class="bv-story-next" type="button" onclick="stepBazaStory(1)" aria-label="Story suivante">›</button><div id="bazaStoryMedia"></div><div class="bv-story-caption" id="bazaStoryCaption"></div></div></div>');
+ renderBazaStory();
+}
+function renderBazaStory(){
+ if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);
+ const item=bazaStoryState.items[bazaStoryState.index];if(!item){closeBazaStory();return}
+ const media=item.media_type==="video"?'<video id="bazaStoryVideo" src="'+esc(item.media_url)+'" autoplay playsinline controls></video>':'<img src="'+esc(item.media_url)+'" alt="Story Bazarama">';
+ $("bazaStoryMedia").innerHTML=media;
+ $("bazaStoryAuthor").textContent=bazaStoryState.profile?.display_name||bazaStoryState.profile?.username||"BAZARAMA";
+ $("bazaStoryCaption").textContent=item.caption||"";
+ $("bazaStoryProgress").innerHTML=bazaStoryState.items.map((x,i)=>'<span class="bv-story-progress"><i style="width:'+(i<bazaStoryState.index?'100%':'0%')+'"></i></span>').join("");
+ const progress=$("bazaStoryProgress").children[bazaStoryState.index]?.firstElementChild;
+ if(currentUser&&currentUser.id!==item.user_id)db.from("social_story_views").insert({story_id:item.id,viewer_id:currentUser.id}).then(({error})=>{if(error&&error.code!=="23505")console.warn("Vue Story:",error.message)});
+ const video=$("bazaStoryVideo");
+ if(video){video.onended=()=>stepBazaStory(1);video.onloadedmetadata=()=>{if(progress)progress.style.transition='width '+Math.min(15000,Math.max(3000,video.duration*1000))+'ms linear';requestAnimationFrame(()=>progress&&(progress.style.width='100%'))}}
+ else{if(progress){progress.style.transition='width 5000ms linear';requestAnimationFrame(()=>progress.style.width='100%')}bazaStoryState.timer=setTimeout(()=>stepBazaStory(1),5000)}
+}
+function stepBazaStory(delta){const next=bazaStoryState.index+delta;if(next<0||next>=bazaStoryState.items.length){closeBazaStory();return}bazaStoryState.index=next;renderBazaStory()}
+async function publishBazaStory(file){
+ if(!currentUser||!db||!file)return;
+ const status=$("vibeCameraStatus"),button=$("vibePublishStory");
+ if(!/^image\\/(jpeg|png|webp)$|^video\\/(mp4|webm)$/.test(file.type)){if(status)status.textContent="Format accepté : JPG, PNG, WebP, MP4 ou WebM.";return}
+ if(file.size>50*1024*1024){if(status)status.textContent="La Story doit faire 50 Mo maximum.";return}
+ if(button)button.disabled=true;if(status)status.textContent="Publication de ta Story…";
+ try{
+  const id=crypto.randomUUID(),ext=(file.name.split(".").pop()|| (file.type.startsWith("video/")?"webm":"jpg")).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=currentUser.id+"/stories/"+id+"."+ext;
+  const {error:uploadError}=await db.storage.from("social-media").upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {data:urlData}=db.storage.from("social-media").getPublicUrl(path);
+  const {error:insertError}=await db.from("social_stories").insert({id,user_id:currentUser.id,media_url:urlData.publicUrl,media_path:path,media_type:file.type.startsWith("video/")?"video":"image",caption:"",visibility:"public"});
+  if(insertError){await db.storage.from("social-media").remove([path]);throw insertError}
+  vibeRecordedFile=null;closeVibeCamera();await bvRenderStoryRail();alert("Ta Story est en ligne pour 24 heures !");
+ }catch(e){console.error("Publication Story:",e);if(status)status.textContent="Publication impossible : "+(e.message||"erreur inconnue")}
+ finally{if(button)button.disabled=false}
 }
 function bvOpenRewardsWithAnimation(){const door=document.querySelector("#bvLandingMenu .bv-vault-door");if(door){door.classList.remove("bv-vault-opening");void door.getBoundingClientRect();door.classList.add("bv-vault-opening")}setTimeout(()=>bvOpenSection("rewards"),460)}
 async function bvOpenSection(section){
@@ -7239,9 +7292,9 @@ async function startVibeCamera(facing){
 async function switchVibeCamera(){await startVibeCamera(vibeFacing==="user"?"environment":"user")}
 function closeVibeCamera(){if(vibeRecorder&&vibeRecorder.state==="recording")vibeRecorder.stop();if(vibeStream)vibeStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});vibeStream=null;const video=$("vibeCameraPreview");if(video){video.pause();video.srcObject=null} $("vibeCameraModal").classList.add("hidden")}
 $("vibeCameraStage").addEventListener("pointerup",()=>{const now=Date.now();if(now-vibeLastTap<320)switchVibeCamera();vibeLastTap=now});
-async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("vibeCameraStatus");if(!vibeStream){status.textContent="Caméra non disponible.";return}if(vibeRecorder&&vibeRecorder.state==="recording"){vibeRecorder.stop();btn.classList.remove("recording");return}const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!window.MediaRecorder){status.textContent="Enregistrement non pris en charge. Utilise la galerie.";return}vibeChunks=[];try{vibeRecorder=new MediaRecorder(vibeStream,mime?{mimeType:mime}:{});vibeRecorder.ondataavailable=e=>{if(e.data.size)vibeChunks.push(e.data)};vibeRecorder.onstop=()=>{const blob=new Blob(vibeChunks,{type:vibeRecorder.mimeType||"video/webm"});vibeRecordedFile=new File([blob],"baza-vibe-"+Date.now()+".webm",{type:blob.type});const dt=new DataTransfer();dt.items.add(vibeRecordedFile);$("socialMediaFile").files=dt.files;$("vibeUseVideo").classList.remove("hidden");status.textContent="Vidéo enregistrée · prête à publier";};vibeRecorder.start(500);btn.classList.add("recording");status.textContent="Enregistrement en cours…"}catch(e){status.textContent="Impossible de démarrer l’enregistrement."}}
+async function toggleVibeRecording(){const btn=$("vibeRecordButton"),status=$("vibeCameraStatus");if(!vibeStream){status.textContent="Caméra non disponible.";return}if(vibeRecorder&&vibeRecorder.state==="recording"){vibeRecorder.stop();btn.classList.remove("recording");return}const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!window.MediaRecorder){status.textContent="Enregistrement non pris en charge. Utilise la galerie.";return}vibeChunks=[];try{vibeRecorder=new MediaRecorder(vibeStream,mime?{mimeType:mime}:{});vibeRecorder.ondataavailable=e=>{if(e.data.size)vibeChunks.push(e.data)};vibeRecorder.onstop=()=>{const blob=new Blob(vibeChunks,{type:vibeRecorder.mimeType||"video/webm"});vibeRecordedFile=new File([blob],"baza-vibe-"+Date.now()+".webm",{type:blob.type});const dt=new DataTransfer();dt.items.add(vibeRecordedFile);$("socialMediaFile").files=dt.files;$("vibeUseVideo").classList.remove("hidden");$("vibePublishStory").classList.remove("hidden");status.textContent="Vidéo enregistrée · choisis Fil ou Story";};vibeRecorder.start(500);btn.classList.add("recording");status.textContent="Enregistrement en cours…"}catch(e){status.textContent="Impossible de démarrer l’enregistrement."}}
 function useRecordedVibeVideo(){if(!vibeRecordedFile)return;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ Vidéo enregistrée prête à publier";loadSocialListings()}
-$("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$("socialMediaFile").files=dt.files;closeVibeCamera();$("socialComposer").classList.remove("hidden");$("vibeSelectedMedia").textContent="✓ "+f.name;loadSocialListings()});
+let vibeStoryFile=null;$("vibeGalleryInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;vibeStoryFile=f;vibeRecordedFile=null;$("vibePublishStory").classList.remove("hidden");$("vibeUseVideo").classList.add("hidden");$("vibeCameraStatus").textContent="Média sélectionné · ajoute-le à ta Story"});
 
 function renderBazaVibeBadges(postsCount,followersCount,likesCount){
  const badges=[
