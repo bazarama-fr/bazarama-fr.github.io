@@ -3755,6 +3755,25 @@ main>.hero{display:none!important}
 .baza-stories-discover{padding-top:0}
 .baza-stories-bottom{height:calc(70px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 .baza-stories-screen{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+.baza-stories-discover-card{cursor:pointer}
+.baza-stories-discover-play{position:absolute;z-index:4;right:11px;top:11px;width:34px;height:34px;border:1px solid #ffffff80;border-radius:50%;display:grid;place-items:center;background:#090719a8;color:#fff;font-size:12px;backdrop-filter:blur(8px)}
+.baza-discover-open{overflow:hidden!important}
+.baza-discover-viewer{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 10%,#302052 0%,#090719 58%,#03020b 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+.baza-discover-viewer-top{height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.baza-discover-viewer-top span{font-size:11px;letter-spacing:2px;font-weight:950;color:#60eaff}
+.baza-discover-viewer-top span b{color:#fff;margin-left:8px;letter-spacing:0}
+.baza-discover-viewer-top button{width:42px;height:42px;border:1px solid #ffffff25;border-radius:14px;background:#ffffff12;color:#fff;font-size:27px}
+.baza-discover-viewer-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;margin:10px 0 14px;overflow:hidden;border:1px solid #ffffff25;border-radius:22px;background:#05040c;box-shadow:0 20px 70px #0009}
+.baza-discover-viewer-media{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;background:#05040c}
+.baza-discover-hit{position:absolute;z-index:3;top:0;bottom:0;width:25%;border:0;background:transparent}
+.baza-discover-hit.prev{left:0}.baza-discover-hit.next{right:0}
+.baza-discover-viewer-caption{padding:10px 5px 8px;max-height:22vh;overflow:auto}
+.baza-discover-viewer-caption strong{font-size:17px;font-weight:950}
+.baza-discover-viewer-caption p{font-size:13px;line-height:1.45;color:#e3dcef;white-space:pre-wrap;margin:7px 0 12px}
+.baza-discover-viewer-caption button{border:1px solid #ffffff2e;border-radius:999px;background:linear-gradient(100deg,#d92fc5,#7446ff 60%,#20cce9);color:white;padding:11px 17px;font-size:12px;font-weight:900}
+@media(min-width:700px){.baza-discover-viewer{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.baza-stories-discover-media img,.baza-stories-discover-media video{transition:none}}
 </style>
 </head>
 <body>
@@ -5889,17 +5908,44 @@ function bvToggleAllStories(button){
  const expanded=rail.classList.toggle("is-expanded");
  if(button){button.innerHTML=expanded?'Réduire <span>⌃</span>':'Voir tout <span>›</span>';button.setAttribute("aria-expanded",String(expanded))}
 }
+let bazaDiscoverState={items:[],index:0};
 async function loadBazaStoriesDiscover(){
  const box=$("bazaStoriesDiscover");if(!box)return;
  if(!db){box.innerHTML='<div class="bv-section-empty">Connexion à Baza Vibe indisponible.</div>';return}
- const {data:posts,error}=await db.from("social_posts").select("id,author_id,media_url,media_type,caption,created_at").order("created_at",{ascending:false}).limit(12);
+ const {data:posts,error}=await db.from("social_posts").select("id,author_id,media_url,media_type,caption,created_at").order("created_at",{ascending:false}).limit(20);
  if(error){box.innerHTML='<div class="bv-section-empty">Découvertes indisponibles pour le moment.</div>';return}
  if(!posts?.length){box.innerHTML='<div class="bv-section-empty">Les découvertes de la communauté apparaîtront ici.</div>';return}
  const ids=[...new Set(posts.map(p=>p.author_id))];
  const {data:profiles}=ids.length?await db.from("profiles").select("id,display_name,avatar_url,username").in("id",ids):{data:[]};
  const pmap=new Map((profiles||[]).map(p=>[p.id,p]));
- box.innerHTML=posts.map(p=>{const profile=pmap.get(p.author_id)||{},name=profile.display_name||profile.username||"Créateur Bazarama";const media=p.media_type==="video"?'<video src="'+esc(p.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(p.media_url)+'" alt="" loading="lazy">';return '<button class="baza-stories-discover-card" type="button" onclick="bvOpenSection(\'feed\');setTimeout(()=>{const target=document.getElementById(\'socialPost_'+esc(p.id)+'\');target?.scrollIntoView({behavior:\'smooth\',block:\'start\'})},500)"><span class="baza-stories-discover-media">'+media+'</span><span class="baza-stories-discover-author">'+esc(name)+'</span></button>'}).join("");
+ bazaDiscoverState.items=posts.map(p=>({...p,creator:pmap.get(p.author_id)||{}}));
+ box.innerHTML=bazaDiscoverState.items.map((p,index)=>{const name=p.creator.display_name||p.creator.username||"Créateur Bazarama";const video=p.media_type==="video";const media=video?'<video src="'+esc(p.media_url)+'" muted playsinline preload="metadata"></video>':'<img src="'+esc(p.media_url)+'" alt="" loading="lazy">';return '<button class="baza-stories-discover-card" type="button" onclick="openBazaDiscover('+index+')" aria-label="Voir la publication de '+esc(name)+'"><span class="baza-stories-discover-media">'+media+'</span><span class="baza-stories-discover-author">'+esc(name)+'</span><span class="baza-stories-discover-play" aria-hidden="true">▶</span></button>'}).join("");
 }
+function closeBazaDiscover(){
+ const viewer=$("bazaDiscoverViewer");if(!viewer)return;
+ const video=viewer.querySelector("video");if(video){video.pause();video.removeAttribute("src");video.load()}
+ viewer.remove();document.body.classList.remove("baza-discover-open");
+}
+function stepBazaDiscover(delta){
+ const next=bazaDiscoverState.index+delta;
+ if(next<0||next>=bazaDiscoverState.items.length){closeBazaDiscover();return}
+ bazaDiscoverState.index=next;renderBazaDiscover();
+}
+function renderBazaDiscover(){
+ const viewer=$("bazaDiscoverViewer"),item=bazaDiscoverState.items[bazaDiscoverState.index];if(!viewer||!item)return;
+ const media=item.media_type==="video"?'<video class="baza-discover-viewer-media" src="'+esc(item.media_url)+'" autoplay playsinline controls></video>':'<img class="baza-discover-viewer-media" src="'+esc(item.media_url)+'" alt="Publication Bazarama">';
+ const creator=item.creator||{},name=creator.display_name||creator.username||"Créateur Bazarama";
+ viewer.innerHTML='<div class="baza-discover-viewer-top"><button type="button" onclick="closeBazaDiscover()" aria-label="Fermer">×</button><span>DÉCOUVRIR <b>'+ (bazaDiscoverState.index+1)+' / '+bazaDiscoverState.items.length+'</b></span><button type="button" onclick="bvOpenSection(\'feed\');closeBazaDiscover()" aria-label="Ouvrir le fil">▤</button></div><div class="baza-discover-viewer-stage"><button class="baza-discover-hit prev" type="button" onclick="stepBazaDiscover(-1)" aria-label="Publication précédente"></button>'+media+'<button class="baza-discover-hit next" type="button" onclick="stepBazaDiscover(1)" aria-label="Publication suivante"></button></div><div class="baza-discover-viewer-caption"><strong>'+esc(name)+'</strong>'+(item.caption?'<p>'+esc(item.caption)+'</p>':'')+'<button type="button" onclick="bvOpenSection(\'feed\');closeBazaDiscover()">Voir dans le fil <span>↗</span></button></div>';
+ const video=viewer.querySelector("video");if(video){video.muted=true;video.play().catch(()=>{})}
+}
+function openBazaDiscover(index){
+ if(!bazaDiscoverState.items[index])return;
+ bazaDiscoverState.index=index;
+ let viewer=$("bazaDiscoverViewer");
+ if(!viewer){document.body.insertAdjacentHTML("beforeend",'<div id="bazaDiscoverViewer" class="baza-discover-viewer" role="dialog" aria-modal="true" aria-label="Découvrir les publications" onclick="if(event.target===this)closeBazaDiscover()"></div>');viewer=$("bazaDiscoverViewer")}
+ document.body.classList.add("baza-discover-open");renderBazaDiscover();
+}
+
 let bazaStoryState={items:[],index:0,timer:null};
 function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src");v.load()}document.getElementById("bazaStoryViewer")?.remove()}
 async function openBazaStory(userId){
