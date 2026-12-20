@@ -1707,6 +1707,20 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .community-close{font-size:25px!important;line-height:1!important}
 @media(max-width:650px){.community-head-actions{gap:6px}.community-bell,.community-close{width:39px!important;height:39px!important}}
 
+
+/* BAZARAMA — filtre compact déroulant sur l'accueil */
+.home-filter-dropdown{display:block;margin:14px 5px 18px;border:1px solid rgba(43,220,239,.65);border-radius:18px;background:linear-gradient(135deg,rgba(17,20,48,.98),rgba(30,12,43,.98));box-shadow:0 0 18px rgba(27,205,235,.12),inset 0 0 18px rgba(227,47,190,.05);overflow:hidden;color:#f8f5ff}
+.home-filter-dropdown>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 15px;cursor:pointer;user-select:none}
+.home-filter-dropdown>summary::-webkit-details-marker{display:none}
+.home-filter-summary-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(135deg,#ed28bd,#8d2cf0);box-shadow:0 0 15px #e52bbb66;font-size:23px}
+.home-filter-summary-copy{display:grid;gap:3px;flex:1;min-width:0}.home-filter-summary-copy strong{font-size:15px;letter-spacing:.01em}.home-filter-summary-copy small{font-size:11px;color:#c5bfd8}
+.home-filter-summary-count{width:30px;height:30px;display:grid;place-items:center;border:1px solid #35d7e8;border-radius:50%;color:#61efff;font-size:20px;transition:transform .2s}
+.home-filter-dropdown[open]>summary{border-bottom:1px solid #49335f}.home-filter-dropdown[open] .home-filter-summary-count{transform:rotate(180deg)}
+.home-filter-dropdown-body{padding:14px 13px 16px}.home-filter-dropdown .filter-page-title{display:none}.home-filter-dropdown .filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-filter-dropdown .filter-grid label{font-size:12px;color:#eee8fb}.home-filter-dropdown .filter-grid input,.home-filter-dropdown .filter-grid select{min-width:0;width:100%;border:1px solid #65527d;border-radius:12px;background:#17142b;color:#fff;padding:11px 9px;font-size:13px}.home-filter-dropdown .geo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.home-filter-dropdown .geo-actions button{flex:1;min-width:135px}
+.listing-video-badge{display:inline-flex!important;align-items:center;gap:5px;margin:0 0 7px!important;padding:5px 9px!important;border:1px solid #38e8f4!important;border-radius:999px!important;background:linear-gradient(100deg,#123b55,#25205a)!important;color:#8ffaff!important;font-size:10px!important;font-weight:1000!important;letter-spacing:.06em;box-shadow:0 0 10px #24ddeb55}
+.listing-card-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+@media(max-width:650px){.home-filter-dropdown{margin:12px 5px 16px}.home-filter-dropdown-body{padding:12px 10px}.home-filter-dropdown .filter-grid{gap:9px}.home-filter-dropdown .filter-grid input,.home-filter-dropdown .filter-grid select{font-size:12px;padding:10px 7px}}
+
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -3767,8 +3781,9 @@ main>.hero{display:none!important}
 <button type="button" onclick="loadLatestListings()">🆕 Nouvelles</button>
 <button type="button" onclick="openGeoPage()">📍 Autour de moi</button>
 </div>
-<section class="panel hidden" id="filterPanel">
-<div class="filter-page-title"><button type="button" onclick="closeFiltersPage()" aria-label="Retour">←</button><h2>Filtres</h2></div>
+<details class="home-filter-dropdown" id="filterPanel">
+<summary><span class="home-filter-summary-icon">☷</span><span class="home-filter-summary-copy"><strong>Filtrer les annonces</strong><small>Prix, état, vendeur, marque…</small></span><span class="home-filter-summary-count" aria-hidden="true">⌄</span></summary>
+<div class="home-filter-dropdown-body">
 <div class="filter-grid">
 <label>Prix minimum (€)<input type="number" id="minPrice" min="0" placeholder="0"></label>
 <label>Prix maximum (€)<input type="number" id="maxPrice" min="0" placeholder="Sans limite"></label>
@@ -3785,7 +3800,8 @@ main>.hero{display:none!important}
 <label id="storageWrap">Stockage<select id="storageFilter"><option value="">Tous</option><option>32 Go</option><option>64 Go</option><option>128 Go</option><option>256 Go</option><option>512 Go</option><option>1 To</option></select></label>
 </div>
 <div class="geo-actions"><button class="neon" onclick="closeFiltersPage()">Afficher les résultats</button><button class="plain" onclick="resetFilters()">Réinitialiser les filtres</button></div>
-</section>
+</div>
+</details>
 
 <section class="panel hidden account-premium" id="accountPanel">
   <div class="account-back-row"><button type="button" class="account-back" onclick="goHome()">← Retour au site</button></div>
@@ -4312,8 +4328,8 @@ function mobileNavigate(where){
  }
 }
 
-function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("filterPanel").scrollIntoView({behavior:"smooth",block:"start"})}
-function closeFiltersPage(){filtersPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").open=true;$("filterPanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function closeFiltersPage(){filtersPageActive=false;$("filterPanel").open=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings()}
 function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeGeoPage(){geoPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 
@@ -4369,7 +4385,7 @@ function chooseCategory(id){
   $("listingsHeading").textContent=id===null?"Toutes les annonces":"Annonces : "+(category?.name||"Catégorie");
   $("categoryBackButton").classList.remove("hidden");
   [$("geoPanel"),$("accountPanel"),$("publishPanel"),document.querySelector(".search"),document.querySelector(".hero"),document.querySelector(".heading"),$("categories")].forEach(el=>{if(el)el.classList.add("hidden")});
-  filtersPageActive=false;geoPageActive=false;$("filterPanel").classList.remove("hidden");$("listingsPanel").classList.remove("hidden");
+  filtersPageActive=false;geoPageActive=false;$("filterPanel").classList.remove("hidden");$("filterPanel").open=false;$("listingsPanel").classList.remove("hidden");
   document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
   loadBrands();loadListings();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -4432,7 +4448,7 @@ rows.sort((a,b)=>{
  if(sort==="price_desc")return Number(b.price)-Number(a.price);
  return new Date(b.created_at)-new Date(a.created_at);
 });
-if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';if(openResults)openSearchResults(0);return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy" decoding="async"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';const featured=Boolean(i.is_featured&&i.featured_until&&new Date(i.featured_until).getTime()>Date.now());const hasVideo=videoListingIds.has(i.id)|| (Array.isArray(i.listing_videos)?i.listing_videos.length>0:Boolean(i.listing_videos?.video_url));return `<article class="card listing-feed-card ${featured?'featured-active':''}"><div class="listing-photo-link" onclick="openListingDetail('${i.id}')" role="button" tabindex="0" aria-label="Voir ${esc(i.title)}">${photo}</div><button class="favorite-float" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite('${i.id}')">♡</button><div class="content">${featured?'<span class="featured-badge">⭐ À LA UNE</span>':''}${hasVideo?'<span class="pill" aria-label="Cette annonce contient une vidéo">▶ VIDÉO</span>':''}<div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3 onclick="openListingDetail('${i.id}')" style="cursor:pointer">${esc(i.title)}</h3><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><div class="feed-pills">${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}</div>${(i.year||i.mileage!=null||i.fuel)?`<p class="feed-details">${[i.year?esc(i.year):"",i.mileage!=null?Number(i.mileage).toLocaleString("fr-FR")+" km":"",i.fuel?esc(i.fuel):""].filter(Boolean).join(" · ")}</p>`:""}<p class="feed-location">${esc(i.city||"")}${i.postal_code?" "+esc(i.postal_code):""}</p><button class="feed-view" onclick="openListingDetail('${i.id}')">Voir l'annonce</button></div></article>`}).join("");if(openResults)openSearchResults(rows.length)}
+if(!rows.length){showMessage("Aucune annonce ne correspond à ces critères. Élargissez votre recherche.");$("listings").innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◇</div><p><strong>Aucune annonce trouvée.</strong></p><button class="neon" onclick="resetFilters();clearGeo()">Effacer les filtres</button></div>';if(openResults)openSearchResults(0);return}showMessage(rows.length+" annonce(s) affichée(s).");$("listings").innerHTML=rows.map(i=>{const img=(i.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;const photo=img?`<div class="photo"><img src="${esc(img)}" alt="${esc(i.title)}" loading="lazy" decoding="async"></div>`:'<div class="photo" aria-label="Aucune photo fournie">📦</div>';const featured=Boolean(i.is_featured&&i.featured_until&&new Date(i.featured_until).getTime()>Date.now());const hasVideo=videoListingIds.has(i.id)|| (Array.isArray(i.listing_videos)?i.listing_videos.length>0:Boolean(i.listing_videos?.video_url));return `<article class="card listing-feed-card ${featured?'featured-active':''}"><div class="listing-photo-link" onclick="openListingDetail('${i.id}')" role="button" tabindex="0" aria-label="Voir ${esc(i.title)}">${photo}</div><button class="favorite-float" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite('${i.id}')">♡</button><div class="content">${featured?'<span class="featured-badge">⭐ À LA UNE</span>':''}${hasVideo?'<div class="listing-card-badges"><span class="listing-video-badge" aria-label="Cette annonce contient une vidéo">▶ VIDÉO</span></div>':''}<div class="muted">${esc(i.categories?.name||"Annonce")}</div><h3 onclick="openListingDetail('${i.id}')" style="cursor:pointer">${esc(i.title)}</h3><div class="price">${Number(i.price).toLocaleString("fr-FR")} € ${i.negotiable?'<span class="pill">Négociable</span>':''}</div><div class="feed-pills">${i.condition?`<span class="pill">${esc(i.condition)}</span>`:""}${i.seller_type?`<span class="pill">${esc(i.seller_type)}</span>`:""}</div>${(i.year||i.mileage!=null||i.fuel)?`<p class="feed-details">${[i.year?esc(i.year):"",i.mileage!=null?Number(i.mileage).toLocaleString("fr-FR")+" km":"",i.fuel?esc(i.fuel):""].filter(Boolean).join(" · ")}</p>`:""}<p class="feed-location">${esc(i.city||"")}${i.postal_code?" "+esc(i.postal_code):""}</p><button class="feed-view" onclick="openListingDetail('${i.id}')">Voir l'annonce</button></div></article>`}).join("");if(openResults)openSearchResults(rows.length)}
 function openSearchResults(count){const overlay=$("searchResultsOverlay"),list=$("searchResultsList"),summary=$("searchResultsSummary"),term=$("searchInput").value.trim();$("searchResultsTitle").textContent=term?"Résultats pour « "+term+" »":"Toutes les annonces";summary.textContent=count?count+" annonce(s) trouvée(s).":"Aucun résultat trouvé. Essayez un autre mot-clé ou élargissez vos critères.";list.innerHTML=count?$("listings").innerHTML:'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔎</div><p><strong>Aucun résultat trouvé.</strong></p><p>Essayez un autre mot-clé ou élargissez vos critères.</p></div>';overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";window.scrollTo(0,0)}
 function closeSearchResults(){const overlay=$("searchResultsOverlay");if(!overlay)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";document.body.classList.remove("app-page-mode");window.scrollTo(0,0)}
 function distanceKm(a,b,c,d){const r=x=>x*Math.PI/180;const dLat=r(c-a),dLon=r(d-b);const x=Math.sin(dLat/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
