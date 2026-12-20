@@ -6399,9 +6399,31 @@ function bvOpenSocialMoreAction(action){
  bvExitSocialInboxToSection(action==="discover"?"search":"notifications");
 }
 function bvOpenSocialMap(){
- bvLeaveInboxForAction(()=>{
+ try{
+  /* Quitter réellement le conteneur Chat avant d'afficher WORLD au-dessus de l'application. */
+  bvStopSocialThreadPolling();
+  bvSocialActiveThread=null;
+  document.body.classList.remove("baza-vibe-chat-mode","home-page-mode");
+  document.body.classList.add("app-page-mode");
+  $("memberArea")?.classList.add("hidden");
+  $("bvLandingMenu")?.classList.add("hidden");
+  closeBazaramaSocial();
+  if(typeof showHomeSections==="function")showHomeSections(false);
+  ["accountPanel","publishPanel","detailPanel","filterPanel","geoPanel","adminDashboardPanel","listingsPanel"].forEach(id=>$(id)?.classList.add("hidden"));
   bvOpenSection("maps");
- });
+  const page=$("bvSectionPage");
+  if(page){
+   page.classList.remove("hidden");
+   page.style.display="block";
+   page.style.zIndex="10050";
+   page.dataset.section="maps";
+  }
+  window.scrollTo({top:0,behavior:"instant"});
+ }catch(error){
+  console.error("Ouverture BAZARAMA WORLD depuis Social Club:",error);
+  const page=$("bvSectionPage");
+  if(page){page.classList.remove("hidden");page.style.display="block";page.style.zIndex="10050"}
+ }
 }
 function bvLaunchNearbyMap(){
  const status=$("bvNearbyMapStatus");
