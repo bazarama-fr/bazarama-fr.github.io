@@ -4328,7 +4328,7 @@ function mobileNavigate(where){
  }
 }
 
-function openFiltersPage(){filtersPageActive=true;geoPageActive=false;categoryPageActive=false;showHomeSections(true);$("filterPanel").open=true;$("filterPanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function openFiltersPage(){filtersPageActive=false;geoPageActive=false;showHomeSections(true);$("filterPanel").open=true;$("filterPanel").scrollIntoView({behavior:"smooth",block:"nearest"})}
 function closeFiltersPage(){filtersPageActive=false;$("filterPanel").open=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings()}
 function openGeoPage(){geoPageActive=true;filtersPageActive=false;categoryPageActive=false;showHomeSections(true);$("geoPanel").classList.remove("hidden");$("listingsPanel").classList.add("hidden");$("geoPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeGeoPage(){geoPageActive=false;showHomeSections(true);$("listingsPanel").classList.remove("hidden");loadListings();$("listingsPanel").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -4742,7 +4742,7 @@ $("listingForm").addEventListener("submit",async e=>{
 let currentDetailId=null;
 let currentDetailImages=[];
 let currentLightboxIndex=0;
-function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||(!filtersPageActive&&!categoryPageActive));['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const featureDirectory=$('featureDirectory');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,heading,cats,featureDirectory].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
+function showHomeSections(show){if(show)$("memberArea").classList.add("hidden");$("geoPanel").classList.toggle("hidden",!show||!geoPageActive);$("filterPanel").classList.toggle("hidden",!show||geoPageActive);['accountPanel','publishPanel'].forEach(id=>$(id).classList.add('hidden'));const search=document.querySelector('.search');const quick=document.querySelector('.quick-search-tools');const hero=document.querySelector('.hero');const heading=document.querySelector('.heading');const cats=$('categories');const featureDirectory=$('featureDirectory');const listingsPanel=$('listings').closest('.panel');[search,quick,hero,heading,cats,featureDirectory].forEach(el=>{if(el)el.classList.toggle('hidden',!show||filtersPageActive||geoPageActive||categoryPageActive)});if(listingsPanel)listingsPanel.classList.toggle('hidden',!show||filtersPageActive||geoPageActive);}
 async function removeMyListingFromDetail(listingId,title){
  if(!currentUser||!db)return;
  const choice=prompt("Pourquoi retirer cette annonce ?\n\n1 = Vendue grâce à Bazarama\n2 = Vendue ailleurs\n3 = Autre raison\n\nSaisissez 1, 2 ou 3.");
