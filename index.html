@@ -4714,11 +4714,19 @@ function toggleMemberMenu(){
  if(button)button.setAttribute("aria-expanded",String(open));
 }
 function toggleCreatorGlobalMenu(button){
- toggleMemberMenu();
- const opened=$("memberMenu")?.classList.contains("open");
+ const menu=$("memberMenu");
  const inCreator=!$("creatorDashboardPanel")?.classList.contains("hidden");
- document.body.classList.toggle("creator-global-menu-open",Boolean(opened&&inCreator));
- if(button)button.setAttribute("aria-expanded",String(Boolean(opened)));
+ if(!menu)return;
+ const willOpen=!menu.classList.contains("open");
+ /* Sortir le menu du Creator Studio : son parent possède overflow:hidden et peut
+    transformer le fixed en zone de défilement liée à la page d'accueil. */
+ if(willOpen&&inCreator&&menu.parentElement!==document.body)document.body.append(menu);
+ if(willOpen){
+  menu.classList.add("open");
+  document.body.classList.add("member-menu-open");
+  document.body.classList.toggle("creator-global-menu-open",inCreator);
+ }else closeMemberMenu();
+ if(button)button.setAttribute("aria-expanded",String(willOpen));
 }
 function closeMemberMenu(){
  const menu=$("memberMenu"),button=document.querySelector(".menu-trigger");
@@ -4726,6 +4734,9 @@ function closeMemberMenu(){
  document.body.classList.remove("member-menu-open","creator-global-menu-open");
  if(button)button.setAttribute("aria-expanded","false");
  document.querySelector('#creatorDashboardPanel .cs2-mobile-topbar [aria-controls="memberMenu"]')?.setAttribute("aria-expanded","false");
+ /* Restaurer le menu à son emplacement initial après fermeture. */
+ const anchor=menu?.__creatorHomeAnchor;
+ if(menu&&anchor?.parentNode&&menu.parentElement!==anchor.parentNode)anchor.parentNode.insertBefore(menu,anchor);
 }
 /* Les actions inline des rubriques doivent s'exécuter avant toute fermeture du menu.
    Ne pas intercepter les clics en phase capture : cela annulait les navigations. */
@@ -7094,15 +7105,13 @@ async function showCreatorDashboard(){
   $("growthHub")?.classList.add("hidden");
   $("featureDirectory")?.classList.add("hidden");
   if(!panel)throw new Error("La page Creator Studio est absente de cette version du site.");
-  /* Déplacer le menu dans le panneau Creator Studio : le layout masque les autres enfants de #mainContent. */
+  /* Garder le menu à son emplacement d'origine. Il sera temporairement téléporté
+     directement sous body à l'ouverture pour échapper au overflow:hidden du dashboard. */
   const globalMenu=$("memberMenu");
-  if(globalMenu&&globalMenu.parentElement!==panel){
-   if(!globalMenu.__creatorHomeAnchor){
-    const anchor=document.createComment("BAZARAMA global menu original position");
-    globalMenu.parentNode.insertBefore(anchor,globalMenu);
-    globalMenu.__creatorHomeAnchor=anchor;
-   }
-   panel.prepend(globalMenu);
+  if(globalMenu&&!globalMenu.__creatorHomeAnchor){
+   const anchor=document.createComment("BAZARAMA global menu original position");
+   globalMenu.parentNode.insertBefore(anchor,globalMenu);
+   globalMenu.__creatorHomeAnchor=anchor;
   }
   panel.classList.remove("hidden");
   panel.style.display="block";
@@ -8884,9 +8893,11 @@ body.creator-global-menu-open #memberMenu button:active{background:#e72bbd33!imp
 @media(min-width:700px){body.creator-global-menu-open #memberMenu{left:24px!important;right:auto!important;top:88px!important;width:360px!important}}
 
 /* Menu dans Creator Studio : panneau réellement scrollable, croix fixe et clics actifs. */
-body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu.open{
+/* Le menu est monté directement sous body pendant son ouverture : aucun parent
+   avec overflow:hidden/transform ne peut détourner le geste tactile vers le dashboard. */
+body.creator-studio-mode.creator-global-menu-open #memberMenu.open{
  display:flex!important;visibility:visible!important;pointer-events:auto!important;
- position:fixed!important;z-index:2147483000!important;
+ position:fixed!important;z-index:2147483647!important;
  top:calc(env(safe-area-inset-top,0px) + 64px)!important;
  bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
  left:12px!important;right:12px!important;width:auto!important;max-width:420px!important;
@@ -8895,19 +8906,19 @@ body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #member
  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
  touch-action:pan-y!important;
 }
-body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu .member-menu-head{
+body.creator-studio-mode.creator-global-menu-open #memberMenu .member-menu-head{
  position:sticky!important;top:0!important;z-index:2!important;flex:none!important;
  background:linear-gradient(155deg,#17102e 0%,#090b20 95%)!important;
  padding-bottom:12px!important;
 }
-body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu .member-menu-items{
- display:grid!important;flex:none!important;overflow:visible!important;padding-bottom:18px!important;
+body.creator-studio-mode.creator-global-menu-open #memberMenu .member-menu-items{
+ display:grid!important;flex:none!important;overflow:visible!important;padding-bottom:24px!important;
 }
-body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu button{
+body.creator-studio-mode.creator-global-menu-open #memberMenu button{
  pointer-events:auto!important;touch-action:manipulation!important;
 }
 @media(min-width:700px){
- body.creator-studio-mode.creator-global-menu-open #creatorDashboardPanel #memberMenu{
+ body.creator-studio-mode.creator-global-menu-open #memberMenu{
   left:24px!important;right:auto!important;width:360px!important;top:80px!important;
   bottom:20px!important;
  }
