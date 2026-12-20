@@ -4091,6 +4091,25 @@ main>.hero{display:none!important}
 .baza-world-prop-popup strong{color:#51edff;font-size:14px}
 @keyframes bazaPropBob{50%{transform:translateY(-5px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.baza-world-prop-glyph{animation:none}.baza-world-prop{transition:none}}
+</style><style id="bazarama-world-props-cinematic-v2">
+.baza-world-prop{gap:4px!important;filter:drop-shadow(0 8px 8px #020617)!important}
+.baza-world-prop-stage{position:relative;width:58px;height:66px;display:grid;place-items:center;perspective:160px}
+.baza-world-prop-glyph{position:relative;z-index:2;display:grid;place-items:center;width:49px;height:49px;border:1px solid #ff8be9;border-radius:16px 16px 16px 6px;background:linear-gradient(145deg,#502071,#111b43 72%);box-shadow:0 0 12px #ff39d9,0 0 27px #00dfff77,inset 0 0 13px #fff3;font-size:29px;transform:rotateX(10deg) rotateY(-9deg);animation:bazaPropFloat 2.4s ease-in-out infinite}
+.baza-world-prop-glyph:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff44;border-radius:12px 12px 12px 4px;pointer-events:none}
+.baza-world-prop-halo{position:absolute;bottom:2px;left:8px;width:42px;height:15px;border:2px solid #37eaff;border-radius:50%;box-shadow:0 0 9px #37eaff,0 0 18px #ff43df;transform:rotateX(65deg);animation:bazaPropHalo 2.4s ease-in-out infinite}
+.baza-world-prop-tag{padding:4px 7px!important;border:1px solid #ff55dc!important;border-radius:8px!important;background:#090d25f5!important;box-shadow:0 0 9px #ff35d955;color:#fff!important;font-size:9px!important}
+.baza-world-prop-popup .maplibregl-popup-content{padding:0!important;overflow:hidden;background:#0b1029;color:#fff;border:1px solid #ff48d8;border-radius:15px;box-shadow:0 0 22px #ff35d977;font:13px/1.5 system-ui,sans-serif}
+.baza-world-prop-popup .maplibregl-popup-tip{border-top-color:#0b1029;border-bottom-color:#0b1029}
+.baza-world-prop-popup .maplibregl-popup-close-button{color:#fff;font-size:20px;padding:4px 9px}
+.baza-prop-card{padding:15px 17px;min-width:190px;background:radial-gradient(ellipse at 90% 0,#8b238b66,transparent 55%),linear-gradient(145deg,#151b40,#080d21)}
+.baza-prop-card strong{display:block;color:#fff;font-size:17px;margin:6px 20px 5px 0}
+.baza-prop-card p{margin:0 0 8px;color:#dce7ff}
+.baza-prop-card small{display:block;color:#56eaff}
+.baza-prop-rarity{display:inline-block;padding:3px 7px;border-radius:20px;background:#ff35d933;color:#ff9cec;font-size:9px;font-weight:900;letter-spacing:1px}
+.baza-prop-foot{margin-top:12px;padding-top:8px;border-top:1px solid #ffffff22;color:#ff79e5;font-size:9px;font-weight:900;letter-spacing:1px}
+@keyframes bazaPropFloat{0%,100%{transform:translateY(0) rotateX(10deg) rotateY(-9deg)}50%{transform:translateY(-7px) rotateX(15deg) rotateY(8deg)}}
+@keyframes bazaPropHalo{0%,100%{opacity:.55;transform:rotateX(65deg) scale(.9)}50%{opacity:1;transform:rotateX(65deg) scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.baza-world-prop-glyph,.baza-world-prop-halo{animation:none}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10254,21 +10273,27 @@ window.bazaWorldInit=async function(){
     if(!window.bazaWorldProps){
      window.bazaWorldProps=[];
      const props=[
-      {at:[7.0328,47.5051],emoji:"🦩",name:"Le flamant rose",desc:"Il paraît qu'il surveille les toits. Personne ne sait pourquoi."},
-      {at:[7.0381,47.5018],emoji:"🛸",name:"Parking OVNI",desc:"Stationnement réservé aux visiteurs intergalactiques."},
-      {at:[7.0257,47.4994],emoji:"🦆",name:"Le canard colossal",desc:"Il est beaucoup trop grand pour cette ville. Et il le sait."},
-      {at:[7.0442,47.5072],emoji:"👑",name:"Couronne clandestine",desc:"Un petit signe royal caché dans la ville."}
+      {at:[7.0328,47.5051],emoji:"🦩",name:"Le flamant rose",rarity:"RARE",desc:"Il surveille les toits depuis mardi. Il refuse de donner son nom.",clue:"Indice : cherche ce qui est rose mais ne rougit jamais."},
+      {at:[7.0381,47.5018],emoji:"🛸",name:"Parking OVNI",rarity:"ÉPIQUE",desc:"Un visiteur galactique a payé son stationnement en fromage.",clue:"Indice : regarde vers le ciel, même quand il fait jour."},
+      {at:[7.0257,47.4994],emoji:"🦆",name:"Le canard colossal",rarity:"LÉGENDAIRE",desc:"Il est beaucoup trop grand pour cette ville. Et il le sait.",clue:"Indice : coin-coin n'est pas son vrai prénom."},
+      {at:[7.0442,47.5072],emoji:"👑",name:"Couronne clandestine",rarity:"MYTHIQUE",desc:"Une couronne a été aperçue. Le roi nie toute implication.",clue:"Indice : le pouvoir n'est pas toujours là où on l'attend."},
+      {at:[7.0294,47.5022],emoji:"🍕",name:"La pizza volante",rarity:"RARE",desc:"Une pizza tourne au-dessus de la ville. Personne n'a commandé.",clue:"Indice : elle ne retombe jamais côté garniture."},
+      {at:[7.0402,47.5040],emoji:"🤖",name:"Le robot en pause",rarity:"ÉPIQUE",desc:"Il recharge ses batteries. Merci de ne pas lui parler de lundi.",clue:"Indice : il cherche une prise depuis 2084."}
      ];
      props.forEach((item,index)=>{
       const el=document.createElement("button");
       el.type="button";el.className="baza-world-prop";el.setAttribute("aria-label",item.name);
+      const stage=document.createElement("span");stage.className="baza-world-prop-stage";
       const glyph=document.createElement("span");glyph.className="baza-world-prop-glyph";glyph.textContent=item.emoji;
+      const halo=document.createElement("span");halo.className="baza-world-prop-halo";
+      stage.append(halo,glyph);
       const tag=document.createElement("span");tag.className="baza-world-prop-tag";tag.textContent=item.name;
-      el.append(glyph,tag);
+      el.append(stage,tag);
       el.addEventListener("click",ev=>{
        ev.stopPropagation();
-       new ml.Popup({closeButton:true,closeOnClick:true,offset:24,className:"baza-world-prop-popup"})
-        .setLngLat(item.at).setHTML('<strong>'+item.name+'</strong><br>'+item.desc).addTo(bazaWorldMapInstance);
+       const html='<div class="baza-prop-card"><span class="baza-prop-rarity">'+item.rarity+'</span><strong>'+item.name+'</strong><p>'+item.desc+'</p><small>'+item.clue+'</small><div class="baza-prop-foot">✦ BAZA MYSTERY · SECRET CACHÉ</div></div>';
+       new ml.Popup({closeButton:true,closeOnClick:true,offset:30,className:"baza-world-prop-popup"})
+        .setLngLat(item.at).setHTML(html).addTo(bazaWorldMapInstance);
       });
       const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
       window.bazaWorldProps.push(marker);
