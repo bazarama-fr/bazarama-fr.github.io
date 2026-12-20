@@ -4372,7 +4372,7 @@ main>.hero{display:none!important}
 <button id="navStories" class="nav-stories" type="button" onclick="openBazaStoriesScreen()" aria-label="Ouvrir les Stories Bazarama"><span class="nav-icon" aria-hidden="true">◎</span><span>Stories</span><i class="nav-stories-spark" aria-hidden="true">✦</i></button>
 <button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
 <button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon">＋</span><span>Publier</span></button>
-<button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">▣</span><span>Messagerie</span></button>
+<button id="navMessages" type="button" onclick="openMobileMessaging()"><span class="nav-icon">▣</span><span>Messagerie</span></button>
 <button id="navAccount" type="button" onclick="mobileNavigate('account')"><span class="nav-icon">♙</span><span>Profil</span></button>
 </nav>
 
@@ -4493,6 +4493,34 @@ function showAccount(){
 }
 function showPublish(){if(!currentUser){showAccount();return}try{if(typeof closeCreatorDashboard==="function")closeCreatorDashboard(false)}catch(e){console.warn("Fermeture Creator Studio:",e)}document.body.classList.remove("creator-studio-mode","creator-global-menu-open","member-menu-open");$("creatorDashboardPanel")?.classList.add("hidden");document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");showHomeSections(false);$("accountPanel")?.classList.add("hidden");$("detailPanel")?.classList.add("hidden");$("memberArea")?.classList.add("hidden");$("publishPanel")?.classList.remove("hidden");setMobileNav("publish");$("publishPanel")?.scrollIntoView({behavior:"instant",block:"start"})}
 function setMobileNav(active){document.querySelectorAll(".mobile-bottom-nav button").forEach(b=>b.classList.remove("active"));const el=$("nav"+active.charAt(0).toUpperCase()+active.slice(1));if(el)el.classList.add("active")}
+function openMobileMessaging(){
+ /* Entrée dédiée : ne pas faire passer la messagerie par le nettoyage générique
+    de la page d'accueil, qui peut interrompre la navigation avant son ouverture. */
+ try{
+  document.body.classList.add("app-page-mode");
+  document.body.classList.remove("home-page-mode");
+  closeMemberMenu();
+  filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
+  setMobileNav("messages");
+  ["accountPanel","publishPanel","detailPanel","filterPanel","geoPanel","adminDashboardPanel","listingsPanel"].forEach(id=>$(id)?.classList.add("hidden"));
+  [document.querySelector(".hero"),document.querySelector(".search"),document.querySelector(".quick-search-tools"),document.querySelector(".heading"),$("categories")].forEach(el=>el?.classList.add("hidden"));
+  $("memberArea")?.classList.remove("hidden");
+  $("memberAreaTitle").textContent="✉️ Chat";
+  $("memberAreaContent").innerHTML='<div class="notice">Ouverture de ta messagerie…</div>';
+  const result=openMemberSection("messages");
+  if(result&&typeof result.catch==="function")result.catch(error=>{
+   console.error("Navigation messagerie mobile:",error);
+   const box=$("memberAreaContent");
+   if(box)box.innerHTML='<div class="notice" role="alert">Impossible d’ouvrir la messagerie : '+esc(error?.message||"erreur inattendue")+'</div><button type="button" class="messages-discover-button" onclick="openMobileMessaging()">Réessayer ↻</button>';
+  });
+  $("memberArea")?.scrollIntoView({behavior:"instant",block:"start"});
+ }catch(error){
+  console.error("Clic Messagerie mobile:",error);
+  const area=$("memberArea"),box=$("memberAreaContent");
+  area?.classList.remove("hidden");
+  if(box)box.innerHTML='<div class="notice" role="alert">La page Chat a rencontré une erreur : '+esc(error?.message||"erreur inattendue")+'</div><button type="button" class="messages-discover-button" onclick="openMobileMessaging()">Réessayer ↻</button>';
+ }
+}
 function mobileNavigate(where){
  closeMemberMenu();filtersPageActive=false;geoPageActive=false;categoryPageActive=false;
  document.body.classList.toggle("home-page-mode",where==="search");
