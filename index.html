@@ -3566,6 +3566,65 @@ main>.hero{display:none!important}
 #bazaStudioEditor .bzs-chip-remove{border:0;border-radius:50%;width:21px;height:21px;background:#632447;color:#fff;cursor:pointer;flex:none}
 #bazaStudioEditor .bzs-track-empty{padding:7px}
 #bazaStudioEditor .bzs-export:disabled{opacity:.55}
+</style><style id="baza-studio-mobile-ux-v3">
+/* Mobile-first editing layout: compact preview, readable tracks, thumb-friendly controls */
+#bazaStudioEditor{height:100dvh;height:100svh;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+#bazaStudioEditor .bzs-topbar{height:66px;min-height:66px;padding:8px 12px;gap:10px;padding-top:max(8px,env(safe-area-inset-top));}
+#bazaStudioEditor .bzs-icon-btn{width:46px;height:46px;display:grid;place-items:center;flex:none;font-size:23px}
+#bazaStudioEditor .bzs-brand strong{font-size:17px;line-height:1.15}
+#bazaStudioEditor .bzs-brand small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bazaStudioEditor .bzs-export{min-width:104px;min-height:44px;font-size:14px}
+#bazaStudioEditor .bzs-workspace{flex:1;min-height:0;width:100%;max-width:100%;margin:0;padding:10px 12px 20px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#bazaStudioEditor .bzs-preview-wrap{gap:7px;flex:none}
+#bazaStudioEditor .bzs-preview{width:auto;height:clamp(170px,30svh,310px);max-height:310px;aspect-ratio:9/16;margin:0 auto}
+#bazaStudioEditor .bzs-preview[data-aspect="1:1"]{height:clamp(170px,30svh,310px);width:auto;aspect-ratio:1/1}
+#bazaStudioEditor .bzs-preview[data-aspect="16:9"]{height:clamp(145px,25svh,260px);width:min(100%,460px);aspect-ratio:16/9}
+#bazaStudioEditor .bzs-preview-controls{gap:8px;min-height:42px}
+#bazaStudioEditor .bzs-preview-controls button{min-width:54px;min-height:40px;padding:8px 12px;font-size:14px}
+#bazaStudioEditor .bzs-preview-controls button:nth-child(2){min-width:48px;border-radius:50%;background:linear-gradient(135deg,#d92bad,#713de0)}
+#bazaStudioEditor .bzs-preview-controls span{font-size:11px;min-width:88px;text-align:center}
+#bazaStudioEditor .bzs-timeline-panel,#bazaStudioEditor .bzs-tool-panel{width:100%;padding:12px;border-radius:15px;gap:12px;flex:none}
+#bazaStudioEditor .bzs-timeline-head{min-height:42px;flex-wrap:wrap}
+#bazaStudioEditor .bzs-timeline-head strong{font-size:17px}
+#bazaStudioEditor .bzs-timeline-head span{font-size:11px}
+#bazaStudioEditor .bzs-timeline-head button{min-height:42px;padding:9px 13px}
+#bazaStudioEditor .bzs-track-row{grid-template-columns:52px minmax(0,1fr);gap:7px}
+#bazaStudioEditor .bzs-track-row>label{font-size:10px}
+#bazaStudioEditor .bzs-track{min-width:0;min-height:54px;padding:6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:thin}
+#bazaStudioEditor .bzs-clip-wrap{min-height:40px}
+#bazaStudioEditor .bzs-track-chip{height:38px;max-width:180px;min-width:110px;font-size:11px}
+#bazaStudioEditor .bzs-chip-remove{width:26px;height:26px}
+#bazaStudioEditor .bzs-trim-controls{gap:10px}
+#bazaStudioEditor .bzs-trim-controls label{font-size:12px;gap:7px}
+#bazaStudioEditor .bzs-trim-controls output{font-weight:800;font-size:12px}
+#bazaStudioEditor .bzs-trim-controls input{height:28px;touch-action:pan-x}
+#bazaStudioEditor .bzs-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bazaStudioEditor .bzs-tool-grid button{min-height:72px;padding:10px 5px;font-size:21px;border-radius:12px}
+#bazaStudioEditor .bzs-tool-grid span{font-size:11px}
+#bazaStudioEditor .bzs-text-tools{grid-template-columns:minmax(0,1fr) minmax(118px,.7fr);gap:9px}
+#bazaStudioEditor .bzs-text-tools label{font-size:12px}
+#bazaStudioEditor .bzs-text-tools input,#bazaStudioEditor .bzs-text-tools select{min-height:46px;font-size:14px}
+#bazaStudioEditor .bzs-project-actions{grid-template-columns:1fr 1fr;gap:8px}
+#bazaStudioEditor .bzs-project-actions button{min-height:48px;font-size:13px;padding:10px 8px}
+#bazaStudioEditor .bzs-project-actions button:last-child{min-height:52px;font-size:15px}
+#bazaStudioEditor .bzs-status{font-size:12px;line-height:1.5}
+#bazaStudioEditor .bzs-empty{max-width:260px;padding:12px;font-size:12px}
+#bazaStudioEditor .bzs-empty strong{font-size:14px}
+#bazaStudioEditor .bzs-empty small{font-size:11px}
+#bazaStudioEditor .bzs-projects-drawer{inset:calc(66px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);overflow-y:auto}
+@media(min-width:700px){
+ #bazaStudioEditor .bzs-workspace{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(360px,1.15fr);align-content:start;align-items:start;gap:16px;padding:18px;overflow-y:auto}
+ #bazaStudioEditor .bzs-preview-wrap{grid-column:1;grid-row:1 / span 2;position:sticky;top:0}
+ #bazaStudioEditor .bzs-preview{height:min(62svh,620px);width:auto;max-height:620px}
+ #bazaStudioEditor .bzs-timeline-panel,#bazaStudioEditor .bzs-tool-panel{grid-column:2}
+ #bazaStudioEditor .bzs-tool-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ #bazaStudioEditor .bzs-brand strong{font-size:15px}
+ #bazaStudioEditor .bzs-export{min-width:88px;padding:10px}
+ #bazaStudioEditor .bzs-preview{height:26svh}
+ #bazaStudioEditor .bzs-text-tools{grid-template-columns:1fr}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
