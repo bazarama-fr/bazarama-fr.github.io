@@ -4110,6 +4110,12 @@ main>.hero{display:none!important}
 @keyframes bazaPropFloat{0%,100%{transform:translateY(0) rotateX(10deg) rotateY(-9deg)}50%{transform:translateY(-7px) rotateX(15deg) rotateY(8deg)}}
 @keyframes bazaPropHalo{0%,100%{opacity:.55;transform:rotateX(65deg) scale(.9)}50%{opacity:1;transform:rotateX(65deg) scale(1.13)}}
 @media(prefers-reduced-motion:reduce){.baza-world-prop-glyph,.baza-world-prop-halo{animation:none}}
+</style><style id="bazarama-world-secret-collection-v1">
+.baza-world-found-count{position:absolute;z-index:5;left:12px;top:12px;padding:7px 10px;border:1px solid #ff54dd;border-radius:20px;background:#090d25eF;color:#8df5ff;font:900 9px/1 system-ui,sans-serif;letter-spacing:1px;box-shadow:0 0 12px #ff39d966;pointer-events:none}
+.baza-prop-collect{display:block;width:100%;margin-top:13px;padding:11px 9px;border:1px solid #35eaff;border-radius:10px;background:linear-gradient(100deg,#073b59,#54165c);color:#fff;font:900 10px/1.2 system-ui,sans-serif;letter-spacing:.5px;box-shadow:0 0 13px #18dfff55}
+.baza-prop-collect:disabled{border-color:#54e7b4;background:#123b39;color:#8dffcf;opacity:1}
+.baza-world-discovery-toast{position:fixed;z-index:999999;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;padding:12px 17px;border:1px solid #ff58dc;border-radius:13px;background:#10132df2;color:#fff;text-align:center;font:800 12px/1.4 system-ui,sans-serif;box-shadow:0 0 22px #ff39d988;animation:bazaDiscoveryIn .25s ease-out}
+@keyframes bazaDiscoveryIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10289,11 +10295,32 @@ window.bazaWorldInit=async function(){
       stage.append(halo,glyph);
       const tag=document.createElement("span");tag.className="baza-world-prop-tag";tag.textContent=item.name;
       el.append(stage,tag);
+      item.id="delle-"+(index+1);
       el.addEventListener("click",ev=>{
        ev.stopPropagation();
-       const html='<div class="baza-prop-card"><span class="baza-prop-rarity">'+item.rarity+'</span><strong>'+item.name+'</strong><p>'+item.desc+'</p><small>'+item.clue+'</small><div class="baza-prop-foot">✦ BAZA MYSTERY · SECRET CACHÉ</div></div>';
+       let found=[];
+       try{found=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");if(!Array.isArray(found))found=[]}catch(_){}
+       const already=found.includes(item.id);
+       const card=document.createElement("div");card.className="baza-prop-card";
+       const rarity=document.createElement("span");rarity.className="baza-prop-rarity";rarity.textContent=item.rarity;
+       const title=document.createElement("strong");title.textContent=item.name;
+       const desc=document.createElement("p");desc.textContent=item.desc;
+       const clue=document.createElement("small");clue.textContent=item.clue;
+       const foot=document.createElement("div");foot.className="baza-prop-foot";foot.textContent="✦ BAZA MYSTERY · SECRET CACHÉ";
+       const collect=document.createElement("button");collect.type="button";collect.className="baza-prop-collect";
+       collect.textContent=already?"✓ DÉJÀ DÉCOUVERT":"✦ MARQUER COMME DÉCOUVERT";collect.disabled=already;
+       collect.addEventListener("click",()=>{
+        if(found.includes(item.id))return;
+        found.push(item.id);
+        try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(found))}catch(_){}
+        collect.textContent="✓ SECRET DÉCOUVERT";collect.disabled=true;
+        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=found.length+" / 6 SECRETS";
+        const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" ajouté à tes découvertes !";
+        document.body.appendChild(note);setTimeout(()=>note.remove(),2600);
+       });
+       card.append(rarity,title,desc,clue,foot,collect);
        new ml.Popup({closeButton:true,closeOnClick:true,offset:30,className:"baza-world-prop-popup"})
-        .setLngLat(item.at).setHTML(html).addTo(bazaWorldMapInstance);
+        .setLngLat(item.at).setDOMContent(card).addTo(bazaWorldMapInstance);
       });
       const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
       window.bazaWorldProps.push(marker);
@@ -10302,6 +10329,12 @@ window.bazaWorldInit=async function(){
      bazaWorldMapInstance.on("zoom",updateProps);updateProps();
     }
    }catch(e){console.warn("Décorations fantaisie BAZARAMA indisponibles",e)}
+   try{
+    let foundCount=0;try{const saved=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");foundCount=Array.isArray(saved)?saved.length:0}catch(_){}
+    let counter=document.querySelector(".baza-world-found-count");
+    if(!counter){counter=document.createElement("div");counter.className="baza-world-found-count";counter.setAttribute("aria-live","polite");const mapWrap=target.parentElement||target;mapWrap.appendChild(counter)}
+    counter.textContent=Math.min(foundCount,6)+" / 6 SECRETS";
+   }catch(_){}
    try{
     if(!window.bazaWorldMarkers){
      window.bazaWorldMarkers=[];
