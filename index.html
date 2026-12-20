@@ -1721,23 +1721,6 @@ body.social-mode #bazaramaSocialPanel{display:block!important}
 .listing-card-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
 @media(max-width:650px){.home-filter-dropdown{margin:12px 5px 16px}.home-filter-dropdown-body{padding:12px 10px}.home-filter-dropdown .filter-grid{gap:9px}.home-filter-dropdown .filter-grid input,.home-filter-dropdown .filter-grid select{font-size:12px;padding:10px 7px}}
 
-/* BAZARAMA — fil d’annonces vertical détaillé sur mobile */
-@media(max-width:650px){
- #listings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:0 10px!important}
- #listings .listing-feed-card{display:block!important;min-width:0!important;width:100%!important;border:1px solid #35dce9!important;border-radius:15px!important;overflow:hidden!important;background:linear-gradient(145deg,#11172c,#171027)!important;box-shadow:0 0 12px #22dff533!important;padding:0 0 12px!important}
- #listings .listing-feed-card .listing-photo-link{height:clamp(175px,54vw,245px)!important;border-radius:0!important;background:#10172b!important}
- #listings .listing-feed-card .photo{border-radius:0!important}
- #listings .listing-feed-card .photo img{object-fit:cover!important}
- #listings .listing-feed-card .content{padding:10px 12px 4px!important;color:#f8f5ff!important}
- #listings .listing-feed-card .content h3{font-size:17px!important;line-height:1.25!important;color:#fff!important;margin:3px 0 5px!important}
- #listings .listing-feed-card .muted{color:#aaa5bd!important;font-size:11px!important}
- #listings .listing-feed-card .price{font-size:20px!important;color:#ff91e3!important;margin:5px 0!important}
- #listings .listing-feed-card .pill{background:#352044!important;color:#f8eaff!important;border:1px solid #8e55a6!important}
- #listings .listing-feed-card .feed-details{font-size:12px!important;color:#d9d4e4!important;margin:6px 0!important}
- #listings .listing-feed-card .feed-description{font-size:12px!important;line-height:1.45!important;color:#e5dfef!important;margin:7px 0!important;overflow-wrap:anywhere}
- #listings .listing-feed-card .feed-location{font-size:12px!important;color:#6cecf5!important;margin:6px 0!important}
- #listings .listing-feed-card .feed-view{width:100%!important;margin-top:8px!important;background:linear-gradient(90deg,#12dbe9,#a52ce5,#ec32ad)!important;color:#fff!important;border:0!important;border-radius:10px!important}
-}
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -3673,7 +3656,31 @@ main>.hero{display:none!important}
 #bazaStudioEditor .bzs-destination-option>b{font-size:25px;color:#ed72dc}
 #bazaStudioEditor .bzs-destination-option:disabled{opacity:.55}
 #bzsListingHandoffStatus{margin:12px 0;padding:12px;border:1px solid #8050a0;border-radius:12px;background:#25182f;color:#f1d8ff;font-size:13px;line-height:1.5}
-</style></head>
+</style>
+<style>
+.home-sales-video-panel{margin:14px 12px 20px;padding:13px;border:1px solid #35dce9;border-radius:18px;background:linear-gradient(145deg,#10172b,#1b1028);box-shadow:0 0 16px #22dff533;color:#fff}
+.home-sales-video-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.home-sales-video-kicker{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#ff79d9}
+.home-sales-video-head h3{margin:4px 0;font-size:19px;color:#fff}
+.home-sales-video-head p{margin:0;color:#b9b3ca;font-size:12px}
+.home-sales-video-head>button{flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:1px solid #35dce9;background:#10172b;color:#69f3ff;font-size:20px}
+.home-sales-video-feed{height:min(68vh,570px);min-height:320px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b52fcb #151326;display:flex;flex-direction:column;gap:12px;padding:2px 3px 8px}
+.home-sales-video-card{flex:0 0 auto;overflow:hidden;border:1px solid #44345d;border-radius:14px;background:#0b1122}
+.home-sales-video-player{position:relative;width:100%;background:#050914;aspect-ratio:16/9}
+.home-sales-video-player video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#050914}
+.home-sales-video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.home-sales-video-info{padding:10px 12px 12px}
+.home-sales-featured{display:inline-block;margin-bottom:5px;padding:3px 8px;border-radius:20px;background:#54214e;color:#ffd2f2;font-size:10px;font-weight:900}
+.home-sales-video-title{font-size:16px;font-weight:900;color:#fff}
+.home-sales-video-price{display:block;margin:4px 0;color:#ff8ddd;font-size:18px}
+.home-sales-video-info p{margin:5px 0 8px;color:#ddd7e8;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.home-sales-video-info small{display:block;color:#6cecf5;font-size:11px}
+.home-sales-video-info button{width:100%;margin-top:9px;padding:9px;border:0;border-radius:9px;background:linear-gradient(90deg,#14dce9,#a52ce5,#ec32ad);color:#fff;font-weight:900}
+.home-sales-video-empty{min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#c5bfd4;font-size:13px;padding:18px}
+.home-sales-video-empty strong{color:#fff}
+@media(min-width:700px){.home-sales-video-panel{max-width:760px;margin:18px auto}.home-sales-video-feed{height:620px}.home-sales-video-player{aspect-ratio:16/9}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
@@ -3934,7 +3941,12 @@ main>.hero{display:none!important}
   </form>
 </section>
 
-<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><section id="homeLiveCarousel" class="home-live-carousel" aria-label="Diffusions en direct sur BAZARAMA"><div class="home-live-head"><div><span class="home-live-kicker"><i></i> BAZARAMA EN DIRECT</span><h3>Les LIVE en cours</h3><p>Retrouve et rejoins les créateurs en direct.</p></div><button type="button" class="home-live-refresh" onclick="loadHomeLiveCarousel()">↻ Actualiser</button></div><div id="homeLiveTrack" class="home-live-track" aria-live="polite"><div class="home-live-empty">Recherche des LIVE en cours…</div></div></section><div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
+<section class="panel" id="listingsPanel"><div class="category-page-head"><button class="plain hidden" id="categoryBackButton" type="button" onclick="returnToCategories()">← Retour aux catégories</button><h2 id="listingsHeading">🌴 Dernières annonces</h2><button class="miami-see-all" id="seeAllListingsButton" type="button" onclick="showAllListings()">Voir tout ➜</button></div><section id="homeLiveCarousel" class="home-live-carousel" aria-label="Diffusions en direct sur BAZARAMA"><div class="home-live-head"><div><span class="home-live-kicker"><i></i> BAZARAMA EN DIRECT</span><h3>Les LIVE en cours</h3><p>Retrouve et rejoins les créateurs en direct.</p></div><button type="button" class="home-live-refresh" onclick="loadHomeLiveCarousel()">↻ Actualiser</button></div><div id="homeLiveTrack" class="home-live-track" aria-live="polite"><div class="home-live-empty">Recherche des LIVE en cours…</div></div></section>
+<section id="homeSalesVideoPanel" class="home-sales-video-panel" aria-label="Vidéos des annonces à vendre">
+ <div class="home-sales-video-head"><div><span class="home-sales-video-kicker">▶ BAZARAMA MARKETPLACE</span><h3>Les vidéos des annonces</h3><p>À la une et dernières vidéos de vente</p></div><button type="button" onclick="loadHomeSalesVideos()" aria-label="Actualiser les vidéos">↻</button></div>
+ <div id="homeSalesVideoFeed" class="home-sales-video-feed" tabindex="0" aria-label="Faire défiler les vidéos des annonces"><div class="home-sales-video-empty">Chargement des vidéos de vente…</div></div>
+</section>
+<div id="message" class="notice">Chargement des annonces...</div><div class="listings" id="listings"></div></section>
 <div class="home-shortcuts" aria-label="Les univers Bazarama">
 <button class="home-shortcut" type="button" onclick="openBazaramaSocial()"><span class="hs-icon">▶️</span><span><strong>Baza Vibe</strong><small>Vidéos · Lives · Communauté</small></span></button>
 <button class="home-shortcut" type="button" onclick="openCommunity()"><span class="hs-icon">👥</span><span><strong>Bazarama</strong><small>Réseau social</small></span></button>
@@ -7444,7 +7456,7 @@ async function requestCreatorPayout(){
 }
 
 function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
-async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();await loadHomeLiveCarousel();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
+async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();await loadHomeLiveCarousel();await loadHomeSalesVideos();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
 </script>
 <script type="module">
 import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/+esm";
