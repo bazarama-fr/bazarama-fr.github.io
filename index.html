@@ -4758,7 +4758,7 @@ async function openListingDetail(id,updateUrl=true){
   const images=(item.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0));
   currentDetailImages=images.map(im=>im.image_url).filter(Boolean);
   const first=images[0]?.image_url;
-  const listingVideo=item.listing_videos?.[0];
+  const listingVideo=Array.isArray(item.listing_videos)?item.listing_videos[0]:item.listing_videos;
   const videoMarkup=listingVideo?.video_url?`<video class="detail-main-photo" src="${esc(listingVideo.video_url)}" controls playsinline preload="metadata" aria-label="Vidéo de présentation de ${esc(item.title)}"></video>`:"";
   const gallery=first?`<img id="detailMainPhoto" class="detail-main-photo" src="${esc(first)}" alt="${esc(item.title)}" loading="eager" decoding="async" onclick="openPhotoLightbox(0)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoLightbox(0)}">`:'<div class="detail-main-photo" style="display:grid;place-items:center;font-size:76px">📦</div>';
   const thumbs=images.length>1?`<div class="detail-thumbs">${images.map((im,n)=>`<img class="${n===0?'active':''}" src="${esc(im.image_url)}" alt="Photo ${n+1}" loading="lazy" decoding="async" onclick="changeDetailPhoto(this,'${esc(im.image_url)}',${n})">`).join('')}</div>`:'';
