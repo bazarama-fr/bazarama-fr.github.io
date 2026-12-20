@@ -4243,7 +4243,7 @@ main>.hero{display:none!important}
 
 <nav class="mobile-bottom-nav" aria-label="Navigation principale mobile">
 <button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon">⌂</span><span>Accueil</span></button>
-<button id="navStories" class="nav-stories" type="button" onclick="openBazaramaSocial()" aria-label="Ouvrir les Stories Bazarama"><span class="nav-icon" aria-hidden="true">◎</span><span>Stories</span><i class="nav-stories-spark" aria-hidden="true">✦</i></button>
+<button id="navStories" class="nav-stories" type="button" onclick="openBazaStoriesScreen()" aria-label="Ouvrir les Stories Bazarama"><span class="nav-icon" aria-hidden="true">◎</span><span>Stories</span><i class="nav-stories-spark" aria-hidden="true">✦</i></button>
 <button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
 <button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon">＋</span><span>Publier</span></button>
 <button id="navMessages" type="button" onclick="mobileNavigate('messages')"><span class="nav-icon">☏</span><span>Messages</span></button>
@@ -6062,6 +6062,7 @@ async function loadBvWalletPage(){
 }
 
 
+async function openBazaStoriesScreen(){await openBazaramaSocial();await bvOpenSection("stories")}
 async function openBazaramaSocial(){
  closeMemberMenu();
  document.body.classList.add("social-mode");
