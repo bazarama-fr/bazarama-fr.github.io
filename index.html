@@ -4728,8 +4728,10 @@ function closeMemberMenu(){
  document.querySelector('#creatorDashboardPanel .cs2-mobile-topbar [aria-controls="memberMenu"]')?.setAttribute("aria-expanded","false");
 }
 $("memberMenu")?.addEventListener("click",event=>{
- if(event.target.closest(".member-menu-item"))closeMemberMenu();
-});
+ if(!event.target.closest(".member-menu-item"))return;
+ if(document.body.classList.contains("creator-studio-mode"))closeCreatorDashboard();
+ else closeMemberMenu();
+},true);
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMemberMenu()});
 /* BAZARAMA_GROWTH_V1 */
 async function saveSearchAlert(){
@@ -7090,6 +7092,16 @@ async function showCreatorDashboard(){
   $("growthHub")?.classList.add("hidden");
   $("featureDirectory")?.classList.add("hidden");
   if(!panel)throw new Error("La page Creator Studio est absente de cette version du site.");
+  /* Déplacer le menu dans le panneau Creator Studio : le layout masque les autres enfants de #mainContent. */
+  const globalMenu=$("memberMenu");
+  if(globalMenu&&globalMenu.parentElement!==panel){
+   if(!globalMenu.__creatorHomeAnchor){
+    const anchor=document.createComment("BAZARAMA global menu original position");
+    globalMenu.parentNode.insertBefore(anchor,globalMenu);
+    globalMenu.__creatorHomeAnchor=anchor;
+   }
+   panel.prepend(globalMenu);
+  }
   panel.classList.remove("hidden");
   panel.style.display="block";
   panel.setAttribute("aria-hidden","false");
@@ -7111,7 +7123,10 @@ async function showCreatorDashboard(){
  }
 }
 function closeCreatorDashboard(){
- $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode");
+ closeMemberMenu();
+ const globalMenu=$("memberMenu"),anchor=globalMenu?.__creatorHomeAnchor;
+ if(globalMenu&&anchor?.parentNode){anchor.parentNode.insertBefore(globalMenu,anchor);anchor.remove();delete globalMenu.__creatorHomeAnchor}
+ $("creatorDashboardPanel")?.classList.add("hidden");document.body.classList.remove("creator-studio-mode","creator-global-menu-open");
  document.querySelector("header.miami-header")?.removeAttribute("aria-hidden");
  document.querySelector(".mobile-bottom-nav")?.removeAttribute("aria-hidden");
  $("featureDirectory")?.classList.remove("hidden");goHome();
