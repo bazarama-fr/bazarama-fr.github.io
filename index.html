@@ -5758,7 +5758,7 @@ async function bvRenderStoryRail(){
  const rail=$("bvFeedStories");if(!rail||!db)return;
  const selfUrl=$("bvFeedHeaderAvatar")?.src||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
  if(!currentUser){rail.innerHTML='<button class="bv-feed-story" type="button" onclick="showAccount()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Connecte-toi</span></button>';return}
- const {data:stories,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true}).limit(150);
+ const {data:stories,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(150);
  if(error){console.warn("Stories Baza Vibe:",error.message);rail.innerHTML='<button class="bv-feed-story" type="button" onclick="openVibeCamera()"><span class="bv-feed-story-ring is-self">＋</span><span class="bv-feed-story-name">Votre Story</span></button>';return}
  const rows=stories||[],ids=[...new Set(rows.map(x=>x.user_id))],storyIds=rows.map(x=>x.id);
  const [{data:profiles},{data:views, error:viewError}]=await Promise.all([
@@ -5780,7 +5780,7 @@ async function bvRenderStoryRail(){
  rail.innerHTML=html;
 }
 let bazaStoryState={items:[],index:0,timer:null};
-function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;document.getElementById("bazaStoryViewer")?.remove();const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src")}}
+function closeBazaStory(){if(bazaStoryState.timer)clearTimeout(bazaStoryState.timer);bazaStoryState.timer=null;const v=document.getElementById("bazaStoryVideo");if(v){v.pause();v.removeAttribute("src");v.load()}document.getElementById("bazaStoryViewer")?.remove()}
 async function openBazaStory(userId){
  if(!db||!currentUser)return;
  const {data,error}=await db.from("social_stories").select("id,user_id,media_path,media_type,caption,created_at,expires_at").eq("user_id",userId).gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true});
@@ -5805,10 +5805,10 @@ async function renderBazaStory(){
  const progress=$("bazaStoryProgress").children[index]?.firstElementChild;
  if(currentUser&&currentUser.id!==item.user_id)db.from("social_story_views").insert({story_id:item.id,viewer_id:currentUser.id}).then(({error})=>{if(error&&error.code!=="23505")console.warn("Vue Story:",error.message)});
  const video=$("bazaStoryVideo");
- if(video){video.onended=()=>stepBazaStory(1);video.onloadedmetadata=()=>{if(progress)progress.style.transition='width '+Math.min(15000,Math.max(3000,video.duration*1000))+'ms linear';requestAnimationFrame(()=>progress&&(progress.style.width='100%'))}}
+ if(video){video.onended=()=>stepBazaStory(1);video.onloadedmetadata=()=>{if(progress){const durationMs=Number.isFinite(video.duration)?Math.max(3000,video.duration*1000):15000;progress.style.transition='width '+durationMs+'ms linear'}requestAnimationFrame(()=>progress&&(progress.style.width='100%'))}}
  else{if(progress){progress.style.transition='width 5000ms linear';requestAnimationFrame(()=>progress.style.width='100%')}bazaStoryState.timer=setTimeout(()=>stepBazaStory(1),5000)}
 }
-function stepBazaStory(delta){const next=bazaStoryState.index+delta;if(next<0||next>=bazaStoryState.items.length){closeBazaStory();return}bazaStoryState.index=next;renderBazaStory()}
+function stepBazaStory(delta){const next=bazaStoryState.index+delta;if(next<0)return;if(next>=bazaStoryState.items.length){closeBazaStory();return}bazaStoryState.index=next;renderBazaStory()}
 async function publishBazaStory(file){
  if(!currentUser||!db||!file)return;
  const status=$("vibeCameraStatus"),button=$("vibePublishStory");
