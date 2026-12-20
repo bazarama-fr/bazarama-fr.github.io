@@ -8914,8 +8914,9 @@ main>.hero{display:none!important}
  const esc=s=>String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const video= $("bzsVideo"),image=$("bzsImage"),preview=$("bzsPreview");
  const clipUrl=c=>{if(!c.url)c.url=URL.createObjectURL(c.file);return c.url};
- function open(){ $("bazaStudioEditor").classList.remove("hidden");document.body.style.overflow="hidden";$("vibeCameraModal")?.classList.add("hidden");}
- function close(){pause();$("bazaStudioEditor").classList.add("hidden");document.body.style.overflow="";$("bzsProjectsDrawer").classList.add("hidden");}
+ let editorHomeAnchor=null;
+ function open(){const editor=$("bazaStudioEditor");if(!editor)return;if(!editorHomeAnchor){editorHomeAnchor=document.createComment("baza-studio-editor-home");editor.parentNode.insertBefore(editorHomeAnchor,editor);}if(editor.parentNode!==document.body)document.body.appendChild(editor);editor.classList.remove("hidden");editor.style.display="flex";editor.style.visibility="visible";editor.style.pointerEvents="auto";document.body.style.overflow="hidden";$("vibeCameraModal")?.classList.add("hidden");}
+ function close(){pause();const editor=$("bazaStudioEditor");editor.classList.add("hidden");editor.style.display="";editor.style.visibility="";editor.style.pointerEvents="";if(editorHomeAnchor?.parentNode){editorHomeAnchor.parentNode.insertBefore(editor,editorHomeAnchor);editorHomeAnchor.remove();editorHomeAnchor=null;}document.body.style.overflow="";$("bzsProjectsDrawer").classList.add("hidden");}
  window.openBazaStudio=()=>{open();bzsShowProjects(false);if(!S.clips.length)say("Importe plusieurs vidéos ou photos pour créer ton montage.");};
  window.closeBazaStudio=close;
  function openDb(){return new Promise((resolve,reject)=>{if(!("indexedDB"in window)){reject(new Error("IndexedDB indisponible"));return;}const req=indexedDB.open("bazarama-baza-studio",2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("projects"))db.createObjectStore("projects",{keyPath:"id"});};req.onsuccess=()=>{S.db=req.result;resolve(S.db)};req.onerror=()=>reject(req.error);});}
