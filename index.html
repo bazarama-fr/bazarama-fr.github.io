@@ -3700,32 +3700,48 @@ main>.hero{display:none!important}
 @media(min-width:651px){.mobile-bottom-nav #navStories{display:none!important}}
 </style>
 <style id="baza-stories-screen">
-.baza-stories-screen{min-height:100dvh;padding:0 0 82px;background:#fff;color:#171321;overflow:hidden}
-.baza-stories-head{height:76px;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:8px 12px;background:#fff;position:sticky;top:0;z-index:5}
-.baza-stories-head h2{font-size:25px;font-weight:800;margin:0 auto;color:#171321}
-.baza-stories-head button{width:44px;height:44px;border:0;border-radius:50%;background:#f0f1f5;color:#171321;font-size:26px;display:grid;place-items:center}
-.baza-stories-head button:first-child{background:transparent;font-size:32px}
-.baza-stories-section-title{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
-.baza-stories-section-title h3{margin:0;font-size:20px;font-weight:900;color:#211b2a}
-.baza-stories-section-title span{font-size:28px;color:#b9bdc8}
-.baza-stories-friends-rail{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 18px;scrollbar-width:none}
+.baza-stories-screen{position:relative;isolation:isolate;min-height:100dvh;padding:0 0 calc(94px + env(safe-area-inset-bottom));overflow:hidden;color:#fff;background:#080719 url('/assets/bazarama-social-miami.webp') center top/100% auto no-repeat}
+.baza-stories-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,25,.16) 0%,#090719 36%,#090719 100%)}
+.baza-stories-head{height:70px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:rgba(9,7,27,.76);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);position:sticky;top:0;z-index:8}
+.baza-stories-head h2{font-size:23px;font-weight:950;letter-spacing:-.7px;margin:0 auto 0 4px;color:#fff}
+.baza-stories-head button{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.09);color:#fff;font-size:23px;display:grid;place-items:center;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.baza-stories-head button:first-child{background:linear-gradient(135deg,rgba(27,225,255,.16),rgba(192,53,255,.2));border-color:#27dff8;font-size:29px}
+.baza-stories-hero{position:relative;min-height:194px;margin:12px 12px 8px;padding:20px 18px;border:1px solid rgba(255,255,255,.18);border-radius:24px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(100deg,rgba(8,6,25,.95) 0%,rgba(19,8,47,.78) 52%,rgba(15,9,38,.22) 100%),url('/assets/bazarama-miami-hero.jpg') center 48%/cover;box-shadow:0 14px 36px #0007,inset 0 1px rgba(255,255,255,.18)}
+.baza-stories-hero:after{content:"";position:absolute;inset:auto -12% -65% 25%;height:160px;background:#d52bff;filter:blur(75px);opacity:.28;pointer-events:none}
+.baza-stories-hero-copy{position:relative;z-index:1;max-width:82%}
+.baza-stories-hero-kicker{display:inline-block;color:#43eaff;font-size:9px;font-weight:950;letter-spacing:2.1px;margin-bottom:8px}
+.baza-stories-hero h2{margin:0;color:#fff;font-size:25px;line-height:1.04;font-weight:950;letter-spacing:-.8px;text-shadow:0 2px 14px #000}
+.baza-stories-hero h2 em{font-style:normal;color:#ff64d7}
+.baza-stories-hero p{margin:8px 0 12px;color:#e3def6;font-size:11px;line-height:1.4;max-width:245px}
+.baza-stories-hero-copy button{border:0;border-radius:999px;padding:10px 15px;background:linear-gradient(100deg,#ff39c7,#a43cff 58%,#25dfff);color:#fff;font-size:11px;font-weight:950;box-shadow:0 5px 20px #c62bff55}
+.baza-stories-hero-orb{position:absolute;right:13px;top:20px;color:#fff;font-size:26px;text-shadow:0 0 18px #ff5bdf}
+.baza-stories-friends{padding:7px 0 12px}
+.baza-stories-section-title{display:flex;align-items:center;justify-content:space-between;padding:12px 17px 9px}
+.baza-stories-section-title h3{margin:0;color:#fff;font-size:19px;font-weight:950;letter-spacing:-.35px}
+.baza-stories-section-title span{font-size:11px;color:#63eaff;font-weight:800}
+.baza-stories-friends-rail{display:flex;gap:13px;overflow-x:auto;padding:7px 16px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .baza-stories-friends-rail::-webkit-scrollbar{display:none}
-.baza-stories-friends-rail .bv-feed-story{flex:0 0 92px;color:#171321;gap:8px}
-.baza-stories-friends-rail .bv-feed-story-ring{width:88px;height:88px;padding:4px;border:3px solid #a62cff;background:linear-gradient(135deg,#ff36c8,#843cff 55%,#25dfff);box-shadow:0 0 0 2px #fff,0 0 12px #a62cff55}
-.baza-stories-friends-rail .bv-feed-story-ring img{border:3px solid #fff}
-.baza-stories-friends-rail .bv-feed-story-name{max-width:92px;color:#241d2c;font-size:12px;font-weight:800}
-.baza-stories-discover{padding-bottom:20px}
-.baza-stories-discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:4px 12px}
-.baza-stories-discover-card{position:relative;display:block;padding:0;min-width:0;height:260px;overflow:hidden;border:0;border-radius:9px;background:#171321;text-align:left}
-.baza-stories-discover-media,.baza-stories-discover-media img,.baza-stories-discover-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.baza-stories-discover-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#080612d9)}
-.baza-stories-discover-author{position:absolute;z-index:2;left:8px;right:6px;bottom:9px;color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 5px #000;overflow-wrap:anywhere}
-.baza-stories-bottom{position:fixed;z-index:6;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:space-around;background:#fff;border-top:1px solid #ececf1;padding-bottom:env(safe-area-inset-bottom)}
-.baza-stories-bottom button{display:grid;gap:3px;place-items:center;border:0;background:transparent;color:#171321;min-width:48px;font-size:25px}
-.baza-stories-bottom small{font-size:10px;font-weight:700}
-.baza-stories-bottom .baza-stories-camera{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff36bd,#803bff);color:#fff;font-size:35px;box-shadow:0 0 14px #b72bff66}
-@media(min-width:700px){.baza-stories-screen{max-width:560px;margin:0 auto}.baza-stories-bottom{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%)}}
-@media(max-width:390px){.baza-stories-discover-card{height:220px}.baza-stories-friends-rail .bv-feed-story-ring{width:78px;height:78px}}
+.baza-stories-friends-rail .bv-feed-story{flex:0 0 82px;color:#fff;gap:7px;align-items:center}
+.baza-stories-friends-rail .bv-feed-story-ring{width:76px;height:76px;padding:3px;border:2px solid transparent;background:linear-gradient(#100b25,#100b25) padding-box,linear-gradient(135deg,#20e9ff,#b52cff 48%,#ff4bbd) border-box;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 19px #b72bff38}
+.baza-stories-friends-rail .bv-feed-story-ring img{border:2px solid #100b25}
+.baza-stories-friends-rail .bv-feed-story-name{max-width:82px;color:#f8f4ff;font-size:11px;font-weight:800;text-align:center}
+.baza-stories-discover{padding:4px 0 24px}
+.baza-stories-discover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:5px 12px}
+.baza-stories-discover-card{position:relative;display:block;padding:0;min-width:0;height:clamp(225px,68vw,330px);overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:17px;background:#171126;text-align:left;box-shadow:0 10px 24px #0005;transform:translateZ(0)}
+.baza-stories-discover-media,.baza-stories-discover-media img,.baza-stories-discover-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.baza-stories-discover-card:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(8,5,20,.12) 36%,rgba(8,5,20,.9) 100%)}
+.baza-stories-discover-card:before{content:"DÉCOUVRIR";position:absolute;z-index:2;top:10px;left:10px;padding:5px 8px;border:1px solid #ffffff3b;border-radius:99px;background:#0907198c;color:#fff;font-size:8px;font-weight:950;letter-spacing:1.2px;backdrop-filter:blur(8px)}
+.baza-stories-discover-card:active .baza-stories-discover-media img,.baza-stories-discover-card:active .baza-stories-discover-media video{transform:scale(1.04)}
+.baza-stories-discover-author{position:absolute;z-index:3;left:11px;right:8px;bottom:12px;color:#fff;font-size:14px;font-weight:950;line-height:1.12;text-shadow:0 2px 8px #000;overflow-wrap:anywhere}
+.baza-stories-discover-card:has(video) .baza-stories-discover-author:after{content:"▶ VIDÉO";display:block;margin-top:6px;color:#59eaff;font-size:9px;letter-spacing:1.2px}
+.baza-stories-bottom{position:fixed;z-index:10;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:space-around;background:rgba(9,7,25,.9);border-top:1px solid rgba(255,255,255,.13);backdrop-filter:blur(22px);padding:0 5px env(safe-area-inset-bottom)}
+.baza-stories-bottom button{display:grid;gap:4px;place-items:center;border:0;background:transparent;color:#c9c4dc;min-width:48px;font-size:23px}
+.baza-stories-bottom small{font-size:9px;font-weight:800;color:#d9d4e8}
+.baza-stories-bottom .baza-stories-camera{width:55px;height:55px;border:2px solid rgba(255,255,255,.65);border-radius:19px;background:linear-gradient(135deg,#ff35c6,#893bff 60%,#20dfff);color:#fff;font-size:34px;box-shadow:0 0 22px #b72bff80,0 0 0 5px #b72bff1a}
+.baza-stories-screen .bv-section-muted,.baza-stories-screen .bv-section-empty{color:#c9c2dc}
+@media(min-width:700px){.baza-stories-screen{max-width:560px;margin:0 auto;background-size:cover}.baza-stories-bottom{left:50%;right:auto;width:min(560px,100%);transform:translateX(-50%)}}
+@media(max-width:360px){.baza-stories-hero{min-height:180px;padding:16px}.baza-stories-hero h2{font-size:22px}.baza-stories-discover-grid{gap:8px;padding-inline:9px}.baza-stories-discover-card{height:230px}.baza-stories-friends-rail .bv-feed-story-ring{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){.baza-stories-discover-media img,.baza-stories-discover-media video{transition:none}}
 </style>
 </head>
 <body>
@@ -5923,7 +5939,7 @@ async function bvOpenSection(section){
  $("bvSectionTitle").textContent=bvSectionLabels[section];
  page.dataset.section=section;page.classList.remove("hidden");
  if(section==="stories"){
-  content.innerHTML='<div class="baza-stories-screen"><header class="baza-stories-head"><button type="button" onclick="bvBackToMenu()" aria-label="Retour au menu">‹</button><h2>Stories</h2><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button><button type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧</button><button type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">♙</button></header><section class="baza-stories-friends"><div class="baza-stories-section-title"><h3>Amis·es</h3><span>›</span></div><div class="baza-stories-friends-rail" id="bazaStoriesFriends"><span class="bv-section-muted">Chargement des Stories…</span></div></section><section class="baza-stories-discover"><div class="baza-stories-section-title"><h3>Découvrir</h3><span>›</span></div><div class="baza-stories-discover-grid" id="bazaStoriesDiscover"><div class="bv-section-muted">Chargement des découvertes…</div></div></section><nav class="baza-stories-bottom"><button type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="baza-stories-camera" type="button" onclick="openVibeCamera()" aria-label="Créer une Story">＋</button><button type="button" onclick="bvOpenSection(\'feed\')"><i>▤</i><small>Fil</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav></div>';
+  content.innerHTML='<div class="baza-stories-screen"><header class="baza-stories-head"><button type="button" onclick="bvBackToMenu()" aria-label="Retour au menu">‹</button><h2>Stories</h2><button type="button" onclick="bvOpenSection(\'search\')" aria-label="Rechercher">⌕</button><button type="button" onclick="bvOpenSection(\'notifications\')" aria-label="Notifications">♧</button><button type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">♙</button></header><section class="baza-stories-hero"><div class="baza-stories-hero-copy"><span class="baza-stories-hero-kicker">BAZARAMA • SOCIAL CLUB</span><h2>Chaque instant<br><em>raconte une histoire.</em></h2><p>Les moments de tes amis et les découvertes de la communauté.</p><button type="button" onclick="openVibeCamera()">＋ Créer ma Story</button></div><div class="baza-stories-hero-orb">✦</div></section><section class="baza-stories-friends"><div class="baza-stories-section-title"><h3>Amis·es</h3><span>Voir tout ›</span></div><div class="baza-stories-friends-rail" id="bazaStoriesFriends"><span class="bv-section-muted">Chargement des Stories…</span></div></section><section class="baza-stories-discover"><div class="baza-stories-section-title"><h3>Découvrir</h3><span>›</span></div><div class="baza-stories-discover-grid" id="bazaStoriesDiscover"><div class="bv-section-muted">Chargement des découvertes…</div></div></section><nav class="baza-stories-bottom"><button type="button" onclick="bvBackToMenu()"><i>⌂</i><small>Accueil</small></button><button type="button" onclick="bvOpenSection(\'communities\')"><i>♧</i><small>Amis</small></button><button class="baza-stories-camera" type="button" onclick="openVibeCamera()" aria-label="Créer une Story">＋</button><button type="button" onclick="bvOpenSection(\'feed\')"><i>▤</i><small>Fil</small></button><button type="button" onclick="openBazaVibeProfile()"><i>♙</i><small>Profil</small></button></nav></div>';
   await bvRenderStoryRail(null,"bazaStoriesFriends");await loadBazaStoriesDiscover();return;
  }
  if(section==="feed"){
