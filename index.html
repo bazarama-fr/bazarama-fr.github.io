@@ -3970,6 +3970,47 @@ main>.hero{display:none!important}
 
 
 </style>
+
+<link href="https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.css" rel="stylesheet">
+<style id="bazarama-world-foundation-20261221">
+#bvSectionPage:has(.baza-world-shell){padding:0!important;overflow:hidden!important;background:#050719!important}
+#bvSectionPage:has(.baza-world-shell) .bv-section-head{display:none!important}
+#bvSectionPage:has(.baza-world-shell) #bvSectionContent{height:100%;min-height:100dvh}
+.baza-world-shell{position:relative;width:100%;height:100dvh;min-height:620px;overflow:hidden;background:#050719;color:#fff;font-family:inherit;isolation:isolate}
+.baza-world-map{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#182b53 0%,#090f2a 52%,#030511 100%)}
+.baza-world-map .maplibregl-canvas{outline:none}
+.baza-world-map .maplibregl-ctrl-attrib{font-size:9px;background:#050719bb;color:#c9d5ed}
+.baza-world-map .maplibregl-ctrl-attrib a{color:#69eaff}
+.baza-world-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050719d9 0%,transparent 24%,transparent 53%,#05071966 72%,#050719f2 100%),radial-gradient(ellipse at center,transparent 42%,#02040d88 100%);z-index:1}
+.baza-world-top{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:15px;right:15px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.baza-world-brand{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #54eaff55;border-radius:17px;background:#080d24d9;box-shadow:0 0 24px #00d9ff20;backdrop-filter:blur(16px)}
+.baza-world-crown{font-size:27px;color:#ff64d9;text-shadow:0 0 13px #ff39cf}
+.baza-world-brand strong{display:block;font-size:16px;letter-spacing:1px;font-weight:1000}.baza-world-brand strong i{color:#40eaff;font-style:normal}.baza-world-brand small{display:block;margin-top:3px;color:#b9c9e7;font-size:8px;letter-spacing:2px;font-weight:900}
+.baza-world-close{pointer-events:auto;width:43px;height:43px;border:1px solid #fff4;border-radius:15px;background:#080d24d9;color:#fff;font-size:27px;backdrop-filter:blur(12px)}
+.baza-world-toolbar{position:absolute;z-index:3;top:calc(82px + env(safe-area-inset-top));left:15px;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #41eaff45;border-radius:30px;background:#070d21c9;color:#c5d6ef;font-size:9px;letter-spacing:1px;font-weight:900;backdrop-filter:blur(12px)}
+.baza-world-live-dot{width:7px;height:7px;border-radius:50%;background:#ff42c9;box-shadow:0 0 10px #ff42c9;animation:bazaWorldPulse 1.8s infinite}
+.baza-world-separator{color:#40eaff}
+.baza-world-map-controls{position:absolute;z-index:3;right:14px;top:42%;display:grid;gap:8px}
+.baza-world-map-controls button{width:43px;height:43px;border:1px solid #51eaff70;border-radius:14px;background:#080d24df;color:#fff;font-size:23px;box-shadow:0 0 16px #00d9ff20;backdrop-filter:blur(12px)}
+.baza-world-map-controls button:active,.baza-world-actions button:active{transform:scale(.95)}
+.baza-world-bottom{position:absolute;z-index:3;left:13px;right:13px;bottom:calc(13px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.baza-world-panel{padding:15px 16px 13px;border:1px solid #e34cff85;border-radius:21px;background:linear-gradient(140deg,#160d35ed,#080e25ed 72%);box-shadow:0 0 28px #d42dff28,inset 0 0 24px #00dfff0b;backdrop-filter:blur(18px)}
+.baza-world-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.baza-world-eyebrow{color:#58eaff;font-size:9px;letter-spacing:1.5px;font-weight:1000}
+.baza-world-lock{padding:5px 8px;border:1px solid #ff54d855;border-radius:20px;color:#ff8ce2;font-size:8px;font-weight:900;letter-spacing:1px}
+.baza-world-panel h2{margin:11px 0 5px;font-size:clamp(18px,5vw,23px);line-height:1.12;font-weight:1000}
+.baza-world-panel p{margin:0;color:#c5cde2;font-size:12px;line-height:1.5}
+.baza-world-panel-foot{display:flex;gap:8px;align-items:center;margin-top:12px;color:#9eabc9;font-size:9px;font-weight:800}
+.baza-world-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.baza-world-actions button{min-height:48px;border-radius:15px;color:#fff;font-size:11px;font-weight:1000;letter-spacing:1px}
+.baza-world-locate{border:1px solid #36eaff;background:linear-gradient(110deg,#0d3850,#111d3d);box-shadow:0 0 18px #00dfff26}
+.baza-world-mystery{border:1px solid #ff51d5;background:linear-gradient(110deg,#6e1d78,#29144f);box-shadow:0 0 18px #ff36d52b}
+.baza-world-privacy{margin:0;text-align:center;color:#b8c5df;font-size:9px;text-shadow:0 1px 5px #000}
+@keyframes bazaWorldPulse{50%{opacity:.35;transform:scale(.78)}}
+@media(min-width:700px){.baza-world-bottom{left:auto;right:22px;bottom:22px;width:min(410px,42vw)}.baza-world-map-controls{right:25px;top:43%}.baza-world-top{left:24px;right:24px}.baza-world-toolbar{left:24px}}
+@media(max-height:700px){.baza-world-bottom{gap:7px}.baza-world-panel{padding:11px 13px}.baza-world-panel h2{margin-top:7px}.baza-world-panel-foot{margin-top:7px}.baza-world-actions button{min-height:42px}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -6466,7 +6507,8 @@ async function bvOpenSection(section){
   await bvRefreshMissionBoard();return;
  }
  if(section==="maps"){
-  content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">CARTE BAZA VIBE</span><h3>Créateurs et événements près de toi</h3><div class="bv-section-empty"><strong>Carte sociale non activée.</strong><p>Le projet ne possède pas encore de stockage dédié aux positions publiques des créateurs avec consentement explicite. Les coordonnées du marketplace et les événements de la communauté générale ne seront pas détournés pour cette carte.</p><p class="bv-section-muted">Aucune position n’est collectée ni partagée depuis cette page.</p></div></div>';return;
+  content.innerHTML='<div class="baza-world-shell"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="Carte interactive mondiale BAZARAMA"></div><div class="baza-world-vignette" aria-hidden="true"></div><div class="baza-world-top"><div class="baza-world-brand"><span class="baza-world-crown">♛</span><div><strong>BAZARAMA <i>WORLD</i></strong><small>UN MONDE. MILLE SECRETS.</small></div></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-toolbar"><span class="baza-world-live-dot"></span><span>EXPLORATION MONDIALE</span><span class="baza-world-separator">•</span><span id="bazaWorldMapState">Chargement du globe…</span></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer le globe">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Vue inclinée">◇</button></div><div class="baza-world-bottom"><div class="baza-world-panel"><div class="baza-world-panel-head"><span class="baza-world-eyebrow">✦ BAZA MYSTERY · PREMIER SIGNAL</span><span class="baza-world-lock">À DÉCOUVRIR</span></div><h2>Quelque chose cloche sur la carte…</h2><p>Un signal rose vient d’apparaître quelque part dans le monde. Pour l’instant, personne ne sait ce qu’il annonce.</p><div class="baza-world-panel-foot"><span>🌐 Monde entier</span><span>•</span><span>Une énigme se prépare</span></div></div><div class="baza-world-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldMysteryInfo()">✦ MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p></div></div>';
+  if(window.bazaWorldInit)window.bazaWorldInit();return;
  }
  if(section==="communities"){
   content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">TRIBUS BAZA VIBE</span><h3>Communautés du réseau social</h3><div class="bv-section-empty"><strong>Communautés Baza Vibe en attente de leur backend dédié.</strong><p>Les groupes actuellement présents dans Supabase servent à la communauté générale de BAZARAMA. Ils ne seront pas utilisés ici afin de garder les deux espaces totalement séparés.</p><p class="bv-section-muted">La création, les adhésions, les rôles et les discussions de Baza Vibe nécessitent leurs propres tables et règles de sécurité.</p></div></div>';return;
@@ -10039,6 +10081,64 @@ body.baza-vibe-chat-mode #memberAreaContent{position:absolute!important;inset:0!
 .sc-new-chat-person small{color:#7d848b}
 .sc-new-chat-person>b{font-size:22px;color:#b044c4}
 </style>
+
+<script type="module">
+let bazaWorldMapInstance=null;
+let bazaWorldMapLoading=false;
+window.bazaWorldInit=async function(){
+ const target=document.getElementById("bazaWorldMap");
+ const state=document.getElementById("bazaWorldMapState");
+ if(!target||bazaWorldMapInstance||bazaWorldMapLoading)return;
+ bazaWorldMapLoading=true;
+ try{
+  const ml=await import("https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs");
+  if(!document.getElementById("bazaWorldMap"))return;
+  bazaWorldMapInstance=new ml.Map({
+   container:target,
+   style:"https://tiles.openfreemap.org/styles/liberty",
+   center:[8,24],
+   zoom:1.45,
+   minZoom:1.2,
+   maxZoom:18,
+   pitch:0,
+   bearing:0,
+   attributionControl:true,
+   cooperativeGestures:true,
+   renderWorldCopies:false
+  });
+  bazaWorldMapInstance.on("style.load",()=>{
+   try{bazaWorldMapInstance.setProjection({type:"globe"})}catch(e){console.warn("Projection globe indisponible",e)}
+   if(state)state.textContent="Globe connecté · monde entier";
+   setTimeout(()=>{if(bazaWorldMapInstance)bazaWorldMapInstance.resize()},180);
+  });
+  bazaWorldMapInstance.on("error",e=>{console.warn("BAZARAMA WORLD map:",e.error||e);if(state&&state.textContent.includes("Chargement"))state.textContent="Connexion cartographique en attente"});
+ }catch(error){
+  console.error("BAZARAMA WORLD impossible à charger:",error);
+  if(state)state.textContent="Carte indisponible pour le moment";
+  target.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:35px;text-align:center;color:#d9e8ff;font-size:13px">Le globe n’a pas pu se connecter. Vérifie ta connexion puis rouvre WORLD.</div>';
+ }finally{bazaWorldMapLoading=false}
+};
+window.bazaWorldZoom=function(delta){if(bazaWorldMapInstance)bazaWorldMapInstance.zoomTo(Math.max(1.2,Math.min(18,bazaWorldMapInstance.getZoom()+delta)),{duration:420})};
+window.bazaWorldReset=function(){if(bazaWorldMapInstance)bazaWorldMapInstance.flyTo({center:[8,24],zoom:1.45,pitch:0,bearing:0,duration:900})};
+window.bazaWorldTilt=function(){if(!bazaWorldMapInstance)return;const next=bazaWorldMapInstance.getPitch()>20?0:48;bazaWorldMapInstance.easeTo({pitch:next,zoom:Math.max(3.2,bazaWorldMapInstance.getZoom()),duration:700})};
+window.bazaWorldLocate=function(){
+ const status=document.getElementById("bazaWorldPrivacy");
+ if(!navigator.geolocation){if(status)status.textContent="La localisation n’est pas disponible sur cet appareil.";return}
+ if(status)status.textContent="Demande d’autorisation… ta position ne sera pas publiée.";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const c=[pos.coords.longitude,pos.coords.latitude];
+  if(bazaWorldMapInstance)bazaWorldMapInstance.flyTo({center:c,zoom:12,pitch:42,duration:1500});
+  if(status)status.textContent="Tu es sur la carte. Position utilisée uniquement sur cet écran, non enregistrée et non partagée.";
+ },err=>{
+  if(status)status.textContent=err.code===1?"Autorisation refusée. Tu peux explorer le globe sans GPS.":"Position indisponible. Tu peux explorer le globe sans GPS.";
+ },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
+};
+window.bazaWorldMysteryInfo=function(){
+ const status=document.getElementById("bazaWorldPrivacy");
+ if(status)status.textContent="BAZA MYSTERY arrive : les énigmes seront activées après la mise en place du moteur de secrets.";
+};
+</script>
+
 </body></html>
 
 
