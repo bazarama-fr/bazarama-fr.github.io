@@ -6401,8 +6401,6 @@ function bvOpenSocialMoreAction(action){
 function bvOpenSocialMap(){
  bvLeaveInboxForAction(()=>{
   bvOpenSection("maps");
-  const box=$("bvSectionContent");if(!box)return;
-  box.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">BAZA VIBE · MAPS</span><h3>Découvre ce qui se passe autour de toi</h3><p>Ta position n’est jamais partagée automatiquement. Tu choisis toi-même d’ouvrir la carte.</p><button class="bv-section-action" type="button" onclick="bvLaunchNearbyMap()">Ouvrir la carte autour de moi</button><div id="bvNearbyMapStatus" class="bv-section-muted" aria-live="polite"></div></div>';
  });
 }
 function bvLaunchNearbyMap(){
