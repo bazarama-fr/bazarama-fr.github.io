@@ -3408,9 +3408,9 @@ function renderConversationList(){
   const l=c.listings||{};const hay=[l.title,l.city,c.last?.body].join(" ").toLocaleLowerCase("fr");
   return filter&&(!q||hay.includes(q));
  });
- const tabs=[["all","Toutes"],["unread","Non lues"],["buys","Achats"],["sales","Ventes"],["archived","Archivées"]];
+ const tabs=[["all","Tous"],["unread","Non lus"],["buys","Achats"],["sales","Ventes"],["archived","Archivés"]];
  const myAvatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
- const banner='<div class="snap-chat-header"><div class="snap-chat-avatar">'+(myAvatar?'<img src="'+esc(myAvatar)+'" alt="Mon profil">':'<span>BZ</span>')+'</div><button type="button" class="snap-chat-icon" aria-label="Rechercher" onclick="document.querySelector(\'.messages-search input\')?.focus()">⌕</button><h1>Chat</h1><button type="button" class="snap-chat-icon" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" class="snap-chat-add" aria-label="Trouver des amis" onclick="openCommunity()">♙<b>＋</b></button><button type="button" class="snap-chat-icon" aria-label="Options du compte" onclick="showAccount()">•••</button></div><div class="snap-chat-subtitle"><span>TES CONVERSATIONS</span><span class="messages-live-indicator"><i></i> EN LIGNE</span></div>';
+ const banner='<div class="snap-chat-header"><div class="snap-chat-avatar">'+(myAvatar?'<img src="'+esc(myAvatar)+'" alt="Mon profil">' :'<span>BZ</span>')+'</div><button type="button" class="snap-chat-icon" aria-label="Rechercher" onclick="document.querySelector(\'.messages-search input\')?.focus()">⌕</button><h1>Chat</h1><button type="button" class="snap-chat-icon" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" class="snap-chat-add" aria-label="Ajouter des amis" onclick="openCommunity()">♙<b>＋</b></button><button type="button" class="snap-chat-icon" aria-label="Options" onclick="showAccount()">•••</button></div><div class="snap-chat-community-banner"><span class="snap-chat-community-mark">B</span><div><small>BAZA VIBE · À LA UNE</small><strong>Découvre la communauté BAZARAMA</strong><p>Créateurs, annonces et nouveautés</p></div><span class="snap-chat-community-arrow">↗</span></div>';
  const emptyScene=`<section class="messages-empty-showcase" aria-label="Découvrir la communauté Bazarama"><div class="messages-empty-art"><svg viewBox="0 0 640 300" role="img" aria-labelledby="messagesSceneTitle"><title id="messagesSceneTitle">Miami de nuit, skyline rose et cyan, palmiers et smartphone avec bulles de discussion</title><defs><linearGradient id="miamiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39145c"/><stop offset=".58" stop-color="#a51a91"/><stop offset="1" stop-color="#11152f"/></linearGradient><linearGradient id="miamiWater" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#10264a"/><stop offset=".5" stop-color="#6b1a72"/><stop offset="1" stop-color="#10264a"/></linearGradient><linearGradient id="phoneGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19274e"/><stop offset="1" stop-color="#32104d"/></linearGradient><filter id="pinkGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="cyanGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="640" height="300" rx="26" fill="url(#miamiSky)"/><circle cx="485" cy="85" r="52" fill="#ff42c9" opacity=".22" filter="url(#pinkGlow)"/><path d="M0 196 Q110 170 205 194 T410 185 T640 192 V300 H0Z" fill="url(#miamiWater)"/><g fill="#11152f" stroke="#7432a2" stroke-width="1"><path d="M25 190V111h32v79zm42 0V82h38v108zm47 0v-59h27v59zm37 0V96h45v94zm54 0v-83h34v83zm43 0V72h42v118zm51 0v-56h31v56zm42 0V91h46v99zm57 0v-75h32v75zm43 0V60h44v130zm54 0v-98h35v98zm46 0v-68h37v68z"/></g><g fill="#ff70dd" opacity=".75"><path d="M77 98h5v5h-5zm13 0h5v5h-5zm-13 13h5v5h-5zm81-2h6v6h-6zm14 0h6v6h-6zm75-20h6v6h-6zm14 0h6v6h-6zm55 48h6v6h-6zm13 0h6v6h-6zm96-34h6v6h-6zm15 0h6v6h-6zm57-21h6v6h-6zm14 0h6v6h-6z"/></g><path d="M0 222H640" stroke="#48eaff" stroke-width="2" opacity=".6" filter="url(#cyanGlow)"/><g fill="none" stroke="#17112f" stroke-width="9" stroke-linecap="round"><path d="M65 220Q52 147 31 91M65 220Q92 151 133 119M62 192Q21 160 12 135M65 180Q95 124 105 85M572 220Q590 140 612 91M572 200Q540 150 508 126M576 184Q615 152 632 125"/></g><g fill="none" stroke="#1b1031" stroke-width="6" stroke-linecap="round"><path d="M31 91Q16 49 2 38M31 91Q40 44 66 23M31 91Q73 67 91 69M31 91Q-2 68-15 76M612 91Q588 40 565 27M612 91Q627 47 648 39M612 91Q570 70 550 78M612 91Q645 69 659 77"/></g><g transform="translate(255 65) rotate(-8 68 108)"><rect width="138" height="218" rx="25" fill="#0b1027" stroke="#d9cfff" stroke-width="4"/><rect x="8" y="13" width="122" height="190" rx="18" fill="url(#phoneGlass)" stroke="#46eaff" stroke-width="1.5"/><rect x="51" y="6" width="36" height="4" rx="2" fill="#d9cfff"/><path d="M23 56h78a14 14 0 0 1 14 14v20a14 14 0 0 1-14 14H61l-19 17v-17H23A14 14 0 0 1 9 90V70a14 14 0 0 1 14-14Z" fill="#27124d" stroke="#ff35c7" stroke-width="4" filter="url(#pinkGlow)"/><g fill="#fff"><circle cx="39" cy="82" r="5"/><circle cx="62" cy="82" r="5"/><circle cx="85" cy="82" r="5"/></g><path d="M35 135h70a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12H73l-16 13v-13H35a12 12 0 0 1-12-12v-15a12 12 0 0 1 12-12Z" fill="#13294d" stroke="#45eaff" stroke-width="3" filter="url(#cyanGlow)"/><g fill="#fff"><circle cx="48" cy="154" r="4"/><circle cx="68" cy="154" r="4"/><circle cx="88" cy="154" r="4"/></g><circle cx="69" cy="210" r="3" fill="#d9cfff"/></g><g fill="none" stroke="#ff35c7" stroke-width="3" filter="url(#pinkGlow)"><path d="M190 245h260"/><path d="M220 254h200" opacity=".5"/></g><g fill="#49eaff" opacity=".85"><circle cx="40" cy="238" r="3"/><circle cx="600" cy="245" r="3"/><circle cx="520" cy="218" r="2"/></g></svg></div><h3>TON UNIVERS COMMENCE ICI !</h3><p>Tu n’as pas encore de conversation sélectionnée.<br>Discute avec les acheteurs et les vendeurs de la communauté BAZARAMA !</p><button type="button" class="messages-discover-button" onclick="closeMemberSection()">⌕ &nbsp; DÉCOUVRIR LES ANNONCES <span>→</span></button></section>`;
  box.innerHTML=banner+'<label class="messages-search"><b>⌕</b><input type="search" value="'+esc(conversationSearch)+'" placeholder="Rechercher une conversation..." oninput="setConversationSearch(this.value)"></label><div class="message-tabs">'+tabs.map(([id,label])=>'<button class="'+(conversationFilter===id?'active':'')+'" onclick="setConversationFilter(\''+id+'\')">'+label+'</button>').join("")+'</div><div class="messaging"><div><div class="conversation-list">'+(rows.length?rows.map(c=>{
   const title=c.listings?.title||"Conversation BAZARAMA",preview=c.last?(c.last.sender_id===currentUser.id?"Vous : ":"")+c.last.body:"Conversation démarrée";
@@ -4749,5 +4749,130 @@ window.BazaLiveKit={Room,RoomEvent,Track};
  #memberArea.conversation-opened:has(.snap-chat-header) .thread-messages{max-height:none;flex:1;min-height:42dvh}
 }
 @media(min-width:701px){#memberArea:has(.snap-chat-header) .messaging{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.3fr);gap:18px}#memberArea:has(.snap-chat-header) .conversation-thread{margin-top:0}}
+
+/* BAZARAMA CHAT — plein écran Miami rose, composition boîte de réception Snapchat */
+#memberArea:has(.snap-chat-header){
+  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+  min-height:calc(100dvh - 112px)!important;margin:0!important;padding:12px 14px 104px!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#fff!important;
+  background:
+    linear-gradient(180deg,rgba(16,7,31,.70) 0%,rgba(36,5,42,.76) 48%,rgba(13,7,29,.92) 100%),
+    url('/assets/bazarama-miami-hero.jpg') center top/cover fixed!important;
+}
+#memberArea:has(.snap-chat-header)>button:first-child,
+#memberArea:has(.snap-chat-header)>h2{display:none!important}
+#memberArea:has(.snap-chat-header) #memberAreaContent{width:100%;max-width:760px;margin:0 auto}
+#memberArea:has(.snap-chat-header) .snap-chat-header{
+  grid-template-columns:46px 42px minmax(0,1fr) 42px 42px 42px;gap:7px;
+  min-height:66px;margin:0 0 12px;padding:2px 0 10px;
+  border-bottom:1px solid rgba(255,111,218,.28)
+}
+#memberArea:has(.snap-chat-header) .snap-chat-icon{
+  background:rgba(255,255,255,.13);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 0 14px rgba(255,48,199,.16)
+}
+#memberArea:has(.snap-chat-header) .snap-chat-add{
+  background:#ffdf00;color:#171326;box-shadow:0 0 16px rgba(255,223,0,.32)
+}
+#memberArea:has(.snap-chat-header) .snap-chat-community-banner{
+  display:flex;align-items:center;gap:12px;min-height:84px;margin:0 0 16px;padding:13px 14px;
+  border:1px solid rgba(255,112,225,.52);border-radius:18px;
+  background:linear-gradient(105deg,rgba(205,24,160,.52),rgba(93,35,147,.42),rgba(20,24,63,.58));
+  box-shadow:0 0 20px rgba(255,44,197,.18),inset 0 1px rgba(255,255,255,.13);
+  backdrop-filter:blur(12px)
+}
+#memberArea:has(.snap-chat-header) .snap-chat-community-mark{
+  flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;
+  color:#fff;font-size:30px;font-weight:1000;background:linear-gradient(145deg,#ff38c5,#7735ff);
+  box-shadow:0 0 18px rgba(255,55,205,.5)
+}
+#memberArea:has(.snap-chat-header) .snap-chat-community-banner>div{min-width:0;display:grid;gap:3px}
+#memberArea:has(.snap-chat-header) .snap-chat-community-banner small{color:#73f2ff;font-size:9px;font-weight:1000;letter-spacing:.16em}
+#memberArea:has(.snap-chat-header) .snap-chat-community-banner strong{color:#fff;font-size:15px;line-height:1.2;font-weight:950}
+#memberArea:has(.snap-chat-header) .snap-chat-community-banner p{margin:0;color:#e4d8f2;font-size:12px}
+#memberArea:has(.snap-chat-header) .snap-chat-community-arrow{margin-left:auto;color:#8cf5ff;font-size:25px}
+#memberArea:has(.snap-chat-header) .snap-chat-subtitle{display:none!important}
+#memberArea:has(.snap-chat-header) .messages-search{
+  min-height:48px;margin:0 0 10px;padding:0 14px;border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;background:rgba(16,9,37,.58);backdrop-filter:blur(12px);
+  box-shadow:0 0 14px rgba(255,51,200,.12)
+}
+#memberArea:has(.snap-chat-header) .messages-search b{color:#65f0ff}
+#memberArea:has(.snap-chat-header) .messages-search input{color:#fff;font-size:14px}
+#memberArea:has(.snap-chat-header) .messages-search input::placeholder{color:#c7bad6}
+#memberArea:has(.snap-chat-header) .message-tabs{
+  display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;
+  margin:0 -2px 12px;padding:4px 2px 12px;border-bottom:1px solid rgba(255,255,255,.2);
+  scrollbar-width:none
+}
+#memberArea:has(.snap-chat-header) .message-tabs::-webkit-scrollbar{display:none}
+#memberArea:has(.snap-chat-header) .message-tabs button{
+  position:relative;flex:0 0 auto;min-height:38px;padding:5px 2px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#f8efff!important;font-size:14px;font-weight:850;box-shadow:none!important
+}
+#memberArea:has(.snap-chat-header) .message-tabs button.active{
+  color:#ff83df!important;background:transparent!important;box-shadow:none!important
+}
+#memberArea:has(.snap-chat-header) .message-tabs button.active:after{
+  content:"";position:absolute;left:0;right:0;bottom:-12px;height:3px;border-radius:4px;
+  background:#ff36c8;box-shadow:0 0 12px #ff36c8
+}
+#memberArea:has(.snap-chat-header) .messaging{display:block!important;min-height:0!important}
+#memberArea:has(.snap-chat-header) .messaging>div:first-child{width:100%!important}
+#memberArea:has(.snap-chat-header) .conversation-list{
+  display:block!important;max-height:none!important;overflow:visible!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important
+}
+#memberArea:has(.snap-chat-header) .conversation-card{
+  display:flex;align-items:center;gap:8px;min-height:82px;padding:8px 0!important;
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.17)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important
+}
+#memberArea:has(.snap-chat-header) .conversation-card.has-unread{background:linear-gradient(90deg,rgba(255,45,199,.12),transparent)!important}
+#memberArea:has(.snap-chat-header) .conversation-open{
+  display:flex;align-items:center;flex:1;min-width:0;min-height:68px;gap:13px;
+  padding:4px 0!important;border:0!important;background:transparent!important;text-align:left
+}
+#memberArea:has(.snap-chat-header) .conversation-avatar{
+  flex:0 0 56px;width:56px;height:56px;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;border:2px solid #ff8be5;
+  background:linear-gradient(145deg,#172b48,#922b8e);box-shadow:0 0 0 2px rgba(255,255,255,.15),0 0 12px rgba(255,45,199,.25)
+}
+#memberArea:has(.snap-chat-header) .conversation-avatar img{width:100%;height:100%;object-fit:cover}
+#memberArea:has(.snap-chat-header) .conversation-copy{display:grid;gap:5px;min-width:0}
+#memberArea:has(.snap-chat-header) .conversation-copy strong{color:#fff;font-size:17px;font-weight:900}
+#memberArea:has(.snap-chat-header) .conversation-meta{display:none!important}
+#memberArea:has(.snap-chat-header) .conversation-preview{
+  display:block;overflow:hidden;max-width:100%;margin:0!important;color:#e0d5ed!important;
+  font-size:13px!important;white-space:nowrap;text-overflow:ellipsis
+}
+#memberArea:has(.snap-chat-header) .conversation-card-side{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+#memberArea:has(.snap-chat-header) .conversation-date{color:#d2c4dc;font-size:10px;white-space:nowrap}
+#memberArea:has(.snap-chat-header) .conversation-listing-thumb{display:none!important}
+#memberArea:has(.snap-chat-header) .conversation-archive{width:28px;height:34px;flex-basis:28px;border:0!important;background:transparent!important;color:#d9c8e8!important}
+#memberArea:not(.conversation-opened):has(.snap-chat-header) .conversation-thread{display:none!important}
+#memberArea.conversation-opened:has(.snap-chat-header) .messaging>div:first-child{display:none!important}
+#memberArea.conversation-opened:has(.snap-chat-header) .conversation-thread{
+  display:flex!important;min-height:calc(100dvh - 210px)!important;margin:0!important;
+  border:1px solid rgba(255,100,220,.45)!important;border-radius:20px!important;
+  background:rgba(18,9,37,.86)!important;backdrop-filter:blur(14px)
+}
+#memberArea:has(.snap-chat-header) .conversation-list-empty{
+  margin:12px 0;padding:24px 12px;border:1px dashed rgba(255,116,224,.55);
+  border-radius:16px;background:rgba(22,9,39,.48);color:#f3dff5;text-align:center
+}
+@media(max-width:700px){
+ #memberArea:has(.snap-chat-header){padding:10px 14px 100px!important}
+ #memberArea:has(.snap-chat-header) .snap-chat-header{grid-template-columns:42px 38px minmax(0,1fr) 38px 38px 38px;gap:6px}
+ #memberArea:has(.snap-chat-header) .snap-chat-avatar{width:40px;height:40px}
+ #memberArea:has(.snap-chat-header) .snap-chat-icon,#memberArea:has(.snap-chat-header) .snap-chat-add{width:36px;height:36px}
+ #memberArea:has(.snap-chat-header) .snap-chat-header h1{font-size:25px}
+ #memberArea:has(.snap-chat-header) .snap-chat-community-banner{min-height:78px;padding:10px}
+ #memberArea:has(.snap-chat-header) .snap-chat-community-mark{flex-basis:48px;width:48px;height:48px}
+ #memberArea:has(.snap-chat-header) .snap-chat-community-banner strong{font-size:13px}
+ #memberArea:has(.snap-chat-header) .message-tabs{gap:16px}
+}
 </style>
 </body></html>
