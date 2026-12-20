@@ -3804,7 +3804,7 @@ main>.hero{display:none!important}
 <section class="panel hidden" id="sellerProfilePanel"><button class="plain" type="button" onclick="closeSellerProfile()">← Retour à l’annonce</button><div id="sellerProfileContent"></div></section><section class="panel hidden member-area" id="memberArea"><button class="plain" onclick="closeMemberSection()">← Retour au site</button><h2 id="memberAreaTitle">Mon espace</h2><div id="memberAreaContent"></div></section>
 
 <section class="panel hidden creator-panel creator-studio-v2" id="creatorDashboardPanel" aria-label="BAZARAMA Creator Studio">
-<header class="cs2-hero"><div class="cs2-mobile-topbar"><button type="button" aria-label="Menu" onclick="toggleMemberMenu()">☰</button><strong>🌴 BAZARAMA</strong><button type="button" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" aria-label="Profil" onclick="openBazaVibeProfile()"><img id="creatorHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt=""></button></div><div class="cs2-topline"><button class="cs2-back" type="button" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><div class="cs2-top-actions"><button type="button" aria-label="Notifications" onclick="openMemberSection('alerts')">♧</button><button type="button" aria-label="Paramètres" onclick="showAccount()">⚙</button></div></div><div class="cs2-brand"><span class="cs2-crown">♛</span><strong>BAZARAMA</strong><small>▶ CREATOR STUDIO</small></div><div class="cs2-hero-copy"><h1>Ton espace créateur</h1><p>Analyse tes performances, développe ta communauté et gagne de l'argent avec ton contenu sur Bazarama.</p></div><div class="cs2-skyline" aria-hidden="true"><span>🌴</span><span>🏙️</span><span>🚁</span><span>🌴</span><span class="cs2-car">🏎️</span></div></header>
+<header class="cs2-hero"><div class="cs2-mobile-topbar"><button type="button" aria-label="Ouvrir le menu de navigation Bazarama" aria-expanded="false" aria-controls="memberMenu" onclick="toggleCreatorGlobalMenu(this)">☰</button><strong>🌴 BAZARAMA</strong><button type="button" aria-label="Notifications" onclick="openBazNotifications()">♧</button><button type="button" aria-label="Profil" onclick="openBazaVibeProfile()"><img id="creatorHeaderAvatar" src="assets/bazarama-avatar-default.svg" alt=""></button></div><div class="cs2-topline"><button class="cs2-back" type="button" onclick="closeCreatorDashboard()">← Retour à Bazarama</button><div class="cs2-top-actions"><button type="button" aria-label="Notifications" onclick="openMemberSection('alerts')">♧</button><button type="button" aria-label="Paramètres" onclick="showAccount()">⚙</button></div></div><div class="cs2-brand"><span class="cs2-crown">♛</span><strong>BAZARAMA</strong><small>▶ CREATOR STUDIO</small></div><div class="cs2-hero-copy"><h1>Ton espace créateur</h1><p>Analyse tes performances, développe ta communauté et gagne de l'argent avec ton contenu sur Bazarama.</p></div><div class="cs2-skyline" aria-hidden="true"><span>🌴</span><span>🏙️</span><span>🚁</span><span>🌴</span><span class="cs2-car">🏎️</span></div></header>
 <section class="cs2-profile"><img id="creatorHeroAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil" onclick="openBazaVibeProfile()"><div class="cs2-profile-info"><strong id="creatorWelcomeName">Ton espace créateur</strong><small id="creatorProfileHandle">Compte Bazarama connecté</small><span class="cs2-verified" id="creatorVerifiedBadge">✦ Profil Bazarama</span></div><div class="cs2-level"><strong id="creatorLevelName">Progression créateur</strong><small id="creatorXpLabel">Système XP non activé</small><div class="cs2-level-track"><span id="creatorXpFill"></span></div><small id="creatorLevelCaption">Aucun niveau officiel configuré</small></div></section>
 <div id="creatorDashboardStatus" class="notice cs2-status" role="status" aria-live="polite" hidden>Chargement des données de ton compte…</div>
 <section class="cs2-recent-block" aria-label="Publications récentes"><div class="cs2-recent-heading"><span>▣</span><h2>Tes vidéos et publications</h2><small>Dernières publications</small></div><div id="creatorOverviewRecent" class="cs2-content-list">Chargement de tes publications…</div></section>
@@ -4713,11 +4713,19 @@ function toggleMemberMenu(){
  document.body.classList.toggle("member-menu-open",open);
  if(button)button.setAttribute("aria-expanded",String(open));
 }
+function toggleCreatorGlobalMenu(button){
+ toggleMemberMenu();
+ const opened=$("memberMenu")?.classList.contains("open");
+ const inCreator=!$("creatorDashboardPanel")?.classList.contains("hidden");
+ document.body.classList.toggle("creator-global-menu-open",Boolean(opened&&inCreator));
+ if(button)button.setAttribute("aria-expanded",String(Boolean(opened)));
+}
 function closeMemberMenu(){
  const menu=$("memberMenu"),button=document.querySelector(".menu-trigger");
  if(menu)menu.classList.remove("open");
- document.body.classList.remove("member-menu-open");
+ document.body.classList.remove("member-menu-open","creator-global-menu-open");
  if(button)button.setAttribute("aria-expanded","false");
+ document.querySelector('#creatorDashboardPanel .cs2-mobile-topbar [aria-controls="memberMenu"]')?.setAttribute("aria-expanded","false");
 }
 $("memberMenu")?.addEventListener("click",event=>{
  if(event.target.closest(".member-menu-item"))closeMemberMenu();
@@ -8817,4 +8825,24 @@ body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button>*{
  z-index:1!important;
  text-shadow:0 2px 8px #030510!important;
 }
+</style>
+
+
+<style id="creator-global-navigation-menu">
+/* Le menu général reste accessible au-dessus du Creator Studio sur mobile et desktop. */
+body.creator-global-menu-open #memberMenu{
+  display:block!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 72px)!important;
+  left:14px!important;right:14px!important;width:auto!important;max-width:420px!important;
+  max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;
+  z-index:1000000!important;padding:12px!important;border:1px solid #f34bd2!important;
+  border-radius:20px!important;background:linear-gradient(155deg,#17102e 0%,#090b20 72%)!important;
+  box-shadow:0 18px 55px #000b,0 0 24px #e52bc966!important;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+body.creator-global-menu-open #memberMenu .menu-head{border-bottom:1px solid #f34bd277!important;color:#fff!important}
+body.creator-global-menu-open #memberMenu .menu-head strong{color:#fff!important}
+body.creator-global-menu-open #memberMenu .menu-head small{color:#d8c8ed!important}
+body.creator-global-menu-open #memberMenu button{min-height:46px!important;margin:3px 0!important;border:1px solid #ffffff16!important;border-radius:12px!important;background:#ffffff0b!important;color:#fff!important;text-align:left!important}
+body.creator-global-menu-open #memberMenu button:active{background:#e72bbd33!important;border-color:#f34bd2!important}
+@media(min-width:700px){body.creator-global-menu-open #memberMenu{left:24px!important;right:auto!important;top:88px!important;width:360px!important}}
 </style>
