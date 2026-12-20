@@ -8828,6 +8828,24 @@ body.creator-studio-mode #creatorDashboardPanel nav.cs2-shortcuts button>*{
 </style>
 
 
+
+/* IMPORTANT: le mode Creator Studio masque les enfants de #mainContent hors dashboard.
+   Cette exception réaffiche le menu global uniquement lorsqu'il est ouvert depuis Creator Studio. */
+body.creator-studio-mode.creator-global-menu-open #mainContent>#memberMenu.open{
+ display:block!important;
+ visibility:visible!important;
+ position:fixed!important;
+ z-index:2147483000!important;
+ top:calc(env(safe-area-inset-top,0px) + 72px)!important;
+ left:14px!important;
+ right:14px!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;
+ width:auto!important;
+ max-width:420px!important;
+ max-height:none!important;
+ overflow-y:auto!important;
+ pointer-events:auto!important;
+}
 <style id="creator-global-navigation-menu">
 /* Le menu général reste accessible au-dessus du Creator Studio sur mobile et desktop. */
 body.creator-global-menu-open #memberMenu{
