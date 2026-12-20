@@ -6290,7 +6290,7 @@ async function bvRenderSocialInbox(){
  let profile=null;if(currentUser&&db){try{const r=await db.from("profiles").select("display_name,username,avatar_url").eq("id",currentUser.id).maybeSingle();profile=r.data||null}catch(e){console.warn("Profil Social Club:",e)}}
  const avatar=profile?.avatar_url||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
  const initials=(profile?.display_name||profile?.username||currentUser?.email?.split("@")[0]||"BZ").trim().slice(0,2).toUpperCase();
- box.innerHTML='<section class="sc-inbox" aria-label="Messagerie Social Club"><header class="sc-inbox-header"><button class="sc-profile" type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">'+(avatar?'<img src="'+esc(avatar)+'" alt="Mon profil">':'<span>'+esc(initials)+'</span>')+'</button><button class="sc-round" type="button" onclick="bvToggleSocialInboxSearch()" aria-label="Rechercher">⌕</button><h1>Chat</h1><button class="sc-round" type="button" onclick="bvExitSocialInboxToSection(\'notifications\')" aria-label="Notifications">♧</button><button class="sc-add" type="button" onclick="bvOpenSocialNewChat()" aria-label="Ajouter des amis">♙<b>＋</b></button><button class="sc-round sc-more" type="button" onclick="bvExitSocialInboxToSection(\'settings\')" aria-label="Plus">•••</button></header><div class="sc-ad" role="complementary" aria-label="Espace BAZARAMA"><span class="sc-ad-mark">BZ</span><div><small>BAZARAMA</small><strong>Retrouve ta communauté</strong><em>Discute et partage avec tes amis</em></div><span class="sc-ad-arrow">↗</span></div><label class="sc-search" id="scInboxSearch"><span>⌕</span><input id="scInboxSearchInput" type="search" placeholder="Rechercher un nom ou un message…" oninput="bvFilterSocialInbox(this.value)"></label><nav class="sc-tabs" aria-label="Filtres de messagerie"><button class="active" type="button" data-tab="unread" onclick="bvSelectSocialInboxTab(this)">Non lus <b id="scUnreadCount">0</b></button><button type="button" data-tab="ai" onclick="bvSelectSocialInboxTab(this)">🤖 My AI</button><button type="button" data-tab="games" onclick="bvSelectSocialInboxTab(this)">Jeux</button><button type="button" data-tab="groups" onclick="bvSelectSocialInboxTab(this)">Groupes</button><button type="button" data-tab="birthdays" onclick="bvSelectSocialInboxTab(this)">Date de naissance</button><button type="button" data-tab="all" onclick="bvSelectSocialInboxTab(this)">Tous</button></nav><div class="sc-conversations" id="scInboxResults"><div class="sc-loading">Chargement de tes conversations…</div></div><button class="sc-compose" type="button" onclick="bvOpenSocialNewChat()" aria-label="Nouvelle conversation">✎</button><nav class="sc-bottom-nav" aria-label="Navigation Social Club"><button type="button" onclick="bvExitSocialInboxToSection(\'maps\')"><i>⌖</i></button><button class="active" type="button" aria-label="Messagerie"><i>▣</i><b id="scBottomUnread">0</b></button><button type="button" onclick="openVibeCamera()" aria-label="Caméra"><i>◎</i></button><button type="button" onclick="bvExitSocialInboxToSection(\'communities\')" aria-label="Amis"><i>♧</i></button><button type="button" onclick="bvExitSocialInboxToSection(\'clash\')" aria-label="Jeux"><i>▷</i></button></nav></section>';
+ box.innerHTML='<section class="sc-inbox" aria-label="Messagerie Social Club"><header class="sc-inbox-header"><button class="sc-profile" type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">'+(avatar?'<img src="'+esc(avatar)+'" alt="Mon profil">':'<span>'+esc(initials)+'</span>')+'</button><button class="sc-round" type="button" onclick="bvToggleSocialInboxSearch()" aria-label="Rechercher">⌕</button><h1>Chat</h1><button class="sc-round" type="button" onclick="bvExitSocialInboxToSection(\'notifications\')" aria-label="Notifications">♧</button><button class="sc-add" type="button" onclick="bvOpenSocialNewChat()" aria-label="Ajouter des amis">♙<b>＋</b></button><button class="sc-round sc-more" type="button" onclick="bvOpenSocialMoreMenu()" aria-label="Plus">•••</button></header><button class="sc-ad" type="button" onclick="bvExitSocialInboxToSection(\'feed\')" aria-label="Ouvrir le fil de la communauté"><span class="sc-ad-mark">BZ</span><span class="sc-ad-copy"><small>BAZARAMA</small><strong>Retrouve ta communauté</strong><em>Discute et partage avec tes amis</em></span><span class="sc-ad-arrow">↗</span></button><label class="sc-search" id="scInboxSearch"><span>⌕</span><input id="scInboxSearchInput" type="search" placeholder="Rechercher un nom ou un message…" oninput="bvFilterSocialInbox(this.value)"></label><nav class="sc-tabs" aria-label="Filtres de messagerie"><button class="active" type="button" data-tab="unread" onclick="bvSelectSocialInboxTab(this)">Non lus <b id="scUnreadCount">0</b></button><button type="button" data-tab="ai" onclick="bvSelectSocialInboxTab(this)">🤖 My AI</button><button type="button" data-tab="games" onclick="bvSelectSocialInboxTab(this)">Jeux</button><button type="button" data-tab="groups" onclick="bvSelectSocialInboxTab(this)">Groupes</button><button type="button" data-tab="discover" onclick="bvSelectSocialInboxTab(this)">Découvrir</button><button type="button" data-tab="all" onclick="bvSelectSocialInboxTab(this)">Tous</button></nav><div class="sc-conversations" id="scInboxResults"><div class="sc-loading">Chargement de tes conversations…</div></div><button class="sc-compose" type="button" onclick="bvOpenSocialNewChat()" aria-label="Nouvelle conversation">✎</button><nav class="sc-bottom-nav" aria-label="Navigation Social Club"><button type="button" onclick="bvOpenSocialMap()"><i>⌖</i></button><button class="active" type="button" aria-label="Messagerie"><i>▣</i><b id="scBottomUnread">0</b></button><button type="button" onclick="openVibeCamera()" aria-label="Caméra"><i>◎</i></button><button type="button" onclick="bvOpenSocialCommunityGroups()" aria-label="Communautés"><i>♧</i></button><button type="button" onclick="bvLeaveInboxForAction(()=>openBazaramaGames())" aria-label="Jeux"><i>▷</i></button></nav></section>';
  if(!currentUser){$("scInboxResults").innerHTML='<div class="sc-empty"><span>✉</span><strong>Connecte-toi pour discuter</strong><p>La messagerie privée du Social Club est réservée aux membres connectés.</p><button type="button" onclick="bvExitSocialInboxToAccount()">Se connecter</button></div>';return}
  await bvLoadSocialConversations();
 }
@@ -6320,10 +6320,60 @@ function bvRenderSocialConversationRows(){
 function bvToggleSocialInboxSearch(){const el=$("scInboxSearch");if(!el)return;el.classList.toggle("is-open");if(el.classList.contains("is-open"))$("scInboxSearchInput")?.focus();else{if($("scInboxSearchInput"))$("scInboxSearchInput").value="";bvRenderSocialConversationRows()}}
 function bvFilterSocialInbox(){bvRenderSocialConversationRows()}
 function bvSelectSocialInboxTab(button){
- if(!button)return;button.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));bvSocialInboxTab=button.dataset.tab;
- if(["all","unread"].includes(bvSocialInboxTab)){bvRenderSocialConversationRows();return}
- const labels={ai:"My AI sera disponible dans une prochaine mise à jour.",games:"Les discussions de jeux seront reliées à BAZA Games.",groups:"Les conversations de groupes seront affichées ici.",birthdays:"Les anniversaires de tes amis apparaîtront ici."};
- const box=$("scInboxResults");if(box)box.innerHTML='<div class="sc-empty"><span>✦</span><strong>'+labels[bvSocialInboxTab]+'</strong><p>Cette rubrique ne crée pas de fausses conversations. Tes messages privés restent accessibles dans l’onglet Tous.</p><button type="button" onclick="bvSelectSocialInboxTab(document.querySelector(\'.sc-tabs [data-tab=all]\'))">Voir tous les chats</button></div>';
+ if(!button)return;
+ button.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));
+ bvSocialInboxTab=button.dataset.tab;
+ if(bvSocialInboxTab==="all"||bvSocialInboxTab==="unread"){bvRenderSocialConversationRows();return}
+ if(bvSocialInboxTab==="ai"){bvLeaveInboxForAction(()=>toggleAssistant(true));return}
+ if(bvSocialInboxTab==="games"){bvLeaveInboxForAction(()=>openBazaramaGames());return}
+ if(bvSocialInboxTab==="groups"){bvOpenSocialCommunityGroups();return}
+ if(bvSocialInboxTab==="discover"){bvExitSocialInboxToSection("search");return}
+}
+function bvLeaveInboxForAction(action){
+ bvStopSocialThreadPolling();bvSocialActiveThread=null;
+ document.body.classList.remove("baza-vibe-chat-mode");
+ $("memberArea")?.classList.add("hidden");
+ action?.();
+}
+function bvOpenSocialCommunityGroups(){
+ bvLeaveInboxForAction(()=>{
+  openCommunity();
+  showCommunityView("groups");
+ });
+}
+function bvOpenSocialMoreMenu(){
+ const root=document.querySelector(".sc-inbox");if(!root)return;
+ let menu=$("scMoreMenu");
+ if(menu){menu.remove();return}
+ menu=document.createElement("div");menu.id="scMoreMenu";menu.className="sc-more-menu";
+ menu.innerHTML='<button type="button" onclick="bvOpenSocialMoreAction(\\'profile\\')"><span>♙</span><span><strong>Mon profil</strong><small>Compte et publications</small></span></button><button type="button" onclick="bvOpenSocialMoreAction(\\'notifications\\')"><span>♧</span><span><strong>Notifications</strong><small>Alertes et nouveautés</small></span></button><button type="button" onclick="bvOpenSocialMoreAction(\\'groups\\')"><span>♣</span><span><strong>Mes communautés</strong><small>Groupes et discussions</small></span></button><button type="button" onclick="bvOpenSocialMoreAction(\\'discover\\')"><span>⌕</span><span><strong>Découvrir</strong><small>Trouver des créateurs</small></span></button><button type="button" onclick="bvOpenSocialMoreAction(\\'close\\')"><span>×</span><span><strong>Fermer</strong><small>Revenir au chat</small></span></button>';
+ root.appendChild(menu);
+}
+function bvOpenSocialMoreAction(action){
+ $("scMoreMenu")?.remove();
+ if(action==="close")return;
+ if(action==="profile"){bvLeaveInboxForAction(()=>openBazaVibeProfile());return}
+ if(action==="groups"){bvOpenSocialCommunityGroups();return}
+ bvExitSocialInboxToSection(action==="discover"?"search":"notifications");
+}
+function bvOpenSocialMap(){
+ bvLeaveInboxForAction(()=>{
+  bvOpenSection("maps");
+  const box=$("bvSectionContent");if(!box)return;
+  box.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">BAZA VIBE · MAPS</span><h3>Découvre ce qui se passe autour de toi</h3><p>Ta position n’est jamais partagée automatiquement. Tu choisis toi-même d’ouvrir la carte.</p><button class="bv-section-action" type="button" onclick="bvLaunchNearbyMap()">Ouvrir la carte autour de moi</button><div id="bvNearbyMapStatus" class="bv-section-muted" aria-live="polite"></div></div>';
+ });
+}
+function bvLaunchNearbyMap(){
+ const status=$("bvNearbyMapStatus");
+ if(!navigator.geolocation){if(status)status.textContent="La géolocalisation n’est pas disponible sur cet appareil.";return}
+ if(status)status.textContent="En attente de ton autorisation de localisation…";
+ navigator.geolocation.getCurrentPosition(position=>{
+  const lat=position.coords.latitude,long=position.coords.longitude;
+  if(status)status.textContent="Carte ouverte. Ta position n’a pas été enregistrée sur BAZARAMA.";
+  window.open("https://www.openstreetmap.org/?mlat="+encodeURIComponent(lat)+"&mlon="+encodeURIComponent(long)+"#map=14/"+encodeURIComponent(lat)+"/"+encodeURIComponent(long),"_blank","noopener");
+ },error=>{
+  if(status)status.textContent=error.code===1?"Autorisation refusée. Tu peux autoriser la localisation dans les réglages du navigateur.":"Position indisponible. Vérifie le GPS puis réessaie.";
+ },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
 }
 async function bvOpenSocialConversation(id){
  if(!currentUser||!db)return;bvStopSocialThreadPolling();bvSocialActiveThread=id;const box=$("memberAreaContent");if(!box)return;
@@ -9939,6 +9989,15 @@ body.baza-vibe-chat-mode #memberAreaContent{position:absolute!important;inset:0!
 .sc-bottom-nav button b{position:absolute;top:0;right:calc(50% - 20px);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ed3d62;color:#fff;font-size:11px}
 @media(min-width:700px){body.baza-vibe-chat-mode #memberAreaContent{max-width:none!important}.sc-inbox{max-width:520px;margin:0 auto;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0}}
 
+.sc-ad{width:100%;text-align:left;cursor:pointer}
+.sc-ad-copy{display:grid;gap:4px;min-width:0;flex:1}
+.sc-more-menu{position:fixed;top:calc(env(safe-area-inset-top) + 72px);right:12px;z-index:30;width:min(290px,calc(100vw - 24px));padding:8px;border:1px solid #e8e8ed;border-radius:18px;background:#fff;box-shadow:0 12px 35px #15102b30}
+.sc-more-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border:0;border-radius:12px;background:#fff;color:#202329;text-align:left}
+.sc-more-menu button:active{background:#f5f2fa}
+.sc-more-menu button>span:first-child{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f3eef8;color:#8d3cae;font-size:20px}
+.sc-more-menu button>span:last-child{display:grid;gap:2px}
+.sc-more-menu small{color:#7d838a;font-size:11px}
+.sc-tabs button[data-tab="discover"]{color:#8e42a8}
 /* Functional conversation list and direct-message thread */
 .sc-loading{padding:28px;text-align:center;color:#818890;font-size:14px}
 .sc-avatar{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;overflow:hidden;border:2px solid #f0f1f3;border-radius:50%;background:#eef0f2;color:#36a9c8;font-size:25px;font-weight:800}
