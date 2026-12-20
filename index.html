@@ -4116,6 +4116,9 @@ main>.hero{display:none!important}
 .baza-prop-collect:disabled{border-color:#54e7b4;background:#123b39;color:#8dffcf;opacity:1}
 .baza-world-discovery-toast{position:fixed;z-index:999999;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;padding:12px 17px;border:1px solid #ff58dc;border-radius:13px;background:#10132df2;color:#fff;text-align:center;font:800 12px/1.4 system-ui,sans-serif;box-shadow:0 0 22px #ff39d988;animation:bazaDiscoveryIn .25s ease-out}
 @keyframes bazaDiscoveryIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+</style><style id="bazarama-world-player-progression-v1">
+.baza-world-player-progress{position:absolute;z-index:5;right:12px;top:12px;max-width:calc(100% - 150px);padding:8px 11px;border:1px solid #35eaff;border-radius:20px;background:linear-gradient(100deg,#08162df2,#24113df2);color:#fff;font:900 9px/1.3 system-ui,sans-serif;letter-spacing:.6px;text-shadow:0 0 7px #3deaff;box-shadow:0 0 15px #00dfff55;pointer-events:none}
+@media(max-width:420px){.baza-world-player-progress{right:8px;top:48px;max-width:calc(100% - 24px);font-size:8px}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10292,6 +10295,12 @@ window.bazaWorldInit=async function(){
       if(db){const auth=await db.auth.getUser();const uid=auth?.data?.user?.id;
        if(uid){const remote=await db.from("baza_world_collections").select("item_id").eq("user_id",uid);
         if(!remote.error&&Array.isArray(remote.data)){const merged=[...new Set([...previouslyFound,...remote.data.map(row=>row.item_id)])];previouslyFound=merged;try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(merged))}catch(_){}}
+        const stats=await db.from("baza_world_player_stats").select("xp,level,secrets_found").eq("user_id",uid).maybeSingle();
+        if(!stats.error&&stats.data){
+         let panel=document.querySelector(".baza-world-player-progress");
+         if(!panel){panel=document.createElement("div");panel.className="baza-world-player-progress";(target.parentElement||target).appendChild(panel)}
+         panel.textContent="NIVEAU "+stats.data.level+"  ·  "+stats.data.xp+" XP  ·  "+stats.data.secrets_found+" SECRETS";
+        }
        }
       }
      }catch(e){console.warn("Collection BAZARAMA WORLD : mode local conservé",e)}
