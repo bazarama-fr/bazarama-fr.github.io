@@ -5167,7 +5167,43 @@ async function renderSellerReviews(sellerId){const {data,error}=await db.from("s
 try{applyReferralFromUrl()}catch(error){console.warn("Initialisation du parrainage ignorée.",error)}
 function closeMemberSection(){if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;$("memberArea").classList.add("hidden");showHomeSections(true);window.scrollTo({top:0,behavior:"smooth"})}
 function requireMember(){if(!currentUser){alert("Connectez-vous pour accéder à votre espace personnel.");closeMemberMenu();showAccount();return false}return true}
-async function openMemberSection(section){$("adminDashboardPanel")?.classList.add("hidden");setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");closeMemberMenu();if(!requireMember())return;if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}activeConversationId=null;showHomeSections(false);$("detailPanel").classList.add("hidden");$("memberArea").classList.remove("hidden");const titles={messages:"✉️ Mes messages",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};$("memberAreaTitle").textContent=titles[section]||"Mon espace";const box=$("memberAreaContent");if(section==="messages")await loadConversations();else if(section==="alerts")await loadMyAlerts();else if(section==="saved")renderSavedSearches();else if(section==="favorites")renderFavoritesHub("annonces");else if(section==="listings")loadMemberListings("own");$("memberArea").scrollIntoView({behavior:"smooth",block:"start"})}
+async function openMemberSection(section){
+ $("adminDashboardPanel")?.classList.add("hidden");
+ setMobileNav(section==="messages"?"messages":section==="favorites"?"favorites":"account");
+ closeMemberMenu();
+ if(messagePollTimer){clearInterval(messagePollTimer);messagePollTimer=null}
+ activeConversationId=null;
+ showHomeSections(false);
+ $("detailPanel").classList.add("hidden");
+ $("memberArea").classList.remove("hidden");
+ const titles={messages:"✉️ Chat",saved:"🔎 Mes recherches enregistrées",favorites:"♡ Mes favoris",listings:"▣ Mes annonces",alerts:"🔔 Mes alertes"};
+ $("memberAreaTitle").textContent=titles[section]||"Mon espace";
+ const box=$("memberAreaContent");
+ if(section==="messages"){
+  box.innerHTML='<div class="notice">Connexion à ta messagerie…</div>';
+  try{
+   if(!db)throw new Error("Le service de messagerie n’est pas encore initialisé. Recharge la page puis réessaie.");
+   const {data,error}=await db.auth.getSession();
+   if(error)throw error;
+   currentUser=data.session?.user||currentUser||null;
+   if(!currentUser){
+    box.innerHTML='<div class="messages-login-gate"><div class="snap-chat-header"><div class="snap-chat-avatar"><span>BZ</span></div><h1>Chat</h1></div><div class="conversation-list-empty"><strong>Connecte-toi pour accéder à tes messages.</strong><p>Retrouve ici tes conversations avec les acheteurs et les vendeurs BAZARAMA.</p><button type="button" class="messages-discover-button" onclick="showAccount()">Se connecter / créer un compte →</button></div></div>';
+   }else{
+    await loadConversations();
+   }
+  }catch(error){
+   console.error("Ouverture de la messagerie:",error);
+   box.innerHTML='<div class="notice" role="alert">La messagerie n’a pas pu s’ouvrir : '+esc(error?.message||"Erreur inconnue")+'. Réessaie dans quelques instants.</div><button type="button" class="messages-discover-button" onclick="openMemberSection(\'messages\')">Réessayer ↻</button>';
+  }
+ }else{
+  if(!requireMember())return;
+  if(section==="alerts")await loadMyAlerts();
+  else if(section==="saved")renderSavedSearches();
+  else if(section==="favorites")renderFavoritesHub("annonces");
+  else if(section==="listings")loadMemberListings("own");
+ }
+ $("memberArea").scrollIntoView({behavior:"instant",block:"start"});
+}
 async function loadConversations(){
  const box=$("memberAreaContent");box.innerHTML='<div class="notice">Chargement de vos conversations...</div>';
  const {data:conversations,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id,listing_id,updated_at,listings(title,price,city,listing_images(image_url,position))").order("updated_at",{ascending:false});
