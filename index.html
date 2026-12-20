@@ -10241,7 +10241,7 @@ window.bazaWorldInit=async function(){
    cooperativeGestures:true,
    renderWorldCopies:false
   });
-  bazaWorldMapInstance.on("style.load",()=>{
+  bazaWorldMapInstance.on("style.load",async()=>{
    try{
     bazaWorldMapInstance.setProjection({type:"globe"});
     if(!bazaWorldMapInstance.getSource("baza-world-dem")){
