@@ -32,7 +32,7 @@ Deno.serve(async (req: Request) => {
   if (!jwt) return json({ error: "Authentication required" }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const vapidPublic = Deno.env.get("BAZA_VAPID_PUBLIC_KEY");
+  const vapidPublic = "BODmIQ35VZ8D-Bcp7Xgg09BpFaVB_OGGTqoqw8ioBHLYxsxx7qNPr0M4MzIECsWvTJwKEvT-7-xrxEOunqFGfNw";
   const vapidPrivate = Deno.env.get("BAZA_VAPID_PRIVATE_KEY");
   if (!supabaseUrl) return json({ error: "Server configuration unavailable" }, 503);
 
