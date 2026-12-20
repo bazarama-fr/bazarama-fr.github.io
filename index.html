@@ -10286,7 +10286,10 @@ window.bazaWorldInit=async function(){
       {at:[7.0294,47.5022],emoji:"🍕",name:"La pizza volante",rarity:"RARE",desc:"Une pizza tourne au-dessus de la ville. Personne n'a commandé.",clue:"Indice : elle ne retombe jamais côté garniture."},
       {at:[7.0402,47.5040],emoji:"🤖",name:"Le robot en pause",rarity:"ÉPIQUE",desc:"Il recharge ses batteries. Merci de ne pas lui parler de lundi.",clue:"Indice : il cherche une prise depuis 2084."}
      ];
+     let previouslyFound=[];try{previouslyFound=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");if(!Array.isArray(previouslyFound))previouslyFound=[]}catch(_){}
      props.forEach((item,index)=>{
+      item.id="delle-"+(index+1);
+      if(previouslyFound.includes(item.id))return;
       const el=document.createElement("button");
       el.type="button";el.className="baza-world-prop";el.setAttribute("aria-label",item.name);
       const stage=document.createElement("span");stage.className="baza-world-prop-stage";
@@ -10295,7 +10298,7 @@ window.bazaWorldInit=async function(){
       stage.append(halo,glyph);
       const tag=document.createElement("span");tag.className="baza-world-prop-tag";tag.textContent=item.name;
       el.append(stage,tag);
-      item.id="delle-"+(index+1);
+      let marker=null;
       el.addEventListener("click",ev=>{
        ev.stopPropagation();
        let found=[];
@@ -10314,15 +10317,17 @@ window.bazaWorldInit=async function(){
         found.push(item.id);
         try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(found))}catch(_){}
         collect.textContent="✓ SECRET DÉCOUVERT";collect.disabled=true;
-        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=found.length+" / 6 SECRETS";
-        const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" ajouté à tes découvertes !";
+        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=Math.min(found.length,6)+" / 6 SECRETS";
+        const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" récupéré ! Il disparaît de ta carte.";
         document.body.appendChild(note);setTimeout(()=>note.remove(),2600);
+        if(marker){marker.remove();window.bazaWorldProps=window.bazaWorldProps.filter(entry=>entry!==marker)}
+        setTimeout(()=>{const popup=document.querySelector(".baza-world-prop-popup .maplibregl-popup-close-button");if(popup)popup.click()},450);
        });
        card.append(rarity,title,desc,clue,foot,collect);
        new ml.Popup({closeButton:true,closeOnClick:true,offset:30,className:"baza-world-prop-popup"})
         .setLngLat(item.at).setDOMContent(card).addTo(bazaWorldMapInstance);
       });
-      const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
+      marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
       window.bazaWorldProps.push(marker);
      });
      const updateProps=()=>{const visible=bazaWorldMapInstance.getZoom()>=14;document.querySelectorAll(".baza-world-prop").forEach(el=>el.classList.toggle("is-visible",visible))};
