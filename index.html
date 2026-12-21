@@ -12323,3 +12323,46 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 </script>
+
+<style id="simple-home-hard-fix-v2">
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode #homeHorizontalHub{display:block!important;position:relative!important;inset:auto!important;z-index:10!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:12px 14px 28px!important;background:transparent!important;visibility:visible!important;opacity:1!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome{display:none!important}
+ body.app-page-mode.home-page-mode main#mainContent{display:block!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important}
+ body.app-page-mode.home-page-mode main#mainContent>*:not(#homeHorizontalHub){display:none!important}
+ body.app-page-mode.home-page-mode header.miami-header .miami-action-strip{display:none!important}
+ body.app-page-mode.home-page-mode .simple-home{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important;max-width:600px!important;margin:0 auto!important}
+ body.app-page-mode.home-page-mode .simple-home-heading{display:grid!important;gap:3px!important}
+ body.app-page-mode.home-page-mode .simple-home-actions{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+ body.app-page-mode.home-page-mode .simple-action{grid-column:span 2!important;min-height:72px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border:1px solid #ffffff25!important;border-radius:14px!important;background:#17172e!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+ body.app-page-mode.home-page-mode .simple-action.simple-market,body.app-page-mode.home-page-mode .simple-action.simple-sell{grid-column:span 3!important;min-height:78px!important}
+ body.app-page-mode.home-page-mode .simple-action.simple-chatar{grid-column:span 6!important}
+ body.app-page-mode.home-page-mode .simple-home-listings{display:block!important;min-width:0!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings{display:block!important;min-height:40px!important}
+ body.app-page-mode.home-page-mode .miami-deposit-wrap,body.app-page-mode.home-page-mode footer{display:none!important}
+}
+</style>
+<script id="simple-home-hard-fix-v2-script">
+(function(){
+ function activate(){
+  var hub=document.getElementById('homeHorizontalHub');
+  var main=document.getElementById('mainContent');
+  if(!hub||!main)return;
+  if(hub.parentElement!==main)main.appendChild(hub);
+  document.body.classList.add('app-page-mode','home-page-mode');
+  hub.style.setProperty('display','block','important');
+  hub.style.setProperty('visibility','visible','important');
+  hub.style.setProperty('opacity','1','important');
+  var root=document.getElementById('bazaramaReferenceHome');
+  if(root)root.style.setProperty('display','none','important');
+  var search=document.querySelector('#bazaramaReferenceHome .brh-search-slot .search, #bazaramaReferenceHome .search, main#mainContent>.search');
+  var slot=document.getElementById('homeSearchSlot');
+  if(search&&slot&&!slot.contains(search))slot.appendChild(search);
+  var listings=document.getElementById('brhListings');
+  var target=document.getElementById('simpleHomeListings');
+  if(listings&&target&&!target.contains(listings))target.appendChild(listings);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activate,{once:true});else activate();
+ window.addEventListener('pageshow',activate);
+})();
+</script>
