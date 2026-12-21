@@ -108,7 +108,8 @@ def main():
               if not poly.covers(tri.representative_point()): continue
               coords=list(tri.exterior.coords)[:3]
               start=len(vertices)
-              for x,y in coords:
+              for coord in coords:
+                x,y=coord[0],coord[1]
                 z=coef[0]*x+coef[1]*y+coef[2]
                 vertices.append([x-ORIGIN_X,y-ORIGIN_Y,z])
               faces.append([start,start+1,start+2])
