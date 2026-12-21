@@ -57,7 +57,7 @@ jobs:
           html = Path("world-france/viewer/index.html").read_text()
           scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
           assert scripts, "No inline viewer script found"
-          Path("/tmp/world-viewer.js").write_text("\\n".join(scripts))
+          Path("/tmp/world-viewer.js").write_text("\n".join(scripts))
           PY
           node --check /tmp/world-viewer.js
 
