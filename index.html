@@ -4799,6 +4799,7 @@ main>.hero{display:none!important}
 const SUPABASE_URL="https://rwxduaestfqqbybbhxbf.supabase.co";
 const SUPABASE_KEY="sb_publishable_Pjaz4dIFqjhb0jQSwNJx9Q_HWrGFbDY";
 let db=null,currentUser=null,categories=[],selectedCategory=null,categoryPageActive=false,brands=[],models=[],searchCoords=null,geoActive=false,geoRadius=30,geoRegion="",geoDepartment="",geoText="";
+window.bazaWorldSocialBridge={getDb:function(){return db},getUser:function(){return currentUser}};
 let activeConversationId=null,messagePollTimer=null;
 let filtersPageActive=false,geoPageActive=false,conversationRows=[],conversationFilter="all",favoritesTab="annonces",favoriteSortNewestFirst=true,favoriteCategoryFilter="all",favoriteListingsCache=[];
 const $=id=>document.getElementById(id);
