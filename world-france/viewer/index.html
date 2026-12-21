@@ -76,6 +76,47 @@ body.social-club-world #scWorldMembers{display:block}
 .scw-marker{width:48px;height:48px;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#27213d;box-shadow:0 0 0 3px #4fc8ed,0 0 18px #3ec9ff;display:grid;place-items:center;color:#fff;font-weight:900}
 .scw-marker img{width:100%;height:100%;object-fit:cover}
 @media(max-height:700px){#scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}#scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 176px)}}
+ 
+/* Final Social Club globe composition: starfield, compact Earth, Bitmoji-like member rail */
+body.social-club-world,body.social-club-world html{background:#020208!important}
+body.social-club-world #map{background-color:#020208!important;background-image:
+ radial-gradient(1.5px 1.5px at 12% 18%,#fff9 45%,transparent 60%),
+ radial-gradient(1px 1px at 28% 7%,#fff8 45%,transparent 60%),
+ radial-gradient(1.4px 1.4px at 71% 13%,#fff9 45%,transparent 60%),
+ radial-gradient(1px 1px at 88% 26%,#fff8 45%,transparent 60%),
+ radial-gradient(1.3px 1.3px at 19% 42%,#fff8 45%,transparent 60%),
+ radial-gradient(1px 1px at 82% 53%,#fff9 45%,transparent 60%),
+ radial-gradient(1.5px 1.5px at 8% 72%,#fff8 45%,transparent 60%),
+ radial-gradient(1px 1px at 44% 88%,#fff9 45%,transparent 60%),
+ radial-gradient(1px 1px at 94% 82%,#fff8 45%,transparent 60%),
+ radial-gradient(1px 1px at 57% 33%,#fff8 45%,transparent 60%)!important}
+body.social-club-world #map:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 49%,transparent 25%,#020208 82%);z-index:2}
+body.social-club-world .maplibregl-canvas{outline:none}
+body.social-club-world #scWorldTop{top:calc(env(safe-area-inset-top,0px) + 22px);left:14px;right:14px}
+body.social-club-world .scw-me{width:72px;height:72px;border:3px solid white;box-shadow:0 0 0 2px #ffffff55,0 5px 20px #000b}
+body.social-club-world .scw-earth-title{font-size:38px;font-weight:800}
+body.social-club-world #scWorldRight{top:57%;right:14px;transform:translateY(-50%);gap:12px}
+body.social-club-world .scw-round{width:58px;height:58px}
+body.social-club-world #scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 166px);padding:0 14px;pointer-events:none}
+body.social-club-world #scWorldStatus{display:block;width:max-content;max-width:92%;margin:0 auto;padding:11px 18px;border-radius:28px;background:#167c5d;color:#fff;font-size:14px;box-shadow:0 4px 18px #0009;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.social-club-world #scWorldTools{display:none!important}
+body.social-club-world #scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 82px);padding:0 14px;z-index:17}
+body.social-club-world #scWorldMembersInner{gap:12px;align-items:flex-end}
+body.social-club-world .scw-member-wrap{width:76px;font-size:10px}
+body.social-club-world .scw-member-wrap button{width:72px;height:72px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 15px #000a}
+body.social-club-world .scw-member-wrap small{display:none}
+body.social-club-world #scWorldSearch{width:72px;height:72px;border-radius:50%;font-size:30px}
+body.social-club-world #scWorldBottom{height:calc(82px + env(safe-area-inset-bottom,0px));padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 8px);box-shadow:0 -4px 18px #0002}
+body.social-club-world #scWorldBottom button{font-size:31px;width:54px;height:54px}
+body.social-club-world #scWorldPanel{bottom:calc(env(safe-area-inset-bottom,0px) + 175px);max-height:40dvh}
+body.social-club-world .scw-marker{width:58px;height:58px;border:3px solid white;box-shadow:0 0 0 4px #23d5df,0 0 24px #23d5dfaa}
+body.social-club-world .maplibregl-ctrl{display:none!important}
+@media(max-height:760px){
+ body.social-club-world #scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
+ body.social-club-world #scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 155px)}
+ body.social-club-world .scw-me{width:58px;height:58px}
+ body.social-club-world .scw-earth-title{font-size:32px}
+}
 </style>
 </head>
 <body>
@@ -107,12 +148,13 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
   try{maplibregl=await loadModule("https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs")}
   catch(first){console.warn("CDN UNPKG indisponible, essai jsDelivr",first);maplibregl=await loadModule("https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs")}
   setStatus("Connexion aux cartes OpenFreeMap…");
+  const socialMode=new URLSearchParams(location.search).get("source")==="social-club";
   const map=new maplibregl.Map({
    container:"map",
    style:"https://tiles.openfreemap.org/styles/liberty",
-   center:[2.5,25],
-   zoom:1.45,
-   minZoom:0.8,
+   center:[0,20],
+   zoom:socialMode?0.35:1.45,
+   minZoom:0.25,
    maxZoom:19,
    maxPitch:80,
    pitch:0,
@@ -133,6 +175,7 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
   });
   map.on("style.load",()=>{
    try{map.setProjection({type:"globe"})}catch(e){console.warn("Projection globe:",e)}
+   if(socialMode){try{for(const layer of map.getStyle().layers||[]){if(layer.type==="symbol")map.setLayoutProperty(layer.id,"visibility","none");}map.setFog({color:"#020208", "high-color":"#07101f", "horizon-blend":0.08, "space-color":"#020208", "star-intensity":0.9});}catch(e){console.warn("Social globe styling:",e)}}
    try{
     if(!map.getSource("baza-world-dem"))map.addSource("baza-world-dem",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json",tileSize:512,attribution:"© Mapterhorn"});
     if(!map.getSource("baza-world-hillshade-dem"))map.addSource("baza-world-hillshade-dem",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json",tileSize:512,attribution:"© Mapterhorn"});
@@ -200,11 +243,12 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
   map.on("load",()=>{
    setStatus("Carte mondiale chargée · finalisation du relief…");
    map.resize();
+   if(socialMode){setTimeout(()=>{map.easeTo({center:[0,20],zoom:0.35,pitch:0,bearing:0,duration:1200});},250)}
   });
   map.on("idle",()=>{
    if(map.isStyleLoaded()&&status.textContent.startsWith("Carte mondiale"))errorBox.style.display="none";
   });
-  const earth=()=>map.flyTo({center:[2.5,25],zoom:1.45,pitch:0,bearing:0,duration:1600,essential:true});
+  const earth=()=>map.flyTo({center:[0,20],zoom:socialMode?0.35:1.45,pitch:0,bearing:0,duration:1600,essential:true});
   const delle=()=>map.flyTo({center:[7.03,47.5],zoom:15.2,pitch:60,bearing:-18,duration:2200,essential:true});
   document.getElementById("earthView").addEventListener("click",earth);
   document.getElementById("delleView").addEventListener("click",delle);
