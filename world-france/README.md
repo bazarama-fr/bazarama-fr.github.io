@@ -132,3 +132,24 @@ Do not run this template until a real `url_npl` has been returned by the catalog
 Technical references:
 - INRAE LiDAR HD tutorial: https://lidar.pages-forge.inrae.fr/lidarHD/articles/lidarHD.html
 - PDAL / PDAL Wrench remote extraction guide: https://gist.github.com/esgn/4bbf298ad76f4d72e9f3c133cbc96cf1
+
+
+## First local processing pass
+
+Once a real tile has been downloaded and validated with `validate_lidar_tile.py`, run:
+
+```bash
+python3 world-france/scripts/process_lidar_tile.py /path/to/delle.copc.laz --out-dir build/delle
+```
+
+Optional: restrict the extraction to a small source-CRS rectangle using PDAL bounds:
+
+```bash
+python3 world-france/scripts/process_lidar_tile.py /path/to/delle.copc.laz \
+  --bounds "([1000932,1002879],[6717135,6720349])" \
+  --resolution 0.5 --out-dir build/delle-centre
+```
+
+The script uses PDAL to produce separate COPC subsets for ground (class 2), buildings (class 6), vegetation (classes 3, 4 and 5 separately), and water (class 9), plus a GeoTIFF ground elevation raster. It writes a `processing-report.json` with output sizes and individual command results. The script requires a PDAL build with COPC reader/writer and GDAL writer support.
+
+This is an intermediate data-preparation step only. It deliberately does not convert the building points into roof/wall meshes, does not create Cesium terrain tiles, and does not fabricate façades or textures. Keep the original source CRS and vertical datum recorded; a later conversion stage must explicitly transform horizontal and vertical references before producing Cesium-ready assets. Review the report and inspect the raster and point subsets in a GIS before proceeding.
