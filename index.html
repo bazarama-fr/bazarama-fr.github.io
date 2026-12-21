@@ -10500,7 +10500,16 @@ window.bazaWorldInit=async function(){
       if(!map||!map.getStyle())return;
       /* Garder le décor détaillé à un zoom légèrement plus large. Ne jamais vider
          les maisons pendant le chargement transitoire des tuiles. */
-      if(map.getZoom()<13.5){clearMeshes();villageCount=0;setBaseBuildingFallback(true);map.triggerRepaint();return}
+      if(map.getZoom()<13.5){
+       /* Ne pas détruire les instances : le cache lastKey doit rester cohérent.
+          On masque simplement le village à grande distance, puis on le réaffiche
+          dès le retour au zoom de quartier. */
+       meshes.forEach(mesh=>{mesh.visible=false});
+       setBaseBuildingFallback(true);
+       map.triggerRepaint();
+       return;
+      }
+      meshes.forEach(mesh=>{mesh.visible=true});
       if(!map.isSourceLoaded(sourceId)){scheduleRebuild();return;}
       let features=[];
       try{
@@ -10540,7 +10549,13 @@ window.bazaWorldInit=async function(){
       /* Une réponse momentanément vide pendant un changement de tuile ne doit
          pas effacer un village déjà dessiné. Le prochain idle/sourcedata réessaiera. */
       if(!houses.length&&villageCount){scheduleRebuild();return}
-      if(signature===lastKey)return;
+      if(signature===lastKey){
+       /* Les maisons sont peut-être restées en cache pendant un dézoom.
+          Réactiver aussi la couche détaillée et masquer les volumes génériques. */
+       if(villageCount)setBaseBuildingFallback(false);
+       map.triggerRepaint();
+       return;
+      }
       lastKey=signature;
       clearMeshes();
       let bodyN=0,roofN=0,snowRoofN=0,chimneyN=0,doorN=0,windowN=0,treeN=0,pineN=0,starN=0,ornamentN=0,lawnN=0;
