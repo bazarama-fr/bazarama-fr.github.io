@@ -107,6 +107,15 @@ def summarize_feature(feature: dict, source: str) -> dict:
     }
 
 
+def canonical_tile_key(tile: dict) -> str:
+    """Prefer the actual COPC filename so WFS and STAC duplicates collapse."""
+    links = tile.get("download_links", {})
+    candidates = [links.get("url_npl"), *links.values()]
+    for candidate in candidates:
+        if isinstance(candidate, str) and ".copc.laz" in candidate.lower():
+            return candidate.split("?", 1)[0].rsplit("/", 1)[-1].lower()
+    return str(tile.get("id"))
+
 def main() -> int:
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -135,13 +144,10 @@ def main() -> int:
             "url": STAC, "collection": COLLECTION, "status": "ok",
             "number_returned": len(features), "pages_read": pages,
         }
-        seen = {
-            (t.get("id"), json.dumps(t.get("download_links", {}), sort_keys=True))
-            for t in report["tiles"]
-        }
+        seen = {canonical_tile_key(tile) for tile in report["tiles"]}
         for feature in features:
             tile = summarize_feature(feature, "THEIA_STAC")
-            key = (tile.get("id"), json.dumps(tile.get("download_links", {}), sort_keys=True))
+            key = canonical_tile_key(tile)
             if key not in seen:
                 report["tiles"].append(tile)
                 seen.add(key)
@@ -150,6 +156,7 @@ def main() -> int:
             "status": "error", "error": f"{type(exc).__name__}: {exc}"}
 
     report["tile_count"] = len(report["tiles"])
+    report["unique_copc_tile_count"] = len({canonical_tile_key(tile) for tile in report["tiles"] if canonical_tile_key(tile) != "None"})
     report["point_cloud_link_count"] = sum(
         1 for tile in report["tiles"]
         if "url_npl" in tile.get("download_links", {})
