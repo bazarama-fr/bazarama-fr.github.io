@@ -11318,7 +11318,7 @@ window.bazaWorldMysteryInfo=function(){
   if(window.matchMedia&&window.matchMedia("(max-width:650px)").matches){
    document.body.classList.add("app-page-mode","home-page-mode");
   }
-  var track=document.getElementById("hhTrack"),count=document.getElementById("hhPageCount");
+  hub.addEventListener("click",function(e){if(e.target.closest("button"))document.body.classList.remove("home-page-mode")},true);\n  hub.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="searchInput")document.body.classList.remove("home-page-mode")},true);\n  var track=document.getElementById("hhTrack"),count=document.getElementById("hhPageCount");
   var dots=Array.from(hub.querySelectorAll("[data-hh-slide]"));
   function update(){
    if(!track)return;
