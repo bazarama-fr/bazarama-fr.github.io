@@ -59,7 +59,7 @@ def add_triangle(vertices, faces, points):
     faces.append([start, start + 1, start + 2])
 
 
-def build_part(poly, base_z, top_z, transformer, vertices, faces):
+def build_part(poly, base_z, top_z, transformer, vertices, faces, walls_only=False):
     projected = transform_geometry(transformer.transform, poly)
     if projected.is_empty or projected.area < 1.0:
         return 0
@@ -121,7 +121,7 @@ def main():
                 skipped_no_roof += 1
                 continue
             before = len(faces)
-            build_part(poly, base, top, transformer, vertices, faces)
+            build_part(poly, base, top, transformer, vertices, faces, walls_only=args.walls_only)
             if len(faces) > before:
                 included += 1
                 source_z_counts[base_source] = source_z_counts.get(base_source, 0) + 1
@@ -155,9 +155,9 @@ def main():
         "triangles": int(len(mesh.faces)),
         "ground_elevation_sources": source_z_counts,
         "roof_elevation_sources": roof_z_counts,
-        "roof_geometry": "flat cap from measured BD TOPO maximum roof altitude or height attribute",
+        "roof_geometry": "open wall shells; measured LiDAR roof facets are supplied separately" if args.walls_only else "flat cap from measured BD TOPO maximum roof altitude or height attribute",
         "limitations": [
-            "This is a first massing model, not pitched-roof reconstruction.",
+            "This is a first wall-shell massing model; measured roof facets are a separate mesh.",
             "No façade imagery, window geometry or photorealistic textures are generated.",
             "Buildings without usable ground and roof elevation/height attributes are omitted rather than assigned invented heights.",
             "Local coordinates require the viewer to apply the Lambert-93 origin transform."
