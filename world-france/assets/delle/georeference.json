@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "horizontal_crs": "EPSG:2154",
+  "vertical_crs": "EPSG:5720 NGF-IGN69",
+  "target_crs": "EPSG:4978 geocentric",
+  "vertical_operation": "Official IGN RAF20 grid via PROJ",
+  "lambert93_origin_m": [
+    1000300.0,
+    6718500.0
+  ],
+  "ign69_origin_m": 359.7015075683594,
+  "ecef_origin_m": [
+    4285169.477209081,
+    525433.9121746708,
+    4679690.491484974
+  ],
+  "basis_ecef_per_local_m": [
+    [
+      -0.08465920388698578,
+      0.9966951253591105,
+      -0.03416075557470322
+    ],
+    [
+      -0.7376472679898143,
+      -0.03950993192847818,
+      0.675315611064434
+    ],
+    [
+      0.6705864993855357,
+      0.0822251932695508,
+      0.7372603099793196
+    ]
+  ],
+  "asset_local_coordinates": "Terrain XYZ relative to [originX,originY,originIGN69]; buildings and vegetation X/Y relative to originX/originY and Z absolute IGN69, so apply local Z translation -originIGN69.",
+  "operation_description": "Inverse of Lambert-93 + Inverse of ETRS89-FRA [RGF93 v2] to NGF-IGN69 height (3) using ETRS89-FRA [RGF93 v1] to ETRS89-FRA [RGF93 v2] (1) + Conversion from WGS 84 (geog3D) to WGS 84 (geocentric)",
+  "accuracy_m": 1.06
+}
