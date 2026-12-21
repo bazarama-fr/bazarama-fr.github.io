@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main() -> int:
     p=argparse.ArgumentParser()
-    p.add_argument("input",type=Path)
+    p.add_argument("inputs",nargs="+",type=Path)
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     pipeline=[
@@ -20,7 +20,7 @@ def main() -> int:
       raise SystemExit(result.stderr or result.stdout)
     if not a.out.exists():
       raise SystemExit("PDAL produced no vegetation points (empty optional layer).")
-    print(json.dumps({"input":str(a.input),"output":str(a.out),"bytes":a.out.stat().st_size,"classes":[3,4,5]}))
+    print(json.dumps({"inputs":[str(x) for x in a.inputs],"output":str(a.out),"bytes":a.out.stat().st_size,"classes":[3,4,5]}))
     return 0
 if __name__=="__main__":
     raise SystemExit(main())
