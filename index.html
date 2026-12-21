@@ -4660,24 +4660,36 @@ main>.hero{display:none!important}
 <section id="bazNotificationsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Centre de notifications"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>🔔 NOTIFICATIONS</strong><button onclick="loadBazNotifications()">↻</button></header><div class="baz-notification-test"><p>Vérifie que ton compte membre reçoit et affiche correctement les notifications.</p><button type="button" onclick="runBazMemberNotificationTest()">Tester mon compte</button><span id="bazMemberTestStatus" role="status"></span></div><div id="bazNotificationsList"><p>Chargement…</p></div></section>
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
 <main id="mainContent">
-<section id="bazaramaReferenceHome" aria-label="Accueil BAZARAMA nouvelle version">
-
+<section id="bazaramaReferenceHome" aria-label="Accueil BAZARAMA">
+ <section class="brh-hero">
+  <div class="brh-hero-top"><div class="brh-brand">👑 BAZARAMA</div><div class="brh-hero-actions"><button type="button" aria-label="Notifications" onclick="mobileNavigate('notifications')">♧</button><button type="button" aria-label="Menu" onclick="toggleMobileMenu()">☰</button></div></div>
+  <div class="brh-hero-copy"><span>MIAMI · COMMUNAUTÉ · CRÉATEURS</span><h1>Les bonnes affaires,<br>ça se passe ici.</h1></div>
+  <div class="brh-action-strip"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🏷️ VENDS</button><button type="button" onclick="showAllListings()">⇄ ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="openBazaramaSocial()">♧ PARTAGE</button></div>
+ </section>
  <div class="brh-profile">
   <img id="brhAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil">
   <div class="brh-profile-main">
-   <div class="brh-profile-copy"><strong><span id="brhName">Bienvenue sur BAZARAMA</span> <b class="brh-verified" aria-label="Compte vérifié">✓</b></strong><small id="brhCreatorLabel">Créateur BAZARAMA 🔥</small><span id="brhLocation">France</span></div>
+   <div class="brh-profile-copy"><strong><span id="brhName">Bienvenue sur BAZARAMA</span> <b class="brh-verified" aria-label="Compte vérifié">✓</b></strong><small id="brhCreatorLabel">Créateur BAZARAMA 🔥</small><span id="brhLocation">France</span><span class="brh-level">👑 CRÉATEUR BAZARAMA</span></div>
    <div class="brh-stats"><span><b id="brhFollowers">—</b><small>Abonnés</small></span><span><b id="brhFollowing">—</b><small>Abonnements</small></span><span><b id="brhViews">—</b><small>Vues</small></span></div>
   </div>
   <div class="brh-profile-actions"><button type="button" onclick="mobileNavigate('account')">Suivre</button><button type="button" aria-label="Envoyer un message" onclick="openCommunity()">▢</button></div>
  </div>
- <nav class="brh-tabs" aria-label="Univers BAZARAMA">
-  <button class="active" type="button" onclick="openBazaramaSocial()">▶ Vidéos</button><button type="button" onclick="openVibeLiveSetup()">◉ Live</button><button type="button" onclick="openCommunity()">♧ Communauté</button><button type="button" onclick="openBazaramaWorld()">◎ WORLD</button><button type="button" onclick="showAllListings()">▢ Boutique</button>
+ <div class="brh-search-slot" id="brhSearchSlot"></div>
+ <nav class="brh-categories" aria-label="Catégories BAZARAMA">
+  <button type="button" onclick="showAllListings()">🏍️<b>Véhicules</b></button><button type="button" onclick="showAllListings()">🏡<b>Maison</b></button><button type="button" onclick="openBazaramaGames()">🎮<b>Jeux vidéo</b></button><button type="button" onclick="showAllListings()">💻<b>High-Tech</b></button><button type="button" onclick="showAllListings()">👕<b>Mode</b></button><button type="button" onclick="showAllListings()">🐾<b>Animaux</b></button><button type="button" onclick="showAllListings()">▦<b>Voir tout</b></button>
  </nav>
- <section class="brh-section"><div class="brh-section-head"><h2>▣ Vidéos à la une</h2><button type="button" onclick="openBazaramaSocial()">Tout voir ›</button></div><div class="brh-video-row" id="brhVideos"><div class="brh-empty">Chargement des vidéos…</div></div></section>
+ <div class="brh-promo-grid">
+  <button type="button" class="brh-promo-live" onclick="openBazaramaSocial();bvOpenSection('live')"><span>▶</span><b>BAZA LIVE</b><small>Regarde, échange et fais ton live !</small><i>LIVE</i></button>
+  <button type="button" class="brh-promo-creator" onclick="showCreatorDashboard()"><span>▣</span><b>ESPACE CRÉATEUR</b><small>Replays, projets et Baza Studio</small></button>
+ </div>
+ <nav class="brh-filters" aria-label="Filtres annonces"><button class="active" type="button" onclick="showAllListings()">🔥 À la une</button><button type="button" onclick="loadFeaturedListings()">◇ Promotions</button><button type="button" onclick="loadLatestListings()">✦ Nouveautés</button><button type="button" onclick="openGeoPage()">⌖ Autour de moi</button></nav>
+ <section class="brh-section"><div class="brh-section-head"><h2>▣ À découvrir</h2><button type="button" onclick="showAllListings()">Voir plus →</button></div><div class="brh-listing-row brh-discover-grid" id="brhListings"><div class="brh-empty">Chargement des annonces…</div></div></section>
+ <section class="brh-section brh-live-now"><div class="brh-section-head"><h2>◉ En direct maintenant</h2><button type="button" onclick="openBazaramaSocial();bvOpenSection('live')">Voir tous les lives →</button></div><div class="brh-live-rail" id="brhLiveCreators"><button type="button" onclick="openBazaramaSocial();bvOpenSection('live')"><span>🔴</span><b>Découvrir les directs</b></button></div></section>
+ <section class="brh-plus" role="button" tabindex="0" onclick="mobileNavigate('account')"><strong>👑 BAZARAMA <em>PLUS</em></strong><span>☑ Plus de visibilité　 ☑ Annonces boostées　 ☑ Outils créateur</span><b>›</b></section>
+ <section class="brh-section brh-video-section"><div class="brh-section-head"><h2>▣ Vidéos à la une</h2><button type="button" onclick="openBazaramaSocial()">Tout voir →</button></div><div class="brh-video-row" id="brhVideos"><div class="brh-empty">Chargement des vidéos…</div></div></section>
  <section class="brh-live" id="brhLive"><div class="brh-live-image">◉</div><div class="brh-live-copy"><strong>BAZA LIVE</strong><span id="brhLiveText">Découvre les directs de la communauté</span><button type="button" onclick="openBazaramaSocial();bvOpenSection('live')">Rejoindre le live ›</button></div></section>
  <section class="brh-section"><div class="brh-section-head"><h2>♧ Communauté BAZARAMA</h2><button type="button" onclick="openBazaramaSocial()">Publier un post ↗</button></div><div id="brhCommunity"><div class="brh-empty">Chargement de la communauté…</div></div></section>
  <section class="brh-section brh-world"><div class="brh-section-head"><h2>⌖ WORLD · Autour de toi</h2><button type="button" onclick="openBazaramaWorld()">Tout voir ›</button></div><button class="brh-world-card" type="button" onclick="openBazaramaWorld()"><span>🌐</span><strong>Explore les annonces, lieux et événements près de toi</strong><i>Ouvrir WORLD ›</i></button></section>
- <section class="brh-section"><div class="brh-section-head"><h2>✦ Bonnes affaires</h2><button type="button" onclick="showAllListings()">Toutes les annonces ›</button></div><div class="brh-listing-row" id="brhListings"><div class="brh-empty">Chargement des annonces…</div></div></section>
 </section>
 <section id="homeHorizontalHub" aria-label="Accueil BAZARAMA">
  <div class="hh-topline"><span class="hh-eyebrow">TON UNIVERS · SANS LIMITE</span><span class="hh-page-count" id="hhPageCount">01 / 04</span></div>
@@ -11977,3 +11989,83 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
  .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 </style>
+
+<style id="bazarama-reference-home-v2">
+@media(max-width:650px){
+ #bazaramaReferenceHome{display:block!important;padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;background:#070d20!important;overflow:hidden!important}
+ #bazaramaReferenceHome .brh-hero{position:relative;min-height:285px;padding:14px 14px 12px;background:linear-gradient(180deg,#07091b10 0%,#07091b12 48%,#070d20 100%),url('assets/bazarama-miami-hero.jpg') center 43%/cover!important;border:0!important;overflow:hidden}
+ #bazaramaReferenceHome .brh-hero-top{display:flex;justify-content:center;align-items:center;position:relative;min-height:54px}
+ #bazaramaReferenceHome .brh-brand{font-size:clamp(30px,8vw,42px);font-weight:1000;font-style:italic;letter-spacing:-2px;color:#ff65df;text-shadow:0 0 7px #fff,0 0 18px #f20acb}
+ #bazaramaReferenceHome .brh-hero-actions{position:absolute;right:0;top:0;display:flex;gap:8px}
+ #bazaramaReferenceHome .brh-hero-actions button{width:42px;height:42px;border-radius:50%;border:1px solid #fff9;background:#080b20bd;color:white;font-size:23px}
+ #bazaramaReferenceHome .brh-hero-copy{margin-top:76px;text-align:center;text-shadow:0 2px 8px #000}
+ #bazaramaReferenceHome .brh-hero-copy span{font-size:9px;font-weight:1000;letter-spacing:1.7px;color:#72f5ff}
+ #bazaramaReferenceHome .brh-hero-copy h1{font-size:clamp(23px,6.8vw,32px);line-height:1.02;margin:7px 0;font-weight:1000;font-style:italic;color:white}
+ #bazaramaReferenceHome .brh-action-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:absolute;bottom:8px;left:8px;right:8px;border:1px solid #f65bdc99;border-radius:13px;background:#080b20c9;backdrop-filter:blur(8px)}
+ #bazaramaReferenceHome .brh-action-strip button{min-width:0;padding:10px 1px;border:0;border-right:1px solid #ffffff30;background:transparent;color:#fff;font-size:9px;font-weight:950;white-space:nowrap}
+ #bazaramaReferenceHome .brh-profile{display:flex;gap:10px;align-items:center;padding:13px 14px;background:#0b1429;border-bottom:1px solid #e83bc566}
+ #bazaramaReferenceHome .brh-profile>img{width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover}
+ #bazaramaReferenceHome .brh-profile-main{flex:1;min-width:0}
+ #bazaramaReferenceHome .brh-profile-copy{display:grid;gap:3px}
+ #bazaramaReferenceHome .brh-profile-copy strong{font-size:15px}
+ #bazaramaReferenceHome .brh-profile-copy small{font-size:12px}
+ #bazaramaReferenceHome .brh-profile-copy>span{font-size:10px}
+ #bazaramaReferenceHome .brh-level{display:inline-block;color:#ffd76b!important;font-weight:900}
+ #bazaramaReferenceHome .brh-stats{display:flex;gap:15px;margin-top:8px}
+ #bazaramaReferenceHome .brh-stats span{display:grid;gap:1px}
+ #bazaramaReferenceHome .brh-stats b{font-size:14px}
+ #bazaramaReferenceHome .brh-stats small{font-size:9px;color:#bfc7db}
+ #bazaramaReferenceHome .brh-profile-actions{display:grid;gap:7px}
+ #bazaramaReferenceHome .brh-profile-actions button{padding:9px 12px;border:1px solid #e54bd4;border-radius:22px;background:linear-gradient(90deg,#f329b9,#7a35ed);color:white;font-size:11px;font-weight:900}
+ #bazaramaReferenceHome .brh-profile-actions button+button{width:40px;height:36px;padding:0;justify-self:end;background:#111a30}
+ #bazaramaReferenceHome .brh-search-slot{padding:13px 14px 7px}
+ #bazaramaReferenceHome .brh-search-slot .search{display:flex!important;width:100%!important;margin:0!important;min-height:52px!important;border:2px solid #27eaff!important;border-radius:16px!important;background:#f7f8ff!important;box-shadow:0 0 13px #20dfff66!important}
+ #bazaramaReferenceHome .brh-search-slot .search input{min-width:0!important;font-size:14px!important}
+ #bazaramaReferenceHome .brh-categories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:9px 10px 13px;overflow-x:auto}
+ #bazaramaReferenceHome .brh-categories button{min-width:0;min-height:82px;padding:7px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;border:1.5px solid #35e9ff;border-radius:14px;background:linear-gradient(145deg,#17213b,#080e20);color:white;font-size:22px;box-shadow:0 0 9px #20dfff55}
+ #bazaramaReferenceHome .brh-categories b{font-size:9px;line-height:1.05;text-align:center}
+ #bazaramaReferenceHome .brh-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 12px 12px}
+ #bazaramaReferenceHome .brh-promo-grid button{position:relative;min-height:104px;padding:11px;border:1.5px solid #e83bcf;border-radius:16px;background:linear-gradient(135deg,#25113e,#101a35);color:white;text-align:left;box-shadow:0 0 12px #d52bc755}
+ #bazaramaReferenceHome .brh-promo-grid button span{display:block;font-size:23px}
+ #bazaramaReferenceHome .brh-promo-grid button b{display:block;font-size:13px}
+ #bazaramaReferenceHome .brh-promo-grid button small{display:block;font-size:9px;color:#d9d5ee}
+ #bazaramaReferenceHome .brh-promo-grid button i{position:absolute;right:7px;top:7px;background:#f3286d;border-radius:12px;padding:3px 6px;font-size:9px;font-style:normal}
+ #bazaramaReferenceHome .brh-promo-grid .brh-promo-creator{border-color:#28eaff;box-shadow:0 0 12px #20dfff44}
+ #bazaramaReferenceHome .brh-filters{display:flex;gap:7px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}
+ #bazaramaReferenceHome .brh-filters button{flex:0 0 auto;padding:9px 13px;border:1px solid #58617a;border-radius:22px;background:#111a30;color:white;font-size:11px;font-weight:850}
+ #bazaramaReferenceHome .brh-filters button.active{background:linear-gradient(90deg,#f329b9,#a52bff);border-color:#ff8be3}
+ #bazaramaReferenceHome .brh-section{padding:9px 13px 13px}
+ #bazaramaReferenceHome .brh-section-head{margin-bottom:9px}
+ #bazaramaReferenceHome .brh-section-head h2{font-size:17px}
+ #bazaramaReferenceHome .brh-section-head button{font-size:10px}
+ #bazaramaReferenceHome .brh-discover-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:9px}
+ #bazaramaReferenceHome .brh-listing-card{min-width:0!important;width:100%;flex:auto!important}
+ #bazaramaReferenceHome .brh-listing-card img{height:126px}
+ #bazaramaReferenceHome .brh-live-rail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px}
+ #bazaramaReferenceHome .brh-live-rail button{flex:0 0 76px;display:grid;justify-items:center;gap:5px;border:0;background:transparent;color:white;font-size:10px}
+ #bazaramaReferenceHome .brh-live-rail button span{width:58px;height:58px;display:grid;place-items:center;border:2px solid #ff36c9;border-radius:50%;background:#24133c;box-shadow:0 0 12px #f32bc8;font-size:25px}
+ #bazaramaReferenceHome .brh-plus{position:relative;margin:8px 13px 14px;padding:14px 42px 14px 13px;border:1.5px solid #a34bff;border-radius:17px;background:linear-gradient(100deg,#33104f,#101b38);box-shadow:0 0 14px #b32cff66}
+ #bazaramaReferenceHome .brh-plus strong{display:block;color:#ffdc6b;font-size:19px;font-style:italic}
+ #bazaramaReferenceHome .brh-plus em{color:#ff64d9}
+ #bazaramaReferenceHome .brh-plus span{display:block;margin-top:5px;font-size:9px;color:#fff}
+ #bazaramaReferenceHome .brh-plus>b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:28px;color:#ff7cdd}
+ #bazaramaReferenceHome .brh-video-row{gap:9px}
+ #bazaramaReferenceHome .brh-video-card{flex-basis:38%;height:150px}
+}
+</style>
+<script id="bazarama-reference-home-v2-script">
+(function(){
+ function mountHomeParts(){
+  var root=document.getElementById('bazaramaReferenceHome');if(!root)return;
+  var search=document.querySelector('main#mainContent>.search');
+  var slot=document.getElementById('brhSearchSlot');
+  if(search&&slot&&!slot.contains(search))slot.appendChild(search);
+  var hub=document.getElementById('homeHorizontalHub');
+  if(hub)hub.style.display='none';
+  var level=document.querySelector('#bazaramaReferenceHome .brh-level');
+  var meta=window.currentUser&&window.currentUser.user_metadata||{};
+  if(level&&meta.level)level.textContent='👑 Lv. '+meta.level+' · CRÉATEUR';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountHomeParts,{once:true});else mountHomeParts();
+})();
+</script>
