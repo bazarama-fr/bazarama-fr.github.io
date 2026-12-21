@@ -10304,12 +10304,11 @@ window.bazaWorldInit=async function(){
   bazaWorldMapInstance.on("style.load",async()=>{
    try{
     bazaWorldMapInstance.setProjection({type:"globe"});
-    if(!bazaWorldMapInstance.getSource("baza-world-dem")){
-     bazaWorldMapInstance.addSource("baza-world-dem",{type:"raster-dem",url:"https://demotiles.maplibre.org/terrain-tiles/tiles.json",tileSize:256,maxzoom:12});
-     bazaWorldMapInstance.setTerrain({source:"baza-world-dem",exaggeration:1.25});
-    }
+    /* WORLD NEON RETRO: pas de relief raster granuleux; fond vectoriel homogène. */
+    try{bazaWorldMapInstance.setTerrain(null)}catch(_){}
+    try{if(bazaWorldMapInstance.getSource("baza-world-dem"))bazaWorldMapInstance.removeSource("baza-world-dem")}catch(_){}
     if(!bazaWorldMapInstance.getLayer("baza-world-atmosphere"))bazaWorldMapInstance.addLayer({id:"baza-world-atmosphere",type:"sky",paint:{"sky-type":"atmosphere","sky-atmosphere-sun":[0,0],"sky-atmosphere-sun-intensity":15}});
-   }catch(e){console.warn("Effets 3D BAZARAMA WORLD partiellement indisponibles",e)}
+   }catch(e){console.warn("Effets 3D BAZARAMA partiellement indisponibles",e)}
    /* Gestes tactiles naturels : un doigt pour déplacer, deux doigts pour pincer/zoomer. */
    try{
     bazaWorldMapInstance.dragPan.enable();
@@ -10330,16 +10329,50 @@ window.bazaWorldInit=async function(){
      bazaWorldMapInstance.addLayer({id:"baza-world-neon-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:13.5,filter:["all",["has","render_height"],["!=",["get","hide_3d"],true]],paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#153b59",18,"#176b83",65,"#563b86",150,"#a33d91"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],13,0,15.5,["coalesce",["get","render_height"],8]],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0.96,"fill-extrusion-vertical-gradient":true}},firstSymbol);
     }
     try{bazaWorldMapInstance.setLight({anchor:"map",position:[1.5,225,38],color:"#ffd0f4",intensity:0.48})}catch(_){}
-    /* Donner une ambiance nocturne aux routes, eau et surfaces bâties en ville. */
+    /* Palette BAZARAMA Miami Neon: océans nuit, continents prune/bleu, routes cyan-magenta. */
     style.layers.forEach(layer=>{
-     const id=layer.id.toLowerCase(),type=layer.type;
+     const id=String(layer.id||"").toLowerCase(),sourceLayer=String(layer["source-layer"]||"").toLowerCase(),type=layer.type;
      try{
-      if(type==="background")bazaWorldMapInstance.setPaintProperty(layer.id,"background-color","#070d22");
-      if(type==="fill"&&(id.includes("water")||id.includes("ocean")))bazaWorldMapInstance.setPaintProperty(layer.id,"fill-color","#062d50");
-      if(type==="line"&&(id.includes("road")||id.includes("transportation")))bazaWorldMapInstance.setPaintProperty(layer.id,"line-color",["interpolate",["linear"],["zoom"],10,"#234a69",14,"#17b9d1",17,"#ff55d9"]);
-      if(type==="fill"&&(id.includes("building")||id.includes("building-top")))bazaWorldMapInstance.setPaintProperty(layer.id,"fill-color","#182743");
-     }catch(_){}
+      if(type==="raster"||type==="hillshade"||type==="color-relief"){
+       bazaWorldMapInstance.setLayoutProperty(layer.id,"visibility","none");
+       return;
+      }
+      if(type==="background"){
+       bazaWorldMapInstance.setPaintProperty(layer.id,"background-color","#08091f");
+       return;
+      }
+      if(type==="fill"){
+       let color="#111a3a",outline="#263c68",opacity=0.96;
+       if(/water|ocean|lake|river|sea/.test(id+" "+sourceLayer)){color="#071b3a";outline="#00d9f5";opacity=1;}
+       else if(/park|green|wood|forest|grass|landcover|landuse/.test(id+" "+sourceLayer)){color="#102b43";outline="#17617a";opacity=0.9;}
+       else if(/building/.test(id+" "+sourceLayer)){color="#171b42";outline="#7a3e91";opacity=0.98;}
+       else if(/boundary|admin|country/.test(id+" "+sourceLayer)){color="#18264a";outline="#a13b9d";}
+       bazaWorldMapInstance.setPaintProperty(layer.id,"fill-color",color);
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-outline-color",outline)}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-opacity",opacity)}catch(_){}
+      }
+      if(type==="line"){
+       let color="#17617f",width=1,opacity=0.75;
+       if(/water|river|canal/.test(id+" "+sourceLayer)){color="#00c9ed";width=1.35;opacity:0.9;}
+       else if(/road|transportation|street|highway|motorway|rail/.test(id+" "+sourceLayer)){
+        color=["interpolate",["linear"],["zoom"],2,"#183c62",8,"#167d9c",13,"#00dff5",17,"#ff4fd8"];
+        width=["interpolate",["linear"],["zoom"],3,0.35,10,0.8,16,2.1];opacity=0.92;
+       }else if(/boundary|admin|country/.test(id+" "+sourceLayer)){color="#a445b4";width=1;opacity=0.8;}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"line-color",color)}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"line-width",width)}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"line-opacity",opacity)}catch(_){}
+      }
+      if(type==="symbol"){
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-color","#b8f8ff")}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-halo-color","#090d29")}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-halo-width",1.5)}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"icon-opacity",0.9)}catch(_){}
+      }
+     }catch(styleError){console.debug("Palette WORLD, couche ignorée:",layer.id,styleError)}
     });
+    try{bazaWorldMapInstance.setPaintProperty("baza-world-neon-buildings","fill-extrusion-color","#42245f")}catch(_){}
+    try{bazaWorldMapInstance.setLight({anchor:"map",position:[1.5,225,38],color:"#ff8ce8",intensity:0.35})}catch(_){}
+
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
 
    try{
