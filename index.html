@@ -9108,7 +9108,7 @@ async function loadBazaramaReferenceHome(){
   $("brhAvatar").src=avatar;$("brhName").textContent=name;const brhStatus=$("brhStatus");if(brhStatus)brhStatus.textContent=currentUser?"Membre BAZARAMA":"Rejoins la communauté";
   const [postsResult,listingsResult]=await Promise.all([
    db.from("social_posts").select("id,author_id,caption,media_url,media_type,created_at").order("created_at",{ascending:false}).limit(8),
-   db.from("listings").select("id,title,price,city,listing_images(image_url,position)").eq("status","active").not("title","ilike","%test%").order("created_at",{ascending:false}).limit(8)
+   db.from("listings").select("id,title,price,city,listing_images(image_url,position)").eq("status","active").order("created_at",{ascending:false}).limit(1000)
   ]);
   const posts=postsResult.data||[],videos=posts.filter(p=>p.media_url);
   const ids=[...new Set(videos.map(p=>p.author_id))];
@@ -12366,3 +12366,15 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
  window.addEventListener('pageshow',activate);
 })();
 </script>
+
+<style id="all-live-listings-home-layout">
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode #simpleHomeListings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important;width:100%!important;min-height:0!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-card{display:flex!important;flex-direction:column!important;flex:initial!important;width:100%!important;min-width:0!important;min-height:190px!important;padding:0!important;gap:0!important;text-align:left!important;overflow:hidden!important;border:1px solid #554d78!important;border-radius:14px!important;background:#111a30!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-card img{display:block!important;width:100%!important;height:128px!important;object-fit:cover!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-card .brh-empty{height:128px!important;display:grid!important;place-items:center!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-card strong{display:block!important;padding:9px 9px 3px!important;font-size:13px!important;line-height:1.3!important;white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-card small{display:block!important;padding:2px 9px 10px!important;color:#66efff!important;font-size:12px!important;font-weight:900!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings>.brh-empty{grid-column:1/-1!important}
+}
+</style>
