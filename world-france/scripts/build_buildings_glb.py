@@ -64,7 +64,7 @@ def build_part(poly, base_z, top_z, transformer, vertices, faces, walls_only=Fal
     if projected.is_empty or projected.area < 1.0:
         return 0
     # Keep roof triangulation inside the footprint, including concave outlines.
-    roof_triangles = [t for t in triangulate(projected)
+    roof_triangles = [] if walls_only else [t for t in triangulate(projected)
                       if projected.covers(t.representative_point())]
     for tri in roof_triangles:
         coords = list(tri.exterior.coords)[:3]
@@ -95,6 +95,8 @@ def main():
                         help="Lambert-93 local origin easting (m)")
     parser.add_argument("--origin-y", type=float, default=6718500.0,
                         help="Lambert-93 local origin northing (m)")
+    parser.add_argument("--walls-only", action="store_true",
+                        help="Omit flat roof caps when measured roof facets are provided separately")
     args = parser.parse_args()
 
     data = json.loads(args.geojson.read_text(encoding="utf-8"))
