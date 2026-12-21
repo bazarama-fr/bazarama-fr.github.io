@@ -10305,110 +10305,108 @@ window.bazaWorldInit=async function(){
      }catch(_){}
     });
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
+
    try{
-    /* Décorations fantaisie BAZARAMA : objets de monde ouvert, visibles au zoom urbain. */
-    if(!window.bazaWorldProps){
-     window.bazaWorldProps=[];
-     const props=[
-      {at:[7.0328,47.5051],emoji:"🦩",name:"Le flamant rose",rarity:"RARE",desc:"Il surveille les toits depuis mardi. Il refuse de donner son nom.",clue:"Indice : cherche ce qui est rose mais ne rougit jamais."},
-      {at:[7.0381,47.5018],emoji:"🛸",name:"Parking OVNI",rarity:"ÉPIQUE",desc:"Un visiteur galactique a payé son stationnement en fromage.",clue:"Indice : regarde vers le ciel, même quand il fait jour."},
-      {at:[7.0257,47.4994],emoji:"🦆",name:"Le canard colossal",rarity:"LÉGENDAIRE",desc:"Il est beaucoup trop grand pour cette ville. Et il le sait.",clue:"Indice : coin-coin n'est pas son vrai prénom."},
-      {at:[7.0442,47.5072],emoji:"👑",name:"Couronne clandestine",rarity:"MYTHIQUE",desc:"Une couronne a été aperçue. Le roi nie toute implication.",clue:"Indice : le pouvoir n'est pas toujours là où on l'attend."},
-      {at:[7.0294,47.5022],emoji:"🍕",name:"La pizza volante",rarity:"RARE",desc:"Une pizza tourne au-dessus de la ville. Personne n'a commandé.",clue:"Indice : elle ne retombe jamais côté garniture."},
-      {at:[7.0402,47.5040],emoji:"🤖",name:"Le robot en pause",rarity:"ÉPIQUE",desc:"Il recharge ses batteries. Merci de ne pas lui parler de lundi.",clue:"Indice : il cherche une prise depuis 2084."}
-     ];
-     let previouslyFound=[];try{previouslyFound=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");if(!Array.isArray(previouslyFound))previouslyFound=[]}catch(_){}
-     /* Synchronise la collection du compte quand une session Supabase existe. */
-     try{
-      if(db){const auth=await db.auth.getUser();const uid=auth?.data?.user?.id;
-       if(uid){const remote=await db.from("baza_world_collections").select("item_id").eq("user_id",uid);
-        if(!remote.error&&Array.isArray(remote.data)){const merged=[...new Set([...previouslyFound,...remote.data.map(row=>row.item_id)])];previouslyFound=merged;try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(merged))}catch(_){}}
-        const stats=await db.from("baza_world_player_stats").select("xp,level,secrets_found").eq("user_id",uid).maybeSingle();
-        if(!stats.error&&stats.data){
-         let panel=document.querySelector(".baza-world-player-progress");
-         if(!panel){panel=document.createElement("div");panel.className="baza-world-player-progress";(target.parentElement||target).appendChild(panel)}
-         const xp=Math.max(0,Number(stats.data.xp)||0),level=Math.max(1,Number(stats.data.level)||1),secrets=Math.max(0,Number(stats.data.secrets_found)||0);
-         const intoLevel=xp%250,progress=Math.round(intoLevel/250*100);
-         panel.replaceChildren();
-         const heading=document.createElement("div");heading.className="baza-world-progress-heading";heading.textContent="EXPLORATEUR · NIVEAU "+level;
-         const totals=document.createElement("div");totals.className="baza-world-progress-totals";totals.textContent=xp+" XP  ·  "+secrets+" SECRETS";
-         const track=document.createElement("div");track.className="baza-world-progress-track";
-         const fill=document.createElement("span");fill.className="baza-world-progress-fill";fill.style.width=progress+"%";track.appendChild(fill);
-         const next=document.createElement("div");next.className="baza-world-progress-next";next.textContent=(250-intoLevel)+" XP POUR LE NIVEAU "+(level+1);
-         const badges=document.createElement("div");badges.className="baza-world-progress-badges";
-         const milestones=[{n:1,label:"Premier pas"},{n:3,label:"Curieux"},{n:6,label:"Chasseur de secrets"},{n:10,label:"Légende locale"}];
-         milestones.filter(m=>secrets>=m.n).forEach(m=>{const badge=document.createElement("span");badge.textContent="✦ "+m.label;badges.appendChild(badge)});
-         if(!badges.childElementCount){const first=document.createElement("span");first.textContent="Aucun badge pour le moment";badges.appendChild(first)}
-         panel.append(heading,totals,track,next,badges);
-        }
-       }
-      }
-     }catch(e){console.warn("Collection BAZARAMA WORLD : mode local conservé",e)}
-     props.forEach((item,index)=>{
-      item.id="delle-"+(index+1);
-      if(previouslyFound.includes(item.id))return;
-      const el=document.createElement("button");
-      el.type="button";el.className="baza-world-prop";el.setAttribute("aria-label",item.name);
-      const stage=document.createElement("span");stage.className="baza-world-prop-stage";
-      const glyph=document.createElement("span");glyph.className="baza-world-prop-glyph";glyph.textContent=item.emoji;
-      const halo=document.createElement("span");halo.className="baza-world-prop-halo";
-      stage.append(halo,glyph);
-      const tag=document.createElement("span");tag.className="baza-world-prop-tag";tag.textContent=item.name;
-      el.append(stage,tag);
-      let marker=null;
-      el.addEventListener("click",ev=>{
-       ev.stopPropagation();
-       let found=[];
-       try{found=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");if(!Array.isArray(found))found=[]}catch(_){}
-       const already=found.includes(item.id);
-       const card=document.createElement("div");card.className="baza-prop-card";
-       const rarity=document.createElement("span");rarity.className="baza-prop-rarity";rarity.textContent=item.rarity;
-       const title=document.createElement("strong");title.textContent=item.name;
-       const desc=document.createElement("p");desc.textContent=item.desc;
-       const clue=document.createElement("small");clue.textContent=item.clue;
-       const foot=document.createElement("div");foot.className="baza-prop-foot";foot.textContent="✦ BAZA MYSTERY · SECRET CACHÉ";
-       const collect=document.createElement("button");collect.type="button";collect.className="baza-prop-collect";
-       collect.textContent=already?"✓ DÉJÀ DÉCOUVERT":"✦ MARQUER COMME DÉCOUVERT";collect.disabled=already;
-       collect.addEventListener("click",async()=>{
-        if(found.includes(item.id))return;
-        found.push(item.id);
-        try{localStorage.setItem("bazaWorldFoundProps",JSON.stringify(found))}catch(_){}
-        collect.textContent="✓ SECRET DÉCOUVERT";collect.disabled=true;
-        try{
-         if(db){const auth=await db.auth.getUser();const uid=auth?.data?.user?.id;
-          if(uid){const saved=await db.from("baza_world_collections").upsert({user_id:uid,item_id:item.id},{onConflict:"user_id,item_id"});
-           if(saved.error)console.warn("Collection serveur non synchronisée, copie locale conservée",saved.error.message);
-          }
-         }
-        }catch(e){console.warn("Collection hors ligne, copie locale conservée",e)}
-        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=Math.min(found.length,6)+" / 6 SECRETS";const collectionButton=document.querySelector(".baza-world-collection-open");if(collectionButton)collectionButton.textContent="✦ COLLECTION · "+Math.min(found.length,6)+"/6";
-        const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" récupéré ! Il disparaît de ta carte.";
-        document.body.appendChild(note);setTimeout(()=>note.remove(),2600);
-        if(marker){marker.remove();window.bazaWorldProps=window.bazaWorldProps.filter(entry=>entry!==marker)}
-        setTimeout(()=>{const popup=document.querySelector(".baza-world-prop-popup .maplibregl-popup-close-button");if(popup)popup.click()},450);
-       });
-       card.append(rarity,title,desc,clue,foot,collect);
-       new ml.Popup({closeButton:true,closeOnClick:true,offset:30,className:"baza-world-prop-popup"})
-        .setLngLat(item.at).setDOMContent(card).addTo(bazaWorldMapInstance);
-      });
-      marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(item.at).addTo(bazaWorldMapInstance);
-      window.bazaWorldProps.push(marker);
-     });
-     const updateProps=()=>{const visible=bazaWorldMapInstance.getZoom()>=14;document.querySelectorAll(".baza-world-prop").forEach(el=>el.classList.toggle("is-visible",visible))};
-     bazaWorldMapInstance.on("zoom",updateProps);updateProps();
+    /* BAZA MYSTERY WORLDWIDE — catalogue serveur + points mondiaux regroupés par clusters. */
+    const worldDb=(typeof db!=="undefined"?db:window.db);
+    if(!worldDb)throw new Error("Connexion BAZARAMA indisponible.");
+    const [secretResult,spawnResult,collectionResult]=await Promise.all([
+     worldDb.from("baza_world_secrets").select("slug,title,teaser,rarity,story,clue_data").eq("status","active"),
+     worldDb.from("baza_world_secret_spawns").select("id,secret_slug,city_name,latitude,longitude,discovery_radius_m").eq("active",true),
+     worldDb.from("baza_world_collections").select("item_id")
+    ]);
+    if(secretResult.error)throw secretResult.error;
+    if(spawnResult.error)throw spawnResult.error;
+    if(collectionResult.error)throw collectionResult.error;
+    const templates=new Map((secretResult.data||[]).map(row=>[row.slug,row]));
+    const foundIds=new Set((collectionResult.data||[]).map(row=>row.item_id));
+    const props=(spawnResult.data||[]).filter(row=>templates.has(row.secret_slug)).map(row=>{
+     const secret=templates.get(row.secret_slug),story=secret.story||{},clues=Array.isArray(secret.clue_data)?secret.clue_data:[];
+     return {
+      id:row.id,secret_slug:row.secret_slug,at:[Number(row.longitude),Number(row.latitude)],
+      city_name:row.city_name,discovery_radius_m:Number(row.discovery_radius_m)||650,
+      emoji:story.emoji||"✦",name:secret.title,rarity:secret.rarity,
+      desc:story.description||secret.teaser||"Un mystère BAZARAMA attend son explorateur.",
+      clue:clues[0]||"Le prochain indice se cache dans les environs."
+     };
+    });
+    window.bazaWorldProps=props;
+    window.bazaWorldFoundIds=foundIds;
+    window.bazaWorldCollectionCatalog=[...templates.values()];
+    const featureFor=item=>({
+     type:"Feature",id:item.id,
+     geometry:{type:"Point",coordinates:item.at},
+     properties:{id:item.id,secret_slug:item.secret_slug,city_name:item.city_name,
+      discovery_radius_m:item.discovery_radius_m,emoji:item.emoji,name:item.name,
+      rarity:item.rarity,desc:item.desc,clue:item.clue}
+    });
+    const makeGeoJSON=()=>({type:"FeatureCollection",features:props.filter(item=>!foundIds.has(item.id)).map(featureFor)});
+    const geojson=makeGeoJSON();
+    if(!bazaWorldMapInstance.getSource("baza-world-secret-points")){
+     bazaWorldMapInstance.addSource("baza-world-secret-points",{type:"geojson",data:geojson,cluster:true,clusterMaxZoom:7,clusterRadius:48,generateId:true});
+    }else{
+     bazaWorldMapInstance.getSource("baza-world-secret-points").setData(geojson);
     }
-   }catch(e){console.warn("Décorations fantaisie BAZARAMA indisponibles",e)}
-   try{
-    let foundCount=0;try{const saved=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");foundCount=Array.isArray(saved)?saved.length:0}catch(_){}
+    if(!bazaWorldMapInstance.getLayer("baza-world-secret-clusters")){
+     bazaWorldMapInstance.addLayer({id:"baza-world-secret-clusters",type:"circle",source:"baza-world-secret-points",filter:["has","point_count"],paint:{
+      "circle-color":["step",["get","point_count"],"#ff42d5",8,"#9d54ff",18,"#28dff5"],
+      "circle-radius":["step",["get","point_count"],17,8,21,18,25],
+      "circle-stroke-width":2,"circle-stroke-color":"#f4eaff",
+      "circle-opacity":0.92
+     }});
+     bazaWorldMapInstance.addLayer({id:"baza-world-secret-cluster-count",type:"symbol",source:"baza-world-secret-points",filter:["has","point_count"],layout:{
+      "text-field":["get","point_count_abbreviated"],"text-font":["Open Sans Semibold","Arial Unicode MS Bold"],"text-size":12
+     },paint:{"text-color":"#ffffff"}});
+     bazaWorldMapInstance.addLayer({id:"baza-world-secret-points",type:"circle",source:"baza-world-secret-points",filter:["!",["has","point_count"]],paint:{
+      "circle-radius":["interpolate",["linear"],["zoom"],2,4,5,7,9,10,14,13],
+      "circle-color":["match",["get","rarity"],"mythic","#ff36d5","legendary","#ffc247","epic","#9b6bff","rare","#35eaff","#35eaff"],
+      "circle-stroke-color":"#ffffff","circle-stroke-width":1.8,
+      "circle-opacity":0.98
+     }});
+     bazaWorldMapInstance.addLayer({id:"baza-world-secret-symbols",type:"symbol",source:"baza-world-secret-points",filter:["!",["has","point_count"]],layout:{
+      "text-field":"✦","text-font":["Open Sans Semibold","Arial Unicode MS Bold"],
+      "text-size":["interpolate",["linear"],["zoom"],2,8,8,13,14,17],
+      "text-offset":[0,0],"text-allow-overlap":true
+     },paint:{"text-color":"#ffffff","text-halo-color":"#100d29","text-halo-width":1.5}});
+    }
+    const refreshWorldCollection=()=>{
+     const foundTypes=new Set(props.filter(item=>foundIds.has(item.id)).map(item=>item.secret_slug));
+     const counter=document.querySelector(".baza-world-found-count");
+     if(counter)counter.textContent=foundTypes.size+" / "+templates.size+" SECRETS";
+     const button=document.querySelector(".baza-world-collection-open");
+     if(button)button.textContent="✦ COLLECTION · "+foundTypes.size+"/"+templates.size;
+    };
+    const refreshWorldStats=async()=>{
+     try{
+      const auth=await worldDb.auth.getUser(),uid=auth?.data?.user?.id;
+      if(!uid)return;
+      const stats=await worldDb.from("baza_world_player_stats").select("xp,level,secrets_found").eq("user_id",uid).maybeSingle();
+      if(stats.error||!stats.data)return;
+      let panel=document.querySelector(".baza-world-player-progress");
+      if(!panel){panel=document.createElement("div");panel.className="baza-world-player-progress";(target.parentElement||target).appendChild(panel)}
+      const xp=Math.max(0,Number(stats.data.xp)||0),level=Math.max(1,Number(stats.data.level)||1),secrets=Math.max(0,Number(stats.data.secrets_found)||0);
+      const intoLevel=xp%250,progress=Math.round(intoLevel/250*100);
+      panel.replaceChildren();
+      const heading=document.createElement("div");heading.className="baza-world-progress-heading";heading.textContent="EXPLORATEUR · NIVEAU "+level;
+      const totals=document.createElement("div");totals.className="baza-world-progress-totals";totals.textContent=xp+" XP  ·  "+secrets+" DÉCOUVERTES";
+      const track=document.createElement("div");track.className="baza-world-progress-track";
+      const fill=document.createElement("span");fill.className="baza-world-progress-fill";fill.style.width=progress+"%";track.appendChild(fill);
+      const next=document.createElement("div");next.className="baza-world-progress-next";next.textContent=(250-intoLevel)+" XP POUR LE NIVEAU "+(level+1);
+      const badges=document.createElement("div");badges.className="baza-world-progress-badges";
+      [{n:1,label:"Premier pas"},{n:3,label:"Curieux"},{n:6,label:"Chasseur de secrets"},{n:10,label:"Légende locale"}].filter(m=>secrets>=m.n).forEach(m=>{const badge=document.createElement("span");badge.textContent="✦ "+m.label;badges.appendChild(badge)});
+      if(!badges.childElementCount){const first=document.createElement("span");first.textContent="Aucun badge pour le moment";badges.appendChild(first)}
+      panel.append(heading,totals,track,next,badges);
+     }catch(error){console.warn("Progression WORLD indisponible:",error)}
+    };
     let counter=document.querySelector(".baza-world-found-count");
-    if(!counter){counter=document.createElement("div");counter.className="baza-world-found-count";counter.setAttribute("aria-live","polite");const mapWrap=target.parentElement||target;mapWrap.appendChild(counter)}
-    
-    counter.textContent=Math.min(foundCount,6)+" / 6 SECRETS";
-    window.bazaWorldCollectionCatalog=props.map(item=>({id:item.id,name:item.name,emoji:item.emoji,rarity:item.rarity}));
+    if(!counter){counter=document.createElement("div");counter.className="baza-world-found-count";counter.setAttribute("aria-live","polite");(target.parentElement||target).appendChild(counter)}
+    let collectionButton=document.querySelector(".baza-world-collection-open");
+    if(!collectionButton){collectionButton=document.createElement("button");collectionButton.type="button";collectionButton.className="baza-world-collection-open";(target.parentElement||target).appendChild(collectionButton)}
+    collectionButton.addEventListener("click",()=>window.bazaWorldRenderCollection());
+    refreshWorldCollection();
     window.bazaWorldRenderCollection=()=>{
-     const foundIds=(()=>{try{const v=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");return Array.isArray(v)?v:[]}catch(_){return []}})();
-     const existing=document.querySelector(".baza-world-collection-backdrop");
-     if(existing)existing.remove();
+     const foundTypes=new Set(props.filter(item=>foundIds.has(item.id)).map(item=>item.secret_slug));
+     document.querySelector(".baza-world-collection-backdrop")?.remove();
      const backdrop=document.createElement("div");backdrop.className="baza-world-collection-backdrop";
      backdrop.addEventListener("click",ev=>{if(ev.target===backdrop)backdrop.remove()});
      const dialog=document.createElement("section");dialog.className="baza-world-collection-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Collection des secrets BAZARAMA WORLD");
@@ -10416,33 +10414,89 @@ window.bazaWorldInit=async function(){
      const title=document.createElement("strong");title.textContent="✦ MA COLLECTION";
      const close=document.createElement("button");close.type="button";close.className="baza-world-collection-close";close.setAttribute("aria-label","Fermer");close.textContent="×";close.addEventListener("click",()=>backdrop.remove());
      head.append(title,close);
-     const sub=document.createElement("p");sub.className="baza-world-collection-sub";sub.textContent=foundIds.length+" / 6 secrets récupérés · Chaque découverte compte dans ton aventure.";
-     const progress=document.createElement("div");progress.className="baza-world-collection-progress";const bar=document.createElement("span");bar.style.width=Math.min(100,foundIds.length/6*100)+"%";progress.appendChild(bar);
+     const sub=document.createElement("p");sub.className="baza-world-collection-sub";sub.textContent=foundTypes.size+" / "+templates.size+" familles de secrets découvertes · Chaque ville cache sa propre anomalie.";
+     const progress=document.createElement("div");progress.className="baza-world-collection-progress";const bar=document.createElement("span");bar.style.width=(templates.size?Math.min(100,foundTypes.size/templates.size*100):0)+"%";progress.appendChild(bar);
      const grid=document.createElement("div");grid.className="baza-world-collection-grid";
-     window.bazaWorldCollectionCatalog.forEach(item=>{
-      const isFound=foundIds.includes(item.id),card=document.createElement("article");card.className="baza-world-collection-item"+(isFound?" found":"");
-      const glyph=document.createElement("span");glyph.className="glyph";glyph.textContent=isFound?item.emoji:"❔";
-      const name=document.createElement("strong");name.textContent=isFound?item.name:"Secret à découvrir";
-      const rarity=document.createElement("small");rarity.textContent=isFound?item.rarity:"EMPLACEMENT MYSTÈRE";
+     [...templates.values()].forEach(item=>{
+      const isFound=foundTypes.has(item.slug),story=item.story||{},card=document.createElement("article");card.className="baza-world-collection-item"+(isFound?" found":"");
+      const glyph=document.createElement("span");glyph.className="glyph";glyph.textContent=isFound?(story.emoji||"✦"):"❔";
+      const name=document.createElement("strong");name.textContent=isFound?item.title:"Secret à découvrir";
+      const rarity=document.createElement("small");rarity.textContent=isFound?item.rarity.toUpperCase():"EMPLACEMENT MYSTÈRE";
       card.append(glyph,name,rarity);grid.appendChild(card);
      });
      dialog.append(head,sub,progress,grid);backdrop.appendChild(dialog);document.body.appendChild(backdrop);close.focus();
     };
-    let collectionButton=document.querySelector(".baza-world-collection-open");
-    if(!collectionButton){collectionButton=document.createElement("button");collectionButton.type="button";collectionButton.className="baza-world-collection-open";collectionButton.addEventListener("click",()=>window.bazaWorldRenderCollection());(target.parentElement||target).appendChild(collectionButton)}
-    collectionButton.textContent="✦ COLLECTION · "+Math.min(foundCount,6)+"/6";
-
-   }catch(_){}
-   try{
-    if(!window.bazaWorldMarkers){
-     window.bazaWorldMarkers=[];
-     [[2.35,48.86],[-80.19,25.76],[-46.63,-23.55],[36.82,-1.29],[18.42,-33.92]].forEach((coords,index)=>{
-      const el=document.createElement("div");el.className="baza-world-crown-marker";el.innerHTML="<span>♛</span>";
-      const marker=new ml.Marker({element:el,anchor:"bottom"}).setLngLat(coords).addTo(bazaWorldMapInstance);
-      window.bazaWorldMarkers.push(marker);
+    if(!window.bazaWorldSecretLayerEventsBound){
+     window.bazaWorldSecretLayerEventsBound=true;
+     bazaWorldMapInstance.on("click","baza-world-secret-clusters",event=>{
+      const feature=event.features?.[0];if(!feature)return;
+      const source=bazaWorldMapInstance.getSource("baza-world-secret-points");
+      source.getClusterExpansionZoom(feature.properties.cluster_id,(error,zoom)=>{
+       if(error)return;
+       bazaWorldMapInstance.easeTo({center:feature.geometry.coordinates,zoom,duration:650});
+      });
+     });
+     bazaWorldMapInstance.on("click","baza-world-secret-points",event=>{
+      const feature=event.features?.[0];if(!feature)return;
+      const item=feature.properties,coords=feature.geometry.coordinates;
+      const card=document.createElement("div");card.className="baza-prop-card";
+      const rarity=document.createElement("span");rarity.className="baza-prop-rarity";rarity.textContent=String(item.rarity||"rare").toUpperCase();
+      const title=document.createElement("strong");title.textContent=(item.emoji||"✦")+" "+item.name;
+      const desc=document.createElement("p");desc.textContent=item.desc;
+      const clue=document.createElement("small");clue.textContent="Indice : "+item.clue;
+      const foot=document.createElement("div");foot.className="baza-prop-foot";foot.textContent="✦ ZONE DE RECHERCHE · "+item.city_name+" · "+item.discovery_radius_m+" M";
+      const collect=document.createElement("button");collect.type="button";collect.className="baza-prop-collect";collect.textContent="⌖ APPROCHER POUR RÉCUPÉRER";
+      collect.addEventListener("click",async()=>{
+       collect.disabled=true;collect.textContent="VÉRIFICATION GPS…";
+       try{
+        const auth=await worldDb.auth.getUser();
+        if(!auth.data?.user){collect.disabled=false;collect.textContent="CONNECTE-TOI POUR RÉCUPÉRER";const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent="Connecte-toi à BAZARAMA pour enregistrer tes découvertes.";return}
+        if(!navigator.geolocation)throw new Error("La géolocalisation n'est pas disponible sur cet appareil.");
+        navigator.geolocation.getCurrentPosition(async position=>{
+         try{
+          const {data,error}=await worldDb.rpc("baza_world_collect_secret",{
+           p_spawn_id:item.id,p_lat:position.coords.latitude,p_lon:position.coords.longitude,p_accuracy:position.coords.accuracy
+          });
+          if(error)throw error;
+          if(!data?.ok){
+           const messages={TOO_FAR:"Tu es encore à "+data.distance_m+" m. Le secret se trouve dans la zone indiquée.",SLOW_DOWN:"Attends quelques secondes avant une nouvelle découverte.",ALREADY_COLLECTED:"Tu as déjà récupéré ce secret."};
+           const message=messages[data.code]||"La découverte n'a pas pu être validée.";
+           const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent=message;
+           collect.disabled=data.code==="ALREADY_COLLECTED";collect.textContent=data.code==="ALREADY_COLLECTED"?"✓ DÉJÀ RÉCUPÉRÉ":"RÉESSAYER";return;
+          }
+          foundIds.add(item.id);
+          const source=bazaWorldMapInstance.getSource("baza-world-secret-points");if(source)source.setData(makeGeoJSON());
+          refreshWorldCollection();await refreshWorldStats();
+          const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent="✦ "+item.name+" récupéré à "+item.city_name+" ! Tu gagnes de l'XP.";
+          const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" récupéré ! +XP · "+item.city_name;document.body.appendChild(note);setTimeout(()=>note.remove(),3000);
+          const popup=document.querySelector(".baza-world-prop-popup .maplibregl-popup-close-button");if(popup)popup.click();
+         }catch(error){
+          console.error("Récupération du secret WORLD:",error);
+          const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent=error.message||"Impossible de valider la découverte.";
+          collect.disabled=false;collect.textContent="RÉESSAYER";
+         }
+        },error=>{
+         const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent=error.code===1?"Autorise la localisation pour valider cette découverte.":"Position GPS indisponible. Réessaie dans un endroit dégagé.";
+         collect.disabled=false;collect.textContent="⌖ RÉESSAYER";
+        },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+       }catch(error){
+        const status=document.getElementById("bazaWorldPrivacy");if(status)status.textContent=error.message||"Vérification GPS impossible.";
+        collect.disabled=false;collect.textContent="⌖ RÉESSAYER";
+       }
+      });
+      const found=foundIds.has(item.id);
+      if(found){collect.disabled=true;collect.textContent="✓ DÉJÀ RÉCUPÉRÉ"}
+      card.append(rarity,title,desc,clue,foot,collect);
+      new ml.Popup({closeButton:true,closeOnClick:true,offset:24,className:"baza-world-prop-popup"})
+       .setLngLat(coords).setDOMContent(card).addTo(bazaWorldMapInstance);
+     });
+     ["baza-world-secret-clusters","baza-world-secret-points"].forEach(layer=>{
+      bazaWorldMapInstance.on("mouseenter",layer,()=>{bazaWorldMapInstance.getCanvas().style.cursor="pointer"});
+      bazaWorldMapInstance.on("mouseleave",layer,()=>{bazaWorldMapInstance.getCanvas().style.cursor=""});
      });
     }
-   }catch(e){console.warn("Repères BAZARAMA non disponibles",e)}
+    refreshWorldStats();
+   }catch(e){console.warn("BAZA MYSTERY WORLD indisponible:",e);if(state)state.textContent="Connexion des secrets indisponible";}
    if(state)state.textContent="Globe 3D connecté · monde entier";
    setTimeout(()=>{if(bazaWorldMapInstance)bazaWorldMapInstance.resize()},220);
   });
@@ -10476,7 +10530,7 @@ window.bazaWorldLocate=function(){
 };
 window.bazaWorldMysteryInfo=function(){
  const status=document.getElementById("bazaWorldPrivacy");
- if(status)status.textContent="BAZA MYSTERY arrive : les énigmes seront activées après la mise en place du moteur de secrets.";
+ if(status)status.textContent="BAZA MYSTERY : explore le globe, zoome sur les grappes de signaux et approche-toi d’un secret pour le récupérer avec le GPS."
 };
 </script>
 
