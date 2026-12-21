@@ -19,11 +19,12 @@ Official references:
 - https://lidarhd.ign.fr/
 - https://geoservices.ign.fr/lidarhd
 - https://geoservices.ign.fr/bdtopo
-- https://macarte.ign.fr/carte/mThSup/diffusionMNxLiDARHD
-- https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd
-- https://www.data.gouv.fr/datasets/mnt-lidar-hd
-- https://www.data.gouv.fr/datasets/mnh-lidar-hd
-- WFS API reference: https://www.data.gouv.fr/dataservices/api-geoplateforme-diffusion-dobjets-wfs
+- https://cartes.gouv.fr/telechargement/IGNF_NUAGES-DE-POINTS-LIDAR-HD
+- https://cartes.gouv.fr/telechargement/IGNF_MNT-LIDAR-HD
+- https://cartes.gouv.fr/telechargement/IGNF_MNS-LIDAR-HD
+- https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD
+- https://imagerie.esrifrance.fr/CouvertureLidarHD/
+- https://www.data.gouv.fr/dataservices/api-geoplateforme-diffusion-dobjets-wfs
 
 ## Required preflight for Delle
 
@@ -45,9 +46,21 @@ python3 world-france/scripts/check_ign_coverage.py
 
 It requests WFS GetCapabilities, discovers advertised LiDAR-HD tile/metadata layers, then asks for feature counts inside a small Delle bounding box. It uses only Python's standard library and does not download any point-cloud data. Save the JSON output with the prototype's source manifest. A positive feature count is only a catalogue hit: the selected tile's download URL, file integrity, CRS, date and licence still need independent validation. A zero result or WFS exception is not proof of no coverage; inspect the current IGN download catalogue as a second path.
 
-**Current research warning:** IGN's WFS layer names have changed over time. An IGN staff reply reported the four `IGNF_*‑LIDAR-HD:dalle` layers in late 2025, while later 2026 community reports describe layer disappearance/metadata-layer workarounds. Treat GetCapabilities as the runtime source of truth; do not hard-code an old layer name or claim Delle coverage until the script has actually been run and the returned tile metadata inspected.
+**Current research warning:** IGN's WFS layer names have changed over time. An IGN staff reply reported the four `IGNF_*‑LIDAR-HD:dalle` layers in late 2025, while later 2026 community reports describe layer disappearance and metadata-layer workarounds. The newer `IGNF_LIDAR-HD_METADONNEE:metadata` layer has been reported as a working metadata route, but its schema and current availability must be checked live. Treat GetCapabilities as the runtime source of truth; do not hard-code an old layer name or claim Delle coverage until the script has actually been run and returned metadata inspected.
+
+If WFS is unavailable, use the official cartes.gouv.fr LiDAR download pages or the Esri France coverage application to select the Delle footprint. These are selection/download interfaces, not proof that a particular Delle tile is present until the selection returns a tile and a download URL.
 
 The area of interest should start as a small Delle town-centre rectangle (roughly 2 km × 2 km), then expand only after the first tile pipeline succeeds. Do not fetch a whole 50 km acquisition block or all France for the prototype.
+
+## Local tile validation
+
+After downloading one tile manually from the official catalogue, validate it locally before any processing:
+
+```bash
+python3 world-france/scripts/validate_lidar_tile.py /path/to/tile.copc.laz --out tile-validation.json
+```
+
+This helper requires the PDAL command-line tool. It records file size, PDAL version, metadata, schema and statistics output. It does not modify the source file, reproject it, generate meshes or upload the point cloud. Preserve the resulting JSON beside the source manifest. A successful PDAL inspection is necessary but not sufficient: manually verify CRS, vertical reference, spatial bounds, classification values and catalogue provenance.
 
 ## Processing pipeline
 
