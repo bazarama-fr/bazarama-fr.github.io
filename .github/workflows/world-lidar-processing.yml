@@ -136,6 +136,11 @@ jobs:
           print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles; normals upward")
           PY
 
+      - name: Build exact Lambert-93 and IGN69 georeference for Cesium
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_georeference.py build/delle-processed/terrain-delle.report.json --out build/delle-processed/georeference.json
+
       - name: Build measured BD TOPO building-volume GLB
         shell: bash -el {0}
         run: |
