@@ -6,7 +6,7 @@ on:
     branches:
       - feature/world-france-lidar-prototype
     paths:
-      - "world-france/scripts/check_ign_coverage.py"
+      - "world-france/scripts/*.py"
       - ".github/workflows/world-ign-coverage.yml"
 
 permissions:
@@ -36,12 +36,25 @@ jobs:
           cat ign-delle-coverage.json
           exit 0
 
-      - name: Upload coverage manifest, including empty/error results
+      - name: Probe unique COPC download URLs
+        id: assets
+        if: always() && hashFiles('ign-delle-coverage.json') != ''
+        continue-on-error: true
+        run: |
+          set +e
+          python world-france/scripts/probe_lidar_assets.py ign-delle-coverage.json --out ign-delle-asset-probe.json
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Upload coverage and asset manifests
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bazarama-world-delle-ign-coverage
-          path: ign-delle-coverage.json
+          path: |
+            ign-delle-coverage.json
+            ign-delle-asset-probe.json
           if-no-files-found: warn
           retention-days: 14
 
