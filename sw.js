@@ -1,4 +1,4 @@
-const CACHE_NAME = "bazarama-shell-v76";
+const CACHE_NAME = "bazarama-shell-v77";
 const APP_SHELL = "/";
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
