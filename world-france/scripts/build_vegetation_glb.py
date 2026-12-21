@@ -40,12 +40,18 @@ def main() -> int:
       if label < 0: continue
       cluster=xyz[labels==label]
       if len(cluster)<a.min_points: continue
-      center=cluster.mean(axis=0)
-      vals,vecs=np.linalg.eigh(np.cov(cluster-center,rowvar=False))
-      radii=np.clip(np.sqrt(np.maximum(vals,0.12))*2.1,[0.65,0.65,0.55],[5.0,5.0,7.0])
+      # Keep each canopy upright: fit horizontal spread in XY, but use
+      # measured vertical percentiles for crown height instead of tilted 3D PCA.
+      center=np.array([cluster[:,0].mean(),cluster[:,1].mean(),np.median(cluster[:,2])])
+      vals2,vecs2=np.linalg.eigh(np.cov(cluster[:,:2],rowvar=False))
+      rx,ry=np.clip(np.sqrt(np.maximum(vals2[::-1],0.12))*2.1,[0.65,0.65],[5.0,5.0])
+      z05,z95=np.percentile(cluster[:,2],[5,95])
+      rz=float(np.clip((z95-z05)*0.65,0.55,7.0))
       crown=trimesh.creation.icosphere(subdivisions=2,radius=1.0)
       matrix=np.eye(4)
-      matrix[:3,:3]=vecs @ np.diag(radii)
+      matrix[:2,0]=vecs2[:,1]*rx
+      matrix[:2,1]=vecs2[:,0]*ry
+      matrix[2,2]=rz
       matrix[:3,3]=center
       crown.apply_transform(matrix)
       crown.visual.vertex_colors=[62,132,78,255]
