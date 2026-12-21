@@ -121,6 +121,7 @@ def main():
     if not faces: raise RuntimeError("No stable roof planes found; no roof mesh exported.")
     mesh=trimesh.Trimesh(vertices=np.asarray(vertices),faces=np.asarray(faces),process=True)
     mesh.fix_normals()
+    mesh.visual.face_colors=np.tile(np.array([151,72,54,255],dtype=np.uint8),(len(mesh.faces),1))
     scene=trimesh.Scene(); scene.add_geometry(mesh,node_name="delle-measured-roof-facets")
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_bytes(scene.export(file_type="glb"))
     report={"success":True,"input_class6_points":total,"points_assigned_to_footprints":assigned,"buildings_with_roof_facets":building_count,"roof_facets":len(planes_report),"triangles":len(mesh.faces),"local_origin_lambert93":[ORIGIN_X,ORIGIN_Y],"threshold_m":a.threshold,"max_planes_per_building":a.max_planes,"plane_diagnostics":planes_report,"limitations":["Roof facets are fitted to classified roof returns and clipped to BD TOPO footprints.","Small dormers, chimneys and hidden roof sections may be omitted.","No façade textures, windows or photorealistic materials are generated."]}
