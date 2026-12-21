@@ -214,8 +214,8 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
  const panel=document.getElementById("scWorldPanel"),status=document.getElementById("scWorldStatus");
  const close=document.getElementById("scWorldClose");
  close.addEventListener("click",()=>{try{window.parent.bvCloseSocialWorld()}catch(e){history.back()}});
- const getDb=()=>{try{return window.parent.db||window.parent.supabaseClient||null}catch(e){return null}};
- const getUser=()=>{try{return window.parent.currentUser||null}catch(e){return null}};
+ const getDb=()=>{try{return window.parent.bazaWorldSocialBridge?.getDb?.()||null}catch(e){return null}};
+ const getUser=()=>{try{return window.parent.bazaWorldSocialBridge?.getUser?.()||null}catch(e){return null}};
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  let active="members",markers=[],rows=[];
  function setStatus(s){status.textContent=s}
