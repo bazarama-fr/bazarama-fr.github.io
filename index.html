@@ -10397,13 +10397,14 @@ window.bazaWorldInit=async function(){
 
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
 
-   /* Les extrusions génériques jaunes sont désactivées : elles ne doivent pas masquer
-      les maisons cartoon détaillées construites dans la couche Three.js ci-dessous. */
-   try{
-    bazaWorldMapInstance.getStyle().layers.filter(layer=>layer.type==="fill-extrusion").forEach(layer=>{
-     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0)}catch(_){}
-    });
-   }catch(extrusionFallbackError){console.debug("Désactivation des blocs 3D génériques:",extrusionFallbackError)}
+   /* Keep standard 3D buildings visible until detailed houses are ready.
+      This prevents an empty map if the Three.js layer or tile query fails. */
+   const mapStyleForFallback=bazaWorldMapInstance.getStyle();
+   const setBaseBuildingFallback=visible=>{
+    try{mapStyleForFallback.layers.filter(layer=>layer.type==="fill-extrusion").forEach(layer=>{
+     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",visible?0.82:0)}catch(_){}
+    })}catch(_){}
+   };
    /* BAZARAMA CARTOON VILLAGE 3D LAYER
       Maisons procédurales inspirées du rendu fourni : façades pastel, toits colorés,
       portes, fenêtres, jardins et arbres. Les empreintes viennent des bâtiments OSM
@@ -10483,14 +10484,15 @@ window.bazaWorldInit=async function(){
      };
      const clearMeshes=()=>{meshes.forEach(mesh=>{mesh.count=0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true})};
      const rebuild=()=>{
-      if(!map||!map.getStyle()||map.getZoom()<14.2){clearMeshes();villageCount=0;map.triggerRepaint();return}
+      if(!map||!map.getStyle()||map.getZoom()<14.2){clearMeshes();villageCount=0;setBaseBuildingFallback(true);map.triggerRepaint();return}
       if(!map.isSourceLoaded(sourceId))return;
       let features=[];
       try{
-       features=footprintLayer
-        ?map.queryRenderedFeatures({layers:[footprintLayer.id]})
-        :map.querySourceFeatures(sourceId,{sourceLayer});
-       if(!features?.length)features=map.querySourceFeatures(sourceId,{sourceLayer})||[];
+       /* Read every loaded building feature in the vector tiles, then merge the
+          currently rendered subset. queryRenderedFeatures alone misses houses. */
+       const fromTiles=map.querySourceFeatures(sourceId,{sourceLayer})||[];
+       const fromScreen=footprintLayer?map.queryRenderedFeatures({layers:[footprintLayer.id]}):[];
+       features=fromTiles.concat(fromScreen);
       }catch(err){console.debug("Lecture des empreintes bâtiments en attente",err);return}
       const seen=new Set(),houses=[];
       for(const feature of features){
@@ -10549,8 +10551,12 @@ window.bazaWorldInit=async function(){
       bodyMesh.count=bodyN;roofMesh.count=roofN;doorMesh.count=doorN;windowMesh.count=windowN;lawnMesh.count=lawnN;trunkMesh.count=treeN;crownMesh.count=treeN;
       meshes.forEach(mesh=>{mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true});
       villageCount=bodyN;
+      /* Hide generic extrusions only when the detailed village actually rendered. */
+      setBaseBuildingFallback(bodyN===0);
       map.triggerRepaint();
-      if(state&&bodyN)state.textContent="Village cartoon 3D · "+bodyN+" maisons visibles";
+      if(state)state.textContent=bodyN
+       ?"Village cartoon 3D · "+bodyN+" maisons visibles"
+       :"Village 3D · chargement des bâtiments du quartier…";
      };
      const villageLayer={
       id:"baza-world-cartoon-village-3d",
@@ -10563,9 +10569,14 @@ window.bazaWorldInit=async function(){
        renderer.toneMapping=THREE.ACESFilmicToneMapping;
        renderer.toneMappingExposure=1.18;
       },
-      render(gl,matrix){
+      render(gl,args){
        if(!renderer)return;
-       camera.projectionMatrix.fromArray(matrix);
+       /* MapLibre GL JS 6 passes CustomRenderMethodInput. Its mainMatrix maps
+          absolute Mercator coordinates to clip space. */
+       const projection=args?.defaultProjectionData?.mainMatrix||args;
+       if(!projection||projection.length!==16)return;
+       camera.projectionMatrix.fromArray(projection);
+       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
        renderer.resetState();
        renderer.render(scene,camera);
        renderer.resetState();
