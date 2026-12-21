@@ -41,14 +41,14 @@ body.social-club-world #scWorldTop{display:flex}
 body.social-club-world #scWorldRight{display:flex}
 .scw-round{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:#161820;font-size:26px;box-shadow:0 3px 14px #0007;display:grid;place-items:center}
 .scw-round.active{color:#18aee0}
-#scWorldDock{display:none;position:absolute;z-index:16;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);padding:0 14px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+#scWorldDock{display:none;position:absolute;z-index:16;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 188px);padding:0 14px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
 body.social-club-world #scWorldDock{display:block}
-#scWorldTools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+#scWorldTools{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
 #scWorldTools::-webkit-scrollbar{display:none}
 #scWorldTools button{flex:0 0 auto;min-width:66px;height:68px;border:0;border-radius:50%;padding:5px;background:#fff;color:#161820;font-size:23px;line-height:1.05;box-shadow:0 3px 14px #0008}
 #scWorldTools button span{display:block;font-size:9px;font-weight:800;margin-top:3px}
 #scWorldTools button.active{border:3px solid #40d7ff;color:#168fbd}
-#scWorldStatus{display:inline-block;width:auto;max-width:90%;margin:0 auto 10px;padding:11px 17px;border-radius:22px;background:#167c5d;color:#fff;font-size:13px;font-weight:800;text-align:center;min-height:0;box-shadow:0 3px 14px #0007}
+#scWorldStatus{display:inline-block;width:auto;max-width:90%;margin:0 auto 8px;padding:11px 17px;border-radius:22px;background:#167c5d;color:#fff;font-size:13px;font-weight:800;text-align:center;min-height:0;box-shadow:0 3px 14px #0007}
 #scWorldPanel{display:none;position:absolute;z-index:18;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 160px);max-height:42dvh;overflow:auto;padding:14px;border:1px solid #ffffff44;border-radius:22px;background:rgba(12,15,24,.94);color:#fff;box-shadow:0 10px 35px #000b;backdrop-filter:blur(18px)}
 #scWorldPanel.open{display:block}
 #scWorldPanel h2{font-size:16px;margin:0 0 8px}
@@ -58,7 +58,7 @@ body.social-club-world #scWorldBottom{display:flex}
 #scWorldBottom button{border:0;background:transparent;color:#08090c;font-size:27px;min-width:48px;height:48px;position:relative}
 #scWorldBottom button.selected{color:#050505}
 #scWorldBottom .unread:after{content:"";position:absolute;right:2px;top:1px;width:12px;height:12px;border-radius:50%;background:#f32954}
-#scWorldMembers{display:none;position:absolute;z-index:14;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 164px);padding:0 12px;overflow-x:auto;scrollbar-width:none}
+#scWorldMembers{display:none;position:absolute;z-index:14;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);padding:0 12px;overflow-x:auto;scrollbar-width:none}
 body.social-club-world #scWorldMembers{display:block}
 #scWorldMembersInner{display:flex;gap:10px;width:max-content;align-items:center}
 .scw-member{width:76px;height:76px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#282c37;box-shadow:0 3px 12px #0009}
@@ -75,7 +75,7 @@ body.social-club-world #scWorldMembers{display:block}
 .scw-select{width:100%;margin-top:7px;padding:10px;border:1px solid #ffffff2a;border-radius:12px;background:#101b32;color:#fff}
 .scw-marker{width:48px;height:48px;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#27213d;box-shadow:0 0 0 3px #4fc8ed,0 0 18px #3ec9ff;display:grid;place-items:center;color:#fff;font-weight:900}
 .scw-marker img{width:100%;height:100%;object-fit:cover}
-@media(max-height:700px){#scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 148px)}#scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}}
+@media(max-height:700px){#scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}#scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 176px)}}
 </style>
 </head>
 <body>
