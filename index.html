@@ -6582,7 +6582,7 @@ function bvOpenSocialMap(){
   page.dataset.section="maps";
   const title=$("bvSectionTitle");if(title)title.textContent="BAZARAMA WORLD";
   content.classList.remove("hidden");
-  content.innerHTML='<div class="baza-world-shell"><div class="baza-world-hero"><svg class="baza-world-hero-art" viewBox="0 0 720 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bwSky" x2="0" y2="1"><stop stop-color="#10133d"/><stop offset=".48" stop-color="#b52d9b"/><stop offset="1" stop-color="#ff8b76"/></linearGradient><linearGradient id="bwGlass" x2="0" y2="1"><stop stop-color="#263d72"/><stop offset="1" stop-color="#090e2a"/></linearGradient><linearGradient id="bwSkin"><stop stop-color="#f8b17c"/><stop offset="1" stop-color="#9c4c48"/></linearGradient><filter id="bwGlow"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="720" height="250" fill="url(#bwSky)"/><circle cx="360" cy="135" r="95" fill="#ff75c7" opacity=".23" filter="url(#bwGlow)"/><path d="M0 180L0 115 30 115 30 80 55 80 55 145 85 145 85 93 118 93 118 55 145 55 145 145 178 145 178 100 210 100 210 65 235 65 235 145 270 145 270 90 300 90 300 120 330 120 330 65 360 65 360 135 390 135 390 85 425 85 425 115 450 115 450 60 485 60 485 140 520 140 520 95 550 95 550 55 580 55 580 140 610 140 610 90 645 90 645 130 675 130 675 75 700 75 700 150 720 150 720 250 0 250Z" fill="#12152e"/><g fill="url(#bwGlass)" stroke="#ff80dc" stroke-opacity=".38"><path d="M45 145V86h34v59M108 145V65h43v80M170 145V103h40v42M236 145V75h38v70M300 145V96h44v49M392 145V82h44v63M468 145V65h44v80M540 145V90h42v55M620 145V75h42v70"/></g><g fill="#4af4ff" opacity=".8"><path d="M118 79h5v9h-5zM133 79h5v9h-5zM247 88h5v9h-5zM262 88h5v9h-5zM480 78h5v9h-5zM495 78h5v9h-5zM552 103h5v8h-5z"/></g><path d="M0 0Q35 8 55 45Q65 15 105 0Q72 45 60 80Q42 35 0 0M720 0Q680 10 660 45Q650 15 615 0Q650 42 660 80Q682 34 720 0" fill="#071326" stroke="#1b3150" stroke-width="4"/><g transform="translate(0 6)"><path d="M85 250Q100 188 135 166L180 151 212 175 235 250Z" fill="#111629" stroke="#050819" stroke-width="8"/><path d="M132 155Q125 112 151 85Q177 59 208 81Q229 99 219 141L198 172 156 177Z" fill="url(#bwSkin)" stroke="#171126" stroke-width="7"/><path d="M128 119Q119 72 164 56Q205 41 226 76L225 99Q190 80 158 104L151 139Z" fill="#101321" stroke="#050819" stroke-width="8"/><path d="M140 112Q177 93 218 109L214 126Q179 118 143 129Z" fill="#080d20" stroke="#050819" stroke-width="5"/><path d="M151 132l23 3M187 133l21-2" stroke="#ffb5a2" stroke-width="4"/><path d="M166 174l22 10 23-11 20 77H143Z" fill="#10182d" stroke="#050819" stroke-width="8"/><path d="M175 185l8 24 11-24" fill="none" stroke="#f6bd7e" stroke-width="5"/></g><g transform="translate(0 0)"><path d="M485 250Q490 194 524 164L564 153 600 177 626 250Z" fill="#10152e" stroke="#050819" stroke-width="8"/><path d="M520 151Q512 106 538 78Q566 50 595 76Q620 100 603 144L578 174 540 174Z" fill="url(#bwSkin)" stroke="#171126" stroke-width="7"/><path d="M516 119Q516 64 565 56Q612 55 620 103L610 127Q588 93 542 108L529 139Z" fill="#171126" stroke="#050819" stroke-width="8"/><path d="M525 117Q546 104 565 112M575 111Q596 105 610 116" stroke="#fa8de4" stroke-width="6"/><path d="M544 139l18 3M581 137l17-4" stroke="#27162a" stroke-width="4"/><path d="M548 176l22 10 19-12 25 76H525Z" fill="#2b153d" stroke="#050819" stroke-width="8"/></g><g transform="translate(360 28)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0L-25 34 -43 10 -53 42 -35 57H35L53 42 43 10 25 34Z" fill="#ffdb58" stroke="#ffae25" stroke-width="7"/><path d="M-25 57H25L18 76H-18Z" fill="#ff39d2" stroke="#7d1c9a" stroke-width="6"/><path d="M-35 88H35" stroke="#42edff" stroke-width="6"/></g><path d="M0 224Q170 207 360 224T720 224V250H0Z" fill="#080c20" opacity=".85"/></svg><div class="baza-world-hero-title"><strong>BAZARAMA</strong><em>WORLD</em></div><div class="baza-world-hero-tag">UN MONDE, MILLE SECRETS</div></div><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="Carte interactive mondiale BAZARAMA"></div><div class="baza-world-vignette" aria-hidden="true"></div><div class="baza-world-top"><div class="baza-world-brand"><span class="baza-world-crown">♛</span><div><strong>BAZARAMA <i>WORLD</i></strong><small>UN MONDE. MILLE SECRETS.</small></div></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-toolbar"><span class="baza-world-live-dot"></span><span>EXPLORATION MONDIALE</span><span class="baza-world-separator">•</span><span id="bazaWorldMapState">Chargement du globe…</span></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer le globe">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Vue inclinée">◇</button></div><div class="baza-world-bottom" id="bazaWorldBottom"><section class="baza-world-panel" id="bazaWorldIntro" aria-label="Présentation de BAZA MYSTERY"><div class="baza-world-panel-head"><span class="baza-world-eyebrow">✦ BAZA MYSTERY · EXPLORATION</span><button type="button" class="baza-world-intro-close" onclick="window.bazaWorldDismissIntro()" aria-label="Masquer la présentation et afficher la carte">×</button></div><div class="baza-world-panel-copy"><div><span class="baza-world-lock">36 SIGNAUX À TRAQUER</span><h2>Le monde cache des secrets.</h2><p>Explore les villes, repère les signaux et découvre les histoires cachées. Chaque trouvaille enrichit ta collection.</p></div><div class="baza-world-panel-foot"><span>🌍 Monde entier</span><span>•</span><span>À toi de jouer</span></div></div></section><div class="baza-world-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldMysteryInfo()">✦ MES MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p></div>';
+  content.innerHTML='<div class="baza-world-shell baza-world-immersive"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="Carte mondiale interactive des mystères"></div><div class="baza-world-top"><div class="baza-world-hud"><span class="baza-world-progress" id="bazaWorldSecretProgress">0 / 6 SECRETS</span><button type="button" class="baza-world-collection" onclick="window.bazaWorldMysteryInfo()">✦ COLLECTION <b id="bazaWorldCollectionProgress">0 / 6</b></button></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer la carte">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Incliner la carte">◇</button></div><div class="baza-world-immersive-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldMysteryInfo()">✦ MES MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p><span id="bazaWorldMapState" class="baza-world-map-state">Chargement de la carte…</span><div id="bazaWorldBottom" hidden><section id="bazaWorldIntro"></section></div></div>';
   page.classList.remove("hidden");
   page.style.setProperty("display","block","important");
   page.style.setProperty("visibility","visible","important");
@@ -10298,7 +10298,7 @@ window.bazaWorldInit=async function(){
   if(!document.getElementById("bazaWorldMap"))return;
   bazaWorldMapInstance=new ml.Map({
    container:target,
-   style:"https://tiles.openfreemap.org/styles/liberty",
+   style:"https://tiles.openfreemap.org/styles/bright",
    center:[8,24],
    zoom:1.45,
    minZoom:1.2,
@@ -10335,11 +10335,11 @@ window.bazaWorldInit=async function(){
     const buildingLayer=style.layers.find(layer=>layer.type==="fill-extrusion");
     if(buildingLayer){
      bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"]);
-     bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-opacity",1);
+     bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-opacity",0);
      try{bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-vertical-gradient",false)}catch(_){}
     }else if(style.sources?.openmaptiles){
      const firstSymbol=style.layers.find(layer=>layer.type==="symbol")?.id;
-     bazaWorldMapInstance.addLayer({id:"baza-world-neon-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:13.5,filter:["all",["has","render_height"],["!=",["get","hide_3d"],true]],paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],13,0,15.5,["coalesce",["get","render_height"],8]],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":1,"fill-extrusion-vertical-gradient":false}},firstSymbol);
+     bazaWorldMapInstance.addLayer({id:"baza-world-neon-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:13.5,filter:["all",["has","render_height"],["!=",["get","hide_3d"],true]],paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],13,0,15.5,["coalesce",["get","render_height"],8]],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0,"fill-extrusion-vertical-gradient":false}},firstSymbol);
     }
     try{bazaWorldMapInstance.setLight({anchor:"map",position:[1.5,225,38],color:"#fff2c4",intensity:0.9})}catch(_){}
     /* Palette BAZARAMA cartoon néon : surfaces pastel lumineuses, routes cyan et rose. */
@@ -10351,7 +10351,7 @@ window.bazaWorldInit=async function(){
        return;
       }
       if(type==="background"){
-       bazaWorldMapInstance.setPaintProperty(layer.id,"background-color","#17113d");
+       bazaWorldMapInstance.setPaintProperty(layer.id,"background-color","#c9f0e2");
        return;
       }
       if(type==="fill"&&/building/.test(id+" "+sourceLayer)){
@@ -10359,9 +10359,9 @@ window.bazaWorldInit=async function(){
       }
       if(type==="fill"){
        let color="#a9d8b8",outline="#5e9f9e",opacity=0.98;
-       if(/water|ocean|lake|river|sea/.test(id+" "+sourceLayer)){color="#42d9ee";outline="#00aee8";opacity=1;}
-       else if(/park|green|wood|forest|grass|landcover|landuse/.test(id+" "+sourceLayer)){color="#8de58c";outline="#48bd8a";opacity=1;}
-       else if(/building/.test(id+" "+sourceLayer)){color="#ffe78a";outline="#ff8b55";opacity=1;}
+       if(/water|ocean|lake|river|sea/.test(id+" "+sourceLayer)){color="#8bdff0";outline="#63c7e4";opacity=1;}
+       else if(/park|green|wood|forest|grass|landcover|landuse/.test(id+" "+sourceLayer)){color="#a4e9a1";outline="#78ce91";opacity=1;}
+       else if(/building/.test(id+" "+sourceLayer)){color="#fff0d9";outline="#d9a98b";opacity=1;}
        else if(/boundary|admin|country/.test(id+" "+sourceLayer)){color="#b7a5ef";outline="#ed75d2";}
        bazaWorldMapInstance.setPaintProperty(layer.id,"fill-color",color);
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-outline-color",outline)}catch(_){}
@@ -10370,14 +10370,14 @@ window.bazaWorldInit=async function(){
       if(type==="fill-extrusion"){
        try{bazaWorldMapInstance.setLayoutProperty(layer.id,"fill-extrusion-rounded-corner-distance",2.5)}catch(_){}
        bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"]);
-       bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",1);
+       bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0);
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-vertical-gradient",false)}catch(_){}
       }
       if(type==="line"){
-       let color="#17617f",width=1,opacity=0.75;
+       let color="#8ab7a8",width=1,opacity=0.8;
        if(/water|river|canal/.test(id+" "+sourceLayer)){color="#00eaff";width=1.5;opacity=1;}
        else if(/road|transportation|street|highway|motorway|rail/.test(id+" "+sourceLayer)){
-        color=["interpolate",["linear"],["zoom"],2,"#ff8ce8",8,"#ff66cf",13,"#00eaff",17,"#ff4fd8"];
+        color=["interpolate",["linear"],["zoom"],2,"#f1c5a7",8,"#e8c19c",13,"#f3d9b8",17,"#fff0d2"];
         width=["interpolate",["linear"],["zoom"],3,0.35,10,0.8,16,2.1];opacity=0.92;
        }else if(/boundary|admin|country/.test(id+" "+sourceLayer)){color="#a445b4";width=1;opacity=0.8;}
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"line-color",color)}catch(_){}
@@ -10385,14 +10385,14 @@ window.bazaWorldInit=async function(){
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"line-opacity",opacity)}catch(_){}
       }
       if(type==="symbol"){
-       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-color","#fff7b0")}catch(_){}
-       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-halo-color","#37215f")}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-color","#385c56")}catch(_){}
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-halo-color","#f7fff0")}catch(_){}
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"text-halo-width",1.5)}catch(_){}
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"icon-opacity",0.9)}catch(_){}
       }
      }catch(styleError){console.debug("Palette WORLD, couche ignorée:",layer.id,styleError)}
     });
-    try{bazaWorldMapInstance.setPaintProperty("baza-world-neon-buildings","fill-extrusion-color","#42245f")}catch(_){}
+    try{bazaWorldMapInstance.setPaintProperty("baza-world-neon-buildings","fill-extrusion-opacity",0)}catch(_){}
     try{bazaWorldMapInstance.setLight({anchor:"viewport",position:[1.5,210,35],color:"#fff2c4",intensity:0.9})}catch(_){}
 
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
@@ -10402,7 +10402,7 @@ window.bazaWorldInit=async function(){
    const mapStyleForFallback=bazaWorldMapInstance.getStyle();
    const setBaseBuildingFallback=visible=>{
     try{mapStyleForFallback.layers.filter(layer=>layer.type==="fill-extrusion").forEach(layer=>{
-     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",visible?0.82:0)}catch(_){}
+     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0)}catch(_){}
     })}catch(_){}
    };
    /* BAZARAMA CARTOON VILLAGE 3D LAYER
@@ -10627,6 +10627,9 @@ window.bazaWorldInit=async function(){
     if(collectionResult.error)throw collectionResult.error;
     const templates=new Map((secretResult.data||[]).map(row=>[row.slug,row]));
     const foundIds=new Set((collectionResult.data||[]).map(row=>row.item_id));
+    const progressText=(foundIds.size)+" / "+(templates.size||6);
+    const progressA=document.getElementById("bazaWorldSecretProgress"),progressB=document.getElementById("bazaWorldCollectionProgress");
+    if(progressA)progressA.textContent=progressText+" SECRETS";if(progressB)progressB.textContent=progressText;
     const props=(spawnResult.data||[]).filter(row=>templates.has(row.secret_slug)).map(row=>{
      const secret=templates.get(row.secret_slug),story=secret.story||{},clues=Array.isArray(secret.clue_data)?secret.clue_data:[];
      return {
@@ -10871,6 +10874,34 @@ window.bazaWorldMysteryInfo=function(){
 };
 </script>
 
+
+<style id="bazarama-world-fullscreen-game-map-20261221">
+/* WORLD devient une carte de jeu immersive : aucun bandeau éditorial ne réduit la zone jouable. */
+#bvSectionPage:has(.baza-world-shell){padding:0!important;margin:0!important;overflow:hidden!important;background:#b9ebd9!important}
+#bvSectionPage:has(.baza-world-shell) #bvSectionContent{height:100svh!important;min-height:100svh!important;padding:0!important;margin:0!important}
+.baza-world-shell.baza-world-immersive{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;min-height:100svh!important;overflow:hidden!important;background:#b9ebd9!important;color:#fff!important;isolation:isolate!important}
+.baza-world-immersive .baza-world-map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;top:0!important;right:0!important;bottom:0!important;left:0!important;border:0!important;border-radius:0!important;background:#b9ebd9!important;z-index:0!important}
+.baza-world-immersive .baza-world-map .maplibregl-canvas{filter:saturate(1.08) brightness(1.04) contrast(1.02)!important;outline:none!important}
+.baza-world-immersive .baza-world-map .maplibregl-ctrl-attrib{font-size:8px!important;background:#f4fff0d9!important;color:#375a56!important;border-radius:8px 0 0 0!important}
+.baza-world-immersive .baza-world-map .maplibregl-ctrl-attrib a{color:#176f8b!important}
+.baza-world-immersive .baza-world-top{position:absolute!important;z-index:30!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:14px!important;right:14px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;pointer-events:none!important}
+.baza-world-immersive .baza-world-hud{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;pointer-events:auto!important}
+.baza-world-immersive .baza-world-progress,.baza-world-immersive .baza-world-collection{display:flex!important;align-items:center!important;gap:7px!important;min-height:34px!important;padding:7px 13px!important;border:1px solid #ff55d9!important;border-radius:22px!important;background:#15102ee8!important;color:#a8f7ff!important;box-shadow:0 3px 14px #09132c66,0 0 14px #ed35d955!important;font-size:10px!important;font-weight:1000!important;letter-spacing:1px!important;backdrop-filter:blur(12px)!important}
+.baza-world-immersive .baza-world-collection{color:#fff!important;cursor:pointer!important}
+.baza-world-immersive .baza-world-collection b{color:#ff9de7!important}
+.baza-world-immersive .baza-world-close{pointer-events:auto!important;width:48px!important;height:48px!important;border:1px solid #43eaff!important;border-radius:17px!important;background:#11132beF!important;color:#fff!important;font-size:30px!important;box-shadow:0 0 16px #00dfff44!important}
+.baza-world-immersive .baza-world-map-controls{position:absolute!important;z-index:25!important;top:42%!important;right:13px!important;display:grid!important;gap:8px!important}
+.baza-world-immersive .baza-world-map-controls button{width:48px!important;height:48px!important;border:1px solid #6beaff!important;border-radius:16px!important;background:#121a36eF!important;color:#fff!important;font-size:25px!important;box-shadow:0 4px 14px #09132c66,0 0 13px #00dfff33!important;backdrop-filter:blur(12px)!important}
+.baza-world-immersive .baza-world-immersive-actions{position:absolute!important;z-index:25!important;left:14px!important;right:75px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important;display:flex!important;gap:9px!important}
+.baza-world-immersive .baza-world-immersive-actions button{flex:1!important;min-height:48px!important;border-radius:17px!important;color:#fff!important;font-size:11px!important;font-weight:1000!important;letter-spacing:.5px!important;box-shadow:0 4px 14px #09132c66,0 0 14px currentColor!important}
+.baza-world-immersive .baza-world-locate{border:2px solid #28eaff!important;background:linear-gradient(110deg,#08728b,#17527a)!important}
+.baza-world-immersive .baza-world-mystery{border:2px solid #ff4bd8!important;background:linear-gradient(110deg,#a51d83,#542078)!important}
+.baza-world-immersive .baza-world-privacy{position:absolute!important;z-index:20!important;left:14px!important;right:14px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 5px)!important;margin:0!important;color:#fff!important;font-size:9px!important;text-align:center!important;text-shadow:0 1px 4px #173a35!important;pointer-events:none!important}
+.baza-world-immersive .baza-world-map-state{position:absolute!important;z-index:15!important;left:14px!important;top:calc(env(safe-area-inset-top,0px) + 99px)!important;max-width:65vw!important;padding:5px 9px!important;border-radius:12px!important;background:#142b31c9!important;color:#eaffef!important;font-size:9px!important;pointer-events:none!important}
+.baza-world-immersive #bazaWorldBottom{display:none!important}
+.baza-world-immersive .baza-world-vignette,.baza-world-immersive .baza-world-hero,.baza-world-immersive .baza-world-brand,.baza-world-immersive .baza-world-toolbar{display:none!important}
+@media(min-width:700px){.baza-world-immersive .baza-world-map-controls{right:22px!important}.baza-world-immersive .baza-world-immersive-actions{left:22px!important;right:auto!important;width:360px!important;bottom:24px!important}.baza-world-immersive .baza-world-privacy{bottom:5px!important}}
+</style>
 </body></html>
 
 
