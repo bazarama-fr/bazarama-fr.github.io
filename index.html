@@ -6564,7 +6564,45 @@ function bvOpenSocialMoreAction(action){
  if(action==="groups"){bvOpenSocialCommunityGroups();return}
  bvExitSocialInboxToSection(action==="discover"?"search":"notifications");
 }
-function bvOpenSocialMap(){bvOpenSection("maps")}
+function bvOpenSocialMap(){
+ try{
+  /* Le Chat du Social Club vit dans #memberArea, alors que bvSectionPage
+     appartient à un autre panneau. Ouvrir cette page via bvOpenSection
+     laissait donc le globe derrière un parent masqué. World s'ouvre ici
+     dans une couche indépendante, au-dessus du Social Club. */
+  let overlay=document.getElementById("bazaWorldSocialOverlay");
+  if(!overlay){
+   overlay=document.createElement("div");
+   overlay.id="bazaWorldSocialOverlay";
+   overlay.setAttribute("role","dialog");
+   overlay.setAttribute("aria-label","BAZARAMA WORLD");
+   overlay.style.cssText="position:fixed;inset:0;z-index:10060;width:100%;height:100dvh;background:#050719;overflow:hidden";
+   overlay.innerHTML='<div class="baza-world-shell baza-world-immersive"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="BAZARAMA WORLD, carte mondiale interactive"></div><div class="baza-world-top"><div class="baza-world-hud"><span class="baza-world-progress baza-world-found-count" id="bazaWorldSecretProgress">0 / 6 SECRETS</span><button type="button" class="baza-world-collection baza-world-collection-open">✦ COLLECTION <b id="bazaWorldCollectionProgress">0 / 6</b></button></div><button type="button" class="baza-world-close" onclick="window.bvCloseSocialWorld()" aria-label="Fermer la carte">×</button></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer la carte">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Incliner la carte">◇</button></div><div class="baza-world-immersive-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldRenderCollection && window.bazaWorldRenderCollection()">✦ MES MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p><span id="bazaWorldMapState" class="baza-world-map-state">Connexion au globe 3D…</span><div id="bazaWorldBottom" hidden><section id="bazaWorldIntro"></section></div></div>';
+   document.body.appendChild(overlay);
+   document.body.dataset.bazaWorldPreviousOverflow=document.body.style.overflow||"";
+   document.body.style.overflow="hidden";
+   requestAnimationFrame(()=>{if(typeof window.bazaWorldInit==="function")window.bazaWorldInit()});
+  }else{
+   overlay.style.display="block";
+   requestAnimationFrame(()=>{if(typeof window.bazaWorldInit==="function")window.bazaWorldInit()});
+  }
+ }catch(error){
+  console.error("BAZARAMA WORLD depuis Social Club:",error);
+  alert("BAZARAMA WORLD n’a pas pu s’ouvrir : "+(error?.message||error));
+ }
+}
+window.bvCloseSocialWorld=function(){
+ const overlay=document.getElementById("bazaWorldSocialOverlay");
+ if(!overlay)return;
+ if(typeof bazaWorldMapInstance!=="undefined"&&bazaWorldMapInstance){
+  try{bazaWorldMapInstance.remove()}catch(_){}
+  bazaWorldMapInstance=null;
+  bazaWorldMapContainer=null;
+ }
+ overlay.remove();
+ document.body.style.overflow=document.body.dataset.bazaWorldPreviousOverflow||"";
+ delete document.body.dataset.bazaWorldPreviousOverflow;
+};
 function bvLaunchNearbyMap(){
  const status=$("bvNearbyMapStatus");
  if(!navigator.geolocation){if(status)status.textContent="La géolocalisation n’est pas disponible sur cet appareil.";return}
