@@ -5678,6 +5678,30 @@ async function bazaWatchSignals(id){if(bazaCallSignals)await db.removeChannel(ba
 async function bazaMakePeer(){bazaCallPeer=new RTCPeerConnection(BAZA_CALL_ICE);bazaCallRemote=new MediaStream();bazaCallPeer.ontrack=e=>{e.streams[0]?.getTracks().forEach(t=>bazaCallRemote.addTrack(t));const v=document.getElementById("bazaCallRemoteVideo");if(v){v.srcObject=bazaCallRemote;v.play().catch(()=>{})}};bazaCallPeer.onicecandidate=e=>{if(e.candidate)bazaSendSignal("ice",e.candidate.toJSON()).catch(console.warn)};bazaCallPeer.onconnectionstatechange=()=>{if(bazaCallPeer?.connectionState==="connected")bazaCallStatus("Connecté · "+bazaCallState?.name)};bazaCallLocal=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:bazaCallState.type==="video"?{facingMode:"user",width:{ideal:1280},height:{ideal:720}}:false});bazaCallLocal.getTracks().forEach(t=>bazaCallPeer.addTrack(t,bazaCallLocal));const v=document.getElementById("bazaCallLocalVideo");if(v){v.srcObject=bazaCallLocal;v.muted=true;v.play().catch(()=>{})}}
 function bazaRenderCall(){if(!bazaCallState)return;bazaCallShow('<div class="baza-call-card baza-call-live"><small>BAZARAMA CALL</small><h2>'+esc(bazaCallState.name)+'</h2><p id="bazaCallStatus">'+(bazaCallState.status==="ringing"?"Appel en cours…":"Connexion…")+'</p><div class="baza-call-videos '+(bazaCallState.type==="audio"?"audio-only":"")+'"><video id="bazaCallRemoteVideo" autoplay playsinline></video><video id="bazaCallLocalVideo" autoplay muted playsinline></video><div class="baza-call-audio-mark">☎</div></div><div class="baza-call-actions"><button onclick="toggleBazaCallMic()" id="bazaCallMic">🎙 Micro</button>'+(bazaCallState.type==="video"?'<button onclick="toggleBazaCallCamera()" id="bazaCallCamera">📷 Caméra</button>':'')+'<button class="baza-call-reject" onclick="finishBazaCall(true)">Raccrocher</button></div></div>');if(bazaCallLocal){const v=document.getElementById("bazaCallLocalVideo");v.srcObject=bazaCallLocal;v.muted=true;v.play().catch(()=>{})}if(bazaCallRemote){const v=document.getElementById("bazaCallRemoteVideo");v.srcObject=bazaCallRemote;v.play().catch(()=>{})}}
 function bazaCallStatus(t){const e=document.getElementById("bazaCallStatus");if(e)e.textContent=t}
+async function startSocialBazaCall(type,conversationId,otherUserId,displayName){
+ if(!currentUser||!db||!conversationId||!otherUserId){showMessage("Impossible d’identifier ce contact.");return}
+ if(bazaCallState){showMessage("Un appel est déjà en cours.");return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){showMessage("Les appels nécessitent un navigateur compatible et une connexion HTTPS.");return}
+ try{
+  const {data:membership,error:membershipError}=await db.from("social_conversation_members").select("user_id").eq("conversation_id",conversationId).in("user_id",[currentUser.id,otherUserId]);
+  if(membershipError)throw membershipError;
+  if((membership||[]).length!==2)throw new Error("Tu ne fais pas partie de cette conversation.");
+  const {data:call,error}=await db.from("baza_calls").insert({social_conversation_id:conversationId,caller_id:currentUser.id,callee_id:otherUserId,call_type:type}).select("id,call_type,status").single();
+  if(error)throw error;
+  bazaCallState={id:call.id,role:"caller",type,status:"ringing",name:displayName||"Membre BAZARAMA"};
+  db.functions.invoke("baza-push",{body:{action:"notify-call",call_id:call.id}}).catch(e=>console.warn("Notification appel:",e));
+  bazaRenderCall();bazaCallStatus("Appel vocal envoyé…");
+  bazaCallTimeout=setTimeout(async()=>{if(bazaCallState?.id===call.id&&bazaCallState.status==="ringing"){await db.from("baza_calls").update({status:"missed"}).eq("id",call.id);await finishBazaCall(false);bazaCallShow('<div class="baza-call-card"><h2>Pas de réponse</h2><p>L’appel n’a pas été décroché.</p><button onclick="bazaCallClose()">Fermer</button></div>')}},40000);
+  await bazaWatchSignals(call.id);
+  await bazaMakePeer();
+  const offer=await bazaCallPeer.createOffer();await bazaCallPeer.setLocalDescription(offer);
+  await bazaSendSignal("offer",bazaCallPeer.localDescription.toJSON());
+ }catch(error){
+  console.error("Appel Social Club:",error);
+  if(bazaCallState)await finishBazaCall(true);
+  showMessage("Impossible de lancer l’appel : "+(error.message||"erreur inconnue"));
+ }
+}
 async function startBazaCall(type){if(!currentUser||!activeConversationId){alert("Ouvre une conversation avant d'appeler.");return}if(bazaCallState){alert("Un appel est déjà en cours.");return}if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){alert("Appels indisponibles : navigateur ou HTTPS incompatible.");return}const {data:c,error}=await db.from("listing_conversations").select("id,buyer_id,seller_id").eq("id",activeConversationId).single();if(error||!c){alert("Conversation introuvable.");return}const other=c.buyer_id===currentUser.id?c.seller_id:c.buyer_id;const {data:u}=await db.from("profiles").select("display_name").eq("id",other).maybeSingle();const {data:call,error:e}=await db.from("baza_calls").insert({conversation_id:c.id,caller_id:currentUser.id,callee_id:other,call_type:type}).select().single();if(e||!call){alert("Appel impossible : "+(e?.message||"erreur"));return}bazaCallState={id:call.id,role:"caller",type,status:"ringing",name:u?.display_name||"Contact Bazarama"};db.functions.invoke("baza-push",{body:{action:"notify-call",call_id:call.id}}).then(({error,data})=>{if(error)console.warn("Notification Push appel non envoyée",error);else console.info("Notification Push appel",data)}).catch(e=>console.warn("Notification Push appel",e));bazaRenderCall();bazaCallStatus("Appel envoyé…");bazaCallTimeout=setTimeout(async()=>{if(bazaCallState?.id===call.id&&bazaCallState.status==="ringing"){await db.from("baza_calls").update({status:"missed"}).eq("id",call.id);await finishBazaCall(false);alert("Pas de réponse. Appel manqué.")}},40000);try{await bazaWatchSignals(call.id);await bazaMakePeer();const offer=await bazaCallPeer.createOffer();await bazaCallPeer.setLocalDescription(offer);await bazaSendSignal("offer",bazaCallPeer.localDescription.toJSON())}catch(err){await finishBazaCall(true);alert("Accès micro/caméra impossible : "+err.message)}}
 async function acceptBazaCall(){if(!bazaCallState||bazaCallState.role!=="callee")return;try{const {error}=await db.from("baza_calls").update({status:"accepted"}).eq("id",bazaCallState.id);if(error)throw error;await bazaMakePeer();bazaCallState.status="connecting";bazaRenderCall();if(bazaCallPendingOffer){await bazaCallPeer.setRemoteDescription(bazaCallPendingOffer);bazaCallPendingOffer=null;for(const c of bazaCallIceQueue.splice(0))await bazaCallPeer.addIceCandidate(c);const answer=await bazaCallPeer.createAnswer();await bazaCallPeer.setLocalDescription(answer);await bazaSendSignal("answer",bazaCallPeer.localDescription.toJSON())}}catch(e){alert("Impossible de répondre : "+e.message);await finishBazaCall(false)}}
 async function rejectBazaCall(){if(!bazaCallState)return;try{await bazaSendSignal("hangup",{})}catch(e){}await db.from("baza_calls").update({status:"rejected"}).eq("id",bazaCallState.id);await finishBazaCall(false)}
@@ -6614,17 +6638,31 @@ function bvLaunchNearbyMap(){
  },{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
 }
 async function bvOpenSocialConversation(id){
- if(!currentUser||!db)return;bvStopSocialThreadPolling();bvSocialActiveThread=id;const box=$("memberAreaContent");if(!box)return;
+ if(!currentUser||!db||!id)return;
+ bvStopSocialThreadPolling();bvSocialActiveThread=id;
+ const box=$("memberAreaContent");if(!box){console.error("Conteneur de messagerie introuvable");return}
+ box.innerHTML='<section class="sc-inbox sc-thread"><div class="sc-loading">Ouverture de la conversation…</div></section>';
  try{
-  const [members,messages]=await Promise.all([db.from("social_conversation_members").select("user_id").eq("conversation_id",id),db.from("social_messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200)]);
+  const [members,messages]=await Promise.all([
+   db.from("social_conversation_members").select("user_id").eq("conversation_id",id),
+   db.from("social_messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200)
+  ]);
   if(members.error)throw members.error;if(messages.error)throw messages.error;
   const otherId=(members.data||[]).find(x=>x.user_id!==currentUser.id)?.user_id;
-  const pr=otherId?await db.from("profiles").select("id,display_name,username,avatar_url").eq("id",otherId).maybeSingle():{data:null,error:null};if(pr.error)throw pr.error;
-  const name=pr.data?.display_name||pr.data?.username||"Conversation";
-  box.innerHTML='<section class="sc-inbox sc-thread"><header class="sc-thread-header"><button type="button" class="sc-back" onclick="bvBackToSocialInbox()">‹</button>'+bvProfileAvatar(pr.data||{display_name:name})+'<strong>'+esc(name)+'</strong><button type="button" class="sc-thread-more" onclick="bvBackToSocialInbox()">•••</button></header><div class="sc-thread-messages" id="scThreadMessages"></div><form class="sc-thread-compose" onsubmit="bvSendSocialMessage(event,\''+id+'\')"><input id="scThreadInput" maxlength="4000" autocomplete="off" placeholder="Envoyer un message…" required><button type="submit" aria-label="Envoyer">➤</button></form></section>';
-  bvRenderSocialThreadMessages(messages.data||[]);await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);
-  bvSocialThreadTimer=setInterval(()=>bvRefreshSocialThread(id),5000);
- }catch(error){console.error("Ouverture conversation:",error);box.innerHTML='<div class="sc-empty"><strong>Conversation indisponible</strong><p>'+esc(error.message||"Réessaie dans un instant.")+'</p><button onclick="bvBackToSocialInbox()">Retour aux chats</button></div>'}
+  if(!otherId)throw new Error("Ce membre ne fait pas partie de cette conversation.");
+  const pr=await db.from("profiles").select("id,display_name,username,avatar_url").eq("id",otherId).maybeSingle();if(pr.error)throw pr.error;
+  const profile=pr.data||{id:otherId,display_name:"Membre BAZARAMA"};
+  const name=profile.display_name||profile.username||"Conversation";
+  box.innerHTML='<section class="sc-inbox sc-thread"><header class="sc-thread-header"><button type="button" class="sc-back" onclick="bvBackToSocialInbox()" aria-label="Retour">‹</button>'+bvProfileAvatar(profile)+'<strong>'+esc(name)+'</strong><button type="button" class="sc-thread-call" data-social-call="audio" aria-label="Appel vocal">☎</button><button type="button" class="sc-thread-call" data-social-call="video" aria-label="Appel vidéo">▣</button></header><div class="sc-thread-messages" id="scThreadMessages"></div><form class="sc-thread-compose" onsubmit="bvSendSocialMessage(event,\''+id+'\')"><input id="scThreadInput" maxlength="4000" autocomplete="off" placeholder="Envoyer un message…" required><button type="submit" aria-label="Envoyer">➤</button></form></section>';
+  box.querySelectorAll("[data-social-call]").forEach(btn=>btn.addEventListener("click",()=>startSocialBazaCall(btn.dataset.socialCall,id,otherId,name)));
+  bvRenderSocialThreadMessages(messages.data||[]);
+  const read=await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);if(read.error)console.warn("Mise à jour lecture:",read.error);
+  bvSocialThreadTimer=setInterval(()=>bvRefreshSocialThread(id),4000);
+  $("scThreadInput")?.focus();
+ }catch(error){
+  console.error("Ouverture conversation:",error);
+  box.innerHTML='<section class="sc-inbox sc-thread"><div class="sc-empty"><strong>Conversation indisponible</strong><p>'+esc(error.message||"Réessaie dans un instant.")+'</p><button type="button" onclick="bvBackToSocialInbox()">Retour aux chats</button></div></section>';
+ }
 }
 function bvRenderSocialThreadMessages(rows){const list=$("scThreadMessages");if(!list)return;list.innerHTML=rows.map(m=>'<div class="sc-message '+(m.sender_id===currentUser.id?"mine":"theirs")+'"><p>'+esc(m.body)+'</p><time>'+esc(new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(m.created_at)))+'</time></div>').join("")||'<div class="sc-thread-empty">Début de votre conversation 👋</div>';list.scrollTop=list.scrollHeight}
 async function bvRefreshSocialThread(id){if(bvSocialActiveThread!==id||!db)return;const {data,error}=await db.from("social_messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200);if(!error&&bvSocialActiveThread===id)bvRenderSocialThreadMessages(data||[]);await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id)}
@@ -6638,7 +6676,25 @@ async function bvOpenSocialNewChat(){
 }
 function bvRenderNewChatMembers(rows){const box=$("scNewChatResults");if(!box)return;box.innerHTML=rows.length?rows.map(p=>'<button type="button" class="sc-new-chat-person" onclick="bvStartSocialChat(\''+p.id+'\')">'+bvProfileAvatar(p)+'<span><strong>'+esc(p.display_name||p.username||"Membre")+'</strong><small>@'+esc(p.username||"membre")+'</small></span><b>＋</b></button>').join(""):'<div class="sc-empty"><strong>Aucun membre trouvé</strong><p>Essaie un autre nom.</p></div>'}
 function bvFilterNewChatMembers(value){const q=String(value||"").toLocaleLowerCase("fr");bvRenderNewChatMembers((window.bvNewChatProfiles||[]).filter(p=>((p.display_name||"")+" "+(p.username||"")).toLocaleLowerCase("fr").includes(q)))}
-async function bvStartSocialChat(userId){const {data,error}=await db.rpc("start_social_conversation",{p_other_user_id:userId});if(error){showMessage("Impossible de démarrer la conversation : "+error.message);return}$("scNewChatOverlay")?.remove();await bvOpenSocialConversation(data)}
+async function bvStartSocialChat(userId){
+ if(!currentUser||!db||!userId)return;
+ const overlay=$("scNewChatOverlay"),buttons=overlay?.querySelectorAll(".sc-new-chat-person");
+ buttons?.forEach(b=>b.disabled=true);
+ const chosen=(window.bvNewChatProfiles||[]).find(p=>p.id===userId);
+ try{
+  const {data,error}=await db.rpc("start_social_conversation",{p_other_user_id:userId});
+  if(error)throw error;
+  const conversationId=typeof data==="string"?data:data?.id;
+  if(!conversationId)throw new Error("Le serveur n'a pas retourné l'identifiant de la conversation.");
+  overlay?.remove();
+  await bvOpenSocialConversation(conversationId);
+ }catch(error){
+  console.error("Création conversation privée:",error);
+  const results=$("scNewChatResults");
+  if(results)results.insertAdjacentHTML("afterbegin",'<div class="sc-empty" role="alert"><strong>Impossible d’ouvrir la conversation</strong><p>'+esc(error.message||"Erreur inconnue")+'</p></div>');
+  buttons?.forEach(b=>b.disabled=false);
+ }
+}
 function bvExitSocialInboxToSection(section){bvStopSocialThreadPolling();document.body.classList.remove("baza-vibe-chat-mode");$("memberArea")?.classList.add("hidden");bvOpenSection(section)}
 function bvExitSocialInboxToAccount(){bvStopSocialThreadPolling();document.body.classList.remove("baza-vibe-chat-mode");$("memberArea")?.classList.add("hidden");showAccount()}
 function bvReturnToStoriesFromChat(){
