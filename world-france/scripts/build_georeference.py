@@ -15,7 +15,7 @@ def main() -> int:
     ox,oy,z0=report["origin_lambert93"]
     # Compound CRS combines Lambert-93 with NGF-IGN69. The vertical operation
     # must use IGN's RAF20 grid; never silently substitute a constant offset.
-    group=TransformerGroup("EPSG:2154+5720","EPSG:4979",always_xy=True)
+    network.set_network_enabled(True)\n    group=TransformerGroup("EPSG:2154+5720","EPSG:4979",always_xy=True)
     if not group.transformers:
       raise RuntimeError("No EPSG:2154+5720 to EPSG:4979 operation is available.")
     transformer=group.transformers[0]
