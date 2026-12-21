@@ -4242,7 +4242,64 @@ main>.hero{display:none!important}
 </style>
 
 
-</head>
+
+<style id="home-horizontal-dashboard-styles">
+#homeHorizontalHub{display:none}
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode{overflow:hidden!important;overscroll-behavior:none!important}
+ body.app-page-mode.home-page-mode main#mainContent{position:static!important;overflow:visible!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important}
+ body.app-page-mode.home-page-mode main#mainContent>:not(#homeHorizontalHub){display:none!important}
+ body.app-page-mode.home-page-mode header.miami-header .miami-action-strip{display:none!important}
+ body.app-page-mode.home-page-mode #homeHorizontalHub{display:flex;position:fixed;z-index:90;top:calc(88px + env(safe-area-inset-top));left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom));min-height:0;flex-direction:column;padding:8px 0 7px;background:radial-gradient(ellipse at 50% 0%,#30204f88,transparent 58%);overflow:hidden}
+ .hh-topline{display:flex;justify-content:space-between;align-items:center;padding:0 18px 8px;color:#b9b1d0;font-size:9px;font-weight:900;letter-spacing:1.5px}
+ .hh-page-count{color:#ff8cde;font-variant-numeric:tabular-nums}
+ .hh-track{display:flex;flex:1;min-height:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;overscroll-behavior-y:none;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .hh-track::-webkit-scrollbar{display:none}
+ .hh-slide{position:relative;flex:0 0 100%;width:100%;height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2vh,18px);padding:clamp(12px,3vw,20px) 18px 24px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+ .hh-slide:before{content:"";position:absolute;inset:8px 10px 12px;border:1px solid #ffffff16;border-radius:26px;background:linear-gradient(145deg,#141b35d9,#100d25eF 70%);box-shadow:0 16px 38px #0005,inset 0 1px #ffffff0b;z-index:-1}
+ .hh-slide-heading{flex:0 0 auto}
+ .hh-kicker{display:inline-flex;align-items:center;gap:6px;color:#77edff;font-size:9px;font-weight:1000;letter-spacing:1.8px}
+ .hh-slide-heading h1,.hh-slide-heading h2{margin:8px 0 6px;color:#fff;font-size:clamp(25px,7vw,37px);line-height:1.02;letter-spacing:-1.1px;font-weight:1000;text-shadow:0 0 18px #a32cff55}
+ .hh-slide-heading h1 em,.hh-slide-heading h2 em{font-style:normal;color:#ff83dc;text-shadow:0 0 14px #f32bb866}
+ .hh-slide-heading p{margin:0;color:#c3bdd3;font-size:11px;line-height:1.4}
+ .hh-search-slot{flex:0 0 auto;min-width:0}
+ body.app-page-mode.home-page-mode .hh-search-slot .search{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 68px!important;width:100%!important;margin:0!important;padding:4px!important;border:1px solid #36e9ff!important;border-radius:16px!important;background:#0a1227!important;box-shadow:0 0 13px #20dfff44!important}
+ body.app-page-mode.home-page-mode .hh-search-slot .search input{padding:10px 9px!important;font-size:12px!important}
+ body.app-page-mode.home-page-mode .hh-search-slot .search button.neon{width:40px!important;height:40px!important}
+ body.app-page-mode.home-page-mode .hh-search-slot .search .miami-radius{display:block!important;font-size:9px!important}
+ .hh-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-height:0}
+ .hh-action{min-width:0;min-height:clamp(74px,12vh,102px);display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:8px;row-gap:3px;padding:10px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#202443,#11172b);color:#fff;text-align:left;box-shadow:inset 0 1px #ffffff0c,0 6px 16px #0003}
+ .hh-action>span{grid-row:1/3;font-size:23px;text-align:center;filter:drop-shadow(0 0 7px #ff39c977)}
+ .hh-action b{font-size:12px;line-height:1.15;white-space:normal}
+ .hh-action small{font-size:9px;line-height:1.25;color:#bcb6ca}
+ .hh-action-primary{border-color:#ff4dcb;background:linear-gradient(135deg,#47205b,#1a1836);box-shadow:0 0 13px #f42bb833}
+ .hh-action-live{border-color:#ff4d88;background:linear-gradient(135deg,#551c50,#1a1836)}
+ .hh-feature-card,.hh-world-card{width:100%;min-height:76px;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #ff4dc9;border-radius:18px;background:linear-gradient(110deg,#3b1550,#151a34 72%);color:#fff;text-align:left;box-shadow:0 0 16px #ef2ab52a}
+ .hh-feature-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ff36b8,#883aff);font-size:22px;box-shadow:0 0 15px #f32dbb66}
+ .hh-feature-card>span:nth-child(2),.hh-world-card>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+ .hh-feature-card b,.hh-world-card b{font-size:14px;letter-spacing:1px}
+ .hh-feature-card small,.hh-world-card small{font-size:10px;color:#c7bdd6}
+ .hh-feature-card i,.hh-world-card i{font-style:normal;font-size:23px;color:#ff8bdd}
+ .hh-world-card{min-height:112px;border-color:#36eaff;background:radial-gradient(circle at 18% 50%,#1d6b8c55,transparent 45%),linear-gradient(110deg,#102b48,#181331)}
+ .hh-world-orb{width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;border-radius:50%;font-size:38px;background:radial-gradient(circle at 35% 30%,#74f4ff,#2458a4 45%,#15112e 75%);box-shadow:0 0 22px #20dfff88}
+ .hh-slide-foot{position:absolute;left:22px;right:22px;bottom:12px;display:flex;justify-content:space-between;color:#77738e;font-size:8px;font-weight:900;letter-spacing:1.1px}
+ .hh-bottom{height:25px;flex:0 0 25px;display:flex;align-items:center;justify-content:center;position:relative}
+ .hh-dots{display:flex;align-items:center;gap:7px}
+ .hh-dots button{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:#716987;transition:width .2s,background .2s}
+ .hh-dots button.active{width:23px;background:linear-gradient(90deg,#ff35bc,#25eaff);box-shadow:0 0 9px #f42bb877}
+ .hh-hint{position:absolute;right:17px;color:#79738d;font-size:8px;font-weight:900;letter-spacing:1px}
+ body.app-page-mode.home-page-mode .mobile-bottom-nav{z-index:120}
+}
+@media(max-width:380px) and (max-height:720px){
+ body.app-page-mode.home-page-mode #homeHorizontalHub{top:78px;bottom:calc(66px + env(safe-area-inset-bottom))}
+ .hh-slide{gap:8px;padding-top:8px}
+ .hh-slide-heading h1,.hh-slide-heading h2{font-size:25px}
+ .hh-action{min-height:66px;padding:8px}
+ .hh-world-card{min-height:88px}
+}
+@media(prefers-reduced-motion:reduce){.hh-track{scroll-behavior:auto}.hh-dots button{transition:none}}
+</style>
+\n</head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
@@ -4284,7 +4341,50 @@ main>.hero{display:none!important}
 </nav>
 <section id="bazNotificationsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Centre de notifications"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>🔔 NOTIFICATIONS</strong><button onclick="loadBazNotifications()">↻</button></header><div class="baz-notification-test"><p>Vérifie que ton compte membre reçoit et affiche correctement les notifications.</p><button type="button" onclick="runBazMemberNotificationTest()">Tester mon compte</button><span id="bazMemberTestStatus" role="status"></span></div><div id="bazNotificationsList"><p>Chargement…</p></div></section>
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
-<main id="mainContent">
+<main id="mainContent">\n
+<section id="homeHorizontalHub" aria-label="Accueil BAZARAMA">
+ <div class="hh-topline"><span class="hh-eyebrow">TON UNIVERS · SANS LIMITE</span><span class="hh-page-count" id="hhPageCount">01 / 04</span></div>
+ <div class="hh-track" id="hhTrack">
+  <article class="hh-slide hh-market-slide">
+   <div class="hh-slide-heading"><span class="hh-kicker">🌴 MARKETPLACE</span><h1>Les bonnes affaires<br><em>commencent ici.</em></h1><p>Achète · Vends · Échange près de chez toi.</p></div>
+   <div class="hh-search-slot" id="homeSearchSlot"></div>
+   <div class="hh-action-grid">
+    <button class="hh-action hh-action-primary" onclick="showAllListings()"><span>🔥</span><b>À la une</b><small>Les annonces à découvrir</small></button>
+    <button class="hh-action" onclick="loadFeaturedListings()"><span>⭐</span><b>Promotions</b><small>Les bons plans</small></button>
+    <button class="hh-action" onclick="loadLatestListings()"><span>🆕</span><b>Nouveautés</b><small>Les dernières annonces</small></button>
+    <button class="hh-action" onclick="openGeoPage()"><span>📍</span><b>Autour de moi</b><small>Près de ta position</small></button>
+   </div>
+   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>01 — MARKETPLACE</span></div>
+  </article>
+  <article class="hh-slide hh-social-slide">
+   <div class="hh-slide-heading"><span class="hh-kicker">💜 SOCIAL & COMMUNAUTÉ</span><h2>Tout le monde<br><em>est dans le mouvement.</em></h2><p>Découvre, partage et retrouve ta communauté.</p></div>
+   <div class="hh-feature-card hh-vibe-card" role="button" tabindex="0" onclick="openBazaramaSocial()"><span class="hh-feature-icon">▶</span><span><b>BAZA VIBE</b><small>Vidéos · Stories · Lives</small></span><i>↗</i></div>
+   <div class="hh-action-grid">
+    <button class="hh-action" onclick="openCommunity()"><span>👥</span><b>Social Club</b><small>La communauté Bazarama</small></button>
+    <button class="hh-action" onclick="openBazaStoriesScreen()"><span>◎</span><b>Stories</b><small>Les moments à partager</small></button>
+   </div>
+   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>02 — SOCIAL</span></div>
+  </article>
+  <article class="hh-slide hh-world-slide">
+   <div class="hh-slide-heading"><span class="hh-kicker">🌍 EXPLORE LE MONDE</span><h2>Le monde bouge.<br><em>Entre dans WORLD.</em></h2><p>Les annonces, les lieux et les découvertes autour de toi.</p></div>
+   <button class="hh-world-card" onclick="openBazaramaWorld()"><span class="hh-world-orb">🌐</span><span><b>BAZARAMA WORLD</b><small>Explore la carte et les découvertes</small></span><i>↗</i></button>
+   <button class="hh-feature-card" onclick="location.href='/today.html'"><span class="hh-feature-icon">✨</span><span><b>AUJOURD’HUI</b><small>Ce qui se passe sur BAZARAMA</small></span><i>↗</i></button>
+   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>03 — WORLD</span></div>
+  </article>
+  <article class="hh-slide hh-live-slide">
+   <div class="hh-slide-heading"><span class="hh-kicker">🎮 LIVE · CRÉATION · FUN</span><h2>À toi de jouer.<br><em>Crée ton univers.</em></h2><p>Diffuse, crée et amuse-toi depuis BAZARAMA.</p></div>
+   <div class="hh-action-grid hh-live-grid">
+    <button class="hh-action hh-action-live" onclick="openVibeLiveSetup()"><span>🔴</span><b>BAZA LIVE</b><small>Lance ton direct</small></button>
+    <button class="hh-action" onclick="showCreatorDashboard()"><span>✦</span><b>Creator Studio</b><small>Crée et monte tes vidéos</small></button>
+    <button class="hh-action" onclick="openBazaramaGames()"><span>🎮</span><b>BAZARAMA Games</b><small>Joue et relève des défis</small></button>
+    <button class="hh-action" onclick="showPublish()"><span>＋</span><b>Publier</b><small>Ajoute une annonce</small></button>
+   </div>
+   <div class="hh-slide-foot"><span>GLISSE POUR REVENIR</span><span>04 — LIVE & CRÉATION</span></div>
+  </article>
+ </div>
+ <div class="hh-bottom"><div class="hh-dots" aria-label="Navigation entre les univers"><button class="active" aria-label="Marketplace" data-hh-slide="0"></button><button aria-label="Social" data-hh-slide="1"></button><button aria-label="World" data-hh-slide="2"></button><button aria-label="Live et création" data-hh-slide="3"></button></div><span class="hh-hint">← FAIS GLISSER →</span></div>
+</section>
+
 
 
 
@@ -11206,7 +11306,40 @@ window.bazaWorldMysteryInfo=function(){
 .baza-world-immersive .baza-world-vignette,.baza-world-immersive .baza-world-hero,.baza-world-immersive .baza-world-brand,.baza-world-immersive .baza-world-toolbar{display:none!important}
 @media(min-width:700px){.baza-world-immersive .baza-world-map-controls{right:22px!important}.baza-world-immersive .baza-world-immersive-actions{left:22px!important;right:auto!important;width:360px!important;bottom:24px!important}.baza-world-immersive .baza-world-privacy{bottom:5px!important}}
 </style>
-</body></html>
+
+<script id="home-horizontal-dashboard-script">
+(function(){
+ function initHorizontalHome(){
+  var hub=document.getElementById("homeHorizontalHub");
+  if(!hub)return;
+  var slot=document.getElementById("homeSearchSlot");
+  var search=document.querySelector("main#mainContent>.search");
+  if(slot&&search&&!slot.contains(search))slot.appendChild(search);
+  if(window.matchMedia&&window.matchMedia("(max-width:650px)").matches){
+   document.body.classList.add("app-page-mode","home-page-mode");
+  }
+  var track=document.getElementById("hhTrack"),count=document.getElementById("hhPageCount");
+  var dots=Array.from(hub.querySelectorAll("[data-hh-slide]"));
+  function update(){
+   if(!track)return;
+   var index=Math.max(0,Math.min(3,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
+   if(count)count.textContent="0"+(index+1)+" / 04";
+   dots.forEach(function(dot,i){dot.classList.toggle("active",i===index)});
+  }
+  if(track){
+   track.addEventListener("scroll",update,{passive:true});
+   dots.forEach(function(dot){dot.addEventListener("click",function(){var i=Number(dot.dataset.hhSlide);track.scrollTo({left:i*track.clientWidth,behavior:"smooth"})})});
+   window.addEventListener("resize",update,{passive:true});
+   update();
+  }
+  hub.querySelectorAll(".hh-feature-card[role=button]").forEach(function(card){
+   card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}});
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initHorizontalHome,{once:true});else initHorizontalHome();
+})();
+</script>
+\n</body></html>
 
 
 
