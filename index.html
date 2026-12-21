@@ -6497,7 +6497,7 @@ async function bvRenderSocialInbox(){
  let profile=null;if(currentUser&&db){try{const r=await db.from("profiles").select("display_name,username,avatar_url").eq("id",currentUser.id).maybeSingle();profile=r.data||null}catch(e){console.warn("Profil Social Club:",e)}}
  const avatar=profile?.avatar_url||currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
  const initials=(profile?.display_name||profile?.username||currentUser?.email?.split("@")[0]||"BZ").trim().slice(0,2).toUpperCase();
- box.innerHTML='<section class="sc-inbox" aria-label="Messagerie Social Club"><header class="sc-inbox-header"><button class="sc-profile" type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">'+(avatar?'<img src="'+esc(avatar)+'" alt="Mon profil">':'<span>'+esc(initials)+'</span>')+'</button><button class="sc-round" type="button" onclick="bvToggleSocialInboxSearch()" aria-label="Rechercher">⌕</button><h1>Chat</h1><button class="sc-round" type="button" onclick="bvOpenSocialCommunityGroups()" aria-label="Communautés">♧</button><button class="sc-add" type="button" onclick="bvOpenSocialNewChat()" aria-label="Ajouter des amis">♙<b>＋</b></button><button class="sc-round sc-more" type="button" onclick="bvOpenSocialMoreMenu()" aria-label="Plus">•••</button></header><button class="sc-ad" type="button" onclick="bvExitSocialInboxToSection(\'feed\')" aria-label="Ouvrir le fil de la communauté"><span class="sc-ad-mark">BZ</span><span class="sc-ad-copy"><small>BAZARAMA</small><strong>Retrouve ta communauté</strong><em>Discute et partage avec tes amis</em></span><span class="sc-ad-arrow">↗</span></button><label class="sc-search" id="scInboxSearch"><span>⌕</span><input id="scInboxSearchInput" type="search" placeholder="Rechercher un nom ou un message…" oninput="bvFilterSocialInbox(this.value)"></label><nav class="sc-tabs" aria-label="Filtres de messagerie"><button class="active" type="button" data-tab="unread" onclick="bvSelectSocialInboxTab(this)">Non lus <b id="scUnreadCount">0</b></button><button type="button" data-tab="ai" onclick="bvSelectSocialInboxTab(this)">🤖 My AI</button><button type="button" data-tab="games" onclick="bvSelectSocialInboxTab(this)">Jeux</button><button type="button" data-tab="groups" onclick="bvSelectSocialInboxTab(this)">Groupes</button><button type="button" data-tab="discover" onclick="bvSelectSocialInboxTab(this)">Découvrir</button><button type="button" data-tab="all" onclick="bvSelectSocialInboxTab(this)">Tous</button></nav><div class="sc-conversations" id="scInboxResults"><div class="sc-loading">Chargement de tes conversations…</div></div><button class="sc-compose" type="button" onclick="bvOpenSocialNewChat()" aria-label="Nouvelle conversation">✎</button><nav class="sc-bottom-nav" aria-label="Navigation Social Club"><button class="sc-world-button" type="button" aria-label="Ouvrir BAZARAMA WORLD" onclick="event.preventDefault();event.stopPropagation();bvOpenSocialMap()"><span class="sc-world-icon" aria-hidden="true">🌍</span><small>World</small></button><button class="active" type="button" aria-label="Messagerie"><i>▣</i><b id="scBottomUnread">0</b></button><button type="button" onclick="bvOpenSocialCamera()" aria-label="Caméra"><i>◎</i></button><button type="button" onclick="bvOpenSocialCommunityGroups()" aria-label="Communautés"><i>♧</i></button><button type="button" onclick="bvLeaveInboxForAction(()=>openBazaramaGames())" aria-label="Jeux"><i>▷</i></button></nav></section>';
+ box.innerHTML='<section class="sc-inbox" aria-label="Messagerie Social Club"><header class="sc-inbox-header"><button class="sc-profile" type="button" onclick="openBazaVibeProfile()" aria-label="Mon profil">'+(avatar?'<img src="'+esc(avatar)+'" alt="Mon profil">':'<span>'+esc(initials)+'</span>')+'</button><button class="sc-round" type="button" onclick="bvToggleSocialInboxSearch()" aria-label="Rechercher">⌕</button><h1>Chat</h1><button class="sc-round" type="button" onclick="bvOpenSocialCommunityGroups()" aria-label="Communautés">♧</button><button class="sc-add" type="button" onclick="bvOpenSocialNewChat()" aria-label="Ajouter des amis">♙<b>＋</b></button><button class="sc-round sc-more" type="button" onclick="bvOpenSocialMoreMenu()" aria-label="Plus">•••</button></header><button class="sc-ad" type="button" onclick="bvExitSocialInboxToSection(\'feed\')" aria-label="Ouvrir le fil de la communauté"><span class="sc-ad-mark">BZ</span><span class="sc-ad-copy"><small>BAZARAMA</small><strong>Retrouve ta communauté</strong><em>Discute et partage avec tes amis</em></span><span class="sc-ad-arrow">↗</span></button><label class="sc-search" id="scInboxSearch"><span>⌕</span><input id="scInboxSearchInput" type="search" placeholder="Rechercher un nom ou un message…" oninput="bvFilterSocialInbox(this.value)"></label><nav class="sc-tabs" aria-label="Filtres de messagerie"><button class="active" type="button" data-tab="unread" onclick="bvSelectSocialInboxTab(this)">Non lus <b id="scUnreadCount">0</b></button><button type="button" data-tab="ai" onclick="bvSelectSocialInboxTab(this)">🤖 My AI</button><button type="button" data-tab="games" onclick="bvSelectSocialInboxTab(this)">Jeux</button><button type="button" data-tab="groups" onclick="bvSelectSocialInboxTab(this)">Groupes</button><button type="button" data-tab="discover" onclick="bvSelectSocialInboxTab(this)">Découvrir</button><button type="button" data-tab="all" onclick="bvSelectSocialInboxTab(this)">Tous</button></nav><div class="sc-conversations" id="scInboxResults"><div class="sc-loading">Chargement de tes conversations…</div></div><button class="sc-compose" type="button" onclick="bvOpenSocialNewChat()" aria-label="Nouvelle conversation">✎</button><nav class="sc-bottom-nav" aria-label="Navigation Social Club"><button type="button" aria-label="Carte" onclick="bvOpenSocialMap()"><i>⌖</i></button><button class="active" type="button" aria-label="Messagerie"><i>▣</i><b id="scBottomUnread">0</b></button><button type="button" onclick="bvOpenSocialCamera()" aria-label="Caméra"><i>◎</i></button><button type="button" onclick="bvOpenSocialCommunityGroups()" aria-label="Communautés"><i>♧</i></button><button type="button" onclick="bvLeaveInboxForAction(()=>openBazaramaGames())" aria-label="Jeux"><i>▷</i></button></nav></section>';
  if(!currentUser){$("scInboxResults").innerHTML='<div class="sc-empty"><span>✉</span><strong>Connecte-toi pour discuter</strong><p>La messagerie privée du Social Club est réservée aux membres connectés.</p><button type="button" onclick="bvExitSocialInboxToAccount()">Se connecter</button></div>';return}
  await bvLoadSocialConversations();
 }
@@ -6564,42 +6564,7 @@ function bvOpenSocialMoreAction(action){
  if(action==="groups"){bvOpenSocialCommunityGroups();return}
  bvExitSocialInboxToSection(action==="discover"?"search":"notifications");
 }
-function bvOpenSocialMap(){
- try{
-  bvStopSocialThreadPolling();
-  bvSocialActiveThread=null;
-  document.body.classList.remove("baza-vibe-chat-mode","home-page-mode","social-mode");
-  document.body.classList.add("app-page-mode");
-  ["memberArea","bvLandingMenu","accountPanel","publishPanel","detailPanel","filterPanel","geoPanel","adminDashboardPanel","listingsPanel"].forEach(id=>$(id)?.classList.add("hidden"));
-  /* bvSectionPage est enfant de bazaramaSocialPanel : masquer son parent masque aussi WORLD. */
-  const socialPanel=$("bazaramaSocialPanel");
-  socialPanel?.classList.remove("hidden");
-  socialPanel?.classList.add("bv-landing-active");
-  if(typeof showHomeSections==="function")showHomeSections(false);
-  if(typeof bvLiveRoomsTimer!=="undefined"&&bvLiveRoomsTimer){clearInterval(bvLiveRoomsTimer);bvLiveRoomsTimer=null}
-  if(typeof socialFeedObserver!=="undefined"&&socialFeedObserver){socialFeedObserver.disconnect();socialFeedObserver=null}
-  const page=$("bvSectionPage"),content=$("bvSectionContent"),feed=$("bvFeedWrapper");
-  if(!page||!content){console.error("BAZARAMA WORLD: conteneur introuvable");return}
-  /* Détacher WORLD de Social Club : aucun parent caché ou style de panneau ne pourra le masquer. */
-  if(page.parentElement!==document.body)document.body.appendChild(page);
-  if(feed)feed.classList.add("hidden");
-  page.dataset.section="maps";
-  const title=$("bvSectionTitle");if(title)title.textContent="BAZARAMA WORLD";
-  content.classList.remove("hidden");
-  content.innerHTML='<div class="baza-world-shell baza-world-immersive"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="Carte mondiale interactive des mystères"></div><div class="baza-world-top"><div class="baza-world-hud"><span class="baza-world-progress baza-world-found-count" id="bazaWorldSecretProgress">0 / 6 SECRETS</span><button type="button" class="baza-world-collection baza-world-collection-open">✦ COLLECTION <b id="bazaWorldCollectionProgress">0 / 6</b></button></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer la carte">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Incliner la carte">◇</button></div><div class="baza-world-immersive-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldRenderCollection && window.bazaWorldRenderCollection()">✦ MES MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p><span id="bazaWorldMapState" class="baza-world-map-state">Chargement de la carte…</span><div id="bazaWorldBottom" hidden><section id="bazaWorldIntro"></section></div></div>';
-  page.classList.remove("hidden");
-  page.style.setProperty("display","block","important");
-  page.style.setProperty("visibility","visible","important");
-  page.style.setProperty("z-index","10050","important");
-  page.style.setProperty("position","fixed","important");
-  page.style.setProperty("inset","0","important");
-  window.scrollTo({top:0,behavior:"instant"});
-  if(typeof window.bazaWorldInit==="function")window.bazaWorldInit();
- }catch(error){
-  console.error("Ouverture BAZARAMA WORLD depuis Social Club:",error);
-  alert("BAZARAMA WORLD n’a pas pu s’ouvrir : "+(error?.message||error));
- }
-}
+function bvOpenSocialMap(){bvOpenSection("maps")}
 function bvLaunchNearbyMap(){
  const status=$("bvNearbyMapStatus");
  if(!navigator.geolocation){if(status)status.textContent="La géolocalisation n’est pas disponible sur cet appareil.";return}
@@ -6702,8 +6667,9 @@ async function bvOpenSection(section){
   await bvRefreshMissionBoard();return;
  }
  if(section==="maps"){
-  content.innerHTML='<div class="baza-world-shell"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="Carte interactive mondiale BAZARAMA"></div><div class="baza-world-vignette" aria-hidden="true"></div><div class="baza-world-top"><div class="baza-world-brand"><span class="baza-world-crown">♛</span><div><strong>BAZARAMA <i>WORLD</i></strong><small>UN MONDE. MILLE SECRETS.</small></div></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-toolbar"><span class="baza-world-live-dot"></span><span>EXPLORATION MONDIALE</span><span class="baza-world-separator">•</span><span id="bazaWorldMapState">Chargement du globe…</span></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer le globe">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Vue inclinée">◇</button></div><div class="baza-world-bottom"><div class="baza-world-panel"><div class="baza-world-panel-head"><span class="baza-world-eyebrow">✦ BAZA MYSTERY · PREMIER SIGNAL</span><span class="baza-world-lock">À DÉCOUVRIR</span></div><h2>Quelque chose cloche sur la carte…</h2><p>Un signal rose vient d’apparaître quelque part dans le monde. Pour l’instant, personne ne sait ce qu’il annonce.</p><div class="baza-world-panel-foot"><span>🌐 Monde entier</span><span>•</span><span>Une énigme se prépare</span></div></div><div class="baza-world-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldMysteryInfo()">✦ MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p></div></div>';
-  if(window.bazaWorldInit)window.bazaWorldInit();return;
+  content.innerHTML='<div class="baza-world-shell baza-world-immersive"><div class="baza-world-map" id="bazaWorldMap" role="application" aria-label="BAZARAMA WORLD, carte mondiale interactive"></div><div class="baza-world-top"><div class="baza-world-hud"><span class="baza-world-progress baza-world-found-count" id="bazaWorldSecretProgress">0 / 6 SECRETS</span><button type="button" class="baza-world-collection baza-world-collection-open">✦ COLLECTION <b id="bazaWorldCollectionProgress">0 / 6</b></button></div><button type="button" class="baza-world-close" onclick="bvBackToMenu()" aria-label="Fermer la carte">×</button></div><div class="baza-world-map-controls"><button type="button" onclick="window.bazaWorldZoom(1)" aria-label="Zoom avant">＋</button><button type="button" onclick="window.bazaWorldZoom(-1)" aria-label="Zoom arrière">−</button><button type="button" onclick="window.bazaWorldReset()" aria-label="Recentrer la carte">◎</button><button type="button" onclick="window.bazaWorldTilt()" aria-label="Incliner la carte">◇</button></div><div class="baza-world-immersive-actions"><button type="button" class="baza-world-locate" onclick="window.bazaWorldLocate()">⌖ ME SITUER</button><button type="button" class="baza-world-mystery" onclick="window.bazaWorldRenderCollection && window.bazaWorldRenderCollection()">✦ MES MYSTÈRES</button></div><p class="baza-world-privacy" id="bazaWorldPrivacy">Ta position reste privée. Rien n’est partagé automatiquement.</p><span id="bazaWorldMapState" class="baza-world-map-state">Chargement de la carte…</span><div id="bazaWorldBottom" hidden><section id="bazaWorldIntro"></section></div></div>';
+  requestAnimationFrame(()=>{if(typeof window.bazaWorldInit==="function")window.bazaWorldInit();});
+  return;
  }
  if(section==="communities"){
   content.innerHTML='<div class="bv-section-card"><span class="bv-section-kicker">TRIBUS BAZA VIBE</span><h3>Communautés du réseau social</h3><div class="bv-section-empty"><strong>Communautés Baza Vibe en attente de leur backend dédié.</strong><p>Les groupes actuellement présents dans Supabase servent à la communauté générale de BAZARAMA. Ils ne seront pas utilisés ici afin de garder les deux espaces totalement séparés.</p><p class="bv-section-muted">La création, les adhésions, les rôles et les discussions de Baza Vibe nécessitent leurs propres tables et règles de sécurité.</p></div></div>';return;
@@ -10223,10 +10189,8 @@ body.baza-vibe-chat-mode #memberAreaContent{position:absolute!important;inset:0!
 .sc-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #eceef0;background:#fff}
 .sc-bottom-nav button{position:relative;display:grid;place-items:center;min-height:48px;border:0;background:transparent;color:#14171b}
 .sc-bottom-nav button i{font-size:25px;font-style:normal;line-height:1}
-.sc-bottom-nav button.sc-world-button{gap:1px;color:#22cce8}
-.sc-bottom-nav .sc-world-icon{font-size:23px;line-height:1.05;filter:drop-shadow(0 0 5px #28dff577)}
-.sc-bottom-nav button.sc-world-button small{font-size:9px;font-weight:900;letter-spacing:.04em;line-height:1.1}
-.sc-bottom-nav button.sc-world-button:active{transform:scale(.94)}
+.sc-bottom-nav button[aria-label="Carte"] i{font-size:25px;font-style:normal;line-height:1}
+.sc-bottom-nav button[aria-label="Carte"]:active{transform:scale(.94)}
 .sc-bottom-nav button.active{color:#14171b}
 .sc-bottom-nav button b{position:absolute;top:0;right:calc(50% - 20px);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ed3d62;color:#fff;font-size:11px}
 @media(min-width:700px){body.baza-vibe-chat-mode #memberAreaContent{max-width:none!important}.sc-inbox{max-width:520px;margin:0 auto;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0}}
@@ -10283,11 +10247,15 @@ body.baza-vibe-chat-mode #memberAreaContent{position:absolute!important;inset:0!
 
 <script type="module">
 let bazaWorldMapInstance=null;
+let bazaWorldMapContainer=null;
 let bazaWorldMapLoading=false;
 window.bazaWorldInit=async function(){
  const target=document.getElementById("bazaWorldMap");
  const state=document.getElementById("bazaWorldMapState");
- if(!target||bazaWorldMapInstance||bazaWorldMapLoading)return;
+ if(!target)return;
+ if(bazaWorldMapInstance&&bazaWorldMapContainer===target){requestAnimationFrame(()=>bazaWorldMapInstance?.resize());return}
+ if(bazaWorldMapInstance){try{bazaWorldMapInstance.remove()}catch(_){}bazaWorldMapInstance=null;bazaWorldMapContainer=null}
+ if(bazaWorldMapLoading)return;
  bazaWorldMapLoading=true;
  try{
   if(state)state.textContent="Connexion au moteur cartographique…";
@@ -10321,6 +10289,7 @@ window.bazaWorldInit=async function(){
    touchPitch:true,
    renderWorldCopies:false
   });
+  bazaWorldMapContainer=target;
   bazaWorldMapInstance.on("style.load",async()=>{
    if(state)state.textContent="Carte chargée · synchronisation des secrets…";
    try{
