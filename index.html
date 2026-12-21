@@ -8615,6 +8615,7 @@ async function showCreatorDashboard(){
    return;
   }
   closeMemberMenu();
+  document.body.classList.remove("home-page-mode");
   document.body.classList.add("app-page-mode","creator-studio-mode");
   document.querySelector("header.miami-header")?.setAttribute("aria-hidden","true");
   document.querySelector(".mobile-bottom-nav")?.setAttribute("aria-hidden","true");
