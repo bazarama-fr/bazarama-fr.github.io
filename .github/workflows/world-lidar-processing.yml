@@ -1,0 +1,70 @@
+name: BAZARAMA World - real Delle LiDAR processing
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/world-france-lidar-prototype
+    paths:
+      - "world-france/scripts/extract_remote_copc.py"
+      - "world-france/scripts/process_lidar_tile.py"
+      - ".github/workflows/world-lidar-processing.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  process-delle-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout isolated prototype branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/world-france-lidar-prototype
+
+      - name: Install PDAL and Python
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: lidar
+          create-args: >-
+            python=3.12
+            pdal
+          cache-environment: true
+
+      - name: Verify PDAL COPC stages
+        shell: bash -el {0}
+        run: |
+          pdal --version
+          pdal --drivers | grep -E 'readers.copc|writers.copc|writers.gdal'
+
+      - name: Extract a real Delle-area COPC sample by HTTP range
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/extract_remote_copc.py \
+            "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1000_6719_PTS_LAMB93_IGN69.copc.laz" \
+            --bounds "([1000100,1000500],[6719300,6719700])" \
+            --out build/delle-sample.copc.laz
+
+      - name: Validate extracted COPC metadata and classes
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/validate_lidar_tile.py build/delle-sample.copc.laz --out build/delle-sample-validation.json
+
+      - name: Build classified source layers and ground raster
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/process_lidar_tile.py build/delle-sample.copc.laz --resolution 0.5 --out-dir build/delle-processed
+
+      - name: Upload real LiDAR sample and derived source layers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bazarama-world-delle-real-lidar-sample
+          path: |
+            build/delle-sample.copc.laz
+            build/delle-sample.extract-report.json
+            build/delle-sample-validation.json
+            build/delle-processed/
+          if-no-files-found: warn
+          retention-days: 14
