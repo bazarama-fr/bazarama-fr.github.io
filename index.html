@@ -9118,7 +9118,14 @@ async function loadBazaramaReferenceHome(){
   const latest=posts[0],author=latest?pmap.get(latest.author_id)||{}:{};
   $("brhCommunity").innerHTML=latest?'<article class="brh-post"><div class="brh-post-head"><img src="'+esc(author.avatar_url||"assets/bazarama-avatar-default.svg")+'" alt=""><div><strong>'+esc(author.display_name||"Membre BAZARAMA")+'</strong><small>Publication récente · '+esc(timeAgo(latest.created_at))+'</small></div></div><p>'+esc(latest.caption||"Nouvelle publication sur BAZARAMA")+'</p>'+(latest.media_url?'<img class="brh-post-media" src="'+esc(latest.media_url)+'" alt="" loading="lazy">':'')+'<div class="brh-post-actions"><span>♡ Aimer</span><span>▢ Commenter</span><span>↗ Partager</span></div></article>':'<div class="brh-empty">La communauté attend ses premières publications. Viens lancer le mouvement !</div>';
   const listings=listingsResult.data||[];
-  $("brhListings").innerHTML=listings.length?listings.map(l=>{const img=(l.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0))[0]?.image_url;return '<button class="brh-listing-card" type="button" aria-label="Voir l’annonce '+esc(l.title)+'" onclick="openListingDetail(\\''+esc(l.id)+'\\')">'+(img?'<img src="'+esc(img)+'" alt="'+esc(l.title)+'" loading="lazy">':'<div class="brh-listing-photo-placeholder">BAZARAMA</div>')+'<span class="brh-listing-info"><strong>'+esc(l.title)+'</strong><b class="brh-listing-price">'+Number(l.price||0).toLocaleString("fr-FR")+' €</b><small>'+esc(l.city||"")+'</small></span></button>'}).join(""):'<div class="brh-empty">Les nouvelles annonces apparaîtront ici.</div>';
+  const listingsMarkup=listings.length?listings.map(l=>{
+   const images=(l.listing_images||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0));
+   const img=images[0]?.image_url||"";
+   const safeId=esc(l.id),safeTitle=esc(l.title||"Annonce");
+   return '<article class="brh-lbc-card"><div class="brh-lbc-photo" role="button" tabindex="0" onclick="openListingDetail(\\''+safeId+'\\')" onkeydown="if(event.key===\\'Enter\\')openListingDetail(\\''+safeId+'\\')">'+(img?'<img src="'+esc(img)+'" alt="'+safeTitle+'" loading="lazy">':'<div class="brh-listing-photo-placeholder">BAZARAMA</div>')+'</div><button class="brh-lbc-heart" type="button" aria-label="Ajouter aux favoris" onclick="event.stopPropagation();addFavorite(\\''+safeId+'\\')">♡</button><div class="brh-lbc-info" role="button" tabindex="0" onclick="openListingDetail(\\''+safeId+'\\')" onkeydown="if(event.key===\\'Enter\\')openListingDetail(\\''+safeId+'\\')"><strong>'+safeTitle+'</strong><b>'+Number(l.price||0).toLocaleString("fr-FR")+' €</b><small>'+esc(l.city||"France")+'</small></div></article>';
+  }).join(""):'<div class="brh-empty">Les nouvelles annonces apparaîtront ici.</div>';
+  const listingsTarget=$("simpleHomeListings")||$("brhListings");
+  if(listingsTarget)listingsTarget.innerHTML=listingsMarkup;
   const {data:liveData}=await db.functions.invoke("vibe-live-token",{body:{action:"list"}});
   if(liveData?.lives?.length){$("brhLiveText").textContent=liveData.lives.length+" direct(s) en cours · Rejoins la communauté";$("brhLive").classList.add("is-live")}else{$("brhLiveText").textContent="Aucun direct en cours · Lance ton propre LIVE"}
  }catch(error){console.warn("Accueil BAZARAMA:",error)}
@@ -12389,5 +12396,20 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
  body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-info strong{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;padding:0!important;margin:0!important;font-size:13px!important;font-weight:500!important;line-height:1.3!important;white-space:normal!important;color:#f6f7fb!important}
  body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-price{display:block!important;padding:0!important;margin:1px 0 0!important;font-size:17px!important;font-weight:800!important;line-height:1.2!important;color:#fff!important}
  body.app-page-mode.home-page-mode #simpleHomeListings .brh-listing-info small{display:block!important;padding:0!important;margin:0!important;color:#aab4c7!important;font-size:11px!important;font-weight:400!important}
+}
+</style>
+
+<style id="bazarama-leboncoin-feed-v2">
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode #simpleHomeListings{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important;min-height:0!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-card{position:relative!important;display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 0 12px!important;overflow:hidden!important;border:0!important;border-bottom:1px solid #394154!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;text-align:left!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-photo{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.55/1!important;overflow:hidden!important;border-radius:9px!important;background:#182238!important;cursor:pointer!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-photo .brh-listing-photo-placeholder{display:grid!important;width:100%!important;height:100%!important;place-items:center!important;color:#9da9bc!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-heart{position:absolute!important;top:12px!important;right:12px!important;z-index:2!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;padding:0!important;border:0!important;border-radius:50%!important;background:#fff!important;color:#172033!important;font-size:27px!important;line-height:1!important;box-shadow:0 1px 5px #0003!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-info{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:10px 2px 0!important;cursor:pointer!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-info strong{display:block!important;margin:0!important;padding:0!important;color:#f5f7fb!important;font-size:17px!important;font-weight:650!important;line-height:1.3!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-info b{display:block!important;margin:0!important;padding:0!important;color:#fff!important;font-size:19px!important;font-weight:800!important;line-height:1.3!important}
+ body.app-page-mode.home-page-mode #simpleHomeListings .brh-lbc-info small{display:block!important;margin:3px 0 0!important;padding:0!important;color:#c0c8d6!important;font-size:13px!important;font-weight:400!important}
 }
 </style>
