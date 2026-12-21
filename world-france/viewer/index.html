@@ -43,10 +43,12 @@ h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-heig
   const geo=await response.json();
   if(!geo.success) throw new Error("Le manifeste géographique n'est pas validé.");
   const o=geo.ecef_origin_m,b=geo.basis_ecef_per_local_m;
+  // basis_ecef_per_local_m stores east, north and up as rows.
+  // Cesium.Matrix4's constructor expects its matrix values in column-major order.
   const frame=new Cesium.Matrix4(
-   b[0][0],b[1][0],b[2][0],o[0],
-   b[0][1],b[1][1],b[2][1],o[1],
-   b[0][2],b[1][2],b[2][2],o[2],
+   b[0][0],b[0][1],b[0][2],o[0],
+   b[1][0],b[1][1],b[1][2],o[1],
+   b[2][0],b[2][1],b[2][2],o[2],
    0,0,0,1
   );
   const shifted=Cesium.Matrix4.multiplyByTranslation(frame,new Cesium.Cartesian3(0,0,-geo.ign69_origin_m),new Cesium.Matrix4());
