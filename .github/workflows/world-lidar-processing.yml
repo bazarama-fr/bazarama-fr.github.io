@@ -171,6 +171,25 @@ jobs:
           print("Building GLB verified:", report["building_parts_meshed"], "building parts,", report["triangles"], "triangles")
           PY
 
+      - name: Assemble standalone Cesium viewer bundle
+        shell: bash -el {0}
+        run: |
+          mkdir -p build/world-viewer/viewer build/world-viewer/assets/delle
+          cp world-france/viewer/index.html build/world-viewer/viewer/index.html
+          cp build/delle-processed/terrain-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/buildings-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/roofs-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/vegetation-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/georeference.json build/world-viewer/assets/delle/
+          cat > build/world-viewer/README.txt <<'EOF'
+          BAZARAMA WORLD - Delle Cesium prototype
+          Serve this directory over HTTP(S), then open viewer/index.html on a mobile browser.
+          The viewer loads assets/delle/*.glb and georeference.json.
+          No official BAZARAMA production deployment is performed by this workflow.
+          EOF
+          cd build && zip -qr bazarama-world-delle-viewer.zip world-viewer
+          test -s bazarama-world-delle-viewer.zip
+
       - name: Upload real LiDAR sample, BD TOPO extract, derived layers and meshes
         if: always()
         uses: actions/upload-artifact@v4
