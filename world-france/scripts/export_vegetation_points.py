@@ -10,7 +10,7 @@ def main() -> int:
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     pipeline=[
-      {"type":"readers.copc","filename":str(a.input)},
+      *[{"type":"readers.copc","filename":str(x)} for x in a.inputs],\n      {"type":"filters.merge"},
       {"type":"filters.range","limits":"Classification[3:5]"},
       {"type":"writers.text","filename":str(a.out),"format":"csv","order":"X,Y,Z,Classification"}
     ]
