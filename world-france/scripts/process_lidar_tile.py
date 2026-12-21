@@ -98,8 +98,16 @@ def main() -> int:
         stages = [reader(), {"type": "filters.range", "limits": expression},
                   {"type": "writers.copc", "filename": str(out / filename)}]
         result = run_pipeline(pdal, filename, stages, out)
+        # Water is optional in a local crop. PDAL returns success but does not
+        # create a COPC file when class 9 has no points in the selected area.
+        result["empty_optional_layer"] = (
+            layer == "water" and result["returncode"] == 0
+            and not result["output_exists"]
+        )
         report["outputs"][layer] = result
-        if result["returncode"] != 0 or not result["output_exists"]:
+        if result["returncode"] != 0 or (
+            not result["output_exists"] and layer != "water"
+        ):
             failed.append(layer)
 
     dem_name = "ground-mnt.tif"
