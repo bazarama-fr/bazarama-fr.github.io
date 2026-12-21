@@ -10319,7 +10319,7 @@ window.bazaWorldInit=async function(){
    if(state)state.textContent="Carte chargée · synchronisation des secrets…";
    try{
     bazaWorldMapInstance.setProjection({type:"globe"});
-    /* WORLD NEON RETRO: pas de relief raster granuleux; fond vectoriel homogène. */
+    /* Globe vectoriel OpenFreeMap, relief DEM et atmosphère : rendu 3D continu. */
     /* Relief mondial gratuit : données d'altitude Mapterhorn, sans clé ni compte. */
     try{
      if(!bazaWorldMapInstance.getSource("baza-world-dem")){
