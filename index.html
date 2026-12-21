@@ -10310,10 +10310,14 @@ window.bazaWorldInit=async function(){
     /* BAZA MYSTERY WORLDWIDE — catalogue serveur + points mondiaux regroupés par clusters. */
     const worldDb=(typeof db!=="undefined"?db:window.db);
     if(!worldDb)throw new Error("Connexion BAZARAMA indisponible.");
+    const authSnapshot=await worldDb.auth.getUser();
+    const collectionQuery=authSnapshot.data?.user
+     ?worldDb.from("baza_world_collections").select("item_id")
+     :Promise.resolve({data:[],error:null});
     const [secretResult,spawnResult,collectionResult]=await Promise.all([
      worldDb.from("baza_world_secrets").select("slug,title,teaser,rarity,story,clue_data").eq("status","active"),
      worldDb.from("baza_world_secret_spawns").select("id,secret_slug,city_name,latitude,longitude,discovery_radius_m").eq("active",true),
-     worldDb.from("baza_world_collections").select("item_id")
+     collectionQuery
     ]);
     if(secretResult.error)throw secretResult.error;
     if(spawnResult.error)throw spawnResult.error;
