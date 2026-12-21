@@ -9,6 +9,7 @@ on:
       - "world-france/scripts/extract_remote_copc.py"
       - "world-france/scripts/process_lidar_tile.py"
       - "world-france/scripts/build_terrain_glb.py"
+      - "world-france/scripts/fetch_bdtopo_buildings.py"
       - ".github/workflows/world-lidar-processing.yml"
 
 permissions:
@@ -42,6 +43,22 @@ jobs:
         run: |
           pdal --version
           pdal --drivers | grep -E 'readers.copc|writers.copc|writers.gdal'
+
+      - name: Fetch real BD TOPO building footprints for Delle
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/fetch_bdtopo_buildings.py \
+            --bbox "6.998,47.486,7.026,47.514" \
+            --out build/delle-buildings.geojson
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("build/delle-buildings.geojson").read_text())
+          count = len(data["features"])
+          assert count > 0, "IGN BD TOPO returned no building footprints for the Delle AOI"
+          print("BD TOPO building footprints retrieved:", count)
+          print("Reported catalogue total:", data["metadata"]["reported_total"])
+          PY
 
       - name: Inspect source COPC header and native bounds
         shell: bash -el {0}
@@ -82,15 +99,17 @@ jobs:
           report = json.loads(p.read_text())
           assert report["success"] is True
           assert report["triangles"] > 1000
-          print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles")
+          assert report["upward_facing_normals"] is True
+          print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles; normals upward")
           PY
 
-      - name: Upload real LiDAR sample, derived layers and terrain mesh
+      - name: Upload real LiDAR sample, BD TOPO extract, derived layers and terrain mesh
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bazarama-world-delle-real-lidar-sample
           path: |
+            build/delle-buildings.geojson
             build/delle-sample.copc.laz
             build/delle-sample.extract-report.json
             build/delle-sample-validation.json
