@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Find real IGN LiDAR HD tiles intersecting Delle (metadata only).
 
-Primary source: IGN metadata WFS, queried in Lambert-93 as recommended by
-IGN/INRAE examples. Independent fallback: consolidated Theia STAC API.
-No point-cloud files are downloaded by this script.
+Primary source: IGN metadata WFS, queried in Lambert-93. Independent fallback:
+the consolidated Theia STAC API. No point-cloud files are downloaded.
 """
 from __future__ import annotations
 
@@ -17,42 +16,75 @@ WFS = "https://data.geopf.fr/wfs/ows"
 WFS_LAYER = "IGNF_LIDAR-HD_METADONNEE:metadata"
 STAC = "https://api.stac.teledetection.fr/search"
 COLLECTION = "lidarhd"
-# Delle town-centre AOI, transformed to RGF93 / Lambert-93 (EPSG:2154).
-# Approximate 2 km x 3.2 km rectangle; coordinates are metres.
 BBOX_2154 = [1000932, 6717135, 1002879, 6720349]
 BBOX_WGS84 = [6.998, 47.486, 7.026, 47.514]
+PAGE_SIZE = 100
+MAX_PAGES = 100
 TIMEOUT = 45
-HEADERS = {"User-Agent": "BAZARAMA-WORLD-IGN-preflight/2.1",
-           "Accept": "application/geo+json, application/json"}
+HEADERS = {
+    "User-Agent": "BAZARAMA-WORLD-IGN-preflight/2.2",
+    "Accept": "application/geo+json, application/json",
+}
 
-def get_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers=HEADERS)
+
+def request_json(url: str, method: str = "GET", body: dict | None = None) -> dict:
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = dict(HEADERS)
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
         return json.loads(response.read().decode("utf-8"))
 
-def wfs_query() -> dict:
-    params = {
-        "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature",
-        "TYPENAMES": WFS_LAYER, "OUTPUTFORMAT": "application/json",
-        "COUNT": "200",
-        "BBOX": ",".join(map(str, BBOX_2154)) + ",EPSG:2154",
-    }
-    return get_json(WFS + "?" + urllib.parse.urlencode(params))
 
-def stac_query() -> dict:
+def wfs_query_all() -> tuple[list[dict], int]:
+    features: list[dict] = []
+    for page in range(MAX_PAGES):
+        params = {
+            "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature",
+            "TYPENAMES": WFS_LAYER, "OUTPUTFORMAT": "application/json",
+            "COUNT": str(PAGE_SIZE), "STARTINDEX": str(page * PAGE_SIZE),
+            "BBOX": ",".join(map(str, BBOX_2154)) + ",EPSG:2154",
+        }
+        data = request_json(WFS + "?" + urllib.parse.urlencode(params))
+        batch = data.get("features", [])
+        features.extend(batch)
+        if len(batch) < PAGE_SIZE:
+            return features, page + 1
+    raise RuntimeError(f"WFS pagination exceeded safety limit ({MAX_PAGES} pages)")
+
+
+def stac_query_all() -> tuple[list[dict], int]:
     params = {
         "collections": COLLECTION,
         "bbox": ",".join(map(str, BBOX_WGS84)),
-        "limit": "200",
+        "limit": str(PAGE_SIZE),
     }
-    return get_json(STAC + "?" + urllib.parse.urlencode(params))
+    url = STAC + "?" + urllib.parse.urlencode(params)
+    method, body = "GET", None
+    features: list[dict] = []
+    for page in range(MAX_PAGES):
+        data = request_json(url, method, body)
+        batch = data.get("features", data.get("items", []))
+        features.extend(batch)
+        next_link = next(
+            (link for link in data.get("links", []) if link.get("rel") == "next"),
+            None,
+        )
+        if not next_link:
+            return features, page + 1
+        url = urllib.parse.urljoin(url, next_link["href"])
+        method = str(next_link.get("method", "GET")).upper()
+        body = next_link.get("body") if method == "POST" else None
+    raise RuntimeError(f"STAC pagination exceeded safety limit ({MAX_PAGES} pages)")
+
 
 def chunk_url(url: str) -> str:
-    # IGN's chunk context is recommended for large remote point-cloud access.
     prefix = "https://data.geopf.fr/telechargement/"
     if url.startswith(prefix):
         return url.replace(prefix, "https://data.geopf.fr/chunk/telechargement/", 1)
     return url
+
 
 def summarize_feature(feature: dict, source: str) -> dict:
     props = feature.get("properties") or {}
@@ -74,21 +106,23 @@ def summarize_feature(feature: dict, source: str) -> dict:
         "geometry": feature.get("geometry"),
     }
 
+
 def main() -> int:
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "area": {"name": "Delle, Territoire de Belfort",
-                 "bbox_wgs84": BBOX_WGS84,
-                 "bbox_epsg_2154": BBOX_2154},
+                 "bbox_wgs84": BBOX_WGS84, "bbox_epsg_2154": BBOX_2154},
         "sources": {}, "tiles": [],
-        "warning": "Metadata match is not proof of a valid download. Verify HTTP status, file integrity, CRS, vertical datum, classes, acquisition date and licence.",
+        "warning": (
+            "Metadata match is not proof of a valid download. Verify HTTP status, "
+            "file integrity, CRS, vertical datum, classes, acquisition date and licence."
+        ),
     }
     try:
-        data = wfs_query()
-        features = data.get("features", [])
+        features, pages = wfs_query_all()
         report["sources"]["ign_wfs"] = {
             "url": WFS, "layer": WFS_LAYER, "bbox_crs": "EPSG:2154",
-            "status": "ok", "number_returned": len(features),
+            "status": "ok", "number_returned": len(features), "pages_read": pages,
         }
         report["tiles"].extend(summarize_feature(f, "IGN_WFS") for f in features)
     except Exception as exc:
@@ -96,14 +130,15 @@ def main() -> int:
             "status": "error", "error": f"{type(exc).__name__}: {exc}"}
 
     try:
-        data = stac_query()
-        features = data.get("features", [])
+        features, pages = stac_query_all()
         report["sources"]["theia_stac"] = {
             "url": STAC, "collection": COLLECTION, "status": "ok",
-            "number_returned": len(features),
+            "number_returned": len(features), "pages_read": pages,
         }
-        seen = {(t.get("id"), json.dumps(t.get("download_links", {}), sort_keys=True))
-                for t in report["tiles"]}
+        seen = {
+            (t.get("id"), json.dumps(t.get("download_links", {}), sort_keys=True))
+            for t in report["tiles"]
+        }
         for feature in features:
             tile = summarize_feature(feature, "THEIA_STAC")
             key = (tile.get("id"), json.dumps(tile.get("download_links", {}), sort_keys=True))
@@ -123,6 +158,7 @@ def main() -> int:
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["tile_count"] else 1
+
 
 if __name__ == "__main__":
     sys.exit(main())
