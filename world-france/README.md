@@ -44,9 +44,9 @@ A first automated WFS check is provided:
 python3 world-france/scripts/check_ign_coverage.py
 ```
 
-It requests WFS GetCapabilities, discovers advertised LiDAR-HD tile/metadata layers, then asks for feature counts inside a small Delle bounding box. It uses only Python's standard library and does not download any point-cloud data. Save the JSON output with the prototype's source manifest. A positive feature count is only a catalogue hit: the selected tile's download URL, file integrity, CRS, date and licence still need independent validation. A zero result or WFS exception is not proof of no coverage; inspect the current IGN download catalogue as a second path.
+It queries the explicit IGN metadata layer `IGNF_LIDAR-HD_METADONNEE:metadata` with a spatial WFS GetFeature request, then independently queries the MTD consolidated STAC collection `lidarhd` as fallback/cross-check. It extracts any published point-cloud and derived-raster download links (`url_npl`, `url_mnt`, `url_mns`, `url_mnh`, or STAC assets). It uses only Python's standard library and does not download point-cloud data. Save the JSON output with the prototype's source manifest. A catalogue hit is not proof that the linked file is currently downloadable or valid: check HTTP status, file integrity, CRS, vertical datum, acquisition date, point classes and licence before processing. If both catalogues fail, inspect the official download interface manually; do not infer missing coverage from a service error.
 
-**Current research warning:** IGN's WFS layer names have changed over time. An IGN staff reply reported the four `IGNF_*‑LIDAR-HD:dalle` layers in late 2025, while later 2026 community reports describe layer disappearance and metadata-layer workarounds. The newer `IGNF_LIDAR-HD_METADONNEE:metadata` layer has been reported as a working metadata route, but its schema and current availability must be checked live. Treat GetCapabilities as the runtime source of truth; do not hard-code an old layer name or claim Delle coverage until the script has actually been run and returned metadata inspected.
+**Current research update:** the IGN metadata WFS layer is explicitly documented by the INRAE LiDAR HD tutorial as the recommended source for tile footprints and links to point clouds and derived rasters. The same tutorial documents the MTD STAC catalogue as a consolidated, regularly updated source. The IGN metadata service is described by IGN staff as a newer, still evolving resource, so the script records failures and cross-checks STAC rather than silently treating an empty WFS response as no coverage. The metadata field names documented by INRAE include `url_npl`, `url_mnt`, `url_mns` and `url_mnh`.
 
 If WFS is unavailable, use the official cartes.gouv.fr LiDAR download pages or the Esri France coverage application to select the Delle footprint. These are selection/download interfaces, not proof that a particular Delle tile is present until the selection returns a tile and a download URL.
 
@@ -97,3 +97,12 @@ This helper requires the PDAL command-line tool. It records file size, PDAL vers
 - The building class captures roofs and façades where acquired, but it does not automatically provide complete photographic façade textures or architectural semantics.
 - National coverage is being produced progressively. Delle coverage must be verified against the current tile catalogue before claiming it is available.
 - Restricted aerial-capture areas and no-data cells must remain no-data; do not fabricate source coverage.
+
+
+## Targeted technical references added
+
+- INRAE LiDAR HD tutorial (IGN metadata WFS, STAC fallback, field names, 1 km tile naming): https://lidar.pages-forge.inrae.fr/lidarHD/articles/lidarHD.html
+- Example of spatial WFS queries and remote COPC extraction with PDAL Wrench: https://gist.github.com/esgn/4bbf298ad76f4d72e9f3c133cbc96cf1
+- MTD consolidated STAC catalogue: https://browser.stac.teledetection.fr/collections/lidarhd
+- STAC API root: https://api.stac.teledetection.fr
+- IGN download service source/OpenAPI: https://github.com/IGNF/cartes.gouv.fr-telechargement
