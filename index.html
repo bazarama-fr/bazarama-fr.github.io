@@ -4335,7 +4335,22 @@ main>.hero{display:none!important}
  body.app-page-mode.home-page-mode .hh-slide{padding-top:12px!important;padding-bottom:24px!important}
 }
 </style>
-</head>
+<style id="bazarama-reference-home-fix">
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode #mainContent{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 calc(90px + env(safe-area-inset-bottom))!important;background:#050b1b!important}
+ body.app-page-mode.home-page-mode #mainContent>*:not(#bazaramaReferenceHome){display:none!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome{display:block!important;margin:0!important;padding:0 0 24px!important;background:#050b1b!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-hero{height:310px!important;min-height:310px!important;margin:0!important;padding:14px 16px 18px!important;border-radius:0 0 18px 18px!important;background-image:linear-gradient(180deg,#080b1b18 0%,#080b1b10 42%,#050b1be8 100%),url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=1100&q=85')!important;background-position:center 48%!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-hero-copy{margin-top:105px!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-profile{position:relative!important;margin:-105px 12px 0!important;padding:12px 8px 14px!important;background:linear-gradient(90deg,#09152beF,#10132ceF)!important;border:1px solid #e34bd688!important;border-radius:16px!important;box-shadow:0 0 16px #e52ac755!important;z-index:2!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-profile img{width:66px!important;height:66px!important;flex:0 0 66px!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-profile>button{padding:8px 10px!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-tabs{padding:13px 12px 15px!important;background:#050b1b!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-section{padding:10px 13px 14px!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-video-card{flex-basis:39%!important;height:168px!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome .brh-live{margin-left:13px!important;margin-right:13px!important}
+}
+</style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
