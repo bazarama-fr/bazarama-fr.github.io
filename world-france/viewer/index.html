@@ -11,7 +11,8 @@
 h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-height:1.45;color:#c3d2e8;margin:5px 0}
 #status{font-size:12px;color:#75efff;margin-top:8px}#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#d4e4f6;margin-top:9px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-#controls{position:absolute;z-index:6;top:166px;left:12px;right:12px;display:flex;gap:8px;justify-content:center;pointer-events:none}#controls button{pointer-events:auto;border:1px solid #45d9ee;border-radius:999px;padding:10px 15px;background:rgba(8,18,35,.92);color:#eafaff;font-weight:700;font-size:12px;box-shadow:0 0 16px #16c9dd33}\n#hint{position:absolute;bottom:15px;left:12px;right:12px;text-align:center;color:#e5f6ff;font-size:11px;text-shadow:0 1px 5px #000;pointer-events:none}
+#controls{position:absolute;z-index:6;top:166px;left:12px;right:12px;display:flex;gap:8px;justify-content:center;pointer-events:none}#controls button{pointer-events:auto;border:1px solid #45d9ee;border-radius:999px;padding:10px 15px;background:rgba(8,18,35,.92);color:#eafaff;font-weight:700;font-size:12px;box-shadow:0 0 16px #16c9dd33}
+#hint{position:absolute;bottom:15px;left:12px;right:12px;text-align:center;color:#e5f6ff;font-size:11px;text-shadow:0 1px 5px #000;pointer-events:none}
 
 </style>
 </head>
@@ -23,7 +24,8 @@ h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-heig
 <div id="status">Initialisation du globe…</div>
 <div id="legend"><span><i class="dot" style="background:#5b7e57"></i>Terrain</span><span><i class="dot" style="background:#b9a58b"></i>Bâtiments</span><span><i class="dot" style="background:#3e9b64"></i>Végétation</span></div>
 </section>
-<nav id="controls"><button id="earthView" type="button">🌍 Vue Terre</button><button id="delleView" type="button">📍 Explorer Delle</button></nav>\n<div id="hint">Glisse pour tourner · pince pour zoomer · modèle expérimental</div>
+<nav id="controls"><button id="earthView" type="button">🌍 Vue Terre</button><button id="delleView" type="button">📍 Explorer Delle</button></nav>
+<div id="hint">Glisse pour tourner · pince pour zoomer · modèle expérimental</div>
 <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
 <script>
 (async()=>{
