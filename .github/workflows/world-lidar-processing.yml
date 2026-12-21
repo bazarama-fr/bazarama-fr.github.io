@@ -1,0 +1,251 @@
+name: BAZARAMA World - real Delle LiDAR processing
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/world-france-lidar-prototype
+    paths:
+      - "world-france/scripts/*.py"
+      - "world-france/viewer/index.html"
+      - ".github/workflows/world-lidar-processing.yml"
+
+concurrency:
+  group: bazarama-world-lidar-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  process-delle-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout isolated prototype branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/world-france-lidar-prototype
+
+      - name: Install PDAL and Python geospatial dependencies
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: lidar
+          create-args: >-
+            python=3.12
+            pdal
+            rasterio
+            numpy
+            scipy
+            trimesh
+            shapely
+            pyproj
+            scikit-learn
+          cache-environment: true
+
+      - name: Syntax-check World processing scripts
+        shell: bash -el {0}
+        run: |
+          python -m py_compile world-france/scripts/*.py
+
+      - name: Syntax-check Cesium viewer JavaScript
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("world-france/viewer/index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert scripts, "No inline viewer script found"
+          Path("/tmp/world-viewer.js").write_text("\n".join(scripts))
+          PY
+          node --check /tmp/world-viewer.js
+
+      - name: Verify PDAL COPC stages
+        shell: bash -el {0}
+        run: |
+          pdal --version
+          pdal --drivers | grep -E 'readers.copc|writers.copc|writers.gdal'
+
+      - name: Fetch real BD TOPO building footprints for Delle
+        shell: bash -el {0}
+        run: |
+          mkdir -p build
+          python world-france/scripts/fetch_bdtopo_buildings.py --bbox "7.0025943,47.5040203,7.0088679,47.5082713" --out build/delle-buildings.geojson
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("build/delle-buildings.geojson").read_text())
+          count = len(data["features"])
+          assert count > 0, "IGN BD TOPO returned no building footprints for the Delle AOI"
+          print("BD TOPO building footprints retrieved:", count)
+          print("Reported catalogue total:", data["metadata"]["reported_total"])
+          PY
+
+      - name: Inspect source COPC header and native bounds
+        shell: bash -el {0}
+        run: |
+          pdal info --metadata "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1001_6720_PTS_LAMB93_IGN69.copc.laz" | tee build/delle-source-metadata.json
+
+      - name: Extract a real Delle-area COPC sample by HTTP range
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/extract_remote_copc.py "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1001_6720_PTS_LAMB93_IGN69.copc.laz" --bounds "([1001200,1001600],[6719200,6719600])" --out build/delle-sample.copc.laz
+
+      - name: Validate extracted COPC metadata and classes
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/validate_lidar_tile.py build/delle-sample.copc.laz --out build/delle-sample-validation.json
+
+      - name: Build classified source layers and ground raster
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/process_lidar_tile.py build/delle-sample.copc.laz --resolution 0.5 --out-dir build/delle-processed
+
+      - name: Export classified vegetation points
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/export_vegetation_points.py build/delle-processed/low_vegetation.copc.laz build/delle-processed/medium_vegetation.copc.laz build/delle-processed/high_vegetation.copc.laz --out build/delle-processed/vegetation-points.csv
+
+      - name: Build clustered LiDAR canopy mesh
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_vegetation_glb.py build/delle-processed/vegetation-points.csv --out build/delle-processed/vegetation-delle.glb
+          test -s build/delle-processed/vegetation-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/delle-processed/vegetation-delle.report.json").read_text())
+          assert report["success"] is True
+          assert report["canopy_clusters"] > 0
+          print("Vegetation GLB verified:", report["canopy_clusters"], "canopy clusters")
+          PY
+
+      - name: Export measured building-class LiDAR points
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/export_building_points.py build/delle-processed/buildings.copc.laz --out build/delle-processed/building-points.csv
+
+      - name: Associate LiDAR roof points with BD TOPO footprints
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/analyze_roof_planes.py build/delle-buildings.geojson build/delle-processed/building-points.csv --out build/delle-processed/roof-plane-analysis.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("build/delle-processed/roof-plane-analysis.json").read_text())
+          print("Class-6 points:", r["input_class6_points"])
+          print("Points assigned to footprints:", r["points_assigned_to_footprints"])
+          print("Buildings with plane estimates:", r["buildings_with_plane_estimate"])
+          PY
+
+      - name: Reconstruct measured multi-plane roof facets
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_roof_facets.py build/delle-buildings.geojson build/delle-processed/building-points.csv --out build/delle-processed/roofs-delle.glb
+          test -s build/delle-processed/roofs-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("build/delle-processed/roofs-delle.report.json").read_text())
+          assert r["success"] is True
+          assert r["roof_facets"] > 0
+          assert r["triangles"] > 0
+          print("Roof facets verified:", r["roof_facets"], "planes across", r["buildings_with_roof_facets"], "buildings")
+          PY
+
+      - name: Convert measured ground raster into a GLB terrain mesh
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_terrain_glb.py build/delle-processed/ground-mnt.tif --out build/delle-processed/terrain-delle.glb --max-side 401
+          test -s build/delle-processed/terrain-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/delle-processed/terrain-delle.report.json").read_text())
+          assert report["success"] is True
+          assert report["triangles"] > 1000
+          assert report["upward_facing_normals"] is True
+          print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles; normals upward")
+          PY
+
+      - name: Build exact Lambert-93 and IGN69 georeference for Cesium
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_georeference.py build/delle-processed/terrain-delle.report.json --out build/delle-processed/georeference.json
+
+      - name: Build measured BD TOPO building-volume GLB
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_buildings_glb.py build/delle-buildings.geojson --out build/delle-processed/buildings-delle.glb --walls-only
+          test -s build/delle-processed/buildings-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/delle-processed/buildings-delle.report.json").read_text())
+          assert report["success"] is True
+          assert report["building_parts_meshed"] > 0
+          assert report["triangles"] > 0
+          print("Building GLB verified:", report["building_parts_meshed"], "building parts,", report["triangles"], "triangles")
+          PY
+
+      - name: Assemble standalone Cesium viewer bundle
+        shell: bash -el {0}
+        run: |
+          mkdir -p build/world-viewer/viewer build/world-viewer/assets/delle
+          cp world-france/viewer/index.html build/world-viewer/viewer/index.html
+          cp build/delle-processed/terrain-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/buildings-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/roofs-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/vegetation-delle.glb build/world-viewer/assets/delle/
+          cp build/delle-processed/georeference.json build/world-viewer/assets/delle/
+          cat > build/world-viewer/README.txt <<'EOF'
+          BAZARAMA WORLD - Delle Cesium prototype
+          Serve this directory over HTTP(S), then open viewer/index.html on a mobile browser.
+          The viewer loads assets/delle/*.glb and georeference.json.
+          No official BAZARAMA production deployment is performed by this workflow.
+          EOF
+          cd build && zip -qr bazarama-world-delle-viewer.zip world-viewer
+          test -s bazarama-world-delle-viewer.zip
+
+      - name: Publish generated Delle assets to the isolated prototype branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p world-france/assets/delle
+          cp build/delle-processed/terrain-delle.glb world-france/assets/delle/
+          cp build/delle-processed/buildings-delle.glb world-france/assets/delle/
+          cp build/delle-processed/roofs-delle.glb world-france/assets/delle/
+          cp build/delle-processed/vegetation-delle.glb world-france/assets/delle/
+          cp build/delle-processed/georeference.json world-france/assets/delle/
+          echo "Generated asset sizes:"
+          du -h world-france/assets/delle/*
+          if find world-france/assets/delle -type f -size +90M -print -quit | grep -q .; then
+            echo "An asset exceeds the safe GitHub file-size budget"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add world-france/assets/delle/
+          if git diff --cached --quiet; then
+            echo "No generated asset changes to publish."
+          else
+            git commit -m "Publish generated Delle 3D assets"
+            git push origin HEAD:feature/world-france-lidar-prototype
+          fi
+
+      - name: Upload real LiDAR sample, BD TOPO extract, derived layers and meshes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bazarama-world-delle-real-lidar-sample
+          path: |
+            build/delle-buildings.geojson
+            build/delle-sample.copc.laz
+            build/delle-sample.extract-report.json
+            build/delle-sample-validation.json
+            build/delle-processed/
+            build/bazarama-world-delle-viewer.zip
+            build/world-viewer/
+          if-no-files-found: warn
+          retention-days: 14
