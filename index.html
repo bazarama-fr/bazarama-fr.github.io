@@ -10282,7 +10282,19 @@ window.bazaWorldInit=async function(){
  if(!target||bazaWorldMapInstance||bazaWorldMapLoading)return;
  bazaWorldMapLoading=true;
  try{
-  const ml=await import("https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs");
+  if(state)state.textContent="Connexion au moteur cartographique…";
+  const loadWithTimeout=(url,ms)=>Promise.race([
+   import(url),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error("Le CDN cartographique ne répond pas.")),ms))
+  ]);
+  let ml;
+  try{
+   ml=await loadWithTimeout("https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs",9000);
+  }catch(primaryError){
+   console.warn("CDN principal MapLibre indisponible, bascule UNPKG:",primaryError);
+   if(state)state.textContent="Second serveur cartographique…";
+   ml=await loadWithTimeout("https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs",9000);
+  }
   if(!document.getElementById("bazaWorldMap"))return;
   bazaWorldMapInstance=new ml.Map({
    container:target,
@@ -10586,7 +10598,8 @@ window.bazaWorldInit=async function(){
    if(state&&window.bazaWorldProps)state.textContent="Globe 3D connecté · monde entier";
    setTimeout(()=>{if(bazaWorldMapInstance)bazaWorldMapInstance.resize()},220);
   });
-  bazaWorldMapInstance.on("load",()=>{if(state&&state.textContent.includes("Chargement"))state.textContent="Carte chargée · synchronisation des secrets…"});
+  bazaWorldMapInstance.on("load",()=>{if(state)state.textContent="Carte chargée · synchronisation des secrets…"});
+  bazaWorldMapInstance.on("idle",()=>{if(state&&state.textContent.includes("Carte chargée"))state.textContent="Globe 3D connecté · monde entier"});
   bazaWorldMapInstance.on("error",e=>{console.warn("BAZARAMA WORLD map:",e.error||e);if(state&&/Chargement|Connexion|Carte chargée/.test(state.textContent))state.textContent="Carte en erreur · nouvelle tentative nécessaire"});
  }catch(error){
   console.error("BAZARAMA WORLD impossible à charger:",error);
