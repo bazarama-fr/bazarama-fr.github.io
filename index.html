@@ -4665,7 +4665,7 @@ main>.hero{display:none!important}
   <img id="brhAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil">
   <div class="brh-profile-main">
    <div class="brh-profile-copy"><strong><span id="brhName">Bienvenue sur BAZARAMA</span> <b class="brh-verified" aria-label="Compte vérifié">✓</b></strong><small id="brhCreatorLabel">Créateur BAZARAMA 🔥</small><span id="brhLocation">France</span><span class="brh-level">👑 CRÉATEUR BAZARAMA</span></div>
-   <div class="brh-stats"><span><b id="brhFollowers">—</b><small>Abonnés</small></span><span><b id="brhFollowing">—</b><small>Abonnements</small></span><span><b id="brhViews">—</b><small>Vues</small></span></div>
+   <div class="brh-stats"><span><b id="brhFollowers">—</b><small>Abonnés</small></span><span><b id="brhFollowing">—</b><small>Abonnements</small></span><span><b id="brhViews">—</b><small>J’aime</small></span></div>
   </div>
   <div class="brh-profile-actions"><button type="button" onclick="mobileNavigate('account')">Suivre</button><button type="button" aria-label="Envoyer un message" onclick="openCommunity()">▢</button></div>
  </div>
@@ -9068,14 +9068,20 @@ async function loadBazaramaReferenceHome(){
    const [{data:p},{count:followersCount,error:followersError},{count:followingCount,error:followingError},{count:viewsCount,error:viewsError}]=await Promise.all([
     db.from("profiles").select("display_name,avatar_url,city").eq("id",currentUser.id).maybeSingle(),
     db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
-    db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
-    db.from("creator_view_events").select("id",{count:"exact",head:true}).eq("creator_id",currentUser.id)
+    db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id)
    ]);
    if(p){name=p.display_name||name;avatar=p.avatar_url||avatar;$("brhLocation").textContent=p.city||"Membre de la communauté"}
    const fmt=n=>Number(n||0).toLocaleString("fr-FR");
    $("brhFollowers").textContent=followersError?"—":fmt(followersCount);
    $("brhFollowing").textContent=followingError?"—":fmt(followingCount);
-   $("brhViews").textContent=viewsError?"—":fmt(viewsCount);
+   const {data:myPosts,error:myPostsError}=await db.from("social_posts").select("id").eq("author_id",currentUser.id);
+   let likesCount=0,likesError=myPostsError;
+   const myPostIds=(myPosts||[]).map(post=>post.id).filter(Boolean);
+   if(!likesError&&myPostIds.length){
+    const likesResult=await db.from("social_likes").select("post_id",{count:"exact",head:true}).in("post_id",myPostIds);
+    likesCount=likesResult.count||0;likesError=likesResult.error;
+   }
+   $("brhViews").textContent=likesError?"—":fmt(likesCount);
   }else{
    $("brhFollowers").textContent="—";$("brhFollowing").textContent="—";$("brhViews").textContent="—";
   }
