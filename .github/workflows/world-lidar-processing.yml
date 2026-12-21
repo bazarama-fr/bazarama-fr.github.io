@@ -38,6 +38,12 @@ jobs:
           pdal --version
           pdal --drivers | grep -E 'readers.copc|writers.copc|writers.gdal'
 
+      - name: Inspect source COPC header and native bounds
+        shell: bash -el {0}
+        run: |
+          mkdir -p build
+          pdal info --metadata "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1000_6719_PTS_LAMB93_IGN69.copc.laz" | tee build/delle-source-metadata.json
+
       - name: Extract a real Delle-area COPC sample by HTTP range
         shell: bash -el {0}
         run: |
