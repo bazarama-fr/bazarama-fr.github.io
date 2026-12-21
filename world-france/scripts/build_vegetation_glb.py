@@ -9,7 +9,7 @@ from sklearn.cluster import DBSCAN
 
 def main() -> int:
     p=argparse.ArgumentParser()
-    p.add_argument("input",type=Path)
+    p.add_argument("inputs",nargs="+",type=Path)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--eps",type=float,default=2.2)
     p.add_argument("--min-points",type=int,default=18)
@@ -25,7 +25,7 @@ def main() -> int:
       raise SystemExit(f"Not enough vegetation points: {len(points)}")
     xyz=np.asarray(points,dtype=np.float64)
     # Deterministic voxel reduction bounds memory on dense canopy returns.
-    voxel=np.floor(xyz/0.75).astype(np.int64)
+    # Convert Lambert-93 source coordinates into a shared local origin.\n    origin_x,origin_y=1000300.0,6718500.0\n    xyz[:,0]-=origin_x\n    xyz[:,1]-=origin_y\n    voxel=np.floor(xyz/0.75).astype(np.int64)
     _,keep=np.unique(voxel,axis=0,return_index=True)
     xyz=xyz[np.sort(keep)]
     if len(xyz)>a.max_points:
@@ -56,7 +56,7 @@ def main() -> int:
     if made==0: raise SystemExit("No vegetation clusters met the minimum point count.")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     scene.export(a.out)
-    report={"success":True,"input_points":len(points),"points_after_voxel_reduction":len(xyz),"canopy_clusters":made,"eps_m":a.eps,"minimum_points":a.min_points,"output":str(a.out),"limitations":["Ellipsoidal canopy proxies from LiDAR vegetation points; not individual botanical tree models.","No trunks, species identification, or photorealistic foliage textures.","Clusters can combine adjacent trees where crowns touch."]}
+    report={"success":True,"input_points":len(points),"points_after_voxel_reduction":len(xyz),"canopy_clusters":made,"eps_m":a.eps,"minimum_points":a.min_points,"output":str(a.out),"local_origin_lambert93":[origin_x,origin_y],"coordinates":"local XY in metres; Z remains IGN69 absolute","limitations":["Ellipsoidal canopy proxies from LiDAR vegetation points; not individual botanical tree models.","No trunks, species identification, or photorealistic foliage textures.","Clusters can combine adjacent trees where crowns touch."]}
     a.out.with_suffix(".report.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
     return 0
