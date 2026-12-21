@@ -23,6 +23,7 @@ Official references:
 - https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd
 - https://www.data.gouv.fr/datasets/mnt-lidar-hd
 - https://www.data.gouv.fr/datasets/mnh-lidar-hd
+- WFS API reference: https://www.data.gouv.fr/dataservices/api-geoplateforme-diffusion-dobjets-wfs
 
 ## Required preflight for Delle
 
@@ -35,6 +36,16 @@ Do not assume coverage from the national programme description. Query the curren
 - CRS / vertical reference;
 - licence and attribution requirements;
 - missing-data / restricted-area flags.
+
+A first automated WFS check is provided:
+
+```bash
+python3 world-france/scripts/check_ign_coverage.py
+```
+
+It requests WFS GetCapabilities, discovers advertised LiDAR-HD tile/metadata layers, then asks for feature counts inside a small Delle bounding box. It uses only Python's standard library and does not download any point-cloud data. Save the JSON output with the prototype's source manifest. A positive feature count is only a catalogue hit: the selected tile's download URL, file integrity, CRS, date and licence still need independent validation. A zero result or WFS exception is not proof of no coverage; inspect the current IGN download catalogue as a second path.
+
+**Current research warning:** IGN's WFS layer names have changed over time. An IGN staff reply reported the four `IGNF_*‑LIDAR-HD:dalle` layers in late 2025, while later 2026 community reports describe layer disappearance/metadata-layer workarounds. Treat GetCapabilities as the runtime source of truth; do not hard-code an old layer name or claim Delle coverage until the script has actually been run and the returned tile metadata inspected.
 
 The area of interest should start as a small Delle town-centre rectangle (roughly 2 km × 2 km), then expand only after the first tile pipeline succeeds. Do not fetch a whole 50 km acquisition block or all France for the prototype.
 
