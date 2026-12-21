@@ -10341,6 +10341,9 @@ window.bazaWorldInit=async function(){
        bazaWorldMapInstance.setPaintProperty(layer.id,"background-color","#17113d");
        return;
       }
+      if(type==="fill"&&/building/.test(id+" "+sourceLayer)){
+       try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-rounded-corner-distance",3)}catch(_){}
+      }
       if(type==="fill"){
        let color="#a9d8b8",outline="#5e9f9e",opacity=0.98;
        if(/water|ocean|lake|river|sea/.test(id+" "+sourceLayer)){color="#42d9ee";outline="#00aee8";opacity=1;}
