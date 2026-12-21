@@ -2,75 +2,134 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BAZARAMA WORLD · Delle 3D</title>
-<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Widgets/widgets.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>BAZARAMA WORLD · Globe 3D</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.css">
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}html,body,#cesiumContainer{width:100%;height:100%;margin:0;overflow:hidden;background:#07101d}
-#panel{position:absolute;z-index:5;top:12px;left:12px;right:12px;max-width:390px;padding:14px 15px;border:1px solid #35d7e8;border-radius:16px;background:linear-gradient(145deg,rgba(8,18,35,.94),rgba(25,10,42,.88));box-shadow:0 0 25px #16c9dd33;backdrop-filter:blur(12px)}
-h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-height:1.45;color:#c3d2e8;margin:5px 0}
-#status{font-size:12px;color:#75efff;margin-top:8px}#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#d4e4f6;margin-top:9px}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050914}
+#map{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#102b48 0,#07111f 52%,#02040b 100%)}
+#panel{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;max-width:520px;margin:auto;padding:14px 16px;border:1px solid #35d7e8;border-radius:17px;background:linear-gradient(145deg,rgba(8,18,35,.94),rgba(25,10,42,.91));box-shadow:0 0 25px #16c9dd33;backdrop-filter:blur(12px);pointer-events:none}
+h1{font-size:clamp(16px,4.4vw,21px);margin:0 0 5px;letter-spacing:.07em}
+h1 span{color:#50eaff}
+p{font-size:13px;line-height:1.45;color:#c3d2e8;margin:5px 0}
+#status{font-size:12px;color:#75efff;margin-top:8px;min-height:17px}
+#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#d4e4f6;margin-top:9px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-#hint{position:absolute;bottom:15px;left:12px;right:12px;text-align:center;color:#e5f6ff;font-size:11px;text-shadow:0 1px 5px #000;pointer-events:none}
-
+#controls{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 178px);left:10px;right:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;pointer-events:none}
+#controls button{pointer-events:auto;border:1px solid #45d9ee;border-radius:999px;padding:11px 15px;background:rgba(8,18,35,.94);color:#eafaff;font-weight:700;font-size:13px;box-shadow:0 0 16px #16c9dd33;min-height:42px}
+#controls button:active{transform:scale(.97);background:#12304a}
+#hint{position:absolute;z-index:4;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;right:12px;text-align:center;color:#e5f6ff;font-size:11px;text-shadow:0 1px 5px #000;pointer-events:none}
+#map-error{display:none;position:absolute;z-index:8;left:16px;right:16px;bottom:60px;padding:12px;border:1px solid #ff7b8b;border-radius:12px;background:#260e1beF;color:#ffe9ed;font-size:12px}
+.maplibregl-ctrl-bottom-right{right:8px;bottom:8px}
+.maplibregl-ctrl-attrib{background:rgba(5,9,20,.78)!important;color:#d8e9f8!important}
+.maplibregl-ctrl-attrib a{color:#8cecff!important}
+@media(max-height:650px){#panel{padding:10px 13px}#controls{top:155px}p{font-size:11px}#legend{margin-top:5px}}
 </style>
 </head>
 <body>
-<div id="cesiumContainer"></div>
+<div id="map" role="application" aria-label="Globe terrestre interactif BAZARAMA WORLD"></div>
 <section id="panel">
-<h1>BAZARAMA WORLD <span style="color:#50eaff">/ DELLE 3D</span></h1>
-<p>Prototype géospatial IGN · terrain LiDAR HD · bâtiments BD TOPO · végétation classifiée.</p>
-<div id="status">Initialisation du globe…</div>
-<div id="legend"><span><i class="dot" style="background:#5b7e57"></i>Terrain</span><span><i class="dot" style="background:#b9a58b"></i>Bâtiments</span><span><i class="dot" style="background:#3e9b64"></i>Végétation</span></div>
+<h1>BAZARAMA WORLD <span>/ GLOBE 3D</span></h1>
+<p>Explore la planète entière, découvre les villes et rapproche-toi du relief.</p>
+<div id="status" aria-live="polite">Chargement de la carte mondiale…</div>
+<div id="legend"><span><i class="dot" style="background:#5b9c79"></i>Relief</span><span><i class="dot" style="background:#f0c58b"></i>Villes</span><span><i class="dot" style="background:#50eaff"></i>Routes</span></div>
 </section>
-<div id="hint">Glisse pour tourner · pince pour zoomer · modèle expérimental</div>
-<script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
-<script>
+<nav id="controls" aria-label="Navigation du globe">
+<button id="earthView" type="button">🌍 Vue Terre</button>
+<button id="delleView" type="button">📍 Explorer Delle</button>
+</nav>
+<div id="hint">Glisse pour tourner · pince pour zoomer · deux doigts pour incliner</div>
+<div id="map-error" role="alert"></div>
+<script type="module">
+const status=document.getElementById("status");
+const errorBox=document.getElementById("map-error");
+const setStatus=(message)=>{status.textContent=message};
+const showError=(message)=>{errorBox.style.display="block";errorBox.textContent=message};
+const loadModule=async(url,timeout=16000)=>Promise.race([
+ import(url),
+ new Promise((_,reject)=>setTimeout(()=>reject(new Error("Délai dépassé pendant le chargement du moteur cartographique.")),timeout))
+]);
 (async()=>{
- const status=document.getElementById("status");
- const setStatus=s=>status.textContent=s;
+ let maplibregl;
  try{
-  const viewer=new Cesium.Viewer("cesiumContainer",{
-   animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,
-   sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,
-   selectionIndicator:false,shouldAnimate:false,terrainProvider:new Cesium.EllipsoidTerrainProvider(),
-   imageryProvider:new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"})
+  try{maplibregl=await loadModule("https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs")}
+  catch(first){console.warn("CDN UNPKG indisponible, essai jsDelivr",first);maplibregl=await loadModule("https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs")}
+  setStatus("Connexion aux cartes OpenFreeMap…");
+  const map=new maplibregl.Map({
+   container:"map",
+   style:"https://tiles.openfreemap.org/styles/liberty",
+   center:[2.5,25],
+   zoom:1.45,
+   minZoom:0.8,
+   maxZoom:19,
+   maxPitch:80,
+   pitch:0,
+   bearing:0,
+   antialias:true,
+   attributionControl:true,
+   cooperativeGestures:false,
+   dragPan:true,
+   touchZoomRotate:true,
+   renderWorldCopies:false
   });
-  viewer.scene.globe.depthTestAgainstTerrain=false;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString("#07101d");
-  const response=await fetch("../assets/delle/georeference.json");
-  if(!response.ok) throw new Error("georeference.json absent. Ajoute les fichiers de l'artefact dans world-france/assets/delle/.");
-  const geo=await response.json();
-  if(!geo.success) throw new Error("Le manifeste géographique n'est pas validé.");
-  const o=geo.ecef_origin_m,b=geo.basis_ecef_per_local_m;
-  // basis_ecef_per_local_m stores east, north and up as rows.
-  // Cesium.Matrix4's constructor expects its matrix values in column-major order.
-  const frame=new Cesium.Matrix4(
-   b[0][0],b[0][1],b[0][2],o[0],
-   b[1][0],b[1][1],b[1][2],o[1],
-   b[2][0],b[2][1],b[2][2],o[2],
-   0,0,0,1
-  );
-  const shifted=Cesium.Matrix4.multiplyByTranslation(frame,new Cesium.Cartesian3(0,0,-geo.ign69_origin_m),new Cesium.Matrix4());
-  const load=async(file,matrix,label)=>{
-   const url="../assets/delle/"+file;
-   const model=await Cesium.Model.fromGltfAsync({url,modelMatrix:matrix,upAxis:Cesium.Axis.Z,forwardAxis:Cesium.Axis.X});
-   viewer.scene.primitives.add(model);
-   setStatus(label+" chargé");
-   return model;
-  };
-  setStatus("Référencement géodésique RAF20 validé · chargement du terrain…");
-  await load("terrain-delle.glb",frame,"Terrain");
-  try{await load("buildings-delle.glb",shifted,"Bâtiments")}catch(e){console.warn(e);setStatus("Terrain chargé · bâtiments absents")}
-  try{await load("roofs-delle.glb",shifted,"Toitures")}catch(e){console.warn(e)}
-  try{await load("vegetation-delle.glb",shifted,"Végétation")}catch(e){console.warn(e)}
-  // The LiDAR crop is offset from the Lambert-93 origin: its centre is near local (1100, 900).
-  const center=Cesium.Matrix4.multiplyByPoint(frame,new Cesium.Cartesian3(1100,900,5),new Cesium.Cartesian3());
-  viewer.camera.lookAt(center,new Cesium.HeadingPitchRange(0,-0.65,1100));
-  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
-  viewer.scene.requestRender();
-  setStatus("Scène Delle chargée · navigation libre");
- }catch(e){console.error(e);setStatus("À préparer : "+e.message)}
+  window.bazaramaWorldMap=map;
+  let terrainReady=false;
+  map.on("error",event=>{
+   const message=event?.error?.message||"Une ressource cartographique n'a pas répondu.";
+   console.warn("BAZARAMA WORLD map error:",message);
+   if(!map.isStyleLoaded())setStatus("Chargement de la carte… "+message);
+  });
+  map.on("style.load",()=>{
+   try{map.setProjection({type:"globe"})}catch(e){console.warn("Projection globe:",e)}
+   try{
+    if(!map.getSource("baza-world-dem"))map.addSource("baza-world-dem",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json",tileSize:512,attribution:"© Mapterhorn"});
+    if(!map.getSource("baza-world-hillshade-dem"))map.addSource("baza-world-hillshade-dem",{type:"raster-dem",url:"https://tiles.mapterhorn.com/tilejson.json",tileSize:512,attribution:"© Mapterhorn"});
+    map.setTerrain({source:"baza-world-dem",exaggeration:1.15});
+    const firstSymbol=map.getStyle().layers.find(layer=>layer.type==="symbol")?.id;
+    if(!map.getLayer("baza-world-hillshade"))map.addLayer({
+     id:"baza-world-hillshade",type:"hillshade",source:"baza-world-hillshade-dem",
+     paint:{"hillshade-exaggeration":0.32,"hillshade-shadow-color":"#34465b","hillshade-highlight-color":"#d9f4e8","hillshade-accent-color":"#718b9b"}
+    },firstSymbol);
+    terrainReady=true;
+   }catch(e){console.warn("Relief non disponible, carte vectorielle conservée:",e)}
+   try{
+    const layers=map.getStyle().layers||[];
+    const buildings=layers.find(layer=>layer.type==="fill-extrusion");
+    if(buildings){
+     map.setPaintProperty(buildings.id,"fill-extrusion-opacity",0.92);
+     map.setPaintProperty(buildings.id,"fill-extrusion-color","#9c8bca");
+    }else if(map.getStyle().sources?.openmaptiles){
+     const firstSymbol=layers.find(layer=>layer.type==="symbol")?.id;
+     map.addLayer({id:"baza-world-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:14,filter:["all",["has","render_height"]],paint:{
+      "fill-extrusion-color":"#a99bca",
+      "fill-extrusion-height":["coalesce",["get","render_height"],8],
+      "fill-extrusion-base":["coalesce",["get","render_min_height"],0],
+      "fill-extrusion-opacity":0.88
+     }},firstSymbol);
+    }
+   }catch(e){console.warn("Bâtiments 3D indisponibles à ce zoom:",e)}
+   setStatus(terrainReady?"Globe mondial chargé · relief 3D activé":"Carte mondiale chargée · relief en mode simplifié");
+  });
+  map.on("load",()=>{
+   setStatus("Carte mondiale chargée · finalisation du relief…");
+   map.resize();
+  });
+  map.on("idle",()=>{
+   if(map.isStyleLoaded()&&status.textContent.startsWith("Carte mondiale"))errorBox.style.display="none";
+  });
+  const earth=()=>map.flyTo({center:[2.5,25],zoom:1.45,pitch:0,bearing:0,duration:1600,essential:true});
+  const delle=()=>map.flyTo({center:[7.03,47.5],zoom:13.8,pitch:62,bearing:-18,duration:2200,essential:true});
+  document.getElementById("earthView").addEventListener("click",earth);
+  document.getElementById("delleView").addEventListener("click",delle);
+  window.addEventListener("resize",()=>map.resize(),{passive:true});
+ }catch(e){
+  console.error("BAZARAMA WORLD initialization failed:",e);
+  setStatus("Impossible de charger le moteur cartographique.");
+  showError("Le globe n'a pas pu démarrer. Vérifie la connexion puis recharge la page. Détail : "+(e?.message||e));
+ }
 })();
 </script>
 </body>
