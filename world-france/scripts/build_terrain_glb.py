@@ -20,7 +20,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("raster", type=Path)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--max-side", type=int, default=401)\n    parser.add_argument("--origin-x", type=float, default=1000300.0)\n    parser.add_argument("--origin-y", type=float, default=6718500.0)
+    parser.add_argument("--max-side", type=int, default=401)
+    parser.add_argument("--origin-x", type=float, default=1000300.0)\n    parser.add_argument("--origin-y", type=float, default=6718500.0)
     parser.add_argument("--vertical-exaggeration", type=float, default=1.0)
     args = parser.parse_args()
     if args.max_side < 2:
