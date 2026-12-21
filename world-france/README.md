@@ -44,7 +44,7 @@ A first automated WFS check is provided:
 python3 world-france/scripts/check_ign_coverage.py
 ```
 
-It queries the explicit IGN metadata layer `IGNF_LIDAR-HD_METADONNEE:metadata` with a spatial WFS GetFeature request, then independently queries the MTD consolidated STAC collection `lidarhd` as fallback/cross-check. It extracts any published point-cloud and derived-raster download links (`url_npl`, `url_mnt`, `url_mns`, `url_mnh`, or STAC assets). It uses only Python's standard library and does not download point-cloud data. Save the JSON output with the prototype's source manifest. A catalogue hit is not proof that the linked file is currently downloadable or valid: check HTTP status, file integrity, CRS, vertical datum, acquisition date, point classes and licence before processing. If both catalogues fail, inspect the official download interface manually; do not infer missing coverage from a service error.
+It queries the explicit IGN metadata layer `IGNF_LIDAR-HD_METADONNEE:metadata` with a spatial WFS GetFeature request in Lambert-93 (EPSG:2154), following the coordinate convention used in IGN/INRAE extraction examples. It independently queries the Theia consolidated STAC collection `lidarhd` as fallback/cross-check using WGS84. It extracts published point-cloud and derived-raster links (`url_npl`, `url_mnt`, `url_mns`, `url_mnh`, or STAC assets) and normalizes IGN download URLs to the recommended `/chunk/telechargement/` route for subsequent remote point-cloud access. It uses only Python's standard library and does not download point-cloud data. Save the JSON output with the prototype's source manifest. A catalogue hit is not proof that the linked file is currently downloadable or valid: check HTTP status, file integrity, CRS, vertical datum, acquisition date, point classes and licence before processing. If both catalogues fail, inspect the official download interface manually; do not infer missing coverage from a service error.
 
 **Current research update:** the IGN metadata WFS layer is explicitly documented by the INRAE LiDAR HD tutorial as the recommended source for tile footprints and links to point clouds and derived rasters. The same tutorial documents the MTD STAC catalogue as a consolidated, regularly updated source. The IGN metadata service is described by IGN staff as a newer, still evolving resource, so the script records failures and cross-checks STAC rather than silently treating an empty WFS response as no coverage. The metadata field names documented by INRAE include `url_npl`, `url_mnt`, `url_mns` and `url_mnh`.
 
@@ -106,3 +106,29 @@ This helper requires the PDAL command-line tool. It records file size, PDAL vers
 - MTD consolidated STAC catalogue: https://browser.stac.teledetection.fr/collections/lidarhd
 - STAC API root: https://api.stac.teledetection.fr
 - IGN download service source/OpenAPI: https://github.com/IGNF/cartes.gouv.fr-telechargement
+
+
+## Remote extraction without downloading whole source tiles
+
+The LiDAR HD COPC tiles are spatially indexed. For later processing, PDAL can read only points inside a local bounding box from a remote COPC URL, using `readers.copc` with `bounds`. PDAL Wrench also documents clipping against remote Virtual Point Clouds (VPC) using the IGN `/chunk/telechargement/` route. This can reduce transfer and storage for a small Delle test area, but it is a processing-stage operation, not a browser feature.
+
+Reference workflow (adapt the bounds to the selected Delle tile and keep EPSG:2154):
+```json
+[
+  {
+    "type": "readers.copc",
+    "filename": "https://data.geopf.fr/chunk/telechargement/<verified-copc-url>",
+    "bounds": "([1000932,1002879],[6717135,6720349])"
+  },
+  {
+    "type": "writers.copc",
+    "filename": "delle-extract.copc.laz"
+  }
+]
+```
+
+Do not run this template until a real `url_npl` has been returned by the catalogue and its CRS and availability have been checked. The placeholder URL is deliberately not a real download link.
+
+Technical references:
+- INRAE LiDAR HD tutorial: https://lidar.pages-forge.inrae.fr/lidarHD/articles/lidarHD.html
+- PDAL / PDAL Wrench remote extraction guide: https://gist.github.com/esgn/4bbf298ad76f4d72e9f3c133cbc96cf1
