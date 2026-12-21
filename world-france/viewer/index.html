@@ -101,7 +101,7 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
    touchZoomRotate:true,
    renderWorldCopies:false
   });
-  window.bazaramaWorldMap=map;
+  window.bazaramaWorldMap=map;window.bazaramaWorldMarker=maplibregl.Marker;
   let terrainReady=false;
   map.on("error",event=>{
    const message=event?.error?.message||"Une ressource cartographique n'a pas répondu.";
@@ -240,7 +240,7 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
    rows=presence.map(x=>({...x,...(profiles.get(x.user_id)||{}),world_avatar:avatars.get(x.user_id)}));
    rows.forEach(p=>{
     const node=document.createElement("div");node.className="scw-marker";node.innerHTML=p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p.display_name||p.username||"B").slice(0,1).toUpperCase());
-    const marker=new window.bazaramaWorldMap.constructor.Marker({element:node,anchor:"bottom"}).setLngLat([p.longitude,p.latitude]).addTo(window.bazaramaWorldMap);markers.push(marker);
+    const marker=new window.bazaramaWorldMarker({element:node,anchor:"bottom"}).setLngLat([p.longitude,p.latitude]).addTo(window.bazaramaWorldMap);markers.push(marker);
    });
    showMembersList();setStatus(rows.length+" membre(s) visible(s) selon leurs réglages");
   }catch(e){console.warn("Social World members:",e);showPanel('<h2>👥 Membres</h2><p>Les positions partagées ne sont pas accessibles pour le moment. La carte reste disponible.</p>');setStatus("Chargement des membres indisponible")}
@@ -276,14 +276,14 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
   const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>📍 Souvenirs</h2><p>Connecte-toi pour retrouver tes souvenirs géolocalisés.</p>');return}
   const {data,error}=await db.from("baza_world_memories").select("id,title,caption,latitude,longitude,media_url,visibility,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(60);
   if(error){showPanel('<h2>📍 Souvenirs</h2><p>Impossible de charger tes souvenirs pour le moment.</p>');return}
-  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="✦";el.style.borderColor="#ffcf67";const mk=new window.bazaramaWorldMap.constructor.Marker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
+  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="✦";el.style.borderColor="#ffcf67";const mk=new window.bazaramaWorldMarker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
   showPanel('<h2>📍 Mes souvenirs</h2>'+(items.length?items.map(m=>'<div class="scw-row"><div class="scw-avatar">✦</div><div class="scw-meta"><strong>'+esc(m.title)+'</strong><small>'+esc(m.caption||"Souvenir personnel")+'</small></div></div>').join(""):'<p>Tu n’as pas encore enregistré de souvenir sur la carte.</p>')+'<p>Les souvenirs restent privés selon les autorisations de ton compte.</p>');
  }
  async function loadFootsteps(){
   const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>👣 Mes visites</h2><p>Connecte-toi pour retrouver ton historique personnel.</p>');return}
   const {data,error}=await db.from("baza_world_footsteps").select("id,latitude,longitude,city_name,visited_at").eq("user_id",user.id).order("visited_at",{ascending:false}).limit(100);
   if(error){showPanel('<h2>👣 Mes visites</h2><p>Impossible de charger ton historique pour le moment.</p>');return}
-  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="👣";el.style.borderColor="#70e7ff";const mk=new window.bazaramaWorldMap.constructor.Marker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
+  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="👣";el.style.borderColor="#70e7ff";const mk=new window.bazaramaWorldMarker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
   showPanel('<h2>👣 Mes visites</h2>'+(items.length?items.map(m=>'<div class="scw-row"><div class="scw-avatar">👣</div><div class="scw-meta"><strong>'+esc(m.city_name||"Lieu visité")+'</strong><small>'+new Date(m.visited_at).toLocaleDateString("fr-FR")+'</small></div></div>').join(""):'<p>Aucune visite enregistrée pour le moment.</p>'));
  }
  async function loadActivity(){const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>✨ Activité</h2><p>Connecte-toi pour retrouver les activités de ton réseau.</p>');return}const {data,error}=await db.from("social_posts").select("id,user_id,content,created_at").order("created_at",{ascending:false}).limit(20);if(error){showPanel('<h2>✨ Activité</h2><p>Le fil d’activité n’est pas accessible pour le moment.</p>');return}showPanel('<h2>✨ Activité de la communauté</h2>'+(data?.length?data.map(x=>'<div class="scw-row"><div class="scw-avatar">✦</div><div class="scw-meta"><strong>Nouvelle publication</strong><small>'+new Date(x.created_at).toLocaleString("fr-FR")+'</small></div></div>').join(""):'<p>Aucune activité récente à afficher.</p>'))}
