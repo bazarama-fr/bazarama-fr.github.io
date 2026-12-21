@@ -10497,8 +10497,11 @@ window.bazaWorldInit=async function(){
      };
      const clearMeshes=()=>{meshes.forEach(mesh=>{mesh.count=0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true})};
      const rebuild=()=>{
-      if(!map||!map.getStyle()||map.getZoom()<14.2){clearMeshes();villageCount=0;setBaseBuildingFallback(true);map.triggerRepaint();return}
-      if(!map.isSourceLoaded(sourceId))return;
+      if(!map||!map.getStyle())return;
+      /* Garder le décor détaillé à un zoom légèrement plus large. Ne jamais vider
+         les maisons pendant le chargement transitoire des tuiles. */
+      if(map.getZoom()<13.5){clearMeshes();villageCount=0;setBaseBuildingFallback(true);map.triggerRepaint();return}
+      if(!map.isSourceLoaded(sourceId)){scheduleRebuild();return;}
       let features=[];
       try{
        /* Read every loaded building feature in the vector tiles, then merge the
@@ -10508,6 +10511,8 @@ window.bazaWorldInit=async function(){
        features=fromTiles.concat(fromScreen);
       }catch(err){console.debug("Lecture des empreintes bâtiments en attente",err);return}
       const seen=new Set(),houses=[];
+      /* Les identifiants MVT ne sont pas uniques entre tuiles : une déduplication
+         par ID seul supprimait des maisons entières. On utilise l'emprise réelle. */
       for(const feature of features){
        if(!feature.geometry||!["Polygon","MultiPolygon"].includes(feature.geometry.type))continue;
        const rings=feature.geometry.type==="Polygon"?[feature.geometry.coordinates?.[0]]:(feature.geometry.coordinates||[]).map(poly=>poly?.[0]);
@@ -10516,16 +10521,25 @@ window.bazaWorldInit=async function(){
        let minLon=180,maxLon=-180,minLat=90,maxLat=-90,sumLon=0,sumLat=0,n=0;
        ring.slice(0,-1).forEach(pt=>{const lon=Number(pt[0]),lat=Number(pt[1]);if(!Number.isFinite(lon)||!Number.isFinite(lat))return;minLon=Math.min(minLon,lon);maxLon=Math.max(maxLon,lon);minLat=Math.min(minLat,lat);maxLat=Math.max(maxLat,lat);sumLon+=lon;sumLat+=lat;n++});
        if(!n)continue;
-       const lon=sumLon/n,lat=sumLat/n,key=feature.id!=null?String(feature.id):lon.toFixed(5)+":"+lat.toFixed(5);
+       const lon=sumLon/n,lat=sumLat/n;
+       const key=[lon.toFixed(5),lat.toFixed(5),minLon.toFixed(5),maxLon.toFixed(5),minLat.toFixed(5),maxLat.toFixed(5)].join(":");
        if(seen.has(key))continue;seen.add(key);
        const width=(maxLon-minLon)*111320*Math.cos(lat*Math.PI/180),depth=(maxLat-minLat)*111320;
        const area=width*depth;
        if(width<3.2||depth<3.2||width>60||depth>60||area<14||area>1800)continue;
        if(lat<-78||lat>78)continue;
-       houses.push({lon,lat,width:Math.max(5,Math.min(22,width)),depth:Math.max(5,Math.min(22,depth)),key,props:feature.properties||{}});
-       if(houses.length>=CAP)break;
+       const point=map.project([lon,lat]),center=map.project(map.getCenter());
+       const distance=Math.hypot(point.x-center.x,point.y-center.y);
+       houses.push({lon,lat,width:Math.max(5,Math.min(22,width)),depth:Math.max(5,Math.min(22,depth)),key,distance,props:feature.properties||{}});
       }
-      const signature=houses.map(h=>h.key).join("|");
+      /* Priorité aux bâtiments proches du centre de l'écran, plutôt qu'aux
+         premiers objets arbitraires renvoyés par les tuiles. */
+      houses.sort((a,b)=>a.distance-b.distance);
+      if(houses.length>CAP)houses.length=CAP;
+      const signature=houses.map(h=>h.key).sort().join("|");
+      /* Une réponse momentanément vide pendant un changement de tuile ne doit
+         pas effacer un village déjà dessiné. Le prochain idle/sourcedata réessaiera. */
+      if(!houses.length&&villageCount){scheduleRebuild();return}
       if(signature===lastKey)return;
       lastKey=signature;
       clearMeshes();
@@ -10617,10 +10631,17 @@ window.bazaWorldInit=async function(){
      const firstSymbol=map.getStyle().layers.find(layer=>layer.type==="symbol")?.id;
      map.addLayer(villageLayer,firstSymbol);
      window.bazaWorldVillageLayer=villageLayer;
-     let refreshTimer=null;
+     let refreshTimer=null,rebuildRunning=false,rebuildQueued=false;
      const scheduleRebuild=()=>{
       if(refreshTimer)clearTimeout(refreshTimer);
-      refreshTimer=setTimeout(rebuild,420);
+      refreshTimer=setTimeout(()=>{
+       if(rebuildRunning){rebuildQueued=true;return}
+       rebuildRunning=true;
+       try{rebuild()}finally{
+        rebuildRunning=false;
+        if(rebuildQueued){rebuildQueued=false;scheduleRebuild()}
+       }
+      },260);
      };
      map.on("moveend",scheduleRebuild);
      map.on("zoomend",scheduleRebuild);
