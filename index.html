@@ -4299,7 +4299,7 @@ main>.hero{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.hh-track{scroll-behavior:auto}.hh-dots button{transition:none}}
 </style>
-\n
+
 <style id="home-horizontal-dashboard-hotfix">
 @media(max-width:650px){
  body.app-page-mode.home-page-mode .hero,
@@ -4377,7 +4377,7 @@ main>.hero{display:none!important}
 </nav>
 <section id="bazNotificationsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Centre de notifications"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>🔔 NOTIFICATIONS</strong><button onclick="loadBazNotifications()">↻</button></header><div class="baz-notification-test"><p>Vérifie que ton compte membre reçoit et affiche correctement les notifications.</p><button type="button" onclick="runBazMemberNotificationTest()">Tester mon compte</button><span id="bazMemberTestStatus" role="status"></span></div><div id="bazNotificationsList"><p>Chargement…</p></div></section>
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
-<main id="mainContent">\n
+<main id="mainContent">
 <section id="homeHorizontalHub" aria-label="Accueil BAZARAMA">
  <div class="hh-topline"><span class="hh-eyebrow">TON UNIVERS · SANS LIMITE</span><span class="hh-page-count" id="hhPageCount">01 / 04</span></div>
  <div class="hh-track" id="hhTrack">
