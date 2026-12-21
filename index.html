@@ -1825,6 +1825,14 @@ body.baza-vibe-chat-mode .messages-discover-button{margin-top:8px;padding:12px 1
 .sc-thread-emoji{position:absolute;z-index:25;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #eee;border-radius:18px;background:#fff;box-shadow:0 5px 25px #0002;font-size:24px;word-spacing:7px}
 .sc-thread-emoji.hidden{display:none}
 @media(max-width:390px){.sc-snap-thread .sc-thread-header{gap:7px;padding-inline:9px}.sc-snap-thread .sc-thread-header strong{font-size:17px}.sc-snap-compose{gap:6px;padding-inline:8px}.sc-snap-compose .sc-compose-tool{width:28px;flex-basis:28px;font-size:22px}}
+
+.sc-snap-thread .sc-chat-attachment{display:block;max-width:min(70vw,280px);margin:7px 0;border-radius:14px;overflow:hidden}
+.sc-snap-thread .sc-chat-attachment img{display:block;width:100%;max-height:340px;object-fit:cover}
+.sc-snap-thread .sc-chat-audio{display:block;width:min(70vw,280px);max-width:100%;height:42px;margin:8px 0}
+.sc-snap-thread .sc-chat-video{display:block;width:min(70vw,280px);max-width:100%;max-height:360px;margin:8px 0;border-radius:12px;background:#111}
+.sc-snap-thread .sc-message p{overflow-wrap:anywhere;white-space:pre-wrap}
+.sc-snap-thread .sc-message time{display:block;margin-top:5px}
+.sc-snap-compose .sc-compose-field [data-compose-action=voice]{cursor:pointer}
 </style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
@@ -6668,7 +6676,7 @@ async function bvOpenSocialConversation(id){
  try{
   const [members,messages]=await Promise.all([
    db.from("social_conversation_members").select("user_id").eq("conversation_id",id),
-   db.from("social_messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200)
+   db.from("social_messages").select("id,body,sender_id,created_at,media_path,media_type,media_name,media_size").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200)
   ]);
   if(members.error)throw members.error;if(messages.error)throw messages.error;
   const otherId=(members.data||[]).find(x=>x.user_id!==currentUser.id)?.user_id;
@@ -6682,9 +6690,9 @@ async function bvOpenSocialConversation(id){
   box.querySelector("#scThreadEmoji")?.addEventListener("click",e=>{const emoji=e.target.textContent.trim(),input=$("scThreadInput");if(emoji&&input){input.value+=emoji;input.focus()}});
   box.querySelector('[data-compose-action="photo"]')?.addEventListener("click",()=>$("scThreadPhoto")?.click());
   box.querySelector('[data-compose-action="camera"]')?.addEventListener("click",()=>$("scThreadPhoto")?.click());
-  box.querySelector("#scThreadPhoto")?.addEventListener("change",e=>{if(e.target.files?.[0])showMessage("La photo est sélectionnée. L'envoi des pièces jointes nécessite encore le stockage sécurisé.");e.target.value=""});
+  box.querySelector("#scThreadPhoto")?.addEventListener("change",async e=>{const file=e.target.files?.[0];if(file)await bvHandleSocialChatFile(file,id);e.target.value=""});
   box.querySelector('[data-compose-action="games"]')?.addEventListener("click",()=>{if(typeof openBazaramaGames==="function")openBazaramaGames();else showMessage("BAZARAMA Games n'est pas disponible ici.")});
-  box.querySelector('[data-compose-action="voice"]')?.addEventListener("click",()=>showMessage("Les notes vocales nécessitent un stockage audio sécurisé. Les appels audio sont disponibles en haut."));
+  box.querySelector('[data-compose-action="voice"]')?.addEventListener("click",e=>bvToggleSocialVoiceNote(e.currentTarget,id));
   box.querySelector('[data-thread-action="play"]')?.addEventListener("click",()=>showMessage("Conversation privée avec "+name));
   bvRenderSocialThreadMessages(messages.data||[]);
   const read=await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);if(read.error)console.warn("Mise à jour lecture:",read.error);
@@ -6695,9 +6703,64 @@ async function bvOpenSocialConversation(id){
   box.innerHTML='<section class="sc-inbox sc-thread"><div class="sc-empty"><strong>Conversation indisponible</strong><p>'+esc(error.message||"Réessaie dans un instant.")+'</p><button type="button" onclick="bvBackToSocialInbox()">Retour aux chats</button></div></section>';
  }
 }
-function bvRenderSocialThreadMessages(rows){const list=$("scThreadMessages");if(!list)return;list.innerHTML=rows.map(m=>'<div class="sc-message '+(m.sender_id===currentUser.id?"mine":"theirs")+'"><p>'+esc(m.body)+'</p><time>'+esc(new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(m.created_at)))+'</time></div>').join("")||'<div class="sc-thread-empty">Début de votre conversation 👋</div>';list.scrollTop=list.scrollHeight}
-async function bvRefreshSocialThread(id){if(bvSocialActiveThread!==id||!db)return;const {data,error}=await db.from("social_messages").select("id,body,sender_id,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200);if(!error&&bvSocialActiveThread===id)bvRenderSocialThreadMessages(data||[]);await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id)}
-async function bvSendSocialMessage(event,id){event.preventDefault();const input=$("scThreadInput"),body=String(input?.value||"").trim();if(!body||!currentUser||!db)return;const button=input.form?.querySelector("button");if(button)button.disabled=true;const {error}=await db.from("social_messages").insert({conversation_id:id,sender_id:currentUser.id,body});if(error){console.error("Envoi message:",error);showMessage("Message non envoyé : "+error.message)}else{input.value="";await bvRefreshSocialThread(id)}if(button)button.disabled=false;input?.focus()}
+async function bvRenderSocialThreadMessages(rows){
+ const list=$("scThreadMessages");if(!list)return;
+ const rendered=await Promise.all((rows||[]).map(async m=>{
+  let attachment="";
+  if(m.media_path&&m.media_type){
+   const {data,error}=await db.storage.from("social-chat-media").createSignedUrl(m.media_path,3600);
+   if(!error&&data?.signedUrl){
+    const url=esc(data.signedUrl),mime=String(m.media_type);
+    if(mime.startsWith("image/"))attachment='<a class="sc-chat-attachment" href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+esc(m.media_name||"Photo reçue")+'" loading="lazy"></a>';
+    else if(mime.startsWith("audio/"))attachment='<audio class="sc-chat-audio" controls preload="metadata" src="'+url+'"></audio>';
+    else if(mime.startsWith("video/"))attachment='<video class="sc-chat-video" controls playsinline preload="metadata" src="'+url+'"></video>';
+   }else attachment='<span class="sc-chat-file-error">Pièce jointe indisponible</span>';
+  }
+  return '<div class="sc-message '+(m.sender_id===currentUser.id?"mine":"theirs")+'">'+(m.body?'<p>'+esc(m.body)+'</p>':"")+attachment+'<time>'+esc(new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(m.created_at)))+'</time></div>';
+ }));
+ if(bvSocialActiveThread&&list.isConnected){list.innerHTML=rendered.join("")||'<div class="sc-thread-empty">Début de votre conversation 👋</div>';list.scrollTop=list.scrollHeight}
+}
+async function bvRefreshSocialThread(id){if(bvSocialActiveThread!==id||!db)return;const {data,error}=await db.from("social_messages").select("id,body,sender_id,created_at,media_path,media_type,media_name,media_size").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200);if(!error&&bvSocialActiveThread===id)await bvRenderSocialThreadMessages(data||[]);await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id)}
+async function bvSendSocialMessage(event,id){
+ event.preventDefault();const input=$("scThreadInput"),body=String(input?.value||"").trim();if(!currentUser||!db)return;
+ if(!body){input?.focus();return}
+ const button=input.form?.querySelector('[type="submit"]');if(button)button.disabled=true;
+ try{const {error}=await db.from("social_messages").insert({conversation_id:id,sender_id:currentUser.id,body});if(error)throw error;input.value="";await bvRefreshSocialThread(id)}
+ catch(error){console.error("Envoi message:",error);showMessage("Message non envoyé : "+error.message)}
+ finally{if(button)button.disabled=false;input?.focus()}
+}
+async function bvUploadSocialChatMedia(file,id,forcedType){
+ if(!file||!currentUser||!db||!id)throw new Error("Fichier ou conversation manquant.");
+ const allowed=["image/jpeg","image/png","image/webp","image/gif","audio/webm","audio/ogg","audio/mp4","audio/mpeg","audio/wav","video/mp4","video/webm"];
+ if(!allowed.includes(file.type))throw new Error("Format non pris en charge : "+(file.type||"inconnu"));
+ if(file.size>15*1024*1024)throw new Error("Fichier trop volumineux. Maximum : 15 Mo.");
+ const ext=(file.name?.split(".").pop()||({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","audio/webm":"webm","audio/ogg":"ogg","audio/mp4":"m4a","audio/mpeg":"mp3","audio/wav":"wav","video/mp4":"mp4","video/webm":"webm"}[file.type]||"bin")).toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=currentUser.id+"/"+id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+ const {error:uploadError}=await db.storage.from("social-chat-media").upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});
+ if(uploadError)throw uploadError;
+ const label=forcedType==="voice"?"🎙️ Message vocal":file.type.startsWith("image/")?"📷 Photo":file.type.startsWith("video/")?"🎬 Vidéo":"📎 Fichier";
+ const {error:insertError}=await db.from("social_messages").insert({conversation_id:id,sender_id:currentUser.id,body:label,media_path:path,media_type:file.type,media_name:file.name||label,media_size:file.size});
+ if(insertError){await db.storage.from("social-chat-media").remove([path]);throw insertError}
+ await bvRefreshSocialThread(id);return true;
+}
+async function bvHandleSocialChatFile(file,id){
+ if(!file)return;try{showMessage("Envoi de la pièce jointe…");await bvUploadSocialChatMedia(file,id);showMessage("Pièce jointe envoyée.")}catch(error){console.error("Pièce jointe chat:",error);showMessage("Envoi impossible : "+error.message)}
+}
+async function bvToggleSocialVoiceNote(button,id){
+ if(!currentUser||!db)return;
+ if(window.bvSocialVoiceRecorder?.state==="recording"){button.disabled=true;window.bvSocialVoiceRecorder.stop();button.textContent="▥";return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){showMessage("Ton navigateur ne prend pas en charge l'enregistrement vocal.");return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mime=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
+  window.bvSocialVoiceRecorder=recorder;button.textContent="■";button.setAttribute("aria-label","Arrêter l'enregistrement");
+  recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+  recorder.onerror=e=>{console.error("Enregistrement vocal:",e.error);showMessage("Erreur pendant l'enregistrement vocal.")};
+  recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());button.disabled=false;button.textContent="▥";button.setAttribute("aria-label","Note vocale");window.bvSocialVoiceRecorder=null;const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(blob.size){const ext=blob.type.includes("ogg")?"ogg":blob.type.includes("mp4")?"m4a":"webm";const file=new File([blob],"note-vocale-"+Date.now()+"."+ext,{type:blob.type});await bvHandleSocialChatFile(file,id,"voice")}};
+  recorder.start();showMessage("Enregistrement vocal en cours. Appuie à nouveau pour envoyer.");
+ }catch(error){console.error("Microphone:",error);showMessage("Accès au microphone refusé ou indisponible : "+error.message)}
+}
 function bvBackToSocialInbox(){bvStopSocialThreadPolling();bvSocialActiveThread=null;bvRenderSocialInbox()}
 async function bvOpenSocialNewChat(){
  if(!currentUser){bvExitSocialInboxToAccount();return}const section=document.querySelector(".sc-inbox");if(!section)return;
