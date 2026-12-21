@@ -9,6 +9,10 @@ on:
       - "world-france/scripts/*.py"
       - ".github/workflows/world-lidar-processing.yml"
 
+concurrency:
+  group: bazarama-world-lidar-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
