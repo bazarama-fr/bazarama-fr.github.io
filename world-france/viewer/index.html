@@ -111,6 +111,41 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
      }},firstSymbol);
     }
    }catch(e){console.warn("Bâtiments 3D indisponibles à ce zoom:",e)}
+   try{
+    // Réactive les couches prévues par Liberty si le style les a masquées.
+    for(const layer of map.getStyle().layers||[]){
+     if(layer.layout?.visibility==="none")map.setLayoutProperty(layer.id,"visibility","visible");
+    }
+    // Points d'intérêt OpenMapTiles : commerces, restauration, services,
+    // transports, loisirs et équipements nommés.
+    if(map.getStyle().sources?.openmaptiles&&!map.getLayer("baza-world-poi-points")){
+     map.addLayer({
+      id:"baza-world-poi-points",type:"circle",source:"openmaptiles","source-layer":"poi",
+      minzoom:12.5,filter:["has","name"],
+      paint:{
+       "circle-radius":["interpolate",["linear"],["zoom"],12.5,2.2,16,4.2,19,5.5],
+       "circle-color":["match",["get","class"],
+        "food_and_drink","#ff9b62","restaurant","#ff9b62","cafe","#d99bff",
+        "shop","#ffd166","healthcare","#ff718b","education","#69b9ff",
+        "transportation","#50d9e8","park","#69c78b","tourism","#e7a5ff",
+        "#42d8e8"],
+       "circle-stroke-color":"#ffffff","circle-stroke-width":1,
+       "circle-opacity":0.95
+      }
+     });
+     map.addLayer({
+      id:"baza-world-poi-labels",type:"symbol",source:"openmaptiles","source-layer":"poi",
+      minzoom:13.5,filter:["has","name"],
+      layout:{
+       "text-field":["coalesce",["get","name:fr"],["get","name"]],
+       "text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],13.5,9,17,12],
+       "text-offset":[0,1.05],"text-anchor":"top","text-max-width":10,
+       "text-allow-overlap":false,"text-ignore-placement":false
+      },
+      paint:{"text-color":"#24354a","text-halo-color":"#ffffff","text-halo-width":1.5,"text-halo-blur":0.4}
+     });
+    }
+   }catch(e){console.warn("Activation des points d'intérêt:",e)}
    setStatus(terrainReady?"Globe mondial chargé · relief 3D activé":"Carte mondiale chargée · relief en mode simplifié");
   });
   map.on("load",()=>{
