@@ -20,7 +20,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("raster", type=Path)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--max-side", type=int, default=401)
+    parser.add_argument("--max-side", type=int, default=401)\n    parser.add_argument("--origin-x", type=float, default=1000300.0)\n    parser.add_argument("--origin-y", type=float, default=6718500.0)
     parser.add_argument("--vertical-exaggeration", type=float, default=1.0)
     args = parser.parse_args()
     if args.max_side < 2:
@@ -48,7 +48,7 @@ def main() -> int:
     rows, cols = np.indices(filled.shape)
     xs = transform.c + (cols + 0.5) * transform.a
     ys = transform.f + (rows + 0.5) * transform.e
-    origin_x, origin_y = float(xs.mean()), float(ys.mean())
+    origin_x, origin_y = args.origin_x, args.origin_y
     z0 = float(np.nanmin(values[valid]))
     vertices = np.column_stack((
         (xs - origin_x).ravel(),
@@ -82,7 +82,7 @@ def main() -> int:
         "source_raster": str(args.raster),
         "output_glb": str(args.out),
         "source_crs": crs,
-        "origin_lambert93": [origin_x, origin_y, z0],
+        "origin_lambert93": [origin_x, origin_y, z0],\n        "horizontal_local_origin_shared": True,
         "source_resolution_m": [abs(transform.a), abs(transform.e)],
         "mesh_grid": [int(w), int(h)],
         "vertices": int(len(vertices)),
