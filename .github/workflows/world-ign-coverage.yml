@@ -1,0 +1,52 @@
+name: BAZARAMA World - IGN coverage preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/world-france-lidar-prototype
+    paths:
+      - "world-france/scripts/check_ign_coverage.py"
+      - ".github/workflows/world-ign-coverage.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ign-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated prototype branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/world-france-lidar-prototype
+
+      - name: Check Python syntax
+        run: python -m py_compile world-france/scripts/check_ign_coverage.py world-france/scripts/validate_lidar_tile.py world-france/scripts/process_lidar_tile.py
+
+      - name: Query IGN WFS and Theia STAC for Delle
+        id: coverage
+        continue-on-error: true
+        run: |
+          set +e
+          python world-france/scripts/check_ign_coverage.py > ign-delle-coverage.json
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat ign-delle-coverage.json
+          exit 0
+
+      - name: Upload coverage manifest, including empty/error results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bazarama-world-delle-ign-coverage
+          path: ign-delle-coverage.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail if no tile metadata was found
+        if: steps.coverage.outputs.exit_code != '0'
+        run: |
+          echo "No intersecting tile metadata was returned. Inspect the uploaded JSON for per-catalogue errors."
+          exit 1
