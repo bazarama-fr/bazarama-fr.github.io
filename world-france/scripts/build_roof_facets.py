@@ -105,7 +105,7 @@ def main():
         if clipped is not None and clipped.area>=1.0:
           for poly in polygon_members(clipped):
             for tri in triangulate(poly):
-              if not poly.covers(tri.representative_point()): continue
+              if not poly.covers(tri): continue
               coords=list(tri.exterior.coords)[:3]
               start=len(vertices)
               for coord in coords:
