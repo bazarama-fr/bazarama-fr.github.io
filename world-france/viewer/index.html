@@ -64,7 +64,8 @@ h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-heig
   try{await load("buildings-delle.glb",shifted,"Bâtiments")}catch(e){console.warn(e);setStatus("Terrain chargé · bâtiments absents")}
   try{await load("roofs-delle.glb",shifted,"Toitures")}catch(e){console.warn(e)}
   try{await load("vegetation-delle.glb",shifted,"Végétation")}catch(e){console.warn(e)}
-  const center=Cesium.Cartesian3.fromElements(o[0],o[1],o[2]);
+  // The LiDAR crop is offset from the Lambert-93 origin: its centre is near local (1100, 900).
+  const center=Cesium.Matrix4.multiplyByPoint(frame,new Cesium.Cartesian3(1100,900,5),new Cesium.Cartesian3());
   viewer.camera.lookAt(center,new Cesium.HeadingPitchRange(0,-0.65,1100));
   viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
   viewer.scene.requestRender();
