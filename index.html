@@ -11919,3 +11919,61 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
 </style></style>
 
 
+
+
+<style id="bazarama-home-reference-layout-v1">
+/* Accueil marketplace mobile : conserver le visuel Miami existant, supprimer les doublons */
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode{background:#070d20!important;overflow-x:hidden!important}
+ #bazaramaReferenceHome,#homeHorizontalHub{display:none!important}
+ header.miami-header{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  display:block!important;width:100%!important;height:226px!important;min-height:226px!important;
+  padding:9px 10px 8px!important;overflow:hidden!important;isolation:isolate!important;
+  background-color:#10091d!important;
+  background-image:linear-gradient(180deg,rgba(8,7,24,.12),rgba(8,7,24,.06) 48%,rgba(8,7,24,.46)),url("assets/bazarama-miami-hero.jpg")!important;
+  background-position:center 36%!important;background-size:cover!important;background-repeat:no-repeat!important;
+  border:0!important;border-radius:0 0 15px 15px!important;box-shadow:0 7px 22px #0008!important
+ }
+ header.miami-header:before{content:none!important}
+ .miami-header .top{position:relative!important;z-index:2!important;min-height:58px!important;height:58px!important}
+ .miami-header .logo{display:block!important;max-width:230px!important;height:58px!important;padding:0!important}
+ .miami-header .logo svg{display:block!important;width:100%!important;height:58px!important}
+ .miami-header .account-orb{background-image:url("assets/bazarama-avatar-default.svg")!important;background-position:center!important;background-size:cover!important;font-size:0!important}
+ .miami-header .miami-action-strip{
+  position:absolute!important;z-index:3!important;left:8px!important;right:8px!important;bottom:7px!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+  margin:0!important;padding:6px 0!important;border:1px solid #ff55d777!important;border-radius:13px!important;
+  background:rgba(7,9,26,.76)!important;backdrop-filter:blur(8px)!important
+ }
+ .miami-header .miami-action-strip button{min-width:0!important;padding:7px 1px!important;font-size:9px!important;white-space:nowrap!important}
+ #mainContent{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important}
+ #mainContent>.hero{display:none!important}
+ #mainContent>.search{display:flex!important;width:94%!important;min-height:54px!important;margin:10px auto 9px!important;padding:5px!important;border:2px solid #27eaff!important;border-radius:17px!important;background:#f7f8ff!important;box-shadow:0 0 13px #20dfff66!important}
+ #mainContent>.search input{min-width:0!important;padding:8px 10px!important;font-size:14px!important}
+ #mainContent>.quick-search-tools{display:none!important}
+ #categories{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;margin:8px 9px 10px!important}
+ #categories .category{min-width:0!important;min-height:76px!important;height:76px!important;border:1.5px solid #29eaff!important;border-radius:13px!important;background:#10172d!important;box-shadow:0 0 8px #29eaff55!important}
+ #categories .cat-label{justify-content:center!important;padding:5px 1px!important;font-size:9px!important;text-align:center!important}
+ #categories .cat-icon{font-size:20px!important}
+ .home-baza-live-wrap{display:block!important;margin:8px 10px 9px!important}
+ .home-baza-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .home-baza-actions .home-baza-live{min-height:76px!important;padding:8px!important;border-radius:14px!important}
+ .home-baza-actions .home-baza-live-icon{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:18px!important}
+ .home-baza-actions .home-baza-live-copy strong{font-size:11px!important;letter-spacing:.3px!important}
+ .home-baza-actions .home-baza-live-copy small{font-size:9px!important;line-height:1.2!important}
+ .home-promo-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:7px 9px 10px!important}
+ .home-promo-tabs button{min-width:0!important;padding:8px 2px!important;font-size:9px!important;white-space:normal!important}
+ .home-shortcuts,.home-game-banner{display:none!important}
+ #featureDirectory,.heading{display:none!important}
+ #listingsPanel{display:block!important;margin:8px 9px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #listingsPanel .listings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #listingsPanel .card{min-width:0!important;border-radius:12px!important;background:#111a30!important;border:1px solid #606b86!important;color:#fff!important}
+ #listingsPanel .photo{height:104px!important}
+ #listingsPanel .content{padding:7px!important}
+ #listingsPanel .content h3{font-size:11px!important;color:#fff!important}
+ #listingsPanel .price{font-size:16px!important;color:#ff59d5!important}
+ #growthHub,.miami-benefits{display:none!important}
+ .mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+</style>
