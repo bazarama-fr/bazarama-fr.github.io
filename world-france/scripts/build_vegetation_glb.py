@@ -34,7 +34,8 @@ def main() -> int:
     labels=DBSCAN(eps=a.eps,min_samples=a.min_points,n_jobs=-1).fit_predict(xyz)
     scene=trimesh.Scene()
     made=0
-    for label in np.unique(labels):\n      if label < 0: continue
+    for label in np.unique(labels):
+      if label < 0: continue
       cluster=xyz[labels==label]
       if len(cluster)<a.min_points: continue
       center=cluster.mean(axis=0)
