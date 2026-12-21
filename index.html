@@ -4705,6 +4705,11 @@ main>.hero{display:none!important}
 </section>
 <style id="simple-home-structure-v1">
 @media(max-width:650px){
+ body.app-page-mode.home-page-mode header.miami-header{position:relative!important;height:112px!important;min-height:112px!important;max-height:112px!important;padding:4px 12px!important;overflow:hidden!important}
+ body.app-page-mode.home-page-mode header.miami-header .top{height:104px!important;min-height:104px!important}
+ body.app-page-mode.home-page-mode header.miami-header .miami-action-strip{display:none!important}
+ body.app-page-mode.home-page-mode #bazaramaReferenceHome{display:none!important}
+ body.app-page-mode.home-page-mode #homeHorizontalHub{display:block!important}
  body.app-page-mode.home-page-mode{overflow-y:auto!important;overscroll-behavior-y:auto!important}
  body.app-page-mode.home-page-mode main#mainContent{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important}
  body.app-page-mode.home-page-mode main#mainContent>:not(#homeHorizontalHub){display:none!important}
@@ -11714,37 +11719,20 @@ window.bazaWorldMysteryInfo=function(){
 
 <script id="home-horizontal-dashboard-script">
 (function(){
- function initHorizontalHome(){
+ function initSimpleHome(){
   var hub=document.getElementById("homeHorizontalHub");
   if(!hub)return;
-  var slot=document.getElementById("homeSearchSlot");
+  var mobile=window.matchMedia&&window.matchMedia("(max-width:650px)").matches;
+  if(mobile)document.body.classList.add("app-page-mode","home-page-mode");
   var search=document.querySelector("main#mainContent>.search");
-  if(slot&&search&&!slot.contains(search))slot.appendChild(search);
-  var listingSlot=document.getElementById("simpleHomeListings");
+  var searchSlot=document.getElementById("homeSearchSlot");
+  if(search&&searchSlot&&!searchSlot.contains(search))searchSlot.appendChild(search);
   var listings=document.getElementById("brhListings");
-  if(listingSlot&&listings&&!listingSlot.contains(listings))listingSlot.appendChild(listings);
-  if(window.matchMedia&&window.matchMedia("(max-width:650px)").matches){
-   document.body.classList.add("app-page-mode","home-page-mode");
-  }
-  hub.addEventListener("click",function(e){if(e.target.closest("button"))document.body.classList.remove("home-page-mode")},true);\n  hub.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="searchInput")document.body.classList.remove("home-page-mode")},true);\n  var track=document.getElementById("hhTrack"),count=document.getElementById("hhPageCount");
-  var dots=Array.from(hub.querySelectorAll("[data-hh-slide]"));
-  function update(){
-   if(!track)return;
-   var index=Math.max(0,Math.min(3,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
-   if(count)count.textContent="0"+(index+1)+" / 04";
-   dots.forEach(function(dot,i){dot.classList.toggle("active",i===index)});
-  }
-  if(track){
-   track.addEventListener("scroll",update,{passive:true});
-   dots.forEach(function(dot){dot.addEventListener("click",function(){var i=Number(dot.dataset.hhSlide);track.scrollTo({left:i*track.clientWidth,behavior:"smooth"})})});
-   window.addEventListener("resize",update,{passive:true});
-   update();
-  }
-  hub.querySelectorAll(".hh-feature-card[role=button]").forEach(function(card){
-   card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}});
-  });
+  var listingSlot=document.getElementById("simpleHomeListings");
+  if(listings&&listingSlot&&!listingSlot.contains(listings))listingSlot.appendChild(listings);
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initHorizontalHome,{once:true});else initHorizontalHome();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initSimpleHome,{once:true});
+ else initSimpleHome();
 })();
 </script>
 \n
