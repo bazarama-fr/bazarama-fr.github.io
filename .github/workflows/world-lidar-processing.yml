@@ -103,6 +103,23 @@ jobs:
           print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles; normals upward")
           PY
 
+      - name: Build measured BD TOPO building-volume GLB
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_buildings_glb.py \\
+            build/delle-buildings.geojson \\
+            --out build/delle-processed/buildings-delle.glb
+          test -s build/delle-processed/buildings-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/delle-processed/buildings-delle.report.json").read_text())
+          assert report["success"] is True
+          assert report["building_parts_meshed"] > 0
+          assert report["triangles"] > 0
+          print("Building GLB verified:", report["building_parts_meshed"], "building parts,", report["triangles"], "triangles")
+          PY
+
       - name: Upload real LiDAR sample, BD TOPO extract, derived layers and terrain mesh
         if: always()
         uses: actions/upload-artifact@v4
