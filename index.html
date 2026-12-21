@@ -9108,7 +9108,7 @@ async function loadBazaramaReferenceHome(){
   $("brhAvatar").src=avatar;$("brhName").textContent=name;const brhStatus=$("brhStatus");if(brhStatus)brhStatus.textContent=currentUser?"Membre BAZARAMA":"Rejoins la communauté";
   const [postsResult,listingsResult]=await Promise.all([
    db.from("social_posts").select("id,author_id,caption,media_url,media_type,created_at").order("created_at",{ascending:false}).limit(8),
-   db.from("listings").select("id,title,price,city,listing_images(image_url,position)").eq("status","active").order("created_at",{ascending:false}).limit(8)
+   db.from("listings").select("id,title,price,city,listing_images(image_url,position)").eq("status","active").not("title","ilike","%test%").order("created_at",{ascending:false}).limit(8)
   ]);
   const posts=postsResult.data||[],videos=posts.filter(p=>p.media_url);
   const ids=[...new Set(videos.map(p=>p.author_id))];
