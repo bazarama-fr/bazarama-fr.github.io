@@ -4686,49 +4686,53 @@ main>.hero{display:none!important}
  <section class="brh-section"><div class="brh-section-head"><h2>♧ Communauté BAZARAMA</h2><button type="button" onclick="openBazaramaSocial()">Publier un post ↗</button></div><div id="brhCommunity"><div class="brh-empty">Chargement de la communauté…</div></div></section>
  <section class="brh-section brh-world"><div class="brh-section-head"><h2>⌖ WORLD · Autour de toi</h2><button type="button" onclick="openBazaramaWorld()">Tout voir ›</button></div><button class="brh-world-card" type="button" onclick="openBazaramaWorld()"><span>🌐</span><strong>Explore les annonces, lieux et événements près de toi</strong><i>Ouvrir WORLD ›</i></button></section>
 </section>
-<section id="homeHorizontalHub" aria-label="Accueil BAZARAMA">
- <div class="hh-topline"><span class="hh-eyebrow">TON UNIVERS · SANS LIMITE</span><span class="hh-page-count" id="hhPageCount">01 / 04</span></div>
- <div class="hh-track" id="hhTrack">
-  <article class="hh-slide hh-market-slide">
-   <div class="hh-slide-heading"><span class="hh-kicker">🌴 MARKETPLACE</span><h1>Les bonnes affaires<br><em>commencent ici.</em></h1><p>Achète · Vends · Échange près de chez toi.</p></div>
-   <div class="hh-search-slot" id="homeSearchSlot"></div>
-   <div class="hh-action-grid">
-    <button class="hh-action hh-action-primary" onclick="showAllListings()"><span>🔥</span><b>À la une</b><small>Les annonces à découvrir</small></button>
-    <button class="hh-action" onclick="loadFeaturedListings()"><span>⭐</span><b>Promotions</b><small>Les bons plans</small></button>
-    <button class="hh-action" onclick="loadLatestListings()"><span>🆕</span><b>Nouveautés</b><small>Les dernières annonces</small></button>
-    <button class="hh-action" onclick="openGeoPage()"><span>📍</span><b>Autour de moi</b><small>Près de ta position</small></button>
-   </div>
-   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>01 — MARKETPLACE</span></div>
-  </article>
-  <article class="hh-slide hh-social-slide">
-   <div class="hh-slide-heading"><span class="hh-kicker">💜 SOCIAL & COMMUNAUTÉ</span><h2>Tout le monde<br><em>est dans le mouvement.</em></h2><p>Découvre, partage et retrouve ta communauté.</p></div>
-   <div class="hh-feature-card hh-vibe-card" role="button" tabindex="0" onclick="openBazaramaSocial()"><span class="hh-feature-icon">▶</span><span><b>BAZA VIBE</b><small>Vidéos · Stories · Lives</small></span><i>↗</i></div>
-   <div class="hh-action-grid">
-    <button class="hh-action" onclick="openCommunity()"><span>👥</span><b>Social Club</b><small>La communauté Bazarama</small></button>
-    <button class="hh-action" onclick="openBazaStoriesScreen()"><span>◎</span><b>Stories</b><small>Les moments à partager</small></button>
-   </div>
-   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>02 — SOCIAL</span></div>
-  </article>
-  <article class="hh-slide hh-world-slide">
-   <div class="hh-slide-heading"><span class="hh-kicker">🌍 EXPLORE LE MONDE</span><h2>Le monde bouge.<br><em>Entre dans WORLD.</em></h2><p>Les annonces, les lieux et les découvertes autour de toi.</p></div>
-   <button class="hh-world-card" onclick="openBazaramaWorld()"><span class="hh-world-orb">🌐</span><span><b>BAZARAMA WORLD</b><small>Explore la carte et les découvertes</small></span><i>↗</i></button>
-   <button class="hh-feature-card" onclick="location.href='/today.html'"><span class="hh-feature-icon">✨</span><span><b>AUJOURD’HUI</b><small>Ce qui se passe sur BAZARAMA</small></span><i>↗</i></button>
-   <div class="hh-slide-foot"><span>GLISSE POUR EXPLORER</span><span>03 — WORLD</span></div>
-  </article>
-  <article class="hh-slide hh-live-slide">
-   <div class="hh-slide-heading"><span class="hh-kicker">🎮 LIVE · CRÉATION · FUN</span><h2>À toi de jouer.<br><em>Crée ton univers.</em></h2><p>Diffuse, crée et amuse-toi depuis BAZARAMA.</p></div>
-   <div class="hh-action-grid hh-live-grid">
-    <button class="hh-action hh-action-live" onclick="openVibeLiveSetup()"><span>🔴</span><b>BAZA LIVE</b><small>Lance ton direct</small></button>
-    <button class="hh-action" onclick="showCreatorDashboard()"><span>✦</span><b>Creator Studio</b><small>Crée et monte tes vidéos</small></button>
-    <button class="hh-action" onclick="openBazaramaGames()"><span>🎮</span><b>BAZARAMA Games</b><small>Joue et relève des défis</small></button>
-    <button class="hh-action" onclick="showPublish()"><span>＋</span><b>Publier</b><small>Ajoute une annonce</small></button>
-   </div>
-   <div class="hh-slide-foot"><span>GLISSE POUR REVENIR</span><span>04 — LIVE & CRÉATION</span></div>
-  </article>
+<section id="homeHorizontalHub" aria-label="Accueil BAZARAMA simplifié">
+ <div class="simple-home" id="simpleHome">
+  <div class="simple-home-heading"><span>BAZARAMA</span><small>Les bonnes affaires et ta communauté, au même endroit.</small></div>
+  <div class="hh-search-slot" id="homeSearchSlot"></div>
+  <div class="simple-home-actions" aria-label="Accès rapides">
+   <button type="button" class="simple-action simple-market" onclick="showAllListings()"><span>🛍️</span><b>ACHETER</b></button>
+   <button type="button" class="simple-action simple-sell" onclick="showPublish()"><span>＋</span><b>VENDRE</b></button>
+   <button type="button" class="simple-action" onclick="openBazaramaSocial()"><span>▶</span><b>VIDÉO</b></button>
+   <button type="button" class="simple-action" onclick="openBazaramaWorld()"><span>🌍</span><b>WORLD</b></button>
+   <button type="button" class="simple-action simple-chatar" onclick="openMemberSection('messages')"><span>💬</span><b>CHATAR</b></button>
+  </div>
+  <section class="simple-home-listings" aria-label="Annonces récentes">
+   <div class="simple-home-section-title"><h2>Les dernières annonces</h2><button type="button" onclick="showAllListings()">Tout voir ›</button></div>
+   <div id="simpleHomeListings"></div>
+  </section>
  </div>
- <div class="hh-bottom"><div class="hh-dots" aria-label="Navigation entre les univers"><button class="active" aria-label="Marketplace" data-hh-slide="0"></button><button aria-label="Social" data-hh-slide="1"></button><button aria-label="World" data-hh-slide="2"></button><button aria-label="Live et création" data-hh-slide="3"></button></div><span class="hh-hint">← FAIS GLISSER →</span></div>
 </section>
-
+<style id="simple-home-structure-v1">
+@media(max-width:650px){
+ body.app-page-mode.home-page-mode{overflow-y:auto!important;overscroll-behavior-y:auto!important}
+ body.app-page-mode.home-page-mode main#mainContent{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important}
+ body.app-page-mode.home-page-mode main#mainContent>:not(#homeHorizontalHub){display:none!important}
+ body.app-page-mode.home-page-mode #homeHorizontalHub{display:block!important;position:relative!important;inset:auto!important;min-height:calc(100dvh - 130px);height:auto!important;overflow:visible!important;padding:12px 14px 24px!important;background:transparent!important}
+ body.app-page-mode.home-page-mode .hh-topline,
+ body.app-page-mode.home-page-mode .hh-bottom{display:none!important}
+ .simple-home{display:flex;flex-direction:column;gap:15px;max-width:600px;margin:0 auto}
+ .simple-home-heading{display:grid;gap:4px;padding:4px 2px}
+ .simple-home-heading>span{font-size:21px;font-weight:1000;letter-spacing:2px;color:#fff}
+ .simple-home-heading small{font-size:11px;color:#bdb7ce}
+ .simple-home .hh-search-slot{width:100%;min-width:0}
+ .simple-home .hh-search-slot .search{width:100%!important;margin:0!important}
+ .simple-home-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+ .simple-action{grid-column:span 2;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff20;border-radius:15px;background:#17172e;color:#fff;font-size:11px;font-weight:900}
+ .simple-action>span{font-size:22px}
+ .simple-action.simple-market,.simple-action.simple-sell{grid-column:span 3;min-height:88px;font-size:13px}
+ .simple-action.simple-market{background:linear-gradient(140deg,#193c63,#18213b);border-color:#35dfff88}
+ .simple-action.simple-sell{background:linear-gradient(140deg,#63305d,#241936);border-color:#ff54c988}
+ .simple-action.simple-chatar{background:linear-gradient(140deg,#4b2b7c,#201b3d);border-color:#a88bff88}
+ .simple-home-listings{min-width:0}
+ .simple-home-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+ .simple-home-section-title h2{margin:0;color:#fff;font-size:16px}
+ .simple-home-section-title button{border:0;background:transparent;color:#65eaff;font-size:11px;font-weight:800}
+ #simpleHomeListings .brh-listing-row{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
+ #simpleHomeListings .brh-listing-row::-webkit-scrollbar{display:none}
+}
+@media(min-width:651px){#homeHorizontalHub{display:none!important}}
+</style>
 
 
 
@@ -11716,6 +11720,9 @@ window.bazaWorldMysteryInfo=function(){
   var slot=document.getElementById("homeSearchSlot");
   var search=document.querySelector("main#mainContent>.search");
   if(slot&&search&&!slot.contains(search))slot.appendChild(search);
+  var listingSlot=document.getElementById("simpleHomeListings");
+  var listings=document.getElementById("brhListings");
+  if(listingSlot&&listings&&!listingSlot.contains(listings))listingSlot.appendChild(listings);
   if(window.matchMedia&&window.matchMedia("(max-width:650px)").matches){
    document.body.classList.add("app-page-mode","home-page-mode");
   }
