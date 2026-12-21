@@ -20,26 +20,29 @@ def parts(g):
     return []
 
 def plane_ransac(values,threshold,rng,trials=90):
-    best=None
     xy=values[:,:2]; z=values[:,2]
+    center=xy.mean(axis=0)
+    local=xy-center
+    best=None
     for _ in range(trials):
       ids=rng.choice(len(values),3,replace=False)
-      m=np.column_stack((xy[ids],np.ones(3)))
-      if abs(np.linalg.det(m))<1e-8: continue
-      coef=np.linalg.solve(m,z[ids])
-      residual=np.abs(z-(xy[:,0]*coef[0]+xy[:,1]*coef[1]+coef[2]))
+      design=np.column_stack((local[ids],np.ones(3)))
+      if abs(np.linalg.det(design))<1e-8: continue
+      coef_local=np.linalg.solve(design,z[ids])
+      residual=np.abs(z-(local[:,0]*coef_local[0]+local[:,1]*coef_local[1]+coef_local[2]))
       mask=residual<=threshold
       count=int(mask.sum())
       if best is None or count>best[0]: best=(count,mask)
     if best is None or best[0]<20: return None
     mask=best[1]
-    design=np.column_stack((xy[mask],np.ones(mask.sum())))
-    coef=np.linalg.lstsq(design,z[mask],rcond=None)[0]
-    residual=np.abs(z-(xy[:,0]*coef[0]+xy[:,1]*coef[1]+coef[2]))
+    design=np.column_stack((local[mask],np.ones(mask.sum())))
+    coef_local=np.linalg.lstsq(design,z[mask],rcond=None)[0]
+    residual=np.abs(z-(local[:,0]*coef_local[0]+local[:,1]*coef_local[1]+coef_local[2]))
     mask=residual<=threshold
     if mask.sum()<20: return None
-    design=np.column_stack((xy[mask],np.ones(mask.sum())))
-    coef=np.linalg.lstsq(design,z[mask],rcond=None)[0]
+    design=np.column_stack((local[mask],np.ones(mask.sum())))
+    coef_local=np.linalg.lstsq(design,z[mask],rcond=None)[0]
+    coef=np.array([coef_local[0],coef_local[1],coef_local[2]-coef_local[0]*center[0]-coef_local[1]*center[1]])
     return coef,mask
 
 def polygon_members(g):
