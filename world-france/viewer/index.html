@@ -156,7 +156,7 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
    if(map.isStyleLoaded()&&status.textContent.startsWith("Carte mondiale"))errorBox.style.display="none";
   });
   const earth=()=>map.flyTo({center:[2.5,25],zoom:1.45,pitch:0,bearing:0,duration:1600,essential:true});
-  const delle=()=>map.flyTo({center:[7.03,47.5],zoom:13.8,pitch:62,bearing:-18,duration:2200,essential:true});
+  const delle=()=>map.flyTo({center:[7.03,47.5],zoom:15.2,pitch:60,bearing:-18,duration:2200,essential:true});
   document.getElementById("earthView").addEventListener("click",earth);
   document.getElementById("delleView").addEventListener("click",delle);
   window.addEventListener("resize",()=>map.resize(),{passive:true});
