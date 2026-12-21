@@ -201,3 +201,8 @@ The georeference step combines horizontal Lambert-93 (EPSG:2154) with vertical N
 Terrain, buildings and vegetation share the same local Lambert-93 XY origin. Terrain Z is relative to the local IGN69 ground origin; building and vegetation Z values remain absolute IGN69 and the viewer applies the corresponding local vertical shift. The ECEF basis is derived from one-metre projected-axis steps so Lambert-93 grid convergence is represented rather than assuming projected north equals geodetic north.
 
 The viewer is a prototype only. It uses public OpenStreetMap raster tiles and retains provider attribution. It has not yet been tested on the user's Android phone, and no production deployment has been made.
+
+
+## Multi-plane roof reconstruction prototype
+
+`world-france/scripts/build_roof_facets.py` is the next geometry stage after the diagnostic single-plane analysis. It associates class-6 returns with BD TOPO footprints, repeatedly fits candidate planes with deterministic RANSAC, clips each inlier XY hull to the building footprint, triangulates the clipped patch and exports a separate `roofs-delle.glb`. This is still a first-pass reconstruction: small roof details can be omitted and the report records the number of facets/buildings and residuals. The separate roof mesh is layered over the BD TOPO building volumes in the Cesium viewer.
