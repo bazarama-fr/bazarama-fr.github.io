@@ -2,8 +2,7 @@
 """Build a lightweight GLB terrain mesh from the real IGN ground MNT.
 
 This deliberately exports measured terrain only. Building and vegetation point
-clouds remain separate source layers until a geometry reconstruction stage is
-implemented; no fake extruded footprints are generated here.
+clouds remain separate source layers until their geometry reconstruction stage.
 """
 from __future__ import annotations
 
@@ -14,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 import trimesh
+from scipy.ndimage import distance_transform_edt
 
 
 def main() -> int:
@@ -23,7 +23,6 @@ def main() -> int:
     parser.add_argument("--max-side", type=int, default=401)
     parser.add_argument("--vertical-exaggeration", type=float, default=1.0)
     args = parser.parse_args()
-
     if args.max_side < 2:
         parser.error("--max-side must be >= 2")
 
@@ -35,8 +34,7 @@ def main() -> int:
         transform = src.transform * src.transform.scale(
             src.width / band.shape[1], src.height / band.shape[0]
         )
-        crs = str(src.crs)
-        nodata = src.nodata
+        crs, nodata = str(src.crs), src.nodata
 
     values = np.asarray(band.filled(np.nan), dtype=np.float64)
     valid = np.isfinite(values)
@@ -45,9 +43,6 @@ def main() -> int:
     if valid.sum() < 4:
         raise RuntimeError("Not enough valid ground elevations to build terrain")
 
-    # Fill small raster holes using nearest valid sample, preserving measured
-    # elevations wherever the source has data.
-    from scipy.ndimage import distance_transform_edt
     nearest = distance_transform_edt(~valid, return_distances=False, return_indices=True)
     filled = values[tuple(nearest)]
     rows, cols = np.indices(filled.shape)
@@ -62,20 +57,25 @@ def main() -> int:
     )).astype(np.float32)
 
     h, w = filled.shape
-    faces = []
+    faces = np.empty(((h - 1) * (w - 1) * 2, 3), dtype=np.int64)
+    k = 0
     for r in range(h - 1):
-        a = r * w
-        b = (r + 1) * w
         for c in range(w - 1):
-            i = a + c
-            # Consistent winding, two triangles per raster cell.
-            faces.append((i, i + 1, i + w))
-            faces.append((i + 1, i + w + 1, i + w))
-    mesh = trimesh.Trimesh(vertices=vertices, faces=np.asarray(faces, dtype=np.int64), process=False)
-    mesh.visual.face_colors = np.tile(np.array([91, 126, 87, 255], dtype=np.uint8), (len(mesh.faces), 1))
+            i = r * w + c
+            # Rows run southward (negative Y); this winding makes normals face up.
+            faces[k] = (i, i + w, i + 1)
+            faces[k + 1] = (i + 1, i + w, i + w + 1)
+            k += 2
+
+    mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
+    mesh.fix_normals()
+    if not np.all(mesh.face_normals[:, 2] > 0):
+        raise RuntimeError("Terrain mesh contains downward-facing triangles")
+    mesh.visual.face_colors = np.tile(
+        np.array([91, 126, 87, 255], dtype=np.uint8), (len(mesh.faces), 1)
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    glb = trimesh.Scene(mesh).export(file_type="glb")
-    args.out.write_bytes(glb)
+    args.out.write_bytes(trimesh.Scene(mesh).export(file_type="glb"))
 
     report = {
         "success": True,
@@ -87,6 +87,7 @@ def main() -> int:
         "mesh_grid": [int(w), int(h)],
         "vertices": int(len(vertices)),
         "triangles": int(len(faces)),
+        "upward_facing_normals": bool(np.all(mesh.face_normals[:, 2] > 0)),
         "valid_source_cells": int(valid.sum()),
         "filled_nodata_cells": int((~valid).sum()),
         "elevation_range_m": [float(values[valid].min()), float(values[valid].max())],
