@@ -53,7 +53,7 @@ jobs:
         shell: bash -el {0}
         run: |
           mkdir -p build
-          python world-france/scripts/fetch_bdtopo_buildings.py --bbox "6.998,47.486,7.026,47.514" --out build/delle-buildings.geojson
+          python world-france/scripts/fetch_bdtopo_buildings.py --bbox "7.0025943,47.5040203,7.0088679,47.5082713" --out build/delle-buildings.geojson
           python - <<'PY'
           import json
           from pathlib import Path
