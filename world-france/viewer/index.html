@@ -225,6 +225,7 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
  function setActive(key){active=key;document.querySelectorAll("[data-scw]").forEach(b=>b.classList.toggle("active",b.dataset.scw===key))}
  function avatar(p){return p.avatar_url?'<img class="scw-avatar" src="'+esc(p.avatar_url)+'" alt="">':'<span class="scw-avatar">'+esc((p.display_name||p.username||"B").slice(0,1).toUpperCase())+'</span>'}
  async function loadMembers(){
+  for(let wait=0;wait<80&&!window.bazaramaWorldMap;wait++)await new Promise(resolve=>setTimeout(resolve,250));
   const db=getDb(),user=getUser();clearMarkers();
   if(!db||!user){rows=[];showPanel('<h2>👥 Membres sur la carte</h2><p>Connecte-toi au Social Club pour afficher les membres qui ont choisi de partager leur position.</p>');setStatus("Connexion requise pour les membres");return}
   setStatus("Recherche des membres qui partagent leur position…");
