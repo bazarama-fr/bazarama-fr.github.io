@@ -121,6 +121,21 @@ jobs:
           print("Buildings with plane estimates:", r["buildings_with_plane_estimate"])
           PY
 
+      - name: Reconstruct measured multi-plane roof facets
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_roof_facets.py build/delle-buildings.geojson build/delle-processed/building-points.csv --out build/delle-processed/roofs-delle.glb
+          test -s build/delle-processed/roofs-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("build/delle-processed/roofs-delle.report.json").read_text())
+          assert r["success"] is True
+          assert r["roof_facets"] > 0
+          assert r["triangles"] > 0
+          print("Roof facets verified:", r["roof_facets"], "planes across", r["buildings_with_roof_facets"], "buildings")
+          PY
+
       - name: Convert measured ground raster into a GLB terrain mesh
         shell: bash -el {0}
         run: |
