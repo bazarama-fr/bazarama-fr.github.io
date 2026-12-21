@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check current IGN Géoplateforme WFS LiDAR HD coverage around Delle.
+"""Find real IGN LiDAR HD tiles intersecting the Delle area.
 
-Uses only Python's standard library. It does not download point clouds.
-Run: python3 world-france/scripts/check_ign_coverage.py
+Primary source: IGN WFS metadata layer.
+Fallback: consolidated MTD STAC catalogue.
+Standard library only; metadata discovery only, no point-cloud download.
 """
 from __future__ import annotations
 
@@ -11,80 +12,103 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-BASE = "https://data.geopf.fr/wfs/ows"
-# Approximate 2 km x 2 km starter area around Delle, in CRS84 (lon,lat).
-BBOX = "6.998,47.486,7.026,47.514,urn:ogc:def:crs:OGC:1.3:CRS84"
-TIMEOUT = 35
-HEADERS = {"User-Agent": "BAZARAMA-WORLD-IGN-preflight/1.0"}
+WFS = "https://data.geopf.fr/wfs/ows"
+WFS_LAYER = "IGNF_LIDAR-HD_METADONNEE:metadata"
+STAC = "https://api.stac.teledetection.fr/search"
+COLLECTION = "lidarhd"
+# Small town-centre AOI in WGS84 (west, south, east, north).
+BBOX = [6.998, 47.486, 7.026, 47.514]
+TIMEOUT = 45
+HEADERS = {"User-Agent": "BAZARAMA-WORLD-IGN-preflight/2.0", "Accept": "application/geo+json, application/json"}
 
-def request(params: dict[str, str]) -> bytes:
-    url = BASE + "?" + urllib.parse.urlencode(params)
+def get_json(url: str) -> dict:
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
-        return response.read()
+        return json.loads(response.read().decode("utf-8"))
 
-def local_name(tag: str) -> str:
-    return tag.rsplit("}", 1)[-1]
+def wfs_query() -> dict:
+    params = {
+        "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature",
+        "TYPENAMES": WFS_LAYER, "OUTPUTFORMAT": "application/json",
+        "COUNT": "100",
+        "BBOX": ",".join(map(str, BBOX)) + ",urn:ogc:def:crs:OGC:1.3:CRS84",
+    }
+    return get_json(WFS + "?" + urllib.parse.urlencode(params))
+
+def stac_query() -> dict:
+    params = {
+        "collections": COLLECTION,
+        "bbox": ",".join(map(str, BBOX)),
+        "limit": "100",
+    }
+    return get_json(STAC + "?" + urllib.parse.urlencode(params))
+
+def summarize_feature(feature: dict, source: str) -> dict:
+    props = feature.get("properties") or {}
+    assets = feature.get("assets") or {}
+    links = {}
+    for key in ("url_npl", "url_mnt", "url_mns", "url_mnh", "url"):
+        value = props.get(key)
+        if isinstance(value, str) and value.startswith("http"):
+            links[key] = value
+    for key, asset in assets.items():
+        href = asset.get("href") if isinstance(asset, dict) else None
+        if href:
+            links[key] = href
+    return {
+        "source": source,
+        "id": feature.get("id") or props.get("name"),
+        "properties": props,
+        "download_links": links,
+        "geometry": feature.get("geometry"),
+    }
 
 def main() -> int:
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
-        "service": BASE,
-        "area": {"name": "Delle, Territoire de Belfort", "bbox_crs84": BBOX},
-        "capabilities_ok": False,
-        "matching_layers": [],
-        "checks": [],
-        "warning": "A WFS tile hit is metadata evidence only; it does not prove that the LAZ/COPC download is valid.",
+        "area": {"name": "Delle, Territoire de Belfort", "bbox_wgs84": BBOX},
+        "sources": {},
+        "tiles": [],
+        "warning": "Catalogue matches are not proof of a valid downloadable file. Verify URL, HTTP status, file integrity, CRS, vertical datum, classes and licence before processing.",
     }
     try:
-        raw = request({"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetCapabilities"})
-        root = ET.fromstring(raw)
-        report["capabilities_ok"] = True
-        names = []
-        for element in root.iter():
-            if local_name(element.tag) == "Name" and element.text:
-                value = element.text.strip()
-                if "LIDAR-HD" in value.upper() and ("DALLE" in value.upper() or "METADATA" in value.upper()):
-                    names.append(value)
-        report["matching_layers"] = sorted(set(names))
+        data = wfs_query()
+        features = data.get("features", [])
+        report["sources"]["ign_wfs"] = {
+            "url": WFS, "layer": WFS_LAYER, "status": "ok",
+            "number_returned": len(features),
+        }
+        report["tiles"].extend(summarize_feature(f, "IGN_WFS") for f in features)
     except Exception as exc:
-        report["capabilities_error"] = f"{type(exc).__name__}: {exc}"
-        print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 2
+        report["sources"]["ign_wfs"] = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
 
-    for layer in report["matching_layers"]:
-        item = {"layer": layer}
-        try:
-            raw = request({
-                "SERVICE": "WFS",
-                "VERSION": "2.0.0",
-                "REQUEST": "GetFeature",
-                "TYPENAMES": layer,
-                "RESULTTYPE": "hits",
-                "BBOX": BBOX,
-            })
-            root = ET.fromstring(raw)
-            item["response_root"] = local_name(root.tag)
-            item["numberMatched"] = root.attrib.get("numberMatched") or root.attrib.get("numberOfFeatures")
-            item["numberReturned"] = root.attrib.get("numberReturned")
-            if local_name(root.tag).lower().find("exception") >= 0:
-                item["error"] = "WFS returned an exception document"
-                item["response_excerpt"] = raw[:1200].decode("utf-8", "replace")
-        except urllib.error.HTTPError as exc:
-            item["error"] = f"HTTP {exc.code}: {exc.reason}"
-            try:
-                item["response_excerpt"] = exc.read(1200).decode("utf-8", "replace")
-            except Exception:
-                pass
-        except Exception as exc:
-            item["error"] = f"{type(exc).__name__}: {exc}"
-        report["checks"].append(item)
+    # STAC is an independent fallback and cross-check, not an assumed mirror.
+    try:
+        data = stac_query()
+        features = data.get("features", [])
+        report["sources"]["mtd_stac"] = {
+            "url": STAC, "collection": COLLECTION, "status": "ok",
+            "number_returned": len(features),
+        }
+        seen = {(t.get("id"), json.dumps(t.get("download_links", {}), sort_keys=True)) for t in report["tiles"]}
+        for feature in features:
+            tile = summarize_feature(feature, "MTD_STAC")
+            key = (tile.get("id"), json.dumps(tile.get("download_links", {}), sort_keys=True))
+            if key not in seen:
+                report["tiles"].append(tile)
+                seen.add(key)
+    except Exception as exc:
+        report["sources"]["mtd_stac"] = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
 
+    report["tile_count"] = len(report["tiles"])
+    report["has_point_cloud_url"] = any(
+        any(k in tile.get("download_links", {}) for k in ("url_npl", "url", "data", "pointcloud"))
+        for tile in report["tiles"]
+    )
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if any(c.get("numberMatched") not in (None, "0") for c in report["checks"]) else 1
+    return 0 if report["tile_count"] else 1
 
 if __name__ == "__main__":
     sys.exit(main())
