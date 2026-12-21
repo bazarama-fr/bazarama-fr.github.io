@@ -4667,7 +4667,7 @@ main>.hero{display:none!important}
    <div class="brh-profile-copy"><strong><span id="brhName">Bienvenue sur BAZARAMA</span> <b class="brh-verified" aria-label="Compte vérifié">✓</b></strong><small id="brhCreatorLabel">Créateur BAZARAMA 🔥</small><span id="brhLocation">France</span><span class="brh-level">👑 CRÉATEUR BAZARAMA</span></div>
    <div class="brh-stats"><span><b id="brhFollowers">—</b><small>Abonnés</small></span><span><b id="brhFollowing">—</b><small>Abonnements</small></span><span><b id="brhViews">—</b><small>J’aime</small></span></div>
   </div>
-  <div class="brh-profile-actions"><button type="button" onclick="mobileNavigate('account')">Suivre</button><button type="button" aria-label="Envoyer un message" onclick="openCommunity()">▢</button></div>
+  <div class="brh-profile-actions"><button id="brhProfileAction" type="button" onclick="brhHomeProfileAction()">Mon compte</button><button type="button" aria-label="Envoyer un message" onclick="openCommunity()">▢</button></div>
  </div>
  <div class="brh-search-slot" id="brhSearchSlot"></div>
  <nav class="brh-categories" aria-label="Catégories BAZARAMA">
@@ -9058,6 +9058,8 @@ async function requestCreatorPayout(){
 }
 
 function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
+
+function brhHomeProfileAction(){if(!currentUser){showAccount();return}showAccount();}
 
 async function loadBazaramaReferenceHome(){
  const root=$("bazaramaReferenceHome");if(!root||!db)return;
