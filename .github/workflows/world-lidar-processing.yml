@@ -8,7 +8,7 @@ on:
     paths:
       - "world-france/scripts/extract_remote_copc.py"
       - "world-france/scripts/process_lidar_tile.py"
-      - "world-france/scripts/build_terrain_glb.py"
+      - "world-france/scripts/build_terrain_glb.py"\n      - "world-france/scripts/export_building_points.py"\n      - "world-france/scripts/analyze_roof_planes.py"
       - "world-france/scripts/fetch_bdtopo_buildings.py"
       - ".github/workflows/world-lidar-processing.yml"
 
@@ -83,6 +83,29 @@ jobs:
         shell: bash -el {0}
         run: |
           python world-france/scripts/process_lidar_tile.py build/delle-sample.copc.laz --resolution 0.5 --out-dir build/delle-processed
+
+      - name: Export measured building-class LiDAR points
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/export_building_points.py \\
+            build/delle-processed/buildings.copc.laz \\
+            --out build/delle-processed/building-points.csv
+
+      - name: Associate LiDAR roof points with BD TOPO footprints
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/analyze_roof_planes.py \\
+            build/delle-buildings.geojson \\
+            build/delle-processed/building-points.csv \\
+            --out build/delle-processed/roof-plane-analysis.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/delle-processed/roof-plane-analysis.json").read_text())
+          print("Class-6 points:",r["input_class6_points"])
+          print("Points assigned to footprints:",r["points_assigned_to_footprints"])
+          print("Buildings with plane estimates:",r["buildings_with_plane_estimate"])
+          PY
 
       - name: Convert measured ground raster into a GLB terrain mesh
         shell: bash -el {0}
