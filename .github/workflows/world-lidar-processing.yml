@@ -83,6 +83,25 @@ jobs:
         run: |
           python world-france/scripts/process_lidar_tile.py build/delle-sample.copc.laz --resolution 0.5 --out-dir build/delle-processed
 
+      - name: Export classified vegetation points
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/export_vegetation_points.py build/delle-processed/low_vegetation.copc.laz build/delle-processed/medium_vegetation.copc.laz build/delle-processed/high_vegetation.copc.laz --out build/delle-processed/vegetation-points.csv
+
+      - name: Build clustered LiDAR canopy mesh
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_vegetation_glb.py build/delle-processed/vegetation-points.csv --out build/delle-processed/vegetation-delle.glb
+          test -s build/delle-processed/vegetation-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/delle-processed/vegetation-delle.report.json").read_text())
+          assert report["success"] is True
+          assert report["canopy_clusters"] > 0
+          print("Vegetation GLB verified:", report["canopy_clusters"], "canopy clusters")
+          PY
+
       - name: Export measured building-class LiDAR points
         shell: bash -el {0}
         run: |
