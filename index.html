@@ -10607,6 +10607,29 @@ window.bazaWorldInit=async function(){
   target.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:35px;text-align:center;color:#d9e8ff;font-size:13px">Le globe n’a pas pu se connecter. Vérifie ta connexion puis rouvre WORLD.</div>';
  }finally{bazaWorldMapLoading=false}
 };
+/* WORLD BOOT GUARD: la page sociale peut créer le conteneur avant le chargement du module.
+   On démarre aussi la carte si le conteneur existait déjà au moment où le module devient prêt. */
+(function(){
+ let attempts=0;
+ const boot=()=>{
+  const target=document.getElementById("bazaWorldMap");
+  if(target&&typeof window.bazaWorldInit==="function"){
+   window.bazaWorldInit();
+   return true;
+  }
+  return false;
+ };
+ if(boot())return;
+ const observer=new MutationObserver(()=>{
+  if(boot())observer.disconnect();
+ });
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+ const retry=()=>{
+  if(boot()||++attempts>=20){observer.disconnect();return}
+  setTimeout(retry,250);
+ };
+ setTimeout(retry,250);
+})();
 window.bazaWorldZoom=function(delta){
  if(!bazaWorldMapInstance)return;
  const next=Math.max(1.2,Math.min(19.5,bazaWorldMapInstance.getZoom()+delta));
