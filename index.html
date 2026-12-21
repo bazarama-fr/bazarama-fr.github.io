@@ -11709,7 +11709,103 @@ window.bazaWorldMysteryInfo=function(){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initHorizontalHome,{once:true});else initHorizontalHome();
 })();
 </script>
-\n</body></html>
+\n
+<style id="bazarama-creator-reference-layout-v1">
+@media(max-width:650px){
+ body:has(#bazaramaReferenceHome) header.miami-header{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  height:180px!important;min-height:180px!important;max-height:180px!important;
+  padding:5px 12px 0!important;overflow:hidden!important;
+  background-position:center 34%!important;
+ }
+ body:has(#bazaramaReferenceHome) header.miami-header .top{
+  height:76px!important;min-height:76px!important;grid-template-rows:76px!important;
+ }
+ body:has(#bazaramaReferenceHome) header.miami-header .miami-action-strip{
+  display:grid!important;position:absolute!important;left:8px!important;right:8px!important;
+  bottom:7px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  margin:0!important;padding:4px 0!important;
+ }
+ body:has(#bazaramaReferenceHome) main#mainContent{
+  display:block!important;height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;
+  margin:0!important;
+ }
+ body:has(#bazaramaReferenceHome) main#mainContent>.hero{display:none!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome{
+  display:block!important;height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;padding:0 0 18px!important;background:#050b1b!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-profile{
+  min-height:132px!important;height:auto!important;display:flex!important;align-items:center!important;
+  gap:9px!important;padding:12px 13px!important;margin:0!important;border-radius:0!important;
+  border:0!important;border-bottom:1px solid #e83bc566!important;background:#0b1429!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-profile>img{
+  width:82px!important;height:82px!important;min-width:82px!important;flex:0 0 82px!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-profile-main{flex:1 1 auto!important;min-width:0!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-profile-actions{flex:0 0 82px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-stats{gap:9px!important;margin-top:5px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-stats b{font-size:13px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-stats small{font-size:9px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-tabs{
+  display:flex!important;gap:7px!important;overflow-x:auto!important;white-space:nowrap!important;
+  padding:12px 12px 14px!important;background:#080e20!important;scrollbar-width:none!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-tabs button{
+  flex:0 0 auto!important;border:1px solid #5b557a!important;border-radius:22px!important;
+  padding:9px 13px!important;background:#111a30!important;color:#fff!important;
+  font-size:12px!important;font-weight:800!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-tabs button.active{
+  border-color:#45eaff!important;box-shadow:0 0 12px #35dffb!important;color:#6af4ff!important;
+ }
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-section{padding:10px 13px 14px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-video-card{flex:0 0 39%!important;height:168px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-live{margin:8px 13px 14px!important}
+ body:has(#bazaramaReferenceHome) #bazaramaReferenceHome .brh-section-head h2{font-size:16px!important}
+}
+</style>
+<script id="bazarama-creator-reference-layout-v1-script">
+(function(){
+ function mountCreatorReference(){
+  var root=document.getElementById('bazaramaReferenceHome');
+  if(!root||root.dataset.creatorReferenceMounted==='1')return;
+  root.dataset.creatorReferenceMounted='1';
+  var profile=root.querySelector('.brh-profile');
+  var video=root.querySelector('.brh-video-section');
+  var live=root.querySelector('#brhLive');
+  var sections=Array.from(root.querySelectorAll('.brh-section'));
+  var community=sections.find(function(el){return !!el.querySelector('#brhCommunity')});
+  var world=sections.find(function(el){return el.classList.contains('brh-world')});
+  if(!profile||!video||!live||!community||!world)return;
+  ['.brh-search-slot','.brh-categories','.brh-promo-grid','.brh-filters','.brh-live-now','.brh-plus'].forEach(function(sel){
+   var el=root.querySelector(sel);if(el)el.remove();
+  });
+  var tabs=document.createElement('nav');
+  tabs.className='brh-tabs';
+  tabs.setAttribute('aria-label','Sections du profil');
+  tabs.innerHTML='<button class="active" type="button" data-profile-tab="videos">▣ Vidéos</button><button type="button" data-profile-tab="live">◉ Live</button><button type="button" data-profile-tab="community">♧ Communauté</button><button type="button" data-profile-tab="world">◎ WORLD</button><button type="button" data-profile-tab="shop">♧ Boutique</button>';
+  profile.after(tabs);
+  tabs.after(video);
+  video.after(live);
+  live.after(community);
+  community.after(world);
+  tabs.addEventListener('click',function(e){
+   var btn=e.target.closest('[data-profile-tab]');if(!btn)return;
+   tabs.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b===btn)});
+   var key=btn.getAttribute('data-profile-tab');
+   if(key==='shop'){showAllListings();return}
+   var target={videos:video,live:live,community:community,world:world}[key];
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountCreatorReference,{once:true});
+ else mountCreatorReference();
+})();
+</script>
+</body></html>
 
 
 
