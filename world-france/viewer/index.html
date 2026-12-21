@@ -28,31 +28,54 @@ p{font-size:13px;line-height:1.45;color:#c3d2e8;margin:5px 0}
 .maplibregl-ctrl-attrib a{color:#8cecff!important}
 @media(max-height:650px){#panel{padding:10px 13px}#controls{top:155px}p{font-size:11px}#legend{margin-top:5px}}
 
-/* SOCIAL CLUB WORLD EXPERIENCE */
-body.social-club-world #panel{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:64px;max-width:none;padding:10px 13px;background:linear-gradient(130deg,rgba(8,15,34,.91),rgba(36,9,47,.88));border-color:#ff54c8;box-shadow:0 0 22px #ff42c833}
-body.social-club-world #panel h1{font-size:15px;margin-bottom:2px}
-body.social-club-world #panel p,body.social-club-world #legend{display:none}
-#scWorldClose{display:none;position:absolute;z-index:20;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);width:42px;height:42px;border:1px solid #ff7bdb88;border-radius:14px;background:#170b2beF;color:#fff;font-size:25px}
-body.social-club-world #scWorldClose{display:block}
-#scWorldDock{display:none;position:absolute;z-index:12;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding:10px;border:1px solid #5aeaff55;border-radius:20px;background:rgba(5,10,27,.91);backdrop-filter:blur(16px);box-shadow:0 8px 30px #0009}
+
+/* Snapchat-style Social Club globe layout */
+body.social-club-world #panel,body.social-club-world #controls,body.social-club-world #hint,body.social-club-world .maplibregl-ctrl-attrib{display:none!important}
+body.social-club-world #map{background:#02030a}
+body.social-club-world #scWorldClose{display:none!important}
+#scWorldTop{display:none;position:absolute;z-index:15;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;right:14px;align-items:center;justify-content:space-between;pointer-events:none}
+body.social-club-world #scWorldTop{display:flex}
+.scw-me{width:54px;height:54px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 12px #000b;object-fit:cover;background:#27213d;pointer-events:auto}
+.scw-earth-title{font-size:36px;font-weight:800;letter-spacing:-1px;color:#f8f8fb;text-shadow:0 2px 12px #000;pointer-events:none}
+#scWorldRight{display:none;position:absolute;z-index:15;right:12px;top:42%;transform:translateY(-20%);gap:10px;flex-direction:column}
+body.social-club-world #scWorldRight{display:flex}
+.scw-round{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:#161820;font-size:26px;box-shadow:0 3px 14px #0007;display:grid;place-items:center}
+.scw-round.active{color:#18aee0}
+#scWorldDock{display:none;position:absolute;z-index:16;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);padding:0 14px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
 body.social-club-world #scWorldDock{display:block}
-#scWorldTools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-#scWorldTools button{min-width:0;border:1px solid #ffffff20;border-radius:13px;padding:9px 3px;background:#121b35;color:#dcecff;font-size:10px;font-weight:800}
-#scWorldTools button.active{border-color:#ff59ce;background:linear-gradient(140deg,#4a164e,#152e4c);color:#fff;box-shadow:0 0 14px #f34cc655}
-#scWorldStatus{padding:7px 4px 1px;color:#a8bdd9;font-size:11px;text-align:center;min-height:22px}
-#scWorldPanel{display:none;position:absolute;z-index:13;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);max-height:42dvh;overflow:auto;padding:14px;border:1px solid #56eaff77;border-radius:20px;background:rgba(7,12,30,.96);color:#f4f7ff;box-shadow:0 10px 35px #000b;backdrop-filter:blur(18px)}
+#scWorldTools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+#scWorldTools::-webkit-scrollbar{display:none}
+#scWorldTools button{flex:0 0 auto;min-width:66px;height:68px;border:0;border-radius:50%;padding:5px;background:#fff;color:#161820;font-size:23px;line-height:1.05;box-shadow:0 3px 14px #0008}
+#scWorldTools button span{display:block;font-size:9px;font-weight:800;margin-top:3px}
+#scWorldTools button.active{border:3px solid #40d7ff;color:#168fbd}
+#scWorldStatus{display:inline-block;width:auto;max-width:90%;margin:0 auto 10px;padding:11px 17px;border-radius:22px;background:#167c5d;color:#fff;font-size:13px;font-weight:800;text-align:center;min-height:0;box-shadow:0 3px 14px #0007}
+#scWorldPanel{display:none;position:absolute;z-index:18;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 160px);max-height:42dvh;overflow:auto;padding:14px;border:1px solid #ffffff44;border-radius:22px;background:rgba(12,15,24,.94);color:#fff;box-shadow:0 10px 35px #000b;backdrop-filter:blur(18px)}
 #scWorldPanel.open{display:block}
 #scWorldPanel h2{font-size:16px;margin:0 0 8px}
-#scWorldPanel p{font-size:12px;color:#b9c9df;margin:6px 0}
-.scw-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff14}
-.scw-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:2px solid #57eaff;display:grid;place-items:center;background:#182c49;color:#fff;font-weight:900}
-.scw-meta{min-width:0;flex:1}.scw-meta strong{display:block;font-size:13px}.scw-meta small{display:block;color:#9eb4d2;font-size:11px;margin-top:3px}
-#scWorldPanel button{border:1px solid #60e8ff66;border-radius:12px;background:#142b45;color:#fff;padding:9px 12px;font-size:12px;font-weight:800}
+#scWorldPanel p{font-size:12px;color:#d0d5df;margin:6px 0}
+#scWorldBottom{display:none;position:absolute;z-index:19;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px));padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 7px);background:#fff;color:#08090c;align-items:center;justify-content:space-around}
+body.social-club-world #scWorldBottom{display:flex}
+#scWorldBottom button{border:0;background:transparent;color:#08090c;font-size:27px;min-width:48px;height:48px;position:relative}
+#scWorldBottom button.selected{color:#050505}
+#scWorldBottom .unread:after{content:"";position:absolute;right:2px;top:1px;width:12px;height:12px;border-radius:50%;background:#f32954}
+#scWorldMembers{display:none;position:absolute;z-index:14;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 164px);padding:0 12px;overflow-x:auto;scrollbar-width:none}
+body.social-club-world #scWorldMembers{display:block}
+#scWorldMembersInner{display:flex;gap:10px;width:max-content;align-items:center}
+.scw-member{width:76px;height:76px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#282c37;box-shadow:0 3px 12px #0009}
+.scw-member-wrap{position:relative;text-align:center;color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 5px #000}
+.scw-member-wrap button{display:block;border:0;background:#fff;color:#222;width:76px;height:76px;border-radius:50%;padding:0;overflow:hidden}
+.scw-member-wrap img{width:100%;height:100%;object-fit:cover}
+.scw-member-wrap small{display:block;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#scWorldSearch{width:58px;height:58px;border-radius:50%;background:#fff;color:#222;border:0;font-size:25px;flex:0 0 auto;box-shadow:0 3px 14px #0008}
+.scw-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff20}
+.scw-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:2px solid #fff;display:grid;place-items:center;background:#282c37;color:#fff;font-weight:900}
+.scw-meta{min-width:0;flex:1}.scw-meta strong{display:block;font-size:13px}.scw-meta small{display:block;color:#b8c2d2;font-size:11px;margin-top:3px}
+#scWorldPanel button{border:1px solid #ffffff44;border-radius:12px;background:#26344a;color:#fff;padding:9px 12px;font-size:12px;font-weight:800}
 .scw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .scw-select{width:100%;margin-top:7px;padding:10px;border:1px solid #ffffff2a;border-radius:12px;background:#101b32;color:#fff}
-.scw-marker{width:42px;height:42px;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#2c164b;box-shadow:0 0 0 3px #f44dc9,0 0 20px #ff52d9;display:grid;place-items:center;color:#fff;font-weight:900}
+.scw-marker{width:48px;height:48px;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#27213d;box-shadow:0 0 0 3px #4fc8ed,0 0 18px #3ec9ff;display:grid;place-items:center;color:#fff;font-weight:900}
 .scw-marker img{width:100%;height:100%;object-fit:cover}
-@media(max-height:650px){#scWorldPanel{max-height:34dvh}#scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}}
+@media(max-height:700px){#scWorldMembers{bottom:calc(env(safe-area-inset-bottom,0px) + 148px)}#scWorldDock{bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}}
 </style>
 </head>
 <body>
@@ -194,102 +217,79 @@ const loadModule=async(url,timeout=16000)=>Promise.race([
 })();
 </script>
 
-<button id="scWorldClose" type="button" aria-label="Fermer la carte">×</button>
+
+<div id="scWorldTop"><img id="scWorldMyAvatar" class="scw-me" alt="Mon profil"><div class="scw-earth-title">Terre</div></div>
+<div id="scWorldRight"><button class="scw-round" data-scw="settings" aria-label="Paramètres">⚙</button><button class="scw-round" data-scw="layers" aria-label="Couches">🗺</button><button class="scw-round" data-scw="compass" aria-label="Orientation">N</button></div>
 <section id="scWorldPanel" aria-live="polite"></section>
-<nav id="scWorldDock" aria-label="Outils sociaux de la carte">
+<div id="scWorldMembers"><div id="scWorldMembersInner"><button id="scWorldSearch" aria-label="Rechercher un membre">⌕</button></div></div>
+<nav id="scWorldDock" aria-label="Outils de la carte sociale">
+ <div style="display:flex;justify-content:center"><div id="scWorldStatus">Chargement du Social Club…</div></div>
  <div id="scWorldTools">
-  <button type="button" data-scw="members" class="active">👥<br>Membres</button>
-  <button type="button" data-scw="activity">✨<br>Activité</button>
-  <button type="button" data-scw="memories">📍<br>Souvenirs</button>
-  <button type="button" data-scw="footsteps">👣<br>Visites</button>
-  <button type="button" data-scw="share">🟢<br>Ma position</button>
+  <button type="button" data-scw="members" class="active">👥<span>Membres</span></button>
+  <button type="button" data-scw="activity">✨<span>Activité</span></button>
+  <button type="button" data-scw="memories">📍<span>Souvenirs</span></button>
+  <button type="button" data-scw="footsteps">👣<span>Visites</span></button>
+  <button type="button" data-scw="share">🟢<span>Position</span></button>
  </div>
- <div id="scWorldStatus">Social Club · Globe mondial connecté</div>
+</nav>
+<nav id="scWorldBottom" aria-label="Navigation Social Club">
+ <button class="selected" data-nav="map" aria-label="Carte">●</button><button class="unread" data-nav="chat" aria-label="Messagerie">▢</button><button data-nav="camera" aria-label="Caméra">◎</button><button class="unread" data-nav="friends" aria-label="Amis">♧</button><button data-nav="games" aria-label="Vidéos et jeux">▷</button>
 </nav>
 <script>
 (function(){
- const params=new URLSearchParams(location.search);
- if(params.get("source")!=="social-club")return;
+ if(new URLSearchParams(location.search).get("source")!=="social-club")return;
  document.body.classList.add("social-club-world");
- const panel=document.getElementById("scWorldPanel"),status=document.getElementById("scWorldStatus");
- const close=document.getElementById("scWorldClose");
- close.addEventListener("click",()=>{try{window.parent.bvCloseSocialWorld()}catch(e){history.back()}});
- const getDb=()=>{try{return window.parent.bazaWorldSocialBridge?.getDb?.()||null}catch(e){return null}};
- const getUser=()=>{try{return window.parent.bazaWorldSocialBridge?.getUser?.()||null}catch(e){return null}};
+ const panel=document.getElementById("scWorldPanel"),status=document.getElementById("scWorldStatus"),members=document.getElementById("scWorldMembersInner");
+ const getBridge=()=>{try{return window.parent.bazaWorldSocialBridge||null}catch(e){return null}};
+ const getDb=()=>getBridge()?.getDb?.()||null,getUser=()=>getBridge()?.getUser?.()||null;
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- let active="members",markers=[],rows=[];
+ let markers=[],profiles=[];
  function setStatus(s){status.textContent=s}
  function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
  function showPanel(html){panel.innerHTML=html;panel.classList.add("open")}
- function hidePanel(){panel.classList.remove("open")}
- function setActive(key){active=key;document.querySelectorAll("[data-scw]").forEach(b=>b.classList.toggle("active",b.dataset.scw===key))}
- function avatar(p){return p.avatar_url?'<img class="scw-avatar" src="'+esc(p.avatar_url)+'" alt="">':'<span class="scw-avatar">'+esc((p.display_name||p.username||"B").slice(0,1).toUpperCase())+'</span>'}
- async function loadMembers(){
-  for(let wait=0;wait<80&&!window.bazaramaWorldMap;wait++)await new Promise(resolve=>setTimeout(resolve,250));
-  const db=getDb(),user=getUser();clearMarkers();
-  if(!db||!user){rows=[];showPanel('<h2>👥 Membres sur la carte</h2><p>Connecte-toi au Social Club pour afficher les membres qui ont choisi de partager leur position.</p>');setStatus("Connexion requise pour les membres");return}
-  setStatus("Recherche des membres qui partagent leur position…");
+ function avatarUrl(p){return p.avatar_url||""}
+ async function initSocial(){
+  for(let n=0;n<100&&!window.bazaramaWorldMap;n++)await new Promise(r=>setTimeout(r,200));
+  const db=getDb(),user=getUser();
+  if(!db){setStatus("Carte mondiale · connexion sociale indisponible");return}
   try{
-   const {data,error}=await db.from("baza_world_presence").select("user_id,latitude,longitude,visibility,precision_mode,share_until").not("latitude","is",null).not("longitude","is",null).gt("share_until",new Date().toISOString()).in("precision_mode",["city","approximate"]);
-   if(error)throw error;
-   const presence=data||[];
-   if(!presence.length){rows=[];showPanel('<h2>👥 Membres sur la carte</h2><p>Aucun membre ne partage actuellement sa position avec toi.</p><p>Tu peux activer ton propre partage, limité dans le temps et désactivable à tout moment.</p><div class="scw-actions"><button type="button" id="scwShareShortcut">Activer ma position</button></div>');document.getElementById("scwShareShortcut")?.addEventListener("click",()=>openShare());setStatus("Aucun membre visible pour le moment");return}
-   const ids=presence.map(x=>x.user_id);
-   const [pr,av]=await Promise.all([db.from("profiles").select("id,display_name,username,avatar_url,city").in("id",ids),db.from("baza_world_avatars").select("user_id,display_name,avatar_config").in("user_id",ids)]);
-   if(pr.error)throw pr.error;if(av.error)throw av.error;
-   const profiles=new Map((pr.data||[]).map(x=>[x.id,x])),avatars=new Map((av.data||[]).map(x=>[x.user_id,x]));
-   rows=presence.map(x=>({...x,...(profiles.get(x.user_id)||{}),world_avatar:avatars.get(x.user_id)}));
-   rows.forEach(p=>{
-    const node=document.createElement("div");node.className="scw-marker";node.innerHTML=p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p.display_name||p.username||"B").slice(0,1).toUpperCase());
-    const marker=new window.bazaramaWorldMarker({element:node,anchor:"bottom"}).setLngLat([p.longitude,p.latitude]).addTo(window.bazaramaWorldMap);markers.push(marker);
-   });
-   showMembersList();setStatus(rows.length+" membre(s) visible(s) selon leurs réglages");
-  }catch(e){console.warn("Social World members:",e);showPanel('<h2>👥 Membres</h2><p>Les positions partagées ne sont pas accessibles pour le moment. La carte reste disponible.</p>');setStatus("Chargement des membres indisponible")}
+   const [me,all]=await Promise.all([
+    user?db.from("profiles").select("id,display_name,username,avatar_url,city").eq("id",user.id).maybeSingle():Promise.resolve({data:null}),
+    db.from("profiles").select("id,display_name,username,avatar_url,city").limit(35)
+   ]);
+   if(me.data?.avatar_url)document.getElementById("scWorldMyAvatar").src=me.data.avatar_url;
+   profiles=all.data||[];
+   members.innerHTML='<button id="scWorldSearch" aria-label="Rechercher un membre">⌕</button>'+profiles.map(p=>'<div class="scw-member-wrap"><button type="button" data-profile="'+esc(p.id)+'">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':'<span class="scw-member" style="display:grid;place-items:center">'+esc((p.display_name||p.username||"B").slice(0,1))+'</span>')+'</button><small>'+esc(p.display_name||p.username||"Membre")+'</small></div>').join("");
+   members.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>{const p=profiles.find(x=>x.id===b.dataset.profile);if(p)showPanel('<h2>'+esc(p.display_name||p.username||"Profil")+'</h2>'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover">':'')+'<p>'+esc(p.city||"Ville non renseignée")+'</p><p>Profil BAZARAMA</p>')}));
+   document.getElementById("scWorldSearch").addEventListener("click",()=>showPanel('<h2>Rechercher un membre</h2><input id="scwSearchInput" placeholder="Nom ou pseudo" style="width:100%;padding:12px;border-radius:12px;border:1px solid #fff4;background:#182238;color:white"><div id="scwSearchResults"></div>'));
+   const searchBtn=members.querySelector("#scWorldSearch");
+   searchBtn.addEventListener("click",()=>{const input=document.getElementById("scwSearchInput");input?.addEventListener("input",()=>{const q=input.value.toLowerCase();document.getElementById("scwSearchResults").innerHTML=profiles.filter(p=>(p.display_name||"").toLowerCase().includes(q)||(p.username||"").toLowerCase().includes(q)).map(p=>'<div class="scw-row">'+(p.avatar_url?'<img class="scw-avatar" src="'+esc(p.avatar_url)+'">':'')+'<strong>'+esc(p.display_name||p.username)+'</strong></div>').join("")})});
+   await loadPresence(db);
+   setStatus("🌍 "+profiles.length+" profils · positions partagées uniquement");
+  }catch(e){console.warn("Social Club profile loading",e);setStatus("Globe mondial · profils indisponibles")}
  }
- function showMembersList(){showPanel('<h2>👥 Membres à proximité et dans le monde</h2><p>Seuls les profils ayant activé un partage temporaire et autorisé ton compte apparaissent.</p>'+rows.map(p=>'<div class="scw-row">'+avatar(p)+'<div class="scw-meta"><strong>'+esc(p.display_name||p.username||"Membre Bazarama")+'</strong><small>'+esc(p.city||"Position partagée")+' · '+(p.precision_mode==="city"?"Ville": "Approximative")+'</small></div></div>').join("") )}
- function openShare(){
-  const user=getUser();if(!user){showPanel('<h2>Partager ma position</h2><p>Connecte-toi pour activer le partage de position.</p>');return}
-  showPanel('<h2>🟢 Partager ma position</h2><p>Le partage est désactivé par défaut. Choisis une précision non exacte et une durée limitée. Tu peux couper le partage à tout moment.</p><label>Précision<select class="scw-select" id="scwPrecision"><option value="city">Ville uniquement</option><option value="approximate">Position approximative</option></select></label><label>Durée<select class="scw-select" id="scwDuration"><option value="1">1 heure</option><option value="4">4 heures</option><option value="12">12 heures</option></select></label><div class="scw-actions"><button type="button" id="scwEnable">Activer le partage</button><button type="button" id="scwDisable">Désactiver</button></div>');
-  document.getElementById("scwEnable").addEventListener("click",enableShare);document.getElementById("scwDisable").addEventListener("click",disableShare);
+ async function loadPresence(db){
+  clearMarkers();
+  const {data,error}=await db.from("baza_world_presence").select("user_id,latitude,longitude,visibility,precision_mode,share_until").not("latitude","is",null).not("longitude","is",null).gt("share_until",new Date().toISOString()).in("precision_mode",["city","approximate"]);
+  if(error)throw error;
+  (data||[]).forEach(p=>{
+   if(p.visibility==="invisible")return;
+   const profile=profiles.find(x=>x.id===p.user_id);if(!profile||!window.bazaramaWorldMap||!window.bazaramaWorldMarker)return;
+   const node=document.createElement("div");node.className="scw-marker";node.innerHTML=profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="">':esc((profile.display_name||"B").slice(0,1));
+   const marker=new window.bazaramaWorldMarker({element:node,anchor:"bottom"}).setLngLat([p.longitude,p.latitude]).addTo(window.bazaramaWorldMap);markers.push(marker);
+  });
  }
- async function enableShare(){
-  const db=getDb(),user=getUser();if(!db||!user)return;
-  if(!navigator.geolocation){setStatus("Géolocalisation indisponible");return}
-  const precision=document.getElementById("scwPrecision").value,duration=Number(document.getElementById("scwDuration").value);
-  setStatus("Demande d’autorisation de localisation…");
-  navigator.geolocation.getCurrentPosition(async pos=>{
-   try{
-    let lat=pos.coords.latitude,lng=pos.coords.longitude;
-    if(precision==="city"){lat=Math.round(lat*10)/10;lng=Math.round(lng*10)/10}
-    else {lat=Math.round(lat*100)/100;lng=Math.round(lng*100)/100}
-    const until=new Date(Date.now()+duration*3600000).toISOString();
-    const {error}=await db.from("baza_world_presence").upsert({user_id:user.id,latitude:lat,longitude:lng,visibility:"everyone",precision_mode:precision,share_until:until,updated_at:new Date().toISOString()},{onConflict:"user_id"});
-    if(error)throw error;
-    setStatus("Position partagée jusqu’à "+new Date(until).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}));
-    showPanel('<h2>Position activée ✓</h2><p>Ton partage est limité à '+duration+' h en mode '+(precision==="city"?"ville":"approximatif")+'. Aucune position précise n’est publiée.</p><div class="scw-actions"><button type="button" id="scwStopNow">Désactiver maintenant</button></div>');
-    document.getElementById("scwStopNow").addEventListener("click",disableShare);
-    loadMembers();
-   }catch(e){console.warn(e);setStatus("Impossible d’enregistrer le partage")}
-  },e=>{setStatus(e.code===1?"Autorisation refusée":"Position indisponible")},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+ function openShare(){const user=getUser();if(!user){showPanel("<h2>Partager ma position</h2><p>Connecte-toi pour activer le partage.</p>");return}
+  showPanel('<h2>Partager ma position</h2><p>Partage volontaire, limité dans le temps. La position précise reste privée.</p><label>Précision<select class="scw-select" id="scwPrecision"><option value="city">Ville uniquement</option><option value="approximate">Approximative</option></select></label><label>Durée<select class="scw-select" id="scwDuration"><option value="1">1 heure</option><option value="4">4 heures</option><option value="12">12 heures</option></select></label><div class="scw-actions"><button id="scwEnable">Activer</button><button id="scwDisable">Désactiver</button></div>');
+  document.getElementById("scwEnable").onclick=()=>navigator.geolocation?.getCurrentPosition(async pos=>{try{const precision=document.getElementById("scwPrecision").value,hrs=+document.getElementById("scwDuration").value,step=precision==="city"?10:100,lat=Math.round(pos.coords.latitude*step)/step,lng=Math.round(pos.coords.longitude*step)/step,until=new Date(Date.now()+hrs*3600000).toISOString();const {error}=await getDb().from("baza_world_presence").upsert({user_id:user.id,latitude:lat,longitude:lng,visibility:"everyone",precision_mode:precision,share_until:until,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)throw error;setStatus("Position partagée temporairement");showPanel("<h2>Position activée ✓</h2><p>Partage temporaire activé.</p>");}catch(e){setStatus("Partage impossible")}},()=>setStatus("Autorisation de localisation refusée"),{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+  document.getElementById("scwDisable").onclick=async()=>{const {error}=await getDb().from("baza_world_presence").upsert({user_id:user.id,latitude:null,longitude:null,visibility:"invisible",share_until:null,updated_at:new Date().toISOString()},{onConflict:"user_id"});setStatus(error?"Désactivation impossible":"Position masquée");};
  }
- async function disableShare(){const db=getDb(),user=getUser();if(!db||!user)return;try{const {error}=await db.from("baza_world_presence").upsert({user_id:user.id,latitude:null,longitude:null,visibility:"invisible",precision_mode:"city",share_until:null,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)throw error;setStatus("Partage de position désactivé");showPanel('<h2>Partage désactivé</h2><p>Ta position n’est plus visible sur BAZARAMA WORLD.</p>')}catch(e){setStatus("Désactivation impossible")}}
- async function loadMemories(){
-  const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>📍 Souvenirs</h2><p>Connecte-toi pour retrouver tes souvenirs géolocalisés.</p>');return}
-  const {data,error}=await db.from("baza_world_memories").select("id,title,caption,latitude,longitude,media_url,visibility,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(60);
-  if(error){showPanel('<h2>📍 Souvenirs</h2><p>Impossible de charger tes souvenirs pour le moment.</p>');return}
-  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="✦";el.style.borderColor="#ffcf67";const mk=new window.bazaramaWorldMarker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
-  showPanel('<h2>📍 Mes souvenirs</h2>'+(items.length?items.map(m=>'<div class="scw-row"><div class="scw-avatar">✦</div><div class="scw-meta"><strong>'+esc(m.title)+'</strong><small>'+esc(m.caption||"Souvenir personnel")+'</small></div></div>').join(""):'<p>Tu n’as pas encore enregistré de souvenir sur la carte.</p>')+'<p>Les souvenirs restent privés selon les autorisations de ton compte.</p>');
- }
- async function loadFootsteps(){
-  const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>👣 Mes visites</h2><p>Connecte-toi pour retrouver ton historique personnel.</p>');return}
-  const {data,error}=await db.from("baza_world_footsteps").select("id,latitude,longitude,city_name,visited_at").eq("user_id",user.id).order("visited_at",{ascending:false}).limit(100);
-  if(error){showPanel('<h2>👣 Mes visites</h2><p>Impossible de charger ton historique pour le moment.</p>');return}
-  const items=data||[];items.forEach(m=>{const el=document.createElement("div");el.className="scw-marker";el.textContent="👣";el.style.borderColor="#70e7ff";const mk=new window.bazaramaWorldMarker({element:el}).setLngLat([m.longitude,m.latitude]).addTo(window.bazaramaWorldMap);markers.push(mk)});
-  showPanel('<h2>👣 Mes visites</h2>'+(items.length?items.map(m=>'<div class="scw-row"><div class="scw-avatar">👣</div><div class="scw-meta"><strong>'+esc(m.city_name||"Lieu visité")+'</strong><small>'+new Date(m.visited_at).toLocaleDateString("fr-FR")+'</small></div></div>').join(""):'<p>Aucune visite enregistrée pour le moment.</p>'));
- }
- async function loadActivity(){const db=getDb(),user=getUser();if(!db||!user){showPanel('<h2>✨ Activité</h2><p>Connecte-toi pour retrouver les activités de ton réseau.</p>');return}const {data,error}=await db.from("social_posts").select("id,user_id,created_at").order("created_at",{ascending:false}).limit(20);if(error){showPanel('<h2>✨ Activité</h2><p>Le fil d’activité n’est pas accessible pour le moment.</p>');return}showPanel('<h2>✨ Activité de la communauté</h2>'+(data?.length?data.map(x=>'<div class="scw-row"><div class="scw-avatar">✦</div><div class="scw-meta"><strong>Nouvelle publication</strong><small>'+new Date(x.created_at).toLocaleString("fr-FR")+'</small></div></div>').join(""):'<p>Aucune activité récente à afficher.</p>'))}
- document.querySelectorAll("[data-scw]").forEach(btn=>btn.addEventListener("click",()=>{setActive(btn.dataset.scw);if(btn.dataset.scw==="members")loadMembers();else if(btn.dataset.scw==="share")openShare();else if(btn.dataset.scw==="memories")loadMemories();else if(btn.dataset.scw==="footsteps")loadFootsteps();else loadActivity()}));
- loadMembers();
+ async function openMemories(){const user=getUser();if(!user){showPanel("<h2>Souvenirs</h2><p>Connecte-toi pour voir tes souvenirs.</p>");return}const {data,error}=await getDb().from("baza_world_memories").select("id,title,caption,latitude,longitude,media_url,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50);if(error){showPanel("<h2>Souvenirs</h2><p>Chargement indisponible.</p>");return}showPanel("<h2>Mes souvenirs</h2>"+((data||[]).map(x=>'<div class="scw-row"><strong>'+esc(x.title)+'</strong><small>'+esc(x.caption)+'</small></div>').join("")||"<p>Aucun souvenir enregistré.</p>"))}
+ async function openFootsteps(){const user=getUser();if(!user){showPanel("<h2>Mes visites</h2><p>Connecte-toi pour voir tes visites.</p>");return}const {data,error}=await getDb().from("baza_world_footsteps").select("id,latitude,longitude,city_name,visited_at").eq("user_id",user.id).order("visited_at",{ascending:false}).limit(80);showPanel("<h2>Mes visites</h2>"+(!error&&data?.length?data.map(x=>'<div class="scw-row"><strong>'+esc(x.city_name||"Lieu visité")+'</strong><small>'+new Date(x.visited_at).toLocaleDateString("fr-FR")+'</small></div>').join(""):"<p>Aucune visite enregistrée.</p>"))}
+ async function openActivity(){const {data,error}=await getDb().from("social_posts").select("id,user_id,created_at").order("created_at",{ascending:false}).limit(25);showPanel("<h2>Activité récente</h2>"+(!error&&data?.length?data.map(x=>'<div class="scw-row"><strong>Publication de la communauté</strong><small>'+new Date(x.created_at).toLocaleString("fr-FR")+'</small></div>').join(""):"<p>Aucune activité à afficher.</p>"))}
+ document.querySelectorAll("[data-scw]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-scw]").forEach(x=>x.classList.toggle("active",x===b));const k=b.dataset.scw;if(k==="members"){panel.classList.remove("open");setStatus(profiles.length+" profils dans le Social Club")}else if(k==="share")openShare();else if(k==="memories")openMemories();else if(k==="footsteps")openFootsteps();else if(k==="activity")openActivity();else if(k==="settings")showPanel("<h2>Paramètres de la carte</h2><p>Globe 3D, affichage des membres et partage de position.</p>");else if(k==="layers")showPanel("<h2>Affichage</h2><p>Globe · Relief · Membres qui partagent leur position.</p>");else if(k==="compass"){window.bazaramaWorldMap?.easeTo({bearing:0,pitch:0,duration:500});setStatus("Orientation nord rétablie")}}));
+ document.querySelectorAll("#scWorldBottom [data-nav]").forEach(b=>b.addEventListener("click",()=>{const action=b.dataset.nav;try{if(action==="map")return;if(action==="chat")window.parent.bvCloseSocialWorld();if(action==="camera")window.parent.bvOpenSocialCamera?.();if(action==="friends")window.parent.bvOpenSocialCommunityGroups?.();if(action==="games")window.parent.bvLeaveInboxForAction?.(()=>window.parent.openBazaramaGames?.())}catch(e){console.warn(e)}}));
+ initSocial();
 })();
 </script>
 </body>
