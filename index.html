@@ -12218,7 +12218,7 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
   var slot=document.getElementById('brhSearchSlot');
   if(search&&slot&&!slot.contains(search))slot.appendChild(search);
   var hub=document.getElementById('homeHorizontalHub');
-  if(hub)hub.style.display='none';
+  if(hub)hub.style.display='block';
   var level=document.querySelector('#bazaramaReferenceHome .brh-level');
   var meta=window.currentUser&&window.currentUser.user_metadata||{};
   if(level&&meta.level)level.textContent='👑 Lv. '+meta.level+' · CRÉATEUR';
@@ -12271,6 +12271,54 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
   var target=document.getElementById('simpleHomeListings');
   if(listings&&target&&!target.contains(listings))target.appendChild(listings);
   if(window.matchMedia&&window.matchMedia('(max-width:650px)').matches)document.body.classList.add('app-page-mode','home-page-mode');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
+<style id="simple-home-conflict-fix">
+@media(max-width:650px){
+ body:has(#homeHorizontalHub){overflow-x:hidden!important;overflow-y:auto!important;background:#070d20!important}
+ body:has(#homeHorizontalHub) header.miami-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;height:82px!important;min-height:82px!important;max-height:82px!important;padding:5px 12px!important;background:#10091d!important;background-image:none!important;overflow:hidden!important}
+ body:has(#homeHorizontalHub) header.miami-header .top{height:70px!important;min-height:70px!important}
+ body:has(#homeHorizontalHub) header.miami-header .miami-action-strip{display:none!important}
+ body:has(#homeHorizontalHub) #bazaramaReferenceHome{display:none!important}
+ body:has(#homeHorizontalHub) main#mainContent{display:block!important;position:relative!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important}
+ body:has(#homeHorizontalHub) main#mainContent>*:not(#homeHorizontalHub){display:none!important}
+ body:has(#homeHorizontalHub) #homeHorizontalHub{display:block!important;position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:12px 14px 28px!important;margin:0!important;background:transparent!important}
+ body:has(#homeHorizontalHub) .simple-home{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important;max-width:600px!important;margin:0 auto!important}
+ body:has(#homeHorizontalHub) .simple-home-heading{display:grid!important;gap:3px!important;padding:2px!important}
+ body:has(#homeHorizontalHub) .simple-home-heading>span{font-size:19px!important;font-weight:1000!important;letter-spacing:1.5px!important;color:#fff!important}
+ body:has(#homeHorizontalHub) .simple-home-heading small{font-size:11px!important;color:#c4bfd2!important}
+ body:has(#homeHorizontalHub) .simple-home .hh-search-slot{display:block!important;width:100%!important;min-width:0!important}
+ body:has(#homeHorizontalHub) .simple-home .hh-search-slot .search{display:flex!important;width:100%!important;margin:0!important;min-height:48px!important}
+ body:has(#homeHorizontalHub) .simple-home-actions{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+ body:has(#homeHorizontalHub) .simple-action{grid-column:span 2!important;min-height:72px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border:1px solid #ffffff25!important;border-radius:14px!important;background:#17172e!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+ body:has(#homeHorizontalHub) .simple-action>span{font-size:21px!important}
+ body:has(#homeHorizontalHub) .simple-action.simple-market,body:has(#homeHorizontalHub) .simple-action.simple-sell{grid-column:span 3!important;min-height:78px!important;font-size:13px!important}
+ body:has(#homeHorizontalHub) .simple-action.simple-market{background:linear-gradient(140deg,#193c63,#18213b)!important;border-color:#35dfff88!important}
+ body:has(#homeHorizontalHub) .simple-action.simple-sell{background:linear-gradient(140deg,#63305d,#241936)!important;border-color:#ff54c988!important}
+ body:has(#homeHorizontalHub) .simple-action.simple-chatar{background:linear-gradient(140deg,#4b2b7c,#201b3d)!important;border-color:#a88bff88!important}
+ body:has(#homeHorizontalHub) .simple-home-listings{display:block!important;min-width:0!important}
+ body:has(#homeHorizontalHub) .simple-home-section-title{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:3px 0 9px!important}
+ body:has(#homeHorizontalHub) .simple-home-section-title h2{margin:0!important;color:#fff!important;font-size:16px!important}
+ body:has(#homeHorizontalHub) #simpleHomeListings{display:block!important;min-height:40px!important}
+ body:has(#homeHorizontalHub) #simpleHomeListings .brh-listing-row{display:flex!important;gap:10px!important;overflow-x:auto!important;padding:2px 1px 10px!important}
+ body:has(#homeHorizontalHub) .miami-deposit-wrap,body:has(#homeHorizontalHub) footer{display:none!important}
+}
+</style>
+<script id="simple-home-conflict-fix-script">
+(function(){
+ function mount(){
+  var hub=document.getElementById('homeHorizontalHub');if(!hub)return;
+  var search=document.querySelector('#bazaramaReferenceHome .brh-search-slot .search, #bazaramaReferenceHome .search, main#mainContent>.search');
+  var slot=document.getElementById('homeSearchSlot');
+  if(search&&slot&&!slot.contains(search))slot.appendChild(search);
+  var listings=document.getElementById('brhListings');
+  var target=document.getElementById('simpleHomeListings');
+  if(listings&&target&&!target.contains(listings))target.appendChild(listings);
+  hub.style.removeProperty('display');
+  hub.style.display='block';
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
