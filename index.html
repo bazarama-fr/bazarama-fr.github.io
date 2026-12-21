@@ -4162,7 +4162,18 @@ main>.hero{display:none!important}
 .baza-world-progress-badges{display:flex;flex-wrap:wrap;gap:4px}
 .baza-world-progress-badges span{padding:3px 5px;border:1px solid #ff62d777;border-radius:8px;color:#ffc8f3;font-size:8px}
 @media(max-width:420px){.baza-world-player-progress{min-width:150px;max-width:175px;padding:8px}.baza-world-progress-heading{font-size:9px}}
-</style></head>
+</style>
+<style id="bazarama-world-map-fill-mobile-v1">
+/* WORLD: la carte remplit toute la zone sous l'en-tête, y compris derrière les commandes basses. */
+#bvSectionPage:has(.baza-world-shell),
+#bvSectionPage:has(.baza-world-shell) #bvSectionContent,
+.baza-world-shell{height:100dvh!important;min-height:100dvh!important;}
+.baza-world-map{top:clamp(245px,36svh,330px)!important;bottom:0!important;left:0!important;right:0!important;border-bottom:0!important;}
+.baza-world-map .maplibregl-canvas-container,
+.baza-world-map .maplibregl-canvas{height:100%!important;}
+@media(max-height:740px){.baza-world-map{top:clamp(225px,34svh,265px)!important;bottom:0!important;}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 <header class="miami-header"><div class="top"><button class="account-orb" id="accountButton" aria-label="Mon compte" onclick="showAccount()">♙</button><div class="logo miami-logo" role="img" aria-label="BAZARAMA">
