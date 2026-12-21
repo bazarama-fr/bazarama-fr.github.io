@@ -10644,8 +10644,22 @@ window.bazaWorldInit=async function(){
       },260);
      };
      map.on("moveend",scheduleRebuild);
-     map.on("zoomend",scheduleRebuild);
+     /* Le village Three.js utilise des coordonnées Mercator : le zoom tactile
+        doit synchroniser la projection, pas seulement les boutons +/− et GPS.
+        Hystérésis pour éviter les bascules répétées près du seuil. */
+     let villageProjectionMode="globe";
+     const syncVillageProjection=()=>{
+      const zoom=map.getZoom();
+      const wanted=zoom>=10.5?"mercator":(zoom<=9.5?"globe":villageProjectionMode);
+      if(wanted!==villageProjectionMode){
+       try{map.setProjection({type:wanted});villageProjectionMode=wanted}
+       catch(projectionError){console.warn("Projection du village 3D indisponible:",projectionError)}
+      }
+      scheduleRebuild();
+     };
+     map.on("zoomend",syncVillageProjection);
      map.on("idle",scheduleRebuild);
+     syncVillageProjection();
      map.on("sourcedata",event=>{if(event.sourceId===sourceId&&event.isSourceLoaded)scheduleRebuild()});
      scheduleRebuild();
      console.info("BAZARAMA WORLD village 3D prêt : maisons à toits inclinés, façades, fenêtres, sapins de Noël, étoiles et boules colorées.",{sourceId,sourceLayer});
