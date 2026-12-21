@@ -9064,7 +9064,21 @@ async function loadBazaramaReferenceHome(){
  try{
   let avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
   let name=currentUser?.user_metadata?.display_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Bienvenue sur BAZARAMA";
-  if(currentUser){const {data:p}=await db.from("profiles").select("display_name,avatar_url,city").eq("id",currentUser.id).maybeSingle();if(p){name=p.display_name||name;avatar=p.avatar_url||avatar;$("brhLocation").textContent=p.city||"Membre de la communauté"}}
+  if(currentUser){
+   const [{data:p},{count:followersCount,error:followersError},{count:followingCount,error:followingError},{count:viewsCount,error:viewsError}]=await Promise.all([
+    db.from("profiles").select("display_name,avatar_url,city").eq("id",currentUser.id).maybeSingle(),
+    db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
+    db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id),
+    db.from("creator_view_events").select("id",{count:"exact",head:true}).eq("creator_id",currentUser.id)
+   ]);
+   if(p){name=p.display_name||name;avatar=p.avatar_url||avatar;$("brhLocation").textContent=p.city||"Membre de la communauté"}
+   const fmt=n=>Number(n||0).toLocaleString("fr-FR");
+   $("brhFollowers").textContent=followersError?"—":fmt(followersCount);
+   $("brhFollowing").textContent=followingError?"—":fmt(followingCount);
+   $("brhViews").textContent=viewsError?"—":fmt(viewsCount);
+  }else{
+   $("brhFollowers").textContent="—";$("brhFollowing").textContent="—";$("brhViews").textContent="—";
+  }
   $("brhAvatar").src=avatar;$("brhName").textContent=name;$("brhStatus").textContent=currentUser?"Membre BAZARAMA":"Rejoins la communauté";
   const [postsResult,listingsResult]=await Promise.all([
    db.from("social_posts").select("id,author_id,caption,media_url,media_type,created_at").order("created_at",{ascending:false}).limit(8),
@@ -9084,7 +9098,7 @@ async function loadBazaramaReferenceHome(){
  }catch(error){console.warn("Accueil BAZARAMA:",error)}
 }
 
-async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();setupBazaCallInbox();await loadHomeLiveCarousel();await loadHomeSalesVideos();await loadBazaramaReferenceHome();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();setupBazaCallInbox();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
+async function start(){bzLoadGameState();fillRegionControls();if(!initSupabase())return;communityVisitor();await updateAccount();setupBazaCallInbox();await loadHomeLiveCarousel();await loadHomeSalesVideos();await loadBazaramaReferenceHome();configureBvLiveHeartThreshold();db.auth.onAuthStateChange(()=>setTimeout(async()=>{await updateAccount();await loadBazaramaReferenceHome();setupBazaCallInbox();configureBvLiveHeartThreshold();await handlePendingCommunityInvite()},0));await handlePendingCommunityInvite();await loadCategories();await loadBrands();await loadLatestListings();await handleFeaturedPaymentReturn();handleGamePaymentReturn();showAnalyticsConsent();trackSiteVisit("/");const urlParams=new URL(location.href).searchParams;const initialId=urlParams.get("annonce");if(initialId)await openListingDetail(initialId,false);const creatorName=urlParams.get("createur");if(creatorName){await openBazaramaSocial();await openPublicCreator(creatorName)}else if(urlParams.get("social_post")){await openBazaramaSocial()}}setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('social-mode')&&!$('listingsPanel')?.classList.contains('hidden')&&db)loadHomeLiveCarousel()},10000);window.addEventListener("pageshow",()=>{if(db)setTimeout(loadHomeLiveCarousel,350)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db)loadHomeLiveCarousel()});window.addEventListener("online",()=>{if(db)loadHomeLiveCarousel()});start();
 </script>
 <script type="module">
 import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/+esm";
