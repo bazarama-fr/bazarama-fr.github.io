@@ -10402,7 +10402,7 @@ window.bazaWorldInit=async function(){
    const mapStyleForFallback=bazaWorldMapInstance.getStyle();
    const setBaseBuildingFallback=visible=>{
     try{mapStyleForFallback.layers.filter(layer=>layer.type==="fill-extrusion").forEach(layer=>{
-     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0)}catch(_){}
+     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",visible?0.92:0)}catch(_){}
     })}catch(_){}
    };
    /* BAZARAMA CARTOON VILLAGE 3D LAYER
@@ -10449,11 +10449,15 @@ window.bazaWorldInit=async function(){
      const doorGeo=new THREE.BoxGeometry(0.2,0.58,0.045);
      const windowGeo=new THREE.BoxGeometry(0.23,0.22,0.045);
      const trunkGeo=new THREE.CylinderGeometry(0.055,0.09,0.48,5);
-     const crownGeo=new THREE.IcosahedronGeometry(0.36,1);
+     const crownGeo=new THREE.ConeGeometry(0.62,1.55,8);
+     const crownUpperGeo=new THREE.ConeGeometry(0.48,1.18,8);
+     const crownTopGeo=new THREE.ConeGeometry(0.34,0.88,8);
+     const starGeo=new THREE.OctahedronGeometry(0.19,0);
+     const ornamentGeo=new THREE.SphereGeometry(0.085,8,6);
      const lawnGeo=new THREE.PlaneGeometry(1,1);
      lawnGeo.rotateX(-Math.PI/2);
      const makeMaterial=(color,roughness=0.88)=>new THREE.MeshStandardMaterial({color,roughness,metalness:0});
-     const bodyMat=makeMaterial("#ffffff"),roofMat=makeMaterial("#ffffff"),doorMat=makeMaterial("#8b4d38"),windowMat=makeMaterial("#7deaff",0.35),trunkMat=makeMaterial("#98613e"),treeMat=makeMaterial("#ffffff"),lawnMat=makeMaterial("#ffffff");
+     const bodyMat=makeMaterial("#ffffff"),roofMat=makeMaterial("#ffffff"),doorMat=makeMaterial("#8b4d38"),windowMat=makeMaterial("#7deaff",0.35),trunkMat=makeMaterial("#98613e"),treeMat=makeMaterial("#ffffff"),lawnMat=makeMaterial("#ffffff"),starMat=makeMaterial("#ffd34e",0.35),ornamentMat=makeMaterial("#ffffff",0.28);
      const CAP=600;
      const bodyMesh=new THREE.InstancedMesh(bodyGeo,bodyMat,CAP);
      const roofMesh=new THREE.InstancedMesh(roofGeo,roofMat,CAP);
@@ -10461,8 +10465,12 @@ window.bazaWorldInit=async function(){
      const windowMesh=new THREE.InstancedMesh(windowGeo,windowMat,CAP*2);
      const trunkMesh=new THREE.InstancedMesh(trunkGeo,trunkMat,CAP*2);
      const crownMesh=new THREE.InstancedMesh(crownGeo,treeMat,CAP*2);
+     const crownUpperMesh=new THREE.InstancedMesh(crownUpperGeo,treeMat,CAP*2);
+     const crownTopMesh=new THREE.InstancedMesh(crownTopGeo,treeMat,CAP*2);
+     const starMesh=new THREE.InstancedMesh(starGeo,starMat,CAP*2);
+     const ornamentMesh=new THREE.InstancedMesh(ornamentGeo,ornamentMat,CAP*8);
      const lawnMesh=new THREE.InstancedMesh(lawnGeo,lawnMat,CAP);
-     const meshes=[lawnMesh,bodyMesh,roofMesh,doorMesh,windowMesh,trunkMesh,crownMesh];
+     const meshes=[lawnMesh,bodyMesh,roofMesh,doorMesh,windowMesh,trunkMesh,crownMesh,crownUpperMesh,crownTopMesh,starMesh,ornamentMesh];
      meshes.forEach(mesh=>{mesh.count=0;mesh.frustumCulled=false;scene.add(mesh)});
      const wallPalette=["#fff0c8","#f8d7a1","#d7f4e9","#f8d8ef","#d9e8ff","#fff4a8"];
      const roofPalette=["#26bde8","#e94fc1","#8b72ed","#ef765f","#48c9a2","#f3bd55"];
@@ -10516,7 +10524,7 @@ window.bazaWorldInit=async function(){
       if(signature===lastKey)return;
       lastKey=signature;
       clearMeshes();
-      let bodyN=0,roofN=0,doorN=0,windowN=0,treeN=0,lawnN=0;
+      let bodyN=0,roofN=0,doorN=0,windowN=0,treeN=0,pineN=0,starN=0,ornamentN=0,lawnN=0;
       houses.forEach((h,index)=>{
        const seed=[...h.key].reduce((n,ch)=>((n*31)+ch.charCodeAt(0))>>>0,17);
        const rnd=(seed%10000)/10000;
@@ -10542,13 +10550,23 @@ window.bazaWorldInit=async function(){
         if(treeN>=CAP*2)return;
         const treeCoord=[h.lon+offset[0]/(111320*Math.cos(h.lat*Math.PI/180)),h.lat-offset[1]/111320];
         const treeYaw=yaw+(treeIndex?0.35:-0.2);
-        const trunkMatrix=matrixFor(treeCoord,h.lat,treeYaw,1,2.4,1,1.2);
+        const trunkMatrix=matrixFor(treeCoord,h.lat,treeYaw,0.82,2.35,0.82,1.18);
         setInstance(trunkMesh,treeN,trunkMatrix,null);
-        const crownMatrix=matrixFor(treeCoord,h.lat,treeYaw,2.8,2.8,2.8,3.2);
-        setInstance(crownMesh,treeN++,crownMatrix,["#5bd66f","#7ee47a","#58c7a2","#9bdd66"][seed%4]);
+        const pineColors=["#239b69","#35b879","#168b70","#55bd78"];
+        const pineColor=pineColors[(seed+treeIndex)%pineColors.length];
+        setInstance(crownMesh,pineN++,matrixFor(treeCoord,h.lat,treeYaw,2.15,1.55,2.15,2.15),pineColor);
+        setInstance(crownUpperMesh,pineN++,matrixFor(treeCoord,h.lat,treeYaw,1.68,1.35,1.68,3.05),pineColor);
+        setInstance(crownTopMesh,pineN++,matrixFor(treeCoord,h.lat,treeYaw,1.18,1.12,1.18,3.82),pineColor);
+        setInstance(starMesh,starN++,matrixFor(treeCoord,h.lat,treeYaw,0.9,0.9,0.9,4.52),null);
+        const baubleOffsets=[[-0.42,-0.24],[0.38,-0.18],[-0.22,0.28],[0.34,0.32]];
+        baubleOffsets.forEach((offset,oi)=>{
+         const baubleCoord=[treeCoord[0]+offset[0]/(111320*Math.cos(h.lat*Math.PI/180)),treeCoord[1]-offset[1]/111320];
+         setInstance(ornamentMesh,ornamentN++,matrixFor(baubleCoord,h.lat,treeYaw,1,1,1,2.55+(oi%2)*0.82),["#f04463","#ffd34e","#48d9f1","#f7f0d7"][(oi+seed)%4]);
+        });
+        treeN++;
        });
       });
-      bodyMesh.count=bodyN;roofMesh.count=roofN;doorMesh.count=doorN;windowMesh.count=windowN;lawnMesh.count=lawnN;trunkMesh.count=treeN;crownMesh.count=treeN;
+      bodyMesh.count=bodyN;roofMesh.count=roofN;doorMesh.count=doorN;windowMesh.count=windowN;lawnMesh.count=lawnN;trunkMesh.count=treeN;crownMesh.count=pineN/3;crownUpperMesh.count=pineN/3;crownTopMesh.count=pineN/3;starMesh.count=starN;ornamentMesh.count=ornamentN;
       meshes.forEach(mesh=>{mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true});
       villageCount=bodyN;
       /* Hide generic extrusions only when the detailed village actually rendered. */
@@ -10569,11 +10587,11 @@ window.bazaWorldInit=async function(){
        renderer.toneMapping=THREE.ACESFilmicToneMapping;
        renderer.toneMappingExposure=1.18;
       },
-      render(gl,args){
+      render({gl,modelViewProjectionMatrix}){
        if(!renderer)return;
-       /* MapLibre GL JS 6 passes CustomRenderMethodInput. Its mainMatrix maps
-          absolute Mercator coordinates to clip space. */
-       const projection=args?.defaultProjectionData?.mainMatrix||args;
+       /* MapLibre GL JS 6 fournit la matrice MVP directement dans l’objet render.
+          Le renderer Three.js réutilise le contexte WebGL partagé de la carte. */
+       const projection=modelViewProjectionMatrix;
        if(!projection||projection.length!==16)return;
        camera.projectionMatrix.fromArray(projection);
        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
@@ -10599,7 +10617,7 @@ window.bazaWorldInit=async function(){
      map.on("idle",scheduleRebuild);
      map.on("sourcedata",event=>{if(event.sourceId===sourceId&&event.isSourceLoaded)scheduleRebuild()});
      scheduleRebuild();
-     console.info("BAZARAMA WORLD village 3D prêt : empreintes de bâtiments visibles, géométries instanciées.",{sourceId,sourceLayer});
+     console.info("BAZARAMA WORLD village 3D prêt : maisons à toits inclinés, façades, fenêtres, sapins de Noël, étoiles et guirlandes colorées.",{sourceId,sourceLayer});
     }catch(villageError){
      console.warn("Village 3D BAZARAMA indisponible, la carte vectorielle reste active:",villageError);
      if(state)state.textContent="Carte chargée · décor 3D en mode de secours";
