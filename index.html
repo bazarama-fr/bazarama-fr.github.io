@@ -4174,6 +4174,12 @@ main>.hero{display:none!important}
 .baza-world-map .maplibregl-canvas{height:100%!important;}
 @media(max-height:740px){.baza-world-map{top:clamp(225px,34svh,265px)!important;bottom:0!important;}}
 </style>
+
+<style id="bazarama-world-bottom-nav">
+.mobile-bottom-nav #navWorld{color:#55eaff!important;font-weight:900!important;text-shadow:0 0 10px #26eaff55}
+.mobile-bottom-nav #navWorld .nav-icon{font-size:24px!important;filter:drop-shadow(0 0 5px #26eaff88)}
+.mobile-bottom-nav #navWorld:active{transform:scale(.94)}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -4690,7 +4696,7 @@ main>.hero{display:none!important}
 <div class="search-results-overlay" id="searchResultsOverlay" aria-hidden="true"><section class="search-results-dialog" role="dialog" aria-modal="true" aria-labelledby="searchResultsTitle"><div class="search-results-head"><h2 id="searchResultsTitle">Résultats de recherche</h2><button class="search-results-close" type="button" onclick="closeSearchResults()" aria-label="Retour à l’accueil">← Retour</button></div><div class="search-results-summary" id="searchResultsSummary"></div><div class="listings" id="searchResultsList"></div></section></div>
 
 <nav class="mobile-bottom-nav" aria-label="Navigation principale mobile">
-<button id="navSearch" class="active" type="button" onclick="mobileNavigate('search')"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+<button id="navWorld" class="nav-world" type="button" onclick="window.location.assign('/world-france/viewer/')" aria-label="Ouvrir BAZARAMA World"><span class="nav-icon" aria-hidden="true">🌍</span><span>World</span></button>
 <button id="navStories" class="nav-stories" type="button" onclick="openBazaStoriesScreen()" aria-label="Ouvrir les Stories Bazarama"><span class="nav-icon" aria-hidden="true">◎</span><span>Stories</span><i class="nav-stories-spark" aria-hidden="true">✦</i></button>
 <button id="navListings" type="button" onclick="mobileNavigate('search');setMobileNav('listings')"><span class="nav-icon">⌕</span><span>Rechercher</span></button>
 <button id="navPublish" type="button" onclick="mobileNavigate('publish')"><span class="nav-icon">＋</span><span>Publier</span></button>
