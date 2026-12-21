@@ -4119,6 +4119,16 @@ main>.hero{display:none!important}
 </style><style id="bazarama-world-player-progression-v1">
 .baza-world-player-progress{position:absolute;z-index:5;right:12px;top:12px;max-width:calc(100% - 150px);padding:8px 11px;border:1px solid #35eaff;border-radius:20px;background:linear-gradient(100deg,#08162df2,#24113df2);color:#fff;font:900 9px/1.3 system-ui,sans-serif;letter-spacing:.6px;text-shadow:0 0 7px #3deaff;box-shadow:0 0 15px #00dfff55;pointer-events:none}
 @media(max-width:420px){.baza-world-player-progress{right:8px;top:48px;max-width:calc(100% - 24px);font-size:8px}}
+</style><style id="bazarama-world-progression-panel-v2">
+.baza-world-player-progress{display:flex;flex-direction:column;gap:5px;min-width:170px;max-width:210px;padding:10px 12px;border:1px solid #35eaff;border-radius:14px;background:linear-gradient(145deg,#08162df5,#24113df5);color:#fff;font:800 9px/1.35 system-ui,sans-serif;letter-spacing:.35px;box-shadow:0 0 16px #00dfff55;pointer-events:none}
+.baza-world-progress-heading{font-size:10px;color:#80f2ff;letter-spacing:.9px}
+.baza-world-progress-totals{font-size:11px}
+.baza-world-progress-track{height:6px;overflow:hidden;border-radius:8px;background:#ffffff25}
+.baza-world-progress-fill{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#00d9ff,#f44ed7);box-shadow:0 0 9px #22eaff;transition:width .35s ease}
+.baza-world-progress-next{font-size:8px;color:#d4caff}
+.baza-world-progress-badges{display:flex;flex-wrap:wrap;gap:4px}
+.baza-world-progress-badges span{padding:3px 5px;border:1px solid #ff62d777;border-radius:8px;color:#ffc8f3;font-size:8px}
+@media(max-width:420px){.baza-world-player-progress{min-width:150px;max-width:175px;padding:8px}.baza-world-progress-heading{font-size:9px}}
 </style></head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
@@ -10299,7 +10309,19 @@ window.bazaWorldInit=async function(){
         if(!stats.error&&stats.data){
          let panel=document.querySelector(".baza-world-player-progress");
          if(!panel){panel=document.createElement("div");panel.className="baza-world-player-progress";(target.parentElement||target).appendChild(panel)}
-         panel.textContent="NIVEAU "+stats.data.level+"  ·  "+stats.data.xp+" XP  ·  "+stats.data.secrets_found+" SECRETS";
+         const xp=Math.max(0,Number(stats.data.xp)||0),level=Math.max(1,Number(stats.data.level)||1),secrets=Math.max(0,Number(stats.data.secrets_found)||0);
+         const intoLevel=xp%250,progress=Math.round(intoLevel/250*100);
+         panel.replaceChildren();
+         const heading=document.createElement("div");heading.className="baza-world-progress-heading";heading.textContent="EXPLORATEUR · NIVEAU "+level;
+         const totals=document.createElement("div");totals.className="baza-world-progress-totals";totals.textContent=xp+" XP  ·  "+secrets+" SECRETS";
+         const track=document.createElement("div");track.className="baza-world-progress-track";
+         const fill=document.createElement("span");fill.className="baza-world-progress-fill";fill.style.width=progress+"%";track.appendChild(fill);
+         const next=document.createElement("div");next.className="baza-world-progress-next";next.textContent=(250-intoLevel)+" XP POUR LE NIVEAU "+(level+1);
+         const badges=document.createElement("div");badges.className="baza-world-progress-badges";
+         const milestones=[{n:1,label:"Premier pas"},{n:3,label:"Curieux"},{n:6,label:"Chasseur de secrets"},{n:10,label:"Légende locale"}];
+         milestones.filter(m=>secrets>=m.n).forEach(m=>{const badge=document.createElement("span");badge.textContent="✦ "+m.label;badges.appendChild(badge)});
+         if(!badges.childElementCount){const first=document.createElement("span");first.textContent="Aucun badge pour le moment";badges.appendChild(first)}
+         panel.append(heading,totals,track,next,badges);
         }
        }
       }
