@@ -10355,7 +10355,9 @@ window.bazaWorldInit=async function(){
        return;
       }
       if(type==="fill"&&/building/.test(id+" "+sourceLayer)){
-       try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-rounded-corner-distance",3)}catch(_){}
+       /* Masquer les empreintes 2D : seules les maisons 3D détaillées doivent rester visibles. */
+       try{bazaWorldMapInstance.setLayoutProperty(layer.id,"visibility","none")}catch(_){}
+       return;
       }
       if(type==="fill"){
        let color="#dcefe2",outline="#a8d1c4",opacity=0.98;
