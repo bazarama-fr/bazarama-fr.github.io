@@ -201,5 +201,7 @@ jobs:
             build/delle-sample.extract-report.json
             build/delle-sample-validation.json
             build/delle-processed/
+            build/bazarama-world-delle-viewer.zip
+            build/world-viewer/
           if-no-files-found: warn
           retention-days: 14
