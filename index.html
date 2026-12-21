@@ -10435,10 +10435,9 @@ window.bazaWorldInit=async function(){
      bazaWorldMapInstance.on("click","baza-world-secret-clusters",event=>{
       const feature=event.features?.[0];if(!feature)return;
       const source=bazaWorldMapInstance.getSource("baza-world-secret-points");
-      source.getClusterExpansionZoom(feature.properties.cluster_id,(error,zoom)=>{
-       if(error)return;
+      source.getClusterExpansionZoom(feature.properties.cluster_id).then(zoom=>{
        bazaWorldMapInstance.easeTo({center:feature.geometry.coordinates,zoom,duration:650});
-      });
+      }).catch(error=>console.warn("Ouverture du groupe de secrets impossible:",error));
      });
      bazaWorldMapInstance.on("click","baza-world-secret-points",event=>{
       const feature=event.features?.[0];if(!feature)return;
