@@ -11,7 +11,7 @@
 h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-height:1.45;color:#c3d2e8;margin:5px 0}
 #status{font-size:12px;color:#75efff;margin-top:8px}#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#d4e4f6;margin-top:9px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-#controls{position:absolute;z-index:6;top:166px;left:12px;right:12px;display:flex;gap:8px;justify-content:center;pointer-events:none}#controls button{pointer-events:auto;border:1px solid #45d9ee;border-radius:999px;padding:10px 15px;background:rgba(8,18,35,.92);color:#eafaff;font-weight:700;font-size:12px;box-shadow:0 0 16px #16c9dd33}
+#controls{position:absolute;z-index:6;top:245px;left:12px;right:12px;display:flex;gap:8px;justify-content:center;pointer-events:none}#controls button{pointer-events:auto;border:1px solid #45d9ee;border-radius:999px;padding:10px 15px;background:rgba(8,18,35,.92);color:#eafaff;font-weight:700;font-size:12px;box-shadow:0 0 16px #16c9dd33}
 #hint{position:absolute;bottom:15px;left:12px;right:12px;text-align:center;color:#e5f6ff;font-size:11px;text-shadow:0 1px 5px #000;pointer-events:none}
 
 </style>
@@ -39,7 +39,10 @@ h1{font-size:17px;margin:0 0 5px;letter-spacing:.08em}p{font-size:12px;line-heig
    imageryProvider:new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"})
   });
   viewer.scene.globe.depthTestAgainstTerrain=false;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString("#07101d");
+  viewer.scene.globe.show=true;
+  viewer.scene.globe.enableLighting=true;
+  viewer.scene.skyAtmosphere.show=true;
+  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString("#020817");
   const response=await fetch("../assets/delle/georeference.json");
   if(!response.ok) throw new Error("georeference.json absent. Ajoute les fichiers de l'artefact dans world-france/assets/delle/.");
   const geo=await response.json();
