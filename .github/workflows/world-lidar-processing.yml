@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   process-delle-sample:
@@ -207,6 +207,32 @@ jobs:
           EOF
           cd build && zip -qr bazarama-world-delle-viewer.zip world-viewer
           test -s bazarama-world-delle-viewer.zip
+
+      - name: Publish generated Delle assets to the isolated prototype branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p world-france/assets/delle
+          cp build/delle-processed/terrain-delle.glb world-france/assets/delle/
+          cp build/delle-processed/buildings-delle.glb world-france/assets/delle/
+          cp build/delle-processed/roofs-delle.glb world-france/assets/delle/
+          cp build/delle-processed/vegetation-delle.glb world-france/assets/delle/
+          cp build/delle-processed/georeference.json world-france/assets/delle/
+          echo "Generated asset sizes:"
+          du -h world-france/assets/delle/*
+          if find world-france/assets/delle -type f -size +90M -print -quit | grep -q .; then
+            echo "An asset exceeds the safe GitHub file-size budget"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add world-france/assets/delle/
+          if git diff --cached --quiet; then
+            echo "No generated asset changes to publish."
+          else
+            git commit -m "Publish generated Delle 3D assets"
+            git push origin HEAD:feature/world-france-lidar-prototype
+          fi
 
       - name: Upload real LiDAR sample, BD TOPO extract, derived layers and meshes
         if: always()
