@@ -7,6 +7,7 @@ on:
       - feature/world-france-lidar-prototype
     paths:
       - "world-france/scripts/*.py"
+      - "world-france/viewer/index.html"
       - ".github/workflows/world-lidar-processing.yml"
 
 concurrency:
@@ -46,6 +47,19 @@ jobs:
         shell: bash -el {0}
         run: |
           python -m py_compile world-france/scripts/*.py
+
+      - name: Syntax-check Cesium viewer JavaScript
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("world-france/viewer/index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert scripts, "No inline viewer script found"
+          Path("/tmp/world-viewer.js").write_text("\\n".join(scripts))
+          PY
+          node --check /tmp/world-viewer.js
 
       - name: Verify PDAL COPC stages
         shell: bash -el {0}
