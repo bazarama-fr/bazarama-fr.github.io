@@ -4116,6 +4116,24 @@ main>.hero{display:none!important}
 .baza-prop-collect:disabled{border-color:#54e7b4;background:#123b39;color:#8dffcf;opacity:1}
 .baza-world-discovery-toast{position:fixed;z-index:999999;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;padding:12px 17px;border:1px solid #ff58dc;border-radius:13px;background:#10132df2;color:#fff;text-align:center;font:800 12px/1.4 system-ui,sans-serif;box-shadow:0 0 22px #ff39d988;animation:bazaDiscoveryIn .25s ease-out}
 @keyframes bazaDiscoveryIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+</style><style id="bazarama-world-collection-ui-v1">
+.baza-world-collection-open{position:absolute;z-index:7;left:12px;top:43px;padding:8px 11px;border:1px solid #ff55d9;border-radius:11px;background:linear-gradient(110deg,#16132ff2,#35134af2);color:#fff;font:900 9px/1 system-ui,sans-serif;letter-spacing:.6px;box-shadow:0 0 14px #f43dd755}
+.baza-world-collection-open:active{transform:scale(.97)}
+.baza-world-collection-backdrop{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:18px;background:#030615d9;backdrop-filter:blur(9px)}
+.baza-world-collection-dialog{width:min(440px,100%);max-height:min(76vh,680px);overflow:auto;border:1px solid #3ceaff;border-radius:20px;background:linear-gradient(155deg,#101a38,#211039 72%,#10152c);color:#fff;box-shadow:0 0 34px #13dfff55,0 0 50px #e83fbd33;padding:18px}
+.baza-world-collection-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+.baza-world-collection-head strong{font:1000 15px/1.2 system-ui,sans-serif;letter-spacing:1px;color:#8ff6ff}
+.baza-world-collection-close{width:34px;height:34px;border:1px solid #ffffff44;border-radius:50%;background:#ffffff12;color:white;font-size:22px}
+.baza-world-collection-sub{margin:0 0 14px;color:#c7c9e8;font:700 10px/1.5 system-ui,sans-serif}
+.baza-world-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.baza-world-collection-item{min-height:94px;padding:11px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0b}
+.baza-world-collection-item.found{border-color:#3ceaff88;background:linear-gradient(145deg,#10334b88,#4a164588)}
+.baza-world-collection-item .glyph{display:block;font-size:23px;margin-bottom:5px;filter:drop-shadow(0 0 7px #36eaff)}
+.baza-world-collection-item strong{display:block;font:900 10px/1.3 system-ui,sans-serif}
+.baza-world-collection-item small{display:block;margin-top:4px;color:#d7b8ee;font:800 8px/1.3 system-ui,sans-serif;letter-spacing:.5px}
+.baza-world-collection-progress{height:7px;margin:12px 0 4px;overflow:hidden;border-radius:9px;background:#ffffff20}
+.baza-world-collection-progress span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00d9ff,#f44ed7)}
+@media(max-width:420px){.baza-world-collection-open{top:43px;left:8px;padding:7px 9px;font-size:8px}.baza-world-collection-dialog{padding:14px}.baza-world-collection-grid{gap:7px}}
 </style><style id="bazarama-world-player-progression-v1">
 .baza-world-player-progress{position:absolute;z-index:5;right:12px;top:12px;max-width:calc(100% - 150px);padding:8px 11px;border:1px solid #35eaff;border-radius:20px;background:linear-gradient(100deg,#08162df2,#24113df2);color:#fff;font:900 9px/1.3 system-ui,sans-serif;letter-spacing:.6px;text-shadow:0 0 7px #3deaff;box-shadow:0 0 15px #00dfff55;pointer-events:none}
 @media(max-width:420px){.baza-world-player-progress{right:8px;top:48px;max-width:calc(100% - 24px);font-size:8px}}
@@ -10363,7 +10381,7 @@ window.bazaWorldInit=async function(){
           }
          }
         }catch(e){console.warn("Collection hors ligne, copie locale conservée",e)}
-        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=Math.min(found.length,6)+" / 6 SECRETS";
+        const count=document.querySelector(".baza-world-found-count");if(count)count.textContent=Math.min(found.length,6)+" / 6 SECRETS";const collectionButton=document.querySelector(".baza-world-collection-open");if(collectionButton)collectionButton.textContent="✦ COLLECTION · "+Math.min(found.length,6)+"/6";
         const note=document.createElement("div");note.className="baza-world-discovery-toast";note.textContent="✦ "+item.name+" récupéré ! Il disparaît de ta carte.";
         document.body.appendChild(note);setTimeout(()=>note.remove(),2600);
         if(marker){marker.remove();window.bazaWorldProps=window.bazaWorldProps.filter(entry=>entry!==marker)}
@@ -10384,7 +10402,36 @@ window.bazaWorldInit=async function(){
     let foundCount=0;try{const saved=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");foundCount=Array.isArray(saved)?saved.length:0}catch(_){}
     let counter=document.querySelector(".baza-world-found-count");
     if(!counter){counter=document.createElement("div");counter.className="baza-world-found-count";counter.setAttribute("aria-live","polite");const mapWrap=target.parentElement||target;mapWrap.appendChild(counter)}
+    
     counter.textContent=Math.min(foundCount,6)+" / 6 SECRETS";
+    window.bazaWorldCollectionCatalog=props.map(item=>({id:item.id,name:item.name,emoji:item.emoji,rarity:item.rarity}));
+    window.bazaWorldRenderCollection=()=>{
+     const foundIds=(()=>{try{const v=JSON.parse(localStorage.getItem("bazaWorldFoundProps")||"[]");return Array.isArray(v)?v:[]}catch(_){return []}})();
+     const existing=document.querySelector(".baza-world-collection-backdrop");
+     if(existing)existing.remove();
+     const backdrop=document.createElement("div");backdrop.className="baza-world-collection-backdrop";
+     backdrop.addEventListener("click",ev=>{if(ev.target===backdrop)backdrop.remove()});
+     const dialog=document.createElement("section");dialog.className="baza-world-collection-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Collection des secrets BAZARAMA WORLD");
+     const head=document.createElement("div");head.className="baza-world-collection-head";
+     const title=document.createElement("strong");title.textContent="✦ MA COLLECTION";
+     const close=document.createElement("button");close.type="button";close.className="baza-world-collection-close";close.setAttribute("aria-label","Fermer");close.textContent="×";close.addEventListener("click",()=>backdrop.remove());
+     head.append(title,close);
+     const sub=document.createElement("p");sub.className="baza-world-collection-sub";sub.textContent=foundIds.length+" / 6 secrets récupérés · Chaque découverte compte dans ton aventure.";
+     const progress=document.createElement("div");progress.className="baza-world-collection-progress";const bar=document.createElement("span");bar.style.width=Math.min(100,foundIds.length/6*100)+"%";progress.appendChild(bar);
+     const grid=document.createElement("div");grid.className="baza-world-collection-grid";
+     window.bazaWorldCollectionCatalog.forEach(item=>{
+      const isFound=foundIds.includes(item.id),card=document.createElement("article");card.className="baza-world-collection-item"+(isFound?" found":"");
+      const glyph=document.createElement("span");glyph.className="glyph";glyph.textContent=isFound?item.emoji:"❔";
+      const name=document.createElement("strong");name.textContent=isFound?item.name:"Secret à découvrir";
+      const rarity=document.createElement("small");rarity.textContent=isFound?item.rarity:"EMPLACEMENT MYSTÈRE";
+      card.append(glyph,name,rarity);grid.appendChild(card);
+     });
+     dialog.append(head,sub,progress,grid);backdrop.appendChild(dialog);document.body.appendChild(backdrop);close.focus();
+    };
+    let collectionButton=document.querySelector(".baza-world-collection-open");
+    if(!collectionButton){collectionButton=document.createElement("button");collectionButton.type="button";collectionButton.className="baza-world-collection-open";collectionButton.addEventListener("click",()=>window.bazaWorldRenderCollection());(target.parentElement||target).appendChild(collectionButton)}
+    collectionButton.textContent="✦ COLLECTION · "+Math.min(foundCount,6)+"/6";
+
    }catch(_){}
    try{
     if(!window.bazaWorldMarkers){
