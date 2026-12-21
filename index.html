@@ -10353,7 +10353,7 @@ window.bazaWorldInit=async function(){
       }
       if(type==="line"){
        let color="#17617f",width=1,opacity=0.75;
-       if(/water|river|canal/.test(id+" "+sourceLayer)){color="#00c9ed";width=1.35;opacity:0.9;}
+       if(/water|river|canal/.test(id+" "+sourceLayer)){color="#00c9ed";width=1.35;opacity=0.9;}
        else if(/road|transportation|street|highway|motorway|rail/.test(id+" "+sourceLayer)){
         color=["interpolate",["linear"],["zoom"],2,"#183c62",8,"#167d9c",13,"#00dff5",17,"#ff4fd8"];
         width=["interpolate",["linear"],["zoom"],3,0.35,10,0.8,16,2.1];opacity=0.92;
