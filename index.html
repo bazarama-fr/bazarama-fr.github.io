@@ -1802,7 +1802,30 @@ body.baza-vibe-chat-mode .messages-discover-button{margin-top:8px;padding:12px 1
 .snap-chat-bottom-nav button.active{color:#ff64df}
 @media(min-width:700px){body.baza-vibe-chat-mode #memberAreaContent{max-width:680px;margin:0 auto}.snap-chat-bottom-nav{left:50%;right:auto;width:min(680px,100%);transform:translateX(-50%)}}
 
-.sc-thread-header .sc-thread-call{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:#f4eaff;color:#9b35b8;font-size:21px;font-weight:900;display:grid;place-items:center;cursor:pointer}.sc-thread-header .sc-thread-call:active{transform:scale(.94);background:#ead7ff}.sc-thread-header .sc-thread-call:disabled{opacity:.5;cursor:wait}.sc-thread-header strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
+.sc-thread-header .sc-thread-call{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:#f4eaff;color:#9b35b8;font-size:21px;font-weight:900;display:grid;place-items:center;cursor:pointer}.sc-thread-header .sc-thread-call:active{transform:scale(.94);background:#ead7ff}.sc-thread-header .sc-thread-call:disabled{opacity:.5;cursor:wait}.sc-thread-header strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-snap-thread{position:relative!important;height:100dvh!important;min-height:100dvh!important;padding:env(safe-area-inset-top) 0 calc(74px + env(safe-area-inset-bottom))!important;background:#fff!important;color:#101114!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.sc-snap-thread .sc-thread-header{height:66px;flex:0 0 66px;gap:12px;padding:7px 14px;background:#fff;border-bottom:1px solid #e8e8e8;box-shadow:none}
+.sc-snap-thread .sc-thread-header .sc-avatar{width:42px;height:42px;flex:0 0 42px}
+.sc-snap-thread .sc-thread-header strong{font-size:19px;font-weight:750;color:#101114}
+.sc-snap-thread .sc-back{width:34px;height:42px;background:transparent;font-size:32px}
+.sc-snap-thread .sc-thread-call,.sc-snap-thread .sc-thread-play{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#fff;color:#111;font-size:25px;display:grid;place-items:center}
+.sc-snap-thread .sc-thread-day{flex:0 0 auto;text-align:center;padding:8px 0 3px;color:#92969b;font-size:11px;font-weight:800;letter-spacing:.08em}
+.sc-snap-thread .sc-thread-events{flex:0 0 auto;text-align:center;color:#9a9da2;font-size:11px;font-weight:800;letter-spacing:.09em}
+.sc-snap-thread .sc-thread-messages{flex:1;min-height:0;padding:14px 16px 24px;gap:10px;background:#fff;overflow:auto}
+.sc-snap-thread .sc-message{max-width:78%;border-radius:18px;padding:10px 14px;background:#eef0f2;color:#111}
+.sc-snap-thread .sc-message.mine{background:#e8f7ff;color:#111}
+.sc-snap-thread .sc-thread-empty{font-size:15px;color:#999;text-align:center}
+.sc-snap-compose{position:fixed!important;left:0;right:0;bottom:calc(0px + env(safe-area-inset-bottom))!important;z-index:20;display:flex;align-items:center;gap:9px;padding:10px 12px 12px;background:#fff;border-top:1px solid #ececec}
+.sc-snap-compose .sc-compose-camera{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;background:#08090b;color:#fff;font-size:24px}
+.sc-compose-field{height:46px;min-width:0;flex:1;display:flex;align-items:center;border:1.5px solid #666;border-radius:25px;padding:0 10px 0 15px}
+.sc-compose-field input{width:100%;min-width:0;border:0!important;background:transparent!important;padding:8px 0!important;font-size:15px!important;outline:none!important}
+.sc-compose-field [data-compose-action=voice]{flex:0 0 34px;border:0;background:transparent;color:#34383d;font-size:22px}
+.sc-snap-compose .sc-compose-tool{width:34px;height:42px;flex:0 0 34px;border:0;background:transparent;color:#17191d;font-size:25px}
+.sc-snap-compose .sc-compose-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#ffe500;color:#111;font-size:21px}
+.sc-thread-emoji{position:absolute;z-index:25;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #eee;border-radius:18px;background:#fff;box-shadow:0 5px 25px #0002;font-size:24px;word-spacing:7px}
+.sc-thread-emoji.hidden{display:none}
+@media(max-width:390px){.sc-snap-thread .sc-thread-header{gap:7px;padding-inline:9px}.sc-snap-thread .sc-thread-header strong{font-size:17px}.sc-snap-compose{gap:6px;padding-inline:8px}.sc-snap-compose .sc-compose-tool{width:28px;flex-basis:28px;font-size:22px}}
+</style>
 <style>
 .bv-achievements{margin:16px 0 20px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#191526,#100f1b)}
 .bv-achievements-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:11px;color:#fff}
@@ -6653,8 +6676,16 @@ async function bvOpenSocialConversation(id){
   const pr=await db.from("profiles").select("id,display_name,username,avatar_url").eq("id",otherId).maybeSingle();if(pr.error)throw pr.error;
   const profile=pr.data||{id:otherId,display_name:"Membre BAZARAMA"};
   const name=profile.display_name||profile.username||"Conversation";
-  box.innerHTML='<section class="sc-inbox sc-thread"><header class="sc-thread-header"><button type="button" class="sc-back" onclick="bvBackToSocialInbox()" aria-label="Retour">‹</button>'+bvProfileAvatar(profile)+'<strong>'+esc(name)+'</strong><button type="button" class="sc-thread-call" data-social-call="audio" aria-label="Appel vocal">☎</button><button type="button" class="sc-thread-call" data-social-call="video" aria-label="Appel vidéo">▣</button></header><div class="sc-thread-messages" id="scThreadMessages"></div><form class="sc-thread-compose" onsubmit="bvSendSocialMessage(event,\''+id+'\')"><input id="scThreadInput" maxlength="4000" autocomplete="off" placeholder="Envoyer un message…" required><button type="submit" aria-label="Envoyer">➤</button></form></section>';
+  box.innerHTML='<section class="sc-inbox sc-thread sc-snap-thread"><header class="sc-thread-header"><button type="button" class="sc-back" onclick="bvBackToSocialInbox()" aria-label="Retour">‹</button>'+bvProfileAvatar(profile)+'<strong>'+esc(name)+'</strong><button type="button" class="sc-thread-play" data-thread-action="play" aria-label="Options">▷</button><button type="button" class="sc-thread-call" data-social-call="audio" aria-label="Appel vocal">♧</button><button type="button" class="sc-thread-call sc-thread-video" data-social-call="video" aria-label="Appel vidéo">▣</button></header><div class="sc-thread-day">AUJOURD\'HUI</div><div class="sc-thread-events" id="scThreadEvents"></div><div class="sc-thread-messages" id="scThreadMessages"></div><form class="sc-thread-compose sc-snap-compose" onsubmit="bvSendSocialMessage(event,\''+id+'\')"><button type="button" class="sc-compose-camera" data-compose-action="camera" aria-label="Caméra">●</button><div class="sc-compose-field"><input id="scThreadInput" maxlength="4000" autocomplete="off" placeholder="Envoyer un Chat"><button type="button" data-compose-action="voice" aria-label="Note vocale">▥</button></div><button type="button" class="sc-compose-tool" data-compose-action="emoji" aria-label="Émojis">☻</button><button type="button" class="sc-compose-tool" data-compose-action="photo" aria-label="Photos">▧</button><button type="button" class="sc-compose-tool" data-compose-action="games" aria-label="Jeux">♧</button><button type="submit" class="sc-compose-send" aria-label="Envoyer">➤</button><input id="scThreadPhoto" type="file" accept="image/*" capture="environment" hidden></form><div class="sc-thread-emoji hidden" id="scThreadEmoji">😀 😍 😂 🥰 🔥 ❤️ 👍 😎 🎉</div></section>';
   box.querySelectorAll("[data-social-call]").forEach(btn=>btn.addEventListener("click",()=>startSocialBazaCall(btn.dataset.socialCall,id,otherId,name)));
+  box.querySelector('[data-compose-action="emoji"]')?.addEventListener("click",()=>{$("scThreadEmoji")?.classList.toggle("hidden")});
+  box.querySelector("#scThreadEmoji")?.addEventListener("click",e=>{const emoji=e.target.textContent.trim(),input=$("scThreadInput");if(emoji&&input){input.value+=emoji;input.focus()}});
+  box.querySelector('[data-compose-action="photo"]')?.addEventListener("click",()=>$("scThreadPhoto")?.click());
+  box.querySelector('[data-compose-action="camera"]')?.addEventListener("click",()=>$("scThreadPhoto")?.click());
+  box.querySelector("#scThreadPhoto")?.addEventListener("change",e=>{if(e.target.files?.[0])showMessage("La photo est sélectionnée. L'envoi des pièces jointes nécessite encore le stockage sécurisé.");e.target.value=""});
+  box.querySelector('[data-compose-action="games"]')?.addEventListener("click",()=>{if(typeof openBazaramaGames==="function")openBazaramaGames();else showMessage("BAZARAMA Games n'est pas disponible ici.")});
+  box.querySelector('[data-compose-action="voice"]')?.addEventListener("click",()=>showMessage("Les notes vocales nécessitent un stockage audio sécurisé. Les appels audio sont disponibles en haut."));
+  box.querySelector('[data-thread-action="play"]')?.addEventListener("click",()=>showMessage("Conversation privée avec "+name));
   bvRenderSocialThreadMessages(messages.data||[]);
   const read=await db.from("social_conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",id).eq("user_id",currentUser.id);if(read.error)console.warn("Mise à jour lecture:",read.error);
   bvSocialThreadTimer=setInterval(()=>bvRefreshSocialThread(id),4000);
