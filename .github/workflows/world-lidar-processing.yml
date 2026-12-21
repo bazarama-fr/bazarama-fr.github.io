@@ -8,6 +8,7 @@ on:
     paths:
       - "world-france/scripts/extract_remote_copc.py"
       - "world-france/scripts/process_lidar_tile.py"
+      - "world-france/scripts/build_terrain_glb.py"
       - ".github/workflows/world-lidar-processing.yml"
 
 permissions:
@@ -23,13 +24,17 @@ jobs:
         with:
           ref: feature/world-france-lidar-prototype
 
-      - name: Install PDAL and Python
+      - name: Install PDAL and Python geospatial dependencies
         uses: mamba-org/setup-micromamba@v2
         with:
           environment-name: lidar
           create-args: >-
             python=3.12
             pdal
+            rasterio
+            numpy
+            scipy
+            trimesh
           cache-environment: true
 
       - name: Verify PDAL COPC stages
@@ -62,7 +67,25 @@ jobs:
         run: |
           python world-france/scripts/process_lidar_tile.py build/delle-sample.copc.laz --resolution 0.5 --out-dir build/delle-processed
 
-      - name: Upload real LiDAR sample and derived source layers
+      - name: Convert measured ground raster into a GLB terrain mesh
+        shell: bash -el {0}
+        run: |
+          python world-france/scripts/build_terrain_glb.py \
+            build/delle-processed/ground-mnt.tif \
+            --out build/delle-processed/terrain-delle.glb \
+            --max-side 401
+          test -s build/delle-processed/terrain-delle.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("build/delle-processed/terrain-delle.report.json")
+          report = json.loads(p.read_text())
+          assert report["success"] is True
+          assert report["triangles"] > 1000
+          print("Terrain GLB verified:", report["vertices"], "vertices,", report["triangles"], "triangles")
+          PY
+
+      - name: Upload real LiDAR sample, derived layers and terrain mesh
         if: always()
         uses: actions/upload-artifact@v4
         with:
