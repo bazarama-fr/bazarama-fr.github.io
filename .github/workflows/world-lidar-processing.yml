@@ -49,7 +49,7 @@ jobs:
         run: |
           python world-france/scripts/extract_remote_copc.py \
             "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1000_6719_PTS_LAMB93_IGN69.copc.laz" \
-            --bounds "([1000100,1000500],[6719300,6719700])" \
+            --bounds "([1000100,1000500],[6718300,6718700])" \
             --out build/delle-sample.copc.laz
 
       - name: Validate extracted COPC metadata and classes
