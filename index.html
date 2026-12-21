@@ -4529,6 +4529,16 @@ main>.hero{display:none!important}
  body:has(#bazaramaReferenceHome) .mobile-bottom-nav{height:60px!important;min-height:60px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:3px 4px calc(3px + env(safe-area-inset-bottom))!important}
 }
 </style>
+
+<style id="mobile-home-remove-duplicate-hero-v1">
+/* Accueil mobile : conserver la grande bannière Miami du header et retirer le second visuel hero ajouté dessous. */
+@media(max-width:650px){
+  body.app-page-mode.home-page-mode main#mainContent > section.hero,
+  body.app-page-mode.home-page-mode main#mainContent > .hero{
+    display:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
