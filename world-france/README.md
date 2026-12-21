@@ -153,3 +153,33 @@ python3 world-france/scripts/process_lidar_tile.py /path/to/delle.copc.laz \
 The script uses PDAL to produce separate COPC subsets for ground (class 2), buildings (class 6), vegetation (classes 3, 4 and 5 separately), and water (class 9), plus a GeoTIFF ground elevation raster. It writes a `processing-report.json` with output sizes and individual command results. The script requires a PDAL build with COPC reader/writer and GDAL writer support.
 
 This is an intermediate data-preparation step only. It deliberately does not convert the building points into roof/wall meshes, does not create Cesium terrain tiles, and does not fabricate façades or textures. Keep the original source CRS and vertical datum recorded; a later conversion stage must explicitly transform horizontal and vertical references before producing Cesium-ready assets. Review the report and inspect the raster and point subsets in a GIS before proceeding.
+
+
+## Live coverage verification — 21 December 2026
+
+The isolated GitHub Actions preflight successfully queried both catalogues for the Delle area:
+
+- IGN metadata WFS: 11 records returned.
+- Theia STAC: 10 records returned.
+- After deduplication by the actual COPC filename: **11 unique LiDAR HD COPC tiles**.
+- A one-byte HTTP Range request returned **206 Partial Content for all 11/11 unique COPC URLs**. Every response advertised byte-range support.
+- The 11 source files reported by Content-Range are approximately 75.8 MB to 135.3 MB each. The 1 km tile `LHD_FXX_1001_6720_PTS_LAMB93_IGN69.copc.laz` is 93,427,423 bytes.
+- Metadata for that tile reports 18,372,819 points, publication date 2025-05-20, acquisition date 2022-01-25, mission `22LHDVosgesRH`, horizontal reference LAMB93 (EPSG:2154), and vertical reference IGN69.
+
+This confirms Delle-area catalogue coverage and that the published COPC endpoints respond to range requests. The one-byte probe does **not** validate the complete file or prove PDAL can parse it. The JSON manifests are retained in the GitHub Actions artifact `bazarama-world-delle-ign-coverage` for 14 days:
+https://github.com/bazarama-fr/bazarama-fr.github.io/actions/runs/50711992063
+
+The run also confirmed Python syntax for all scripts. It did not download a full point cloud, execute PDAL, create 3D geometry, or deploy anything.
+
+## Remote COPC clip
+
+For a small AOI, use the remote extractor to avoid downloading the entire source tile:
+
+```bash
+python3 world-france/scripts/extract_remote_copc.py \
+  "https://data.geopf.fr/chunk/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_RH_2025-05-20/LHD_FXX_1001_6720_PTS_LAMB93_IGN69.copc.laz" \
+  --bounds "([1001200,1001600],[6719300,6719700])" \
+  --out build/delle-clip.copc.laz
+```
+
+The example bounds are a small EPSG:2154 sample rectangle inside the source tile, not a claim that this exact rectangle covers every landmark or building of interest. Check the tile footprint and inspect the resulting clip before proceeding. After extraction, run `validate_lidar_tile.py`, then `process_lidar_tile.py` on the local clip. The remote extractor requires PDAL COPC support and only requests the spatial subset selected by PDAL.
