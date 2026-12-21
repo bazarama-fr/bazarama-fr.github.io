@@ -206,3 +206,17 @@ The viewer is a prototype only. It uses public OpenStreetMap raster tiles and re
 ## Multi-plane roof reconstruction prototype
 
 `world-france/scripts/build_roof_facets.py` is the next geometry stage after the diagnostic single-plane analysis. It associates class-6 returns with BD TOPO footprints, repeatedly fits candidate planes with deterministic RANSAC, clips each inlier XY hull to the building footprint, triangulates the clipped patch and exports a separate `roofs-delle.glb`. This is still a first-pass reconstruction: small roof details can be omitted and the report records the number of facets/buildings and residuals. The separate roof mesh is layered over the BD TOPO building volumes in the Cesium viewer.
+
+
+## Delle end-to-end processing result
+
+Workflow run [50717019574](https://github.com/bazarama-fr/bazarama-fr.github.io/actions/runs/50717019574) completed successfully. Its retained artifact includes:
+- 160,801 terrain vertices and 320,000 triangles, with upward-facing normals;
+- 1,904 BD TOPO building wall shells from 2,001 features (97 omitted for missing roof height);
+- 637 measured roof facets across 192 buildings, derived from 426,467 class-6 points (298,842 associated with building footprints);
+- 313 clustered canopy proxies from 228,562 vegetation points;
+- a georeference manifest using EPSG:2154 + NGF-IGN69 (EPSG:5720) to geocentric EPSG:4978 via the available official RAF20 operation.
+
+The building footprint query is now restricted to the same 400 m LiDAR sample area (with a small margin), rather than the earlier multi-kilometre query window. This keeps building volumes and measured roof facets spatially coherent with the terrain sample.
+
+A later workflow revision packages the Cesium page and all four GLBs into a standalone viewer bundle artifact. This is a prototype bundle for a static HTTP(S) host, not a production deployment. The processing workflow still runs without deployment permissions.
