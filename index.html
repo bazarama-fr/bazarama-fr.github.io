@@ -9059,7 +9059,16 @@ async function requestCreatorPayout(){
 
 function bazaramaComingSoon(feature){alert(feature+' : cette fonctionnalité sera activée prochainement sur Bazarama.');}
 
-function brhHomeProfileAction(){if(!currentUser){showAccount();return}showAccount();}
+async function brhHomeProfileAction(){
+ if(!currentUser){showAccount();return}
+ if(!db){showMessage("Connexion indisponible. Réessaie dans un instant.");return}
+ try{
+  const {data:profile,error}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(!profile?.username){showAccount();showMessage("Pour afficher ton profil public, choisis d’abord un pseudo dans les paramètres de ton compte.");return}
+  await openPublicCreator(profile.username);
+ }catch(error){console.error("Ouverture du profil public:",error);showMessage("Impossible de charger ton profil public : "+(error.message||"erreur inconnue"))}
+}
 
 async function loadBazaramaReferenceHome(){
  const root=$("bazaramaReferenceHome");if(!root||!db)return;
