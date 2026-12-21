@@ -10587,11 +10587,11 @@ window.bazaWorldInit=async function(){
        renderer.toneMapping=THREE.ACESFilmicToneMapping;
        renderer.toneMappingExposure=1.18;
       },
-      render({gl,modelViewProjectionMatrix}){
+      render(gl,args){
        if(!renderer)return;
-       /* MapLibre GL JS 6 fournit la matrice MVP directement dans l’objet render.
-          Le renderer Three.js réutilise le contexte WebGL partagé de la carte. */
-       const projection=modelViewProjectionMatrix;
+       /* MapLibre GL JS 6 appelle render(gl, options). La matrice MVP est la voie
+          directe; defaultProjectionData.mainMatrix reste le fallback Mercator documenté. */
+       const projection=args?.modelViewProjectionMatrix||args?.defaultProjectionData?.mainMatrix;
        if(!projection||projection.length!==16)return;
        camera.projectionMatrix.fromArray(projection);
        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
@@ -10617,7 +10617,7 @@ window.bazaWorldInit=async function(){
      map.on("idle",scheduleRebuild);
      map.on("sourcedata",event=>{if(event.sourceId===sourceId&&event.isSourceLoaded)scheduleRebuild()});
      scheduleRebuild();
-     console.info("BAZARAMA WORLD village 3D prêt : maisons à toits inclinés, façades, fenêtres, sapins de Noël, étoiles et guirlandes colorées.",{sourceId,sourceLayer});
+     console.info("BAZARAMA WORLD village 3D prêt : maisons à toits inclinés, façades, fenêtres, sapins de Noël, étoiles et boules colorées.",{sourceId,sourceLayer});
     }catch(villageError){
      console.warn("Village 3D BAZARAMA indisponible, la carte vectorielle reste active:",villageError);
      if(state)state.textContent="Carte chargée · décor 3D en mode de secours";
