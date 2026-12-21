@@ -9065,7 +9065,7 @@ async function loadBazaramaReferenceHome(){
   let avatar=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"assets/bazarama-avatar-default.svg";
   let name=currentUser?.user_metadata?.display_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Bienvenue sur BAZARAMA";
   if(currentUser){
-   const [{data:p},{count:followersCount,error:followersError},{count:followingCount,error:followingError},{count:viewsCount,error:viewsError}]=await Promise.all([
+   const [{data:p},{count:followersCount,error:followersError},{count:followingCount,error:followingError}]=await Promise.all([
     db.from("profiles").select("display_name,avatar_url,city").eq("id",currentUser.id).maybeSingle(),
     db.from("social_follows").select("follower_id",{count:"exact",head:true}).eq("followed_id",currentUser.id),
     db.from("social_follows").select("followed_id",{count:"exact",head:true}).eq("follower_id",currentUser.id)
