@@ -138,6 +138,7 @@ def main():
     mesh_vertices[:, 1] -= args.origin_y
     mesh = trimesh.Trimesh(vertices=mesh_vertices, faces=np.asarray(faces), process=True)
     mesh.remove_unreferenced_vertices()
+    mesh.visual.face_colors = np.tile(np.array([205, 184, 151, 255], dtype=np.uint8), (len(mesh.faces), 1))
     scene = trimesh.Scene()
     scene.add_geometry(mesh, node_name="delle-bdtopo-building-volumes")
     args.out.parent.mkdir(parents=True, exist_ok=True)
