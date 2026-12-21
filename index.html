@@ -10421,11 +10421,7 @@ window.bazaWorldInit=async function(){
      if(!sourceId||!styleNow.sources[sourceId])throw new Error("Les empreintes de bâtiments ne sont pas disponibles dans le style cartographique.");
      const scene=new THREE.Scene();
      const camera=new THREE.Camera();
-     const renderer=new THREE.WebGLRenderer({canvas:map.getCanvas(),context:map.painter.context.gl,antialias:true});
-     renderer.autoClear=false;
-     renderer.outputColorSpace=THREE.SRGBColorSpace;
-     renderer.toneMapping=THREE.ACESFilmicToneMapping;
-     renderer.toneMappingExposure=1.18;
+     let renderer=null;
      scene.add(new THREE.AmbientLight(0xffffff,1.35));
      const sun=new THREE.DirectionalLight(0xfff0cf,1.8);
      sun.position.set(-80,140,100);
@@ -10547,8 +10543,15 @@ window.bazaWorldInit=async function(){
       id:"baza-world-cartoon-village-3d",
       type:"custom",
       renderingMode:"3d",
-      onAdd(){},
+      onAdd(mapInstance,gl){
+       renderer=new THREE.WebGLRenderer({canvas:mapInstance.getCanvas(),context:gl,antialias:true});
+       renderer.autoClear=false;
+       renderer.outputColorSpace=THREE.SRGBColorSpace;
+       renderer.toneMapping=THREE.ACESFilmicToneMapping;
+       renderer.toneMappingExposure=1.18;
+      },
       render(gl,matrix){
+       if(!renderer)return;
        camera.projectionMatrix.fromArray(matrix);
        renderer.resetState();
        renderer.render(scene,camera);
@@ -10556,7 +10559,7 @@ window.bazaWorldInit=async function(){
       },
       onRemove(){
        meshes.forEach(mesh=>{scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose()});
-       renderer.dispose();
+       if(renderer)renderer.dispose();
       }
      };
      const firstSymbol=map.getStyle().layers.find(layer=>layer.type==="symbol")?.id;
