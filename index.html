@@ -10445,7 +10445,7 @@ window.bazaWorldInit=async function(){
      const lawnGeo=new THREE.PlaneGeometry(1,1);
      lawnGeo.rotateX(-Math.PI/2);
      const makeMaterial=(color,roughness=0.88)=>new THREE.MeshStandardMaterial({color,roughness,metalness:0});
-     const bodyMat=makeMaterial("#fff0c8"),roofMat=makeMaterial("#e85ab5"),doorMat=makeMaterial("#8b4d38"),windowMat=makeMaterial("#7deaff",0.35),trunkMat=makeMaterial("#98613e"),treeMat=makeMaterial("#55c96e"),lawnMat=makeMaterial("#8ee58b");
+     const bodyMat=makeMaterial("#ffffff"),roofMat=makeMaterial("#ffffff"),doorMat=makeMaterial("#8b4d38"),windowMat=makeMaterial("#7deaff",0.35),trunkMat=makeMaterial("#98613e"),treeMat=makeMaterial("#ffffff"),lawnMat=makeMaterial("#ffffff");
      const bodyMesh=new THREE.InstancedMesh(bodyGeo,bodyMat,180);
      const roofMesh=new THREE.InstancedMesh(roofGeo,roofMat,180);
      const doorMesh=new THREE.InstancedMesh(doorGeo,doorMat,180);
