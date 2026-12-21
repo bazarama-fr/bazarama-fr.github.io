@@ -19,7 +19,7 @@ async function safe(q){try{const r=await q;if(r.error)throw r.error;return r.dat
 async function load(){
  const now=new Date().toISOString(),since=new Date(Date.now()-7*86400000).toISOString();
  const [posts,profiles,listings,missions,events,lives]=await Promise.all([
-  safe(db.from("social_posts").select("id,author_id,caption,media_url,media_type,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(30)),
+  safe(db.from("social_posts").select("id,author_id,caption,media_url,media_type,created_at").eq("media_type","video").gte("created_at",since).order("created_at",{ascending:false}).limit(30)),
   safe(db.from("profiles").select("id,display_name,username,avatar_url,city,created_at").order("created_at",{ascending:false}).limit(9)),
   safe(db.from("listings").select("id,title,price,city,created_at,status").eq("status","active").order("created_at",{ascending:false}).limit(9)),
   safe(db.from("baza_world_missions").select("id,title,description,mission_type,reward_xp,ends_at").eq("status","active").or("starts_at.is.null,starts_at.lte."+now).or("ends_at.is.null,ends_at.gt."+now).order("created_at",{ascending:false}).limit(6)),
