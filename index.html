@@ -10300,7 +10300,7 @@ window.bazaWorldInit=async function(){
   if(!document.getElementById("bazaWorldMap"))return;
   bazaWorldMapInstance=new ml.Map({
    container:target,
-   style:"https://tiles.openfreemap.org/styles/bright",
+   style:"https://tiles.openfreemap.org/styles/liberty",
    center:[8,24],
    zoom:1.45,
    minZoom:1.2,
@@ -10312,7 +10312,7 @@ window.bazaWorldInit=async function(){
    cooperativeGestures:false,
    dragPan:true,
    touchZoomRotate:true,
-   touchPitch:false,
+   touchPitch:true,
    renderWorldCopies:false
   });
   bazaWorldMapInstance.on("style.load",async()=>{
@@ -10320,8 +10320,34 @@ window.bazaWorldInit=async function(){
    try{
     bazaWorldMapInstance.setProjection({type:"globe"});
     /* WORLD NEON RETRO: pas de relief raster granuleux; fond vectoriel homogène. */
-    try{bazaWorldMapInstance.setTerrain(null)}catch(_){}
-    try{if(bazaWorldMapInstance.getSource("baza-world-dem"))bazaWorldMapInstance.removeSource("baza-world-dem")}catch(_){}
+    /* Relief mondial gratuit : données d'altitude Mapterhorn, sans clé ni compte. */
+    try{
+     if(!bazaWorldMapInstance.getSource("baza-world-dem")){
+      bazaWorldMapInstance.addSource("baza-world-dem",{
+       type:"raster-dem",
+       url:"https://tiles.mapterhorn.com/tilejson.json",
+       attribution:"© Mapterhorn"
+      });
+     }
+     bazaWorldMapInstance.setTerrain({source:"baza-world-dem",exaggeration:1.15});
+     const firstSymbolLayer=bazaWorldMapInstance.getStyle().layers.find(layer=>layer.type==="symbol")?.id;
+     if(!bazaWorldMapInstance.getLayer("baza-world-hillshade")){
+      bazaWorldMapInstance.addLayer({
+       id:"baza-world-hillshade",
+       type:"hillshade",
+       source:"baza-world-dem",
+       paint:{
+        "hillshade-exaggeration":0.42,
+        "hillshade-shadow-color":"#34465b",
+        "hillshade-highlight-color":"#d9f4e8",
+        "hillshade-accent-color":"#718b9b"
+       }
+      },firstSymbolLayer);
+     }
+    }catch(terrainError){
+     console.warn("Relief Mapterhorn indisponible, globe vectoriel conservé:",terrainError);
+    }
+    
     if(!bazaWorldMapInstance.getLayer("baza-world-atmosphere"))bazaWorldMapInstance.addLayer({id:"baza-world-atmosphere",type:"sky",paint:{"sky-type":"atmosphere","sky-atmosphere-sun":[0,0],"sky-atmosphere-sun-intensity":15}});
    }catch(e){console.warn("Effets 3D BAZARAMA partiellement indisponibles",e)}
    /* Gestes tactiles naturels : un doigt pour déplacer, deux doigts pour pincer/zoomer. */
@@ -10329,7 +10355,7 @@ window.bazaWorldInit=async function(){
     bazaWorldMapInstance.dragPan.enable();
     bazaWorldMapInstance.touchZoomRotate.enable();
     bazaWorldMapInstance.touchZoomRotate.disableRotation();
-    bazaWorldMapInstance.touchPitch.disable();
+    bazaWorldMapInstance.touchPitch.enable();
    }catch(gestureError){console.warn("Réglage des gestes tactiles WORLD:",gestureError)}
    try{
     /* BAZARAMA close-up: vrais volumes de bâtiments issus des tuiles vectorielles OpenFreeMap. */
@@ -10337,18 +10363,18 @@ window.bazaWorldInit=async function(){
     const buildingLayer=style.layers.find(layer=>layer.type==="fill-extrusion");
     if(buildingLayer){
      bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"]);
-     bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-opacity",0);
+     bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-opacity",0.9);
      try{bazaWorldMapInstance.setPaintProperty(buildingLayer.id,"fill-extrusion-vertical-gradient",false)}catch(_){}
     }else if(style.sources?.openmaptiles){
      const firstSymbol=style.layers.find(layer=>layer.type==="symbol")?.id;
-     bazaWorldMapInstance.addLayer({id:"baza-world-neon-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:13.5,filter:["all",["has","render_height"],["!=",["get","hide_3d"],true]],paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],13,0,15.5,["coalesce",["get","render_height"],8]],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0,"fill-extrusion-vertical-gradient":false}},firstSymbol);
+     bazaWorldMapInstance.addLayer({id:"baza-world-neon-buildings",source:"openmaptiles","source-layer":"building",type:"fill-extrusion",minzoom:13.5,filter:["all",["has","render_height"],["!=",["get","hide_3d"],true]],paint:{"fill-extrusion-color":["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"],"fill-extrusion-height":["interpolate",["linear"],["zoom"],13,0,15.5,["coalesce",["get","render_height"],8]],"fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":0.9,"fill-extrusion-vertical-gradient":false}},firstSymbol);
     }
     try{bazaWorldMapInstance.setLight({anchor:"map",position:[1.5,225,38],color:"#fff2c4",intensity:0.9})}catch(_){}
     /* Palette BAZARAMA cartoon néon : surfaces pastel lumineuses, routes cyan et rose. */
     style.layers.forEach(layer=>{
      const id=String(layer.id||"").toLowerCase(),sourceLayer=String(layer["source-layer"]||"").toLowerCase(),type=layer.type;
      try{
-      if(type==="raster"||type==="hillshade"||type==="color-relief"){
+      if(type==="raster"||type==="color-relief"){
        bazaWorldMapInstance.setLayoutProperty(layer.id,"visibility","none");
        return;
       }
@@ -10374,7 +10400,7 @@ window.bazaWorldInit=async function(){
       if(type==="fill-extrusion"){
        try{bazaWorldMapInstance.setLayoutProperty(layer.id,"fill-extrusion-rounded-corner-distance",2.5)}catch(_){}
        bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"]);
-       bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0);
+       bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0.9);
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-vertical-gradient",false)}catch(_){}
       }
       if(type==="line"){
@@ -10396,7 +10422,7 @@ window.bazaWorldInit=async function(){
       }
      }catch(styleError){console.debug("Palette WORLD, couche ignorée:",layer.id,styleError)}
     });
-    try{bazaWorldMapInstance.setPaintProperty("baza-world-neon-buildings","fill-extrusion-opacity",0)}catch(_){}
+    try{bazaWorldMapInstance.setPaintProperty("baza-world-neon-buildings","fill-extrusion-opacity",0.9)}catch(_){}
     try{bazaWorldMapInstance.setLight({anchor:"viewport",position:[1.5,210,35],color:"#fff2c4",intensity:0.9})}catch(_){}
 
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
