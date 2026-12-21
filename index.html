@@ -10352,6 +10352,7 @@ window.bazaWorldInit=async function(){
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-opacity",opacity)}catch(_){}
       }
       if(type==="fill-extrusion"){
+       try{bazaWorldMapInstance.setLayoutProperty(layer.id,"fill-extrusion-rounded-corner-distance",2.5)}catch(_){}
        bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],0],0,"#ffe77a",12,"#ffb56b",28,"#ff8fc9",65,"#a99bff",150,"#70e9f4"]);
        bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",1);
        try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-vertical-gradient",false)}catch(_){}
