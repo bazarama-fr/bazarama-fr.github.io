@@ -10397,6 +10397,13 @@ window.bazaWorldInit=async function(){
 
    }catch(e){console.warn("Style 3D rapproché BAZARAMA partiellement indisponible",e)}
 
+   /* Les extrusions génériques jaunes sont désactivées : elles ne doivent pas masquer
+      les maisons cartoon détaillées construites dans la couche Three.js ci-dessous. */
+   try{
+    bazaWorldMapInstance.getStyle().layers.filter(layer=>layer.type==="fill-extrusion").forEach(layer=>{
+     try{bazaWorldMapInstance.setPaintProperty(layer.id,"fill-extrusion-opacity",0)}catch(_){}
+    });
+   }catch(extrusionFallbackError){console.debug("Désactivation des blocs 3D génériques:",extrusionFallbackError)}
    /* BAZARAMA CARTOON VILLAGE 3D LAYER
       Maisons procédurales inspirées du rendu fourni : façades pastel, toits colorés,
       portes, fenêtres, jardins et arbres. Les empreintes viennent des bâtiments OSM
@@ -10446,13 +10453,14 @@ window.bazaWorldInit=async function(){
      lawnGeo.rotateX(-Math.PI/2);
      const makeMaterial=(color,roughness=0.88)=>new THREE.MeshStandardMaterial({color,roughness,metalness:0});
      const bodyMat=makeMaterial("#ffffff"),roofMat=makeMaterial("#ffffff"),doorMat=makeMaterial("#8b4d38"),windowMat=makeMaterial("#7deaff",0.35),trunkMat=makeMaterial("#98613e"),treeMat=makeMaterial("#ffffff"),lawnMat=makeMaterial("#ffffff");
-     const bodyMesh=new THREE.InstancedMesh(bodyGeo,bodyMat,180);
-     const roofMesh=new THREE.InstancedMesh(roofGeo,roofMat,180);
-     const doorMesh=new THREE.InstancedMesh(doorGeo,doorMat,180);
-     const windowMesh=new THREE.InstancedMesh(windowGeo,windowMat,360);
-     const trunkMesh=new THREE.InstancedMesh(trunkGeo,trunkMat,360);
-     const crownMesh=new THREE.InstancedMesh(crownGeo,treeMat,360);
-     const lawnMesh=new THREE.InstancedMesh(lawnGeo,lawnMat,180);
+     const CAP=600;
+     const bodyMesh=new THREE.InstancedMesh(bodyGeo,bodyMat,CAP);
+     const roofMesh=new THREE.InstancedMesh(roofGeo,roofMat,CAP);
+     const doorMesh=new THREE.InstancedMesh(doorGeo,doorMat,CAP);
+     const windowMesh=new THREE.InstancedMesh(windowGeo,windowMat,CAP*2);
+     const trunkMesh=new THREE.InstancedMesh(trunkGeo,trunkMat,CAP*2);
+     const crownMesh=new THREE.InstancedMesh(crownGeo,treeMat,CAP*2);
+     const lawnMesh=new THREE.InstancedMesh(lawnGeo,lawnMat,CAP);
      const meshes=[lawnMesh,bodyMesh,roofMesh,doorMesh,windowMesh,trunkMesh,crownMesh];
      meshes.forEach(mesh=>{mesh.count=0;mesh.frustumCulled=false;scene.add(mesh)});
      const wallPalette=["#fff0c8","#f8d7a1","#d7f4e9","#f8d8ef","#d9e8ff","#fff4a8"];
@@ -10478,7 +10486,12 @@ window.bazaWorldInit=async function(){
       if(!map||!map.getStyle()||map.getZoom()<14.2){clearMeshes();villageCount=0;map.triggerRepaint();return}
       if(!map.isSourceLoaded(sourceId))return;
       let features=[];
-      try{features=map.querySourceFeatures(sourceId,{sourceLayer})||[]}catch(err){console.debug("Lecture des empreintes OSM en attente",err);return}
+      try{
+       features=footprintLayer
+        ?map.queryRenderedFeatures({layers:[footprintLayer.id]})
+        :map.querySourceFeatures(sourceId,{sourceLayer});
+       if(!features?.length)features=map.querySourceFeatures(sourceId,{sourceLayer})||[];
+      }catch(err){console.debug("Lecture des empreintes bâtiments en attente",err);return}
       const seen=new Set(),houses=[];
       for(const feature of features){
        if(!feature.geometry||!["Polygon","MultiPolygon"].includes(feature.geometry.type))continue;
@@ -10492,10 +10505,10 @@ window.bazaWorldInit=async function(){
        if(seen.has(key))continue;seen.add(key);
        const width=(maxLon-minLon)*111320*Math.cos(lat*Math.PI/180),depth=(maxLat-minLat)*111320;
        const area=width*depth;
-       if(width<4||depth<4||width>34||depth>34||area<22||area>720)continue;
+       if(width<3.2||depth<3.2||width>60||depth>60||area<14||area>1800)continue;
        if(lat<-78||lat>78)continue;
        houses.push({lon,lat,width:Math.max(5,Math.min(22,width)),depth:Math.max(5,Math.min(22,depth)),key,props:feature.properties||{}});
-       if(houses.length>=150)break;
+       if(houses.length>=CAP)break;
       }
       const signature=houses.map(h=>h.key).join("|");
       if(signature===lastKey)return;
@@ -10506,7 +10519,7 @@ window.bazaWorldInit=async function(){
        const seed=[...h.key].reduce((n,ch)=>((n*31)+ch.charCodeAt(0))>>>0,17);
        const rnd=(seed%10000)/10000;
        const yaw=(Math.floor(rnd*4)*Math.PI/2)+(rnd*0.12);
-       const w=h.width,d=h.depth,wallH=3.4+(seed%34)/10,roofH=1.6+(seed%18)/10;
+       const w=h.width,d=h.depth,wallH=3.2+(seed%28)/10,roofH=Math.max(1.45,Math.min(3.2,Math.min(w,d)*0.22));
        const coord=[h.lon,h.lat],wall=wallPalette[seed%wallPalette.length],roof=roofPalette[Math.floor(seed/7)%roofPalette.length];
        const base=matrixFor(coord,h.lat,yaw,w,wallH,d,wallH/2);
        setInstance(bodyMesh,bodyN++,base,wall);
@@ -10524,7 +10537,7 @@ window.bazaWorldInit=async function(){
        setInstance(lawnMesh,lawnN++,lawnMatrix,index%3===0?"#9be88e":"#86dc7e");
        const treeOffsets=[[-w/2-2,-d/2-2],[w/2+2,d/2+2]];
        treeOffsets.forEach((offset,treeIndex)=>{
-        if(treeN>=360)return;
+        if(treeN>=CAP*2)return;
         const treeCoord=[h.lon+offset[0]/(111320*Math.cos(h.lat*Math.PI/180)),h.lat-offset[1]/111320];
         const treeYaw=yaw+(treeIndex?0.35:-0.2);
         const trunkMatrix=matrixFor(treeCoord,h.lat,treeYaw,1,2.4,1,1.2);
