@@ -4661,11 +4661,6 @@ main>.hero{display:none!important}
 <section id="bazEventsPanel" class="baz-feature-panel hidden" role="dialog" aria-modal="true" aria-label="Événements Bazarama"><header><button onclick="closeBazFeaturePanels()">← Retour</button><strong>📅 AGENDA BAZARAMA</strong><button onclick="loadBazEvents()">↻</button></header><div id="bazEventsAdmin" class="hidden"><h3>Créer un événement</h3><input id="bazEventTitle" maxlength="120" placeholder="Titre de l'événement"><textarea id="bazEventDescription" maxlength="5000" placeholder="Description"></textarea><label>Date et heure de début <input id="bazEventStart" type="datetime-local"></label><label>Date et heure de fin (facultatif) <input id="bazEventEnd" type="datetime-local"></label><input id="bazEventLocation" maxlength="200" placeholder="Lieu ou En ligne"><button type="button" onclick="createBazEvent()">Publier l'événement</button><p id="bazEventAdminStatus"></p><hr><h3>Envoyer une notification</h3><p>Envoie une information à tous les membres ou à une personne précise.</p><input id="bazAdminNoticeTitle" maxlength="160" placeholder="Titre de la notification"><textarea id="bazAdminNoticeBody" maxlength="1000" placeholder="Message (facultatif)"></textarea><select id="bazAdminNoticeKind"><option value="info">Information</option><option value="event">Événement</option><option value="community">Communauté</option><option value="account">Compte</option></select><input id="bazAdminNoticeUrl" maxlength="500" placeholder="Lien interne facultatif (ex. ?annonce=ID)"><input id="bazAdminNoticeEmail" type="email" placeholder="E-mail du membre (vide = tous les membres)"><button type="button" onclick="sendBazAdminNotification()">Envoyer la notification</button><p id="bazAdminNoticeStatus" role="status"></p></div><div id="bazEventsList"><p>Chargement…</p></div></section><div class="actions" aria-hidden="true"></div></header>
 <main id="mainContent">
 <section id="bazaramaReferenceHome" aria-label="Accueil BAZARAMA">
- <section class="brh-hero">
-  <div class="brh-hero-top"><div class="brh-brand">👑 BAZARAMA</div><div class="brh-hero-actions"><button type="button" aria-label="Notifications" onclick="mobileNavigate('notifications')">♧</button><button type="button" aria-label="Menu" onclick="toggleMobileMenu()">☰</button></div></div>
-  <div class="brh-hero-copy"><span>MIAMI · COMMUNAUTÉ · CRÉATEURS</span><h1>Les bonnes affaires,<br>ça se passe ici.</h1></div>
-  <div class="brh-action-strip"><button type="button" onclick="showAllListings()">🛒 ACHÈTE</button><button type="button" onclick="showPublish()">🏷️ VENDS</button><button type="button" onclick="showAllListings()">⇄ ÉCHANGE</button><button type="button" onclick="openBazaramaGames()">🎮 JOUE</button><button type="button" onclick="openBazaramaSocial()">♧ PARTAGE</button></div>
- </section>
  <div class="brh-profile">
   <img id="brhAvatar" src="assets/bazarama-avatar-default.svg" alt="Photo de profil">
   <div class="brh-profile-main">
@@ -11993,16 +11988,9 @@ body.creator-studio-mode.creator-global-menu-open #memberMenu button{
 <style id="bazarama-reference-home-v2">
 @media(max-width:650px){
  #bazaramaReferenceHome{display:block!important;padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;background:#070d20!important;overflow:hidden!important}
- #bazaramaReferenceHome .brh-hero{position:relative;min-height:285px;padding:14px 14px 12px;background:linear-gradient(180deg,#07091b10 0%,#07091b12 48%,#070d20 100%),url('assets/bazarama-miami-hero.jpg') center 43%/cover!important;border:0!important;overflow:hidden}
- #bazaramaReferenceHome .brh-hero-top{display:flex;justify-content:center;align-items:center;position:relative;min-height:54px}
- #bazaramaReferenceHome .brh-brand{font-size:clamp(30px,8vw,42px);font-weight:1000;font-style:italic;letter-spacing:-2px;color:#ff65df;text-shadow:0 0 7px #fff,0 0 18px #f20acb}
- #bazaramaReferenceHome .brh-hero-actions{position:absolute;right:0;top:0;display:flex;gap:8px}
- #bazaramaReferenceHome .brh-hero-actions button{width:42px;height:42px;border-radius:50%;border:1px solid #fff9;background:#080b20bd;color:white;font-size:23px}
- #bazaramaReferenceHome .brh-hero-copy{margin-top:76px;text-align:center;text-shadow:0 2px 8px #000}
- #bazaramaReferenceHome .brh-hero-copy span{font-size:9px;font-weight:1000;letter-spacing:1.7px;color:#72f5ff}
- #bazaramaReferenceHome .brh-hero-copy h1{font-size:clamp(23px,6.8vw,32px);line-height:1.02;margin:7px 0;font-weight:1000;font-style:italic;color:white}
- #bazaramaReferenceHome .brh-action-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:absolute;bottom:8px;left:8px;right:8px;border:1px solid #f65bdc99;border-radius:13px;background:#080b20c9;backdrop-filter:blur(8px)}
- #bazaramaReferenceHome .brh-action-strip button{min-width:0;padding:10px 1px;border:0;border-right:1px solid #ffffff30;background:transparent;color:#fff;font-size:9px;font-weight:950;white-space:nowrap}
+ header.miami-header{height:292px!important;min-height:292px!important;position:relative!important;overflow:hidden!important;background-position:center 38%!important}
+ header.miami-header .miami-action-strip{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;position:absolute!important;bottom:8px!important;left:8px!important;right:8px!important;z-index:5!important;margin:0!important;padding:5px 0!important;border:1px solid #f65bdc99!important;border-radius:13px!important;background:#080b20c9!important;backdrop-filter:blur(8px)!important}
+ header.miami-header .miami-action-strip button{min-width:0!important;padding:10px 1px!important;border:0!important;border-right:1px solid #ffffff30!important;background:transparent!important;color:#fff!important;font-size:9px!important;font-weight:950!important;white-space:nowrap!important}
  #bazaramaReferenceHome .brh-profile{display:flex;gap:10px;align-items:center;padding:13px 14px;background:#0b1429;border-bottom:1px solid #e83bc566}
  #bazaramaReferenceHome .brh-profile>img{width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover}
  #bazaramaReferenceHome .brh-profile-main{flex:1;min-width:0}
