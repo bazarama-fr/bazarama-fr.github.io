@@ -68,7 +68,9 @@ def build_part(poly, base_z, top_z, transformer, vertices, faces):
                       if projected.covers(t.representative_point())]
     for tri in roof_triangles:
         coords = list(tri.exterior.coords)[:3]
-        add_triangle(vertices, faces, [(x, y, top_z) for x, y in coords])
+        # IGN GeoJSON footprints may carry a third coordinate (Z); the
+        # triangulation is horizontal, so intentionally use only X and Y.
+        add_triangle(vertices, faces, [(coord[0], coord[1], top_z) for coord in coords])
 
     rings = [projected.exterior, *projected.interiors]
     wall_count = 0
