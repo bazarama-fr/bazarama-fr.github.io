@@ -5,7 +5,7 @@ import argparse, csv, json
 from pathlib import Path
 import numpy as np
 import trimesh
-from scipy.cluster.hierarchy import fclusterdata
+from sklearn.cluster import DBSCAN
 
 def main() -> int:
     p=argparse.ArgumentParser()
@@ -31,10 +31,10 @@ def main() -> int:
     if len(xyz)>a.max_points:
       idx=np.linspace(0,len(xyz)-1,a.max_points,dtype=int)
       xyz=xyz[idx]
-    labels=fclusterdata(xyz,t=a.eps,criterion="distance",method="single")
+    labels=DBSCAN(eps=a.eps,min_samples=a.min_points,n_jobs=-1).fit_predict(xyz)
     scene=trimesh.Scene()
     made=0
-    for label in np.unique(labels):
+    for label in np.unique(labels):\n      if label < 0: continue
       cluster=xyz[labels==label]
       if len(cluster)<a.min_points: continue
       center=cluster.mean(axis=0)
